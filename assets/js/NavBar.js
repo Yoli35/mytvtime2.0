@@ -21,7 +21,7 @@ export class NavBar {
         if (countDownDiv) {
             this.countDownDiv = countDownDiv;
             this.countDownInterval = null;
-            countDownDiv.style.display = 'none';
+            countDownDiv.classList.add('d-none');
             fetch('/api/settings/event-clock')
                 .then(response => response.json())
                 .then(data => {
@@ -54,7 +54,7 @@ export class NavBar {
 
         const initialDate = date ? new Date(date) : null;
         if (!display || !initialDate || isNaN(initialDate.getTime()) || initialDate <= new Date()) {
-            countDownDiv.style.display = 'none';
+            countDownDiv.classList.add('d-none');
             return;
         }
 
@@ -80,7 +80,7 @@ export class NavBar {
             span.textContent = ' → ' + `${days.toString().padStart(2, '0')}:${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
         };
         update();
-        countDownDiv.style.display = '';
+        countDownDiv.classList.remove('d-none');
         this.countDownInterval = setInterval(update, 1000);
     }
 

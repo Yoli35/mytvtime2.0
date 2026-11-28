@@ -1724,8 +1724,14 @@ label:has(input[type="text"]) {
         }
     }
 
-    &:not(:has(.screen-size, .count-down)) {
+    &:not(:has(.screen-size)) {
         .multi-search {
+            margin-inline-start: auto;
+        }
+    }
+
+    &:has(.count-down.d-none) {
+        .multi-search, .screen-size {
             margin-inline-start: auto;
         }
     }
