@@ -1106,6 +1106,7 @@ body.screen-saver {
     position: fixed;
     right: 2rem;
     transition: height .5s ease-in-out, opacity .5s ease-in-out;
+    z-index: 500;
 
     &.tv-time-cast-loaded {
         height: 32.5rem;
