@@ -13,7 +13,6 @@
 <div class="series-map">
     {% if locations|length %}
         {% set loc = locations|first %}
-        {{ include('_blocks/map/_map_container.html.twig', {type: 'series', styleSettings: mapSettings.data.styles}) }}
         <div class="locations">
             <ul>
                 <li class="location-item">
@@ -64,5 +63,6 @@
                 {% endfor %}
             </ul>
         </div>
+        {{ include('_blocks/map/_map_container.html.twig', {type: 'series', styleSettings: mapSettings.data.styles}) }}
     {% endif %}
 </div>
