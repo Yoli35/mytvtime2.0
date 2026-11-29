@@ -5,7 +5,9 @@
 >
     <a href="{{ path('app_tv_series', { 'id': series.id, slug: series.name|slug}) }}" target="_blank">
         <div class="poster" data-title="{{ series.name }}">
-            {% if series.poster_path is defined and series.poster_path %}
+            {% if series.season_poster_path %}
+                <img src="/series/season_posters{{ series.season_poster_path }}" alt="{{ series.name }}"/>
+            {% elseif series.poster_path %}
                 <img src="/series/posters{{ series.poster_path }}" alt="{{ series.name }}">
             {% else %}
                 <div>{{ 'No poster'|trans }}</div>

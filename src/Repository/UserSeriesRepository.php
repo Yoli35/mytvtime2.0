@@ -732,19 +732,6 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
-    public function getLastWatchedSeries(User $user): int
-    {
-        $userId = $user->getId();
-        $sql = <<<SQL
-            SELECT us.id
-            FROM `user_series` us
-            WHERE us.`user_id` = :userId
-            ORDER BY us.`last_watched_at` DESC LIMIT 1
-        SQL;
-
-        return $this->getOne($sql, ['userId' => $userId], ['userId' => ParameterType::INTEGER]);
-    }
-
     public function userSeriesWithoutProvider(User $user, string $locale, int $page, int $limit): array
     {
         $params = [
@@ -979,7 +966,8 @@ class UserSeriesRepository extends ServiceEntityRepository
                     IF(sln.`id`, sln.`name` , s.name) AS name,
                     YEAR(s.first_air_date) AS year,
                     CONCAT('S', LPAD(ue.`season_number`, 2, '0'), 'E', LPAD(ue.`episode_number`, 2, '0')) AS number,
-                    s.`poster_path`,
+                    s.`poster_path` AS poster_path,
+                    REPLACE(sea.`poster_path`, '.jpg', '.webp') AS season_poster_path,
                     ue.`id` AS userEpisodeId,
                     ue.`episode_id`,
                     ue.`season_number`,
@@ -1008,6 +996,7 @@ class UserSeriesRepository extends ServiceEntityRepository
                     LEFT JOIN `user_season_series_broadcast_schedule` usa_sbs ON usa_sbs.`user_season_id`=usa.`id`
                     LEFT JOIN `series_broadcast_schedule` sbs ON sbs.id=usa_sbs.`series_broadcast_schedule_id`
                     LEFT JOIN `series` s ON s.`id`=us.`series_id`
+                    LEFT JOIN `season` sea ON sea.`series_id`=s.`id` AND sea.`season_number`=ue.`season_number`
                     LEFT JOIN `episode` e ON e.`tmdb_id`=ue.`episode_id`
                     LEFT JOIN `series_broadcast_date` sbd ON sbd.`episode_id`=ue.`episode_id`
                     LEFT JOIN `series_localized_name` sln ON sln.`series_id`=s.`id` AND sln.`locale`=:locale
@@ -1060,6 +1049,7 @@ class UserSeriesRepository extends ServiceEntityRepository
                     e.`overview`                 AS episode_overview,
                     e.`runtime`                  AS episode_runtime,
                     s.`poster_path`,
+                    NULL AS season_poster_path,
                     ue.`id` AS userEpisodeId,
                     ue.`episode_id`,
                     ue.`episode_number`,
@@ -1145,6 +1135,7 @@ class UserSeriesRepository extends ServiceEntityRepository
                     CONCAT('S', LPAD(ue.`season_number`, 2, '0'), 'E', LPAD(ue.`episode_number`, 2, '0')) AS `number`,
                     us.`last_watched_at`,
                     s.`poster_path`,
+                    NULL AS season_poster_path,
                     ue.`episode_id`,
                     ue.`id` AS userEpisodeId,
                     ue.`season_number`,
@@ -1205,6 +1196,7 @@ class UserSeriesRepository extends ServiceEntityRepository
                     YEAR(s.first_air_date)           AS year,
                     DATEDIFF(ue.air_date, NOW())     AS remainingDays,
                     CONCAT(:path, s.`poster_path`)   AS posterPath,
+                    NULL                             AS season_poster_path,
                     CONCAT('S', LPAD(ue.`season_number`, 2, '0'), 'E', LPAD(ue.`episode_number`, 2, '0'))
                                                      AS `number`,
                     ue.`id`                          AS userEpisodeId,
@@ -1255,6 +1247,7 @@ class UserSeriesRepository extends ServiceEntityRepository
                     CONCAT('S', LPAD(ue.`season_number`, 2, '0'), 'E', LPAD(ue.`episode_number`, 2, '0')) AS `number`,
                     us.`last_watched_at`,
                     s.`poster_path`,
+                    NULL AS season_poster_path,
                     ue.`id` AS userEpisodeId,
                     ue.`episode_id`,
                     ue.`season_number`,
@@ -1328,6 +1321,7 @@ class UserSeriesRepository extends ServiceEntityRepository
                     IFNULL(sln.`name`, s.`name`) AS name,
                     YEAR(s.first_air_date)       AS year,
                     s.`poster_path`              AS poster_path,
+                    sea.`poster_path`            AS season_poster_path,
                     ue.`id`                      AS episode_id,
                     ue.`vote`                    AS episode_vote,
                     ue.`season_number`           AS episode_season,
@@ -1347,6 +1341,7 @@ class UserSeriesRepository extends ServiceEntityRepository
                     LEFT JOIN `user_series` us ON us.`id` = ue.`user_series_id`
                     LEFT JOIN `user_season` usa ON usa.`id` = ue.`user_season_id`
                     LEFT JOIN `series` s ON s.`id` = us.`series_id`
+                    LEFT JOIN `season` sea ON sea.`series_id` = s.`id` AND sea.`season_number` = ue.`season_number`
                     LEFT JOIN `episode` e ON e.`tmdb_id`=ue.`episode_id`
                     LEFT JOIN `series_localized_name` sln ON sln.`series_id`=s.`id` AND sln.`locale`=:locale
                     LEFT JOIN `episode_substitute_name` esn ON esn.`episode_id`=ue.`episode_id`
@@ -1378,54 +1373,6 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, ['userId' => $userId, 'ids' => $ids, 'locale' => $locale], ['userId' => ParameterType::INTEGER, 'ids' => ArrayParameterType::INTEGER, 'locale' => ParameterType::STRING]);
     }
 
-    public function seriesWithNoVote(string  $locale): array
-    {
-        $sql = <<<SQL
-                -- Épisodes pas notés
-                SELECT
-                    s.id                         AS id,
-                    s.tmdb_id                    AS tmdb_id,
-                    IFNULL(sln.`name`, s.`name`) AS name,
-                    Year(s.first_air_date)       AS year,
-                    s.`poster_path`              AS poster_path,
-                    ue.`id`                      AS episode_id,
-                    ue.`vote`                    AS episode_vote,
-                    ue.`season_number`           AS episode_season,
-                    ue.`episode_number`          AS episode_number,
-                    esn.`name`                   AS esn_name,
-                    e.`name`                     AS episode_name,
-                    e.`overview`                 AS episode_overview,
-                    e.`runtime`                  AS episode_runtime,
-                    wp.provider_name             AS provider_name,
-                    wp.logo_path                 AS provider_logo_path,
-                    swl.`url`                    AS provider_url,
-                    (SELECT COUNT(remain.id)
-                    FROM user_episode remain
-                    WHERE remain.`user_series_id`=us.`id`  AND remain.`season_number`=ue.`season_number`  AND remain.`episode_number`>ue.`episode_number`)=0 AS isLastEpisode
-                FROM `user_episode` ue
-                    LEFT JOIN `series_broadcast_date` sbd ON sbd.`episode_id` = ue.`episode_id`
-                    LEFT JOIN `user_series` us ON us.`id` = ue.`user_series_id`
-                    LEFT JOIN `user_season` usa ON usa.`id` = ue.`user_season_id`
-                    LEFT JOIN `series` s ON s.`id` = us.`series_id`
-                    LEFT JOIN `episode` e ON e.`tmdb_id`=ue.`episode_id`
-                    LEFT JOIN `series_localized_name` sln ON sln.`series_id`=s.`id` AND sln.`locale`=:locale
-                    LEFT JOIN `episode_substitute_name` esn ON esn.`episode_id`=ue.`episode_id`
-                    LEFT JOIN `watch_provider` wp ON wp.provider_id=ue.provider_id
-                    LEFT JOIN `series_watch_link` swl ON swl.`series_id`=s.`id` AND swl.`provider_id`=ue.`provider_id`
-                WHERE ue.vote IS NULL
-                AND DATE(ue.watched_at) >= SUBDATE(CURDATE(), INTERVAL 3 WEEK)
-                AND (
-                    (SELECT AVG(ue1.vote)
-                    FROM `user_episode` ue1
-                    WHERE ue1.user_season_id = ue.user_season_id AND ue1.watched_at IS NOT NULL AND ue1.watched_at <= ue.watched_at) > 0
-                    OR
-                    ue.episode_number=1 AND DATEDIFF(NOW(), ue.watched_at) <= 7
-                );
-            SQL;
-
-        return $this->getAll($sql, ['locale' => $locale], ['locale' => ParameterType::STRING]);
-    }
-
     public function seriesEnded(int $userId, string  $locale, int $offset = 0, int $limit = 20): array
     {
         $sql = <<<SQL
@@ -1435,6 +1382,7 @@ class UserSeriesRepository extends ServiceEntityRepository
                     s.tmdb_id                    AS tmdb_id,
                     IFNULL(sln.`name`, s.`name`) AS name,
                     s.`poster_path`              AS poster_path,
+                    NULL                         AS season_poster_path,
                     YEAR(s.first_air_date)       AS year,
                     nue.episode_number           AS special_number,
                     lue.`episode_id`             AS episode_id,
@@ -1470,42 +1418,6 @@ class UserSeriesRepository extends ServiceEntityRepository
                     AND (us.next_user_episode_id IS NULL OR ue.season_number=0);
             SQL;
         return $this->getOne($sql, ['userId' => $userId], ['userId' => Types::INTEGER]);
-    }
-
-    /**********************************************************************************/
-    /* Nombre de minutes avant (t<0) ou après (t>0) la diffusion des épisodes du jour */
-    /**********************************************************************************/
-    public function episodeOfTheDayDelays(User $user): array
-    {
-        $userId = $user->getId();
-        $sql = <<<SQL
-            SELECT s.`id` AS sId,
-                IFNULL(sln.name, s.`name`) AS sName,
-                us.`id` AS usId,
-                 ue.`id` AS ueId,
-                 CONCAT('S', LPAD(ue.`season_number`, 2, '0'), 'E', LPAD(ue.`episode_number`, 2, '0')) AS number,
-                 sbs.`air_at` AS sbsAirAt,
-                 sbd.date AS sbdDate,
-                 CONCAT(IFNULL(DATE(sbd.`date`), ue.`air_date`), IF(sbs.`air_at`, CONCAT(' ', sbs.`air_at`), '')) AS finalAirAt,
-                TIMESTAMPDIFF(MINUTE, CONCAT(IFNULL(DATE(sbd.`date`), ue.`air_date`), IF(sbs.`air_at`, CONCAT(' ', sbs.`air_at`), '')), NOW()) AS t
-            FROM `user_episode` ue
-             -- LEFT JOIN `user_series` us ON ue.`user_series_id`=us.`id`
-                INNER JOIN `user_series` us ON us.`next_user_episode_id`=ue.`id`
-                 LEFT JOIN `user_season` usa ON usa.`user_series_id`=us.`id` AND usa.`season_number`=ue.`season_number`
-                 LEFT JOIN `user_season_series_broadcast_schedule` usa_sbs ON usa_sbs.`user_season_id`=usa.`id`
-                 LEFT JOIN `series_broadcast_schedule` sbs ON sbs.id=usa_sbs.`series_broadcast_schedule_id`
-                LEFT JOIN `series` s ON us.`series_id`=s.`id`
-                LEFT JOIN `series_localized_name` sln ON sln.`series_id`=s.`id`
-                LEFT JOIN `series_broadcast_date` sbd ON sbd.`episode_id`=ue.`episode_id`
-             -- LEFT JOIN `series_broadcast_schedule` sbs ON sbd.`series_broadcast_schedule_id`=sbs.`id`
-            WHERE
-                ue.`user_id`=:userId
-                AND ue.`watched_at` IS NULL
-                AND IFNULL(DATE(sbd.`date`), ue.`air_date`)<=CURDATE()
-                AND (us.`last_watched_at` >= SUBDATE(CURDATE(), INTERVAL 3 WEEK) or (IFNULL(DATE(sbd.`date`), ue.`air_date`) >= SUBDATE(CURDATE(), INTERVAL 3 WEEK) AND ue.`episode_number`=1))
-            ORDER BY us.`last_watched_at` DESC;
-        SQL;
-        return $this->getAll($sql, ['userId' => $userId], ['userId' => Types::INTEGER]);
     }
 
     public function getAll(string $sql, array $params = [], array $types = []): array

@@ -3,7 +3,9 @@
         <div class="last-episode-vote" data-id="{{ series.episode_id }}">
             <div class="content">
                 <div class="poster">
-                    {% if series.poster_path %}
+                    {% if series.season_poster_path %}
+                        <img src="/series/season_posters{{ series.season_poster_path }}" alt="{{ series.name }}"/>
+                    {% elseif series.poster_path %}
                         <img src="/series/posters{{ series.poster_path }}" alt="{{ series.name }}"/>
                     {% else %}
                         {{ 'No poster'|trans }}
