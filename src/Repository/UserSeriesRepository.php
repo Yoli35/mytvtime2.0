@@ -1321,7 +1321,7 @@ class UserSeriesRepository extends ServiceEntityRepository
                     IFNULL(sln.`name`, s.`name`) AS name,
                     YEAR(s.first_air_date)       AS year,
                     s.`poster_path`              AS poster_path,
-                    sea.`poster_path`            AS season_poster_path,
+                    REPLACE(sea.`poster_path`, '.jpg', '.webp') AS season_poster_path,
                     ue.`id`                      AS episode_id,
                     ue.`vote`                    AS episode_vote,
                     ue.`season_number`           AS episode_season,
