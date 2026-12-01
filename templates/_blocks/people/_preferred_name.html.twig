@@ -25,6 +25,9 @@
         <label for="new_name">
             <input type="text" name="new_name" placeholder="{{ 'Add a new name'|trans }}" value="{{ preferredName }}">
         </label>
-        <button type="submit" disabled>{{ 'Set as preferred name'|trans }}</button>
+        <div class="actions">
+            <button type="button" name="delete"{% if not preferredName %} disabled{% endif %} data-title="{{ 'Remove preferred name'|trans }}">{{ ux_icon('mdi:trash') }}</button>
+            <button type="submit" disabled>{{ 'Set as preferred name'|trans }}</button>
+        </div>
     </form>
 </div>

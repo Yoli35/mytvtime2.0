@@ -12,13 +12,27 @@ export class PreferredName {
 
             const peopleId = key.replace('preferred_name_', '');
             const preferredName = sessionStorage.getItem(key);
-            if (!preferredName) {
+            if (preferredName === null) {
                 continue;
             }
 
-            const peopleCards = document.querySelectorAll('#cast-' + peopleId) || document.querySelector('#crew-' + peopleId);
+            const peopleCards = document.querySelectorAll('#cast-' + peopleId + ', #crew-' + peopleId);
 
             for (const peopleCard of peopleCards) {
+                const photoDiv = peopleCard.querySelector('.photo');
+                const name = peopleCard.querySelector('.name')?.textContent.trim();
+                if (photoDiv && name) {
+                    const title = photoDiv.getAttribute('data-title') || '';
+                    const role = title.match(/ \(.*\)$/)?.[0] ?? '';
+                    photoDiv.setAttribute('data-title', name + (preferredName ? ' - ' + preferredName : '') + role);
+                }
+
+                /* An empty value means the preferred name has been removed */
+                if (!preferredName) {
+                    peopleCard.querySelector('.preferred-name')?.remove();
+                    continue;
+                }
+
                 let preferredNameDiv = peopleCard.querySelector('.preferred-name');
                 if (!preferredNameDiv) {
                     preferredNameDiv = document.createElement('div');
@@ -32,7 +46,7 @@ export class PreferredName {
                     }
                 }
 
-                preferredNameDiv.innerHTML = preferredName;
+                preferredNameDiv.textContent = preferredName;
                 preferredNameDiv.classList.add('update');
                 setTimeout(() => {
                     preferredNameDiv.classList.remove('update');

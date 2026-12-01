@@ -216,30 +216,36 @@ export class PeopleShow {
 
     initPreferredName() {
         const preferredNameForm = document.querySelector(".preferred-name-infos form.preferred-name");
+        if (!preferredNameForm) {
+            return;
+        }
         const radios = preferredNameForm.querySelectorAll('input[type="radio"]');
         const input = preferredNameForm.querySelector('input[name="new_name"]');
         const submitButton = preferredNameForm.querySelector('button[type="submit"]');
+        const deleteButton = preferredNameForm.querySelector('button[name="delete"]');
+        const currentName = preferredNameForm.querySelector('input[name="name"]').value.trim();
+
+        const updateButtons = () => {
+            const inputValue = input.value.trim();
+            /* The text input is pre-filled with the current name: it only counts once it has been changed */
+            const inputChanged = inputValue.length > 0 && inputValue !== currentName;
+            radios.forEach(radio => {
+                radio.disabled = inputChanged;
+            });
+            const checkedRadio = preferredNameForm.querySelector('input[type="radio"]:checked:not(:disabled)');
+            const candidate = inputChanged ? inputValue : (checkedRadio ? checkedRadio.value.trim() : inputValue);
+            submitButton.disabled = !candidate.length || candidate === currentName;
+            deleteButton.disabled = !currentName.length;
+        };
 
         radios.forEach(radio => {
-            radio.addEventListener('change', () => {
-                submitButton.disabled = !radio.checked && !input.value.trim();
-            })
+            radio.addEventListener('change', updateButtons);
         });
-
-        input.addEventListener('input', function () {
-            const checkedRadio = preferredNameForm.querySelector('input[type="radio"]:checked');
-            const inputValue = input.value.trim();
-            const inputValueLength = inputValue.length;
-            // Disable radios if a new name is entered
-            if (radios.length) {
-                radios.forEach(radio => {
-                    radio.disabled = inputValueLength > 0;
-                });
-            }
-            submitButton.disabled = !inputValueLength && (!checkedRadio || !checkedRadio.checked);
-        });
+        input.addEventListener('input', updateButtons);
+        updateButtons();
 
         submitButton.addEventListener("click", this.preferredName);
+        deleteButton.addEventListener("click", this.deletePreferredName);
     }
 
     preferredName(e) {
@@ -247,14 +253,25 @@ export class PeopleShow {
         const preferredNameForm = document.querySelector(".preferred-name-infos form.preferred-name");
         const id = preferredNameForm.querySelector("input[name=id]").value;
         const formData = new FormData(preferredNameForm);
-        const preferredName = formData.get("also_known_as");
-        const newName = formData.get("new_name");
         const data = {
             "id": id,
-            "name": preferredName,
-            "new": newName
+            "name": formData.get("also_known_as"),
+            "new": formData.get("new_name")
         };
-        fetch("/api/people/preferred-name/save",
+        self.sendPreferredName("/api/people/preferred-name/save", id, data, preferredNameForm);
+    }
+
+    deletePreferredName(e) {
+        e.preventDefault();
+        const preferredNameForm = document.querySelector(".preferred-name-infos form.preferred-name");
+        const id = preferredNameForm.querySelector("input[name=id]").value;
+        self.sendPreferredName("/api/people/preferred-name/delete", id, {"id": id}, preferredNameForm);
+    }
+
+    sendPreferredName(url, id, data, preferredNameForm) {
+        data["csrf_token"] = preferredNameForm.querySelector("input[name=csrf_token]").value;
+        preferredNameForm.querySelectorAll("button").forEach(button => button.disabled = true);
+        fetch(url,
             {
                 method: 'POST',
                 headers: {
@@ -264,32 +281,44 @@ export class PeopleShow {
             })
             .then(response => response.json())
             .then(data => {
-                const newValue = data['preferred-name'];
+                if (!data.ok) {
+                    self.restorePreferredNameButtons(preferredNameForm);
+                    return;
+                }
+                const newValue = data['preferred-name'] ?? '';
+                /* An empty value means the preferred name has been removed */
                 sessionStorage.setItem('preferred_name_' + id, newValue);
 
                 const leftColumn = document.querySelector(".left-column");
                 const preferredNameInfos = leftColumn.querySelector(".preferred-name-infos");
                 const newBlockDiv = document.createElement("div");
-                newBlockDiv.classList.add("temp");
                 newBlockDiv.innerHTML = data['block'];
                 const newBlock = newBlockDiv.querySelector(".preferred-name-infos");
                 preferredNameInfos.innerHTML = newBlock.innerHTML;
-                newBlockDiv.remove();
 
-                // form and submit button have been replaced
-                const preferredNameForm = document.querySelector("form.preferred-name");
-                const preferredNameSubmit = preferredNameForm.querySelector("button[type=submit]");
-                preferredNameSubmit.addEventListener("click", self.preferredName);
+                /* The form has been replaced: listeners and button states must be set again */
+                self.initPreferredName();
+                self.toolTips.init(preferredNameInfos);
 
-                // display the new preferred name in the h1 or div.people-name
+                /* Display the new preferred name in the h1 or div.people-name */
                 const h1 = document.querySelector("div.people-name") || document.querySelector("h1");
                 let preferredNameSpan = h1.querySelector("span.preferred-name");
+                if (!newValue) {
+                    preferredNameSpan?.remove();
+                    return;
+                }
                 if (!preferredNameSpan) {
                     preferredNameSpan = document.createElement("span");
                     preferredNameSpan.classList.add("preferred-name");
                     h1.appendChild(preferredNameSpan);
                 }
-                preferredNameSpan.innerHTML = ' - ' + data['preferred-name'];
-            });
+                preferredNameSpan.textContent = ' - ' + newValue;
+            })
+            .catch(() => self.restorePreferredNameButtons(preferredNameForm));
+    }
+
+    restorePreferredNameButtons(preferredNameForm) {
+        /* Same form, listeners still attached: let them recompute the button states */
+        preferredNameForm.querySelector('input[name="new_name"]').dispatchEvent(new Event('input'));
     }
 }
