@@ -358,7 +358,7 @@ final class SeriesShowController extends AbstractController
 
         $season['db_season'] = $this->seasonService->getSeason($series, $season['season_number'], $request->getLocale());
 
-        $season['poster_path'] = $this->seriesService->cacheSeasonPoster($season, $series);
+        $season['poster_path'] = $this->seriesService->cacheSeasonPoster($season['poster_path'], $series);
         $season['backdrop_path'] = $series->getBackdropPath();
         $season['blurred_poster_path'] = $this->imageService->blurPoster($season['poster_path'], 'series', 8);
 
@@ -493,7 +493,7 @@ final class SeriesShowController extends AbstractController
         $peopleUserPreferredNames = $this->getPreferredNames($user);
         $episode['guest_stars'] = $this->episodeGuestStars($episode, new AsciiSlugger(), $series, $profileUrl, $peopleUserPreferredNames);
 
-        $season['poster_path'] = $this->seriesService->cacheSeasonPoster($season, $series);
+        $season['poster_path'] = $this->seriesService->cacheSeasonPoster($season['poster_path'], $series);
         $season['episode_count'] = $finaleEpisodeNumber;
         $season['watch/providers'] = $this->watchProviders($season, $country);
         $season['credits'] = $this->castAndCrew($season, $series);

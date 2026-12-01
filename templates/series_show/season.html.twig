@@ -30,13 +30,13 @@
                 <div class="backdrop">
                     {% if season.backdrop_path and season.poster_path %}
                         <picture>
-                            <source media="(max-aspect-ratio: 2 / 3)" srcset="/series/posters{{ series.posterPath }}">
+                            <source media="(max-aspect-ratio: 2 / 3)" srcset="/series/season_posters{{ season.poster_path|replace({'.jpg': '.webp'}) }}">
                             <img src="/series/backdrops{{ tv.backdrop_path }}" alt="{{ tv.name }} backdrop">
                         </picture>
                     {% elseif season.backdrop_path %}
                         <img src="/series/backdrops{{ season.backdrop_path }}" alt="{{ season.name }}">
                     {% elseif season.poster_path %}
-                        <img src="/series/posters{{ season.poster_path }}" alt="{{ season.name }}">
+                        <img src="/series/season_posters{{ season.poster_path|replace({'.jpg': '.webp'}) }}" alt="{{ season.name }}">
                     {% endif %}
                 </div>
                 <div class="go-to-map go-to-button" data-target="#series-map-content" data-title="{{ 'Filming locations map'|trans }}">{{ ux_icon('mdi:map-outline') }}</div>
