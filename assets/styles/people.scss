@@ -493,6 +493,12 @@
                                 height: 1.25rem;
                                 width: 1.25rem;
                             }
+
+                            &:disabled {
+                                background-color: var(--red-20);
+                                color: var(--orange-40);
+                                cursor: not-allowed;
+                            }
                         }
 
                         button[type="submit"] {

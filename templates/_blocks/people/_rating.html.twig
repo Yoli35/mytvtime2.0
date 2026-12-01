@@ -1,15 +1,18 @@
 <div class="rating-infos">
     <h4>{{ 'Average rating'|trans }}</h4>
     {% if avgRating %}
-        <div class="rating">
-            {% for i in 1..avgRating %}
-                {{ ux_icon('mdi:star') }}
-            {% endfor %}
-            {% if avgRating < 10 %}
-                {% for i in (avgRating|round(0, 'floor')+1)..10 %}
+        {# Rounded to the nearest half: [x.25, x.75[ → half star #}
+        {% set halfStars = (avgRating * 2)|round %}
+        <div class="rating" data-title="{{ avgRating|round(1) }}">
+            {% for i in 1..10 %}
+                {% if halfStars >= i * 2 %}
+                    {{ ux_icon('mdi:star') }}
+                {% elseif halfStars == i * 2 - 1 %}
+                    {{ ux_icon('mdi:star-half-full') }}
+                {% else %}
                     {{ ux_icon('mdi:star-outline') }}
-                {% endfor %}
-            {% endif %}
+                {% endif %}
+            {% endfor %}
         </div>
     {% else %}
         <h4>{{ 'No rating yet'|trans }}</h4>
