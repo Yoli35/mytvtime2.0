@@ -62,7 +62,7 @@
                     {% if categories|length %}
                         {% set bgStyle = 'background: linear-gradient(90deg, ' %}
                         {% for category in categories %}
-                            {% set bgStyle = bgStyle ~ category.color %}
+                            {% set bgStyle = bgStyle ~ 'hsl(from ' ~ category.color ~ ' h calc(s / 2) l)' %}
                             {% if not loop.last %}{% set bgStyle = bgStyle ~ ', ' %}{% endif %}
                         {% endfor %}
                         {% set bgStyle = bgStyle ~ ');' %}
