@@ -4,6 +4,7 @@ namespace App\Api;
 
 use App\Entity\User;
 use App\Repository\MovieRepository;
+use App\Repository\PeopleUserPreferredNameRepository;
 use App\Repository\SeriesRepository;
 use App\Service\ImageConfiguration;
 use App\Service\ImageService;
@@ -22,12 +23,13 @@ readonly class ApiTvTime
 {
     public function __construct(
         #[AutowireMethodOf(ControllerHelper::class)]
-        private Closure            $renderView,
-        private ImageConfiguration $imageConfiguration,
-        private ImageService       $imageService,
-        private MovieRepository    $movieRepository,
-        private SeriesRepository   $seriesRepository,
-        private TvTimeService      $tvTimeService,
+        private Closure                           $renderView,
+        private ImageConfiguration                $imageConfiguration,
+        private ImageService                      $imageService,
+        private MovieRepository                   $movieRepository,
+        private PeopleUserPreferredNameRepository $peopleUserPreferredNameRepository,
+        private SeriesRepository                  $seriesRepository,
+        private TvTimeService                     $tvTimeService,
     )
     {
     }
@@ -173,13 +175,20 @@ readonly class ApiTvTime
         $episodeNumber = $inputBag->getInt('episodeNumber');
         $episodeId = $inputBag->getInt('episodeId');
         $cast = $this->tvTimeService->getTvTimeEpisodeShowCast($tmdbId, $seasonNumber, $episodeNumber);
+        $peopleIds = array_column($cast, 'id');
+        $arr = $this->peopleUserPreferredNameRepository->getPreferredNames($peopleIds);
+        $preferredNames = array_unique(array_column($arr, 'name', 'tmdb_id'));
 
         $slugger = new AsciiSlugger();
         $profileUrl = $this->imageConfiguration->getUrl('profile_sizes', 2);
-        $cast = array_map(function ($cast) use ($slugger, $profileUrl) {
+        $cast = array_map(function ($cast) use ($slugger, $profileUrl, $preferredNames) {
             $cast['profile_path'] = $cast['profile_path'] ? $profileUrl . $cast['profile_path'] : null; // w185
             $cast['preferred_name'] = null;
-            $cast['slug'] = $slugger->slug($cast['name'])->lower()->toString();
+            if (key_exists($cast['id'], $preferredNames)) {
+                $cast['preferred_name'] = $preferredNames[$cast['id']];
+                $cast['slug'] = $slugger->slug($cast['preferred_name'])->lower()->toString();
+            } else
+                $cast['slug'] = $slugger->slug($cast['name'])->lower()->toString();
             if ($cast['slug'] == '') {
                 $cast['slug'] = 'person-' . $cast['id'];
             }

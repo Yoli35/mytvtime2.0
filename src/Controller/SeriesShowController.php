@@ -1472,10 +1472,7 @@ final class SeriesShowController extends AbstractController
         $peopleIds = array_merge($peopleIds, array_column($tv[$key]['crew'] ?? [], 'id'));
         $peopleIds = array_unique($peopleIds);
         $arr = $this->peopleUserPreferredNameRepository->getPreferredNames($peopleIds);
-        $preferredNames = [];
-        foreach ($arr as $name) {
-            $preferredNames[$name['tmdb_id']] = $name['name'];
-        }
+        $preferredNames = array_column($arr, 'name', 'tmdb_id');
 
         /******************************************************************************************
          * slug() doesn't work well with some non-Latin characters (e.g. Laos, Cambodia, Myanmar) *
