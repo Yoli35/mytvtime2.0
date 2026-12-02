@@ -689,6 +689,7 @@
 
             .message__select {
                 display: flex;
+                flex-shrink: 0;
                 justify-content: center;
                 width: 1.5rem;
 
@@ -708,6 +709,7 @@
 
             .message__actions {
                 display: flex;
+                flex-shrink: 0;
                 gap: .25rem;
                 justify-content: flex-end;
                 width: 4.5rem;
@@ -739,6 +741,7 @@
             .message__read {
                 align-items: center;
                 display: flex;
+                flex-shrink: 0;
                 justify-content: center;
                 width: 3rem;
 
@@ -751,21 +754,27 @@
             }
 
             .message__id {
+                flex-shrink: 0;
                 text-align: right;
                 width: 3rem;
             }
 
             .message__name, .message__email {
+                flex-shrink: 0;
                 overflow-x: auto;
                 white-space: nowrap;
                 width: 10rem;
             }
 
             .message__subject {
-                flex-grow: 1;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
             }
 
             .message__date {
+                flex-shrink: 0;
+                margin-inline-start: auto;
                 text-align: right;
                 width: 10rem;
             }
