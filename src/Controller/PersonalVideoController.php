@@ -42,7 +42,7 @@ final class PersonalVideoController extends AbstractController
         return $this->render('personal_video/index.html.twig', [
             'videos' => $videos,
             'maxFileSize' => PersonalVideoService::MAX_UPLOAD_SIZE,
-            'hasPending' => (bool)array_filter($videos, fn(PersonalVideo $v) => !$v->isReady() && $v->getStatus() !== PersonalVideo::STATUS_FAILED),
+            'hasPending' => (bool)array_filter($videos, fn($v) => $v['status'] !== PersonalVideo::STATUS_READY && $v['status'] !== PersonalVideo::STATUS_FAILED),
             'bgImage' => $this->imageService->getRandomBlurredPosters(),
         ]);
     }

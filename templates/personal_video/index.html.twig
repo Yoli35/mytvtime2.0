@@ -32,7 +32,7 @@
                     <div class="thumbnail">
                         <a href="{{ path('app_video_personal_show', {'id': video.id}) }}">
                             {% if video.thumbnail %}
-                                <img src="/videos/personal/{{ video.user.id }}/thumbnails/{{ video.thumbnail }}" alt="{{ video.title }}" loading="lazy">
+                                <img src="/videos/personal/{{ video.userId }}/thumbnails/{{ video.thumbnail }}" alt="{{ video.title }}" loading="lazy">
                             {% else %}
                                 <div class="placeholder">
                                     {{ ux_icon(video.status == 'failed' ? 'mdi:alert-circle-outline' : 'mdi:progress-clock') }}

@@ -46,12 +46,32 @@ class PersonalVideoRepository extends ServiceEntityRepository
 
     public function findByUser(User $user): array
     {
-        return $this->createQueryBuilder('v')
-            ->where('v.user = :user')
-            ->setParameter('user', $user)
-            ->orderBy('v.id', 'DESC')
-            ->getQuery()
-            ->getResult();
+        $sql = <<<SQL
+                SELECT
+                    pv.id AS id,
+                    pv.title AS title,
+                    pv.source_path AS sourcePath,
+                    pv.filename AS filename,
+                    pv.thumbnail AS thumbnail,
+                    pv.duration AS duration,
+                    pv.width AS width,
+                    pv.height AS height,
+                    pv.size AS size,
+                    pv.status AS status,
+                    pv.error AS error,
+                    pv.recorded_at AS recordedAt,
+                    pv.created_at AS createdAt,
+                    pv.updated_at AS updatedAt,
+                    pv.description AS description,
+                    (pv.status = 'ready') AS ready,
+                    u.id AS userId
+                FROM `personal_video` pv
+                    LEFT JOIN user u ON u.id = pv.user_id
+                WHERE pv.`user_id`=:user                
+                ORDER BY pv.`id` DESC
+                SQL;
+
+        return $this->getAll($sql, ['user' => $user->getId()], ['user'=>ParameterType::INTEGER]);
     }
 
     public function findPreviousByUser(User $user, int $id): array|false
