@@ -59,16 +59,16 @@ readonly class TvTimeService
         $this->setSettings($user, $data);
     }
 
-    public function getTvTimeSort(User $user): int
+    public function getTvTimeSort(User $user, string $tab): int
     {
         $data = $this->getSettings($user);
-        return $data['sort'] ?? 0;
+        return $data[$tab . '-sort'] ?? 0;
     }
 
-    public function setTvTimeSort(User $user, int $sort): void
+    public function setTvTimeSort(User $user, string $tab, int $sort): void
     {
         $data = $this->getSettings($user);
-        $data['sort'] = $sort;
+        $data[$tab . '-sort'] = $sort;
         $this->setSettings($user, $data);
     }
 
@@ -129,7 +129,7 @@ readonly class TvTimeService
         $remainingSecondes = rand(1, 60) + $reloadAt->getTimestamp() - $now->getTimestamp();
 
         if ($settings['tab'] === 0) { // series
-            $sort = $settings['sort'] ?? 0;
+            $sort = $settings['series-sort'] ?? 0;
             $kind = $settings['series-kind'] ?? 0;
             $reloadAt = null;
             $content = [];
@@ -227,11 +227,12 @@ readonly class TvTimeService
         }
 
         if ($settings['tab'] === 1) {// movies
+            $sort = $settings['movies-sort'] == 0 ? 'm.release_date' : 'um.created_at';
             if ($settings['movies-kind'] == 0) {
-                $movies = $this->userMovieRepository->moviesToSee($user, $locale);
+                $movies = $this->userMovieRepository->moviesToSee($user, $sort, $locale);
                 $movieCount = $this->userMovieRepository->moviesToSeeCount($user);
             } else {
-                $movies = $this->userMovieRepository->moviesSeen($user, $locale);
+                $movies = $this->userMovieRepository->moviesSeen($user, $sort, $locale);
                 $movieCount = $this->userMovieRepository->moviesSeenCount($user);
             }
             $movies = [
@@ -260,7 +261,8 @@ readonly class TvTimeService
             'loadCount' => $settings['count'],
             'tab' => $settings['tab'],
             'list' => $settings['list'],
-            'sort' => $settings['sort'],
+            'series-sort' => $settings['series-sort'],
+            'movies-sort' => $settings['movies-sort'],
             'series-kind' => $settings['series-kind'],
             'movies-kind' => $settings['movies-kind'],
             'coming-kind' => $settings['coming-kind'],
@@ -272,7 +274,7 @@ readonly class TvTimeService
     public function seriesNotSeenInAWhile(User $user, string $locale, int $offset = 0): array
     {
         $userId = $user->getId();
-        $sort = $this->getTvTimeSort($user);
+        $sort = $this->getTvTimeSort($user, 'series');
         $series = $this->userSeriesRepository->findUpToDateSeriesInAWhile($userId, $sort, $locale, $offset);
         $seriesCount = $this->userSeriesRepository->countUpToDateSeriesInAWhile($userId);
         $watchLinks = $this->getWatchLinks(array_column($series, 'id'));

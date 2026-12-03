@@ -25,10 +25,11 @@ final class TvTimeController extends AbstractController
         $locale = $user->getPreferredLanguage() ?? $request->getLocale();
 
         $data = $this->tvTimeService->getTvTimeData($user, $locale);
-
+dump($data);
         return $this->render('tv_time/index.html.twig', [
             'tab' => $data['tab'],
-            'sort' => $data['sort'],
+            'seriesSort' => $data['series-sort'],
+            'moviesSort' => $data['movies-sort'],
             'seriesKind' => $data['series-kind'],
             'moviesKind' => $data['movies-kind'],
             'comingKind' => $data['coming-kind'],

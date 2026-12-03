@@ -720,6 +720,12 @@ tv-time.specials: Spéciaux
 tv-time.specials-title: Épisodes spéciaux
 tv-time.weeks: semaines
 tv-time.week-number: Nombre de semaine pour les épisodes spéciaux
+tv-time.release-date-title: Par date de sortie
+tv-time.added-at-title: Par date d'ajout
+tv-time.not-seen-title: Non vu
+tv-time.seen-title: Vu
+tv-time.not-seen: Non vu
+tv-time.seen: Vu
 visit: visite
 visits: visites
 vote: vote

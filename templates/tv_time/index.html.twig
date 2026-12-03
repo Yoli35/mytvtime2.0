@@ -53,7 +53,7 @@
                     </div>
                     {{ include('_blocks/tv_time/_tab_menu.html.twig', {
                         menuId: 'series-sort-menu',
-                        tab: sort, class: 'sort-by',
+                        tab: seriesSort, class: 'sort-by',
                         list: [
                             {id: 'remaining-days', title: 'tv-time.remaining-days'|trans, icon: ux_icon('mdi:calendar'), text: ''},
                             {id: 'last-watch-at', title: 'tv-time.last-episodes-seen'|trans, icon: ux_icon('mdi:eye-outline'), text: ''},
@@ -72,8 +72,20 @@
                 <!-- Movies tab header-->
                 <div class="tab-header movies-tab-header{% if tab == 1 %} active{% endif %}" data-tab-index="1">
                     <div class="infos">{{ 'tv-time.my-list'|trans }}</div>
-                    <div class="tab-content">
-                    </div>
+                    {{ include('_blocks/tv_time/_tab_menu.html.twig', {
+                        menuId: 'movies-sort-menu',
+                        tab: moviesSort, class: 'sort-by',
+                        list: [
+                            {id: 'release-date', title: 'tv-time.release-date-title'|trans, icon: ux_icon('mdi:calendar'), text: ''},
+                            {id: 'added-at', title: 'tv-time.added-at-title'|trans, icon: ux_icon('mdi:clock'), text: ''}
+                        ] }) }}
+                    {{ include('_blocks/tv_time/_tab_menu.html.twig', {
+                        menuId: 'movies-kind-menu',
+                        tab: moviesKind, class: 'kind-by',
+                        list: [
+                            {id: 'not-seen', title: 'tv-time.not-seen-title'|trans, icon: '', text: 'tv-time.not-seen'|trans},
+                            {id: 'seen', title: 'tv-time.seen-title'|trans, icon: '', text: 'tv-time.seen'|trans}
+                        ] }) }}
                 </div>
 
                 <!-- Coming tab header-->
@@ -105,7 +117,8 @@
                 "seriesKind": {{ seriesKind }},
                 "moviesKind": {{ moviesKind }},
                 "comingKind": {{ comingKind }},
-                "sort": {{ sort }},
+                "seriesSort": {{ seriesSort }},
+                "moviesSort": {{ moviesSort }},
                 "tmdbIds": {{ tmdbIds|json_encode|raw }},
                 "api_series_tmdb_check": "{{ path('api_series_tmdb_check') }}",
                 "remainingSecondes": {{ remainingSecondes }}

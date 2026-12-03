@@ -8,7 +8,8 @@ export class TvTime {
         self = this;
         const globs = JSON.parse(document.querySelector("#global-data").textContent);
         this.tab = globs.tab;
-        this.sort = globs.sort;
+        this.seriesSort = globs.seriesSort;
+        this.moviesSort = globs.moviesSort;
         this.seriesKind = globs.seriesKind;
         this.moviesKind = globs.moviesKind;
         this.comingKind = globs.comingKind;
@@ -303,44 +304,50 @@ export class TvTime {
     }
 
     initSortSwitch() {
-        const sortMenu = document.querySelector("#series-sort-menu");
-        const activeMenu = sortMenu.querySelector('.active-menu');
-        const sortDivs = sortMenu.querySelectorAll('.sort-by');
-        self.setActiveMenu(activeMenu, sortMenu.querySelector('li.active'));
-        sortDivs.forEach((s) => {
-            s.addEventListener('click', (e) => {
-                e.preventDefault();
-                if (s.classList.contains('active')) return;
-                self.getEpisodes(s.dataset.index);
-                sortMenu.querySelector('li.active').classList.remove('active');
-                s.classList.add('active');
-                self.setActiveMenu(activeMenu, s);
+        ["#series-sort-menu", "#movies-sort-menu"].forEach(selector => {
+            const sortMenu = document.querySelector(selector);
+            const activeMenu = sortMenu.querySelector('.active-menu');
+            const sortDivs = sortMenu.querySelectorAll('.sort-by');
+            self.setActiveMenu(activeMenu, sortMenu.querySelector('li.active'));
+            sortDivs.forEach((s) => {
+                s.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if (s.classList.contains('active')) return;
+                    self.getEpisodes(s.dataset.index);
+                    sortMenu.querySelector('li.active').classList.remove('active');
+                    s.classList.add('active');
+                    self.setActiveMenu(activeMenu, s);
+                });
             });
         });
     }
 
     initKindSwitch() {
-        const kindMenu = document.querySelector('#series-kind-menu');
-        const activeMenu = kindMenu.querySelector('.active-menu');
-        const kindDivs = kindMenu.querySelectorAll('.kind-by');
-        const weekFilterContainer = document.querySelector('#filter-series-specials-week').closest('.tab-filter');
-        self.setActiveMenu(activeMenu, kindMenu.querySelector('li.active'));
-        kindDivs.forEach((k) => {
-            k.addEventListener('click', (e) => {
-                e.preventDefault();
-                const kind = k.dataset.index;
-                if (k.classList.contains('active')) return;
-                self.getEpisodes(null, kind);
-                kindMenu.querySelector('li.active').classList.remove('active');
-                k.classList.add('active');
+        ["#series-kind-menu", "#movies-kind-menu"].forEach((selector, index) => {
+            const kindMenu = document.querySelector(selector);
+            const activeMenu = kindMenu.querySelector('.active-menu');
+            const kindDivs = kindMenu.querySelectorAll('.kind-by');
+            self.setActiveMenu(activeMenu, kindMenu.querySelector('li.active'));
+            kindDivs.forEach((k) => {
+                k.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const kind = k.dataset.index;
+                    if (k.classList.contains('active')) return;
+                    self.getEpisodes(null, kind);
+                    kindMenu.querySelector('li.active').classList.remove('active');
+                    k.classList.add('active');
 
-                if (parseInt(kind) < 2) {
-                    weekFilterContainer.classList.add('d-none');
-                } else {
-                    weekFilterContainer.classList.remove('d-none');
-                }
+                    if (index === 0) {
+                        const weekFilterContainer = document.querySelector('#filter-series-specials-week').closest('.tab-filter');
+                        if (parseInt(kind) < 2) {
+                            weekFilterContainer.classList.add('d-none');
+                        } else {
+                            weekFilterContainer.classList.remove('d-none');
+                        }
+                    }
 
-                self.setActiveMenu(activeMenu, k);
+                    self.setActiveMenu(activeMenu, k);
+                });
             });
         });
     }
@@ -496,7 +503,7 @@ export class TvTime {
         // Loader jusqu'à ce que getEpisodes() ait remplacé le contenu de l'onglet
         if (save) newContentTab.classList.add('loading');
 
-        // Les épisodes non notés ne concernent que l'onglet « Séries »
+        // Les épisodes non notés ne concernent que l'onglet « Séries ».
         if (index !== 0) {
             seriesTvTimeDiv.querySelector('.last-episode-votes')?.remove();
         }/* else {

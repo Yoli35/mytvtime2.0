@@ -53,7 +53,7 @@ readonly class ApiTvTime
         $locale = $user->getPreferredLanguage() ?? $request->getLocale();
 
         if ($sort != null) {
-            $this->tvTimeService->setTvTimeSort($user, intval($sort));
+            $this->tvTimeService->setTvTimeSort($user, $tabString, intval($sort));
         }
         if ($kind != null) {
             $this->tvTimeService->setTvTimeKind($user, $tabString, intval($kind));
