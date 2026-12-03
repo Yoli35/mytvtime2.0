@@ -133,7 +133,7 @@ class UserMovieRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
-    public function moviesToSee(User $user, string $locale, int $limit = 100, $offset = 0):array
+    public function moviesToSee(User $user, string $sort, string $locale, int $limit = 100, $offset = 0): array
     {
         $userId = $user->getId();
         $sql = <<<SQL
@@ -153,14 +153,14 @@ class UserMovieRepository extends ServiceEntityRepository
                 WHERE um.user_id=:userId
                     AND m.release_date <= CURDATE()
                     AND um.last_viewed_at IS NULL
-                ORDER BY m.release_date DESC
+                ORDER BY $sort DESC
                 LIMIT :limit OFFSET :offset;
                 SQL;
 
-        return $this->getAll($sql, ['userId'=>$userId, 'locale'=>$locale, 'limit'=>$limit, 'offset'=>$offset], ['userId'=>ParameterType::INTEGER, 'locale'=>ParameterType::STRING, 'limit'=>ParameterType::INTEGER, 'offset'=>ParameterType::INTEGER]);
+        return $this->getAll($sql, ['userId' => $userId, 'locale' => $locale, 'limit' => $limit, 'offset' => $offset], ['userId' => ParameterType::INTEGER, 'locale' => ParameterType::STRING, 'limit' => ParameterType::INTEGER, 'offset' => ParameterType::INTEGER]);
     }
 
-    public function moviesToSeeCount(User $user):int
+    public function moviesToSeeCount(User $user): int
     {
         $userId = $user->getId();
         $sql = <<<SQL
@@ -172,10 +172,10 @@ class UserMovieRepository extends ServiceEntityRepository
                     AND um.last_viewed_at IS NULL;
                 SQL;
 
-        return $this->getOne($sql, ['userId'=>$userId], ['userId'=>ParameterType::INTEGER]);
+        return $this->getOne($sql, ['userId' => $userId], ['userId' => ParameterType::INTEGER]);
     }
 
-    public function moviesSeen(User $user, string $locale, int $limit = 100, $offset = 0):array
+    public function moviesSeen(User $user, string $sort, string $locale, int $limit = 100, $offset = 0): array
     {
         $userId = $user->getId();
         $sql = <<<SQL
@@ -195,14 +195,14 @@ class UserMovieRepository extends ServiceEntityRepository
                 WHERE um.user_id=:userId
                     AND m.release_date <= CURDATE()
                     AND um.last_viewed_at IS NOT NULL
-                ORDER BY m.release_date DESC
+                ORDER BY $sort DESC
                 LIMIT :limit OFFSET :offset;
                 SQL;
 
         return $this->getAll($sql, ['userId'=>$userId, 'locale'=>$locale, 'limit'=>$limit, 'offset'=>$offset], ['userId'=>ParameterType::INTEGER, 'locale'=>ParameterType::STRING, 'limit'=>ParameterType::INTEGER, 'offset'=>ParameterType::INTEGER]);
     }
 
-    public function moviesSeenCount(User $user):int
+    public function moviesSeenCount(User $user): int
     {
         $userId = $user->getId();
         $sql = <<<SQL
@@ -214,7 +214,7 @@ class UserMovieRepository extends ServiceEntityRepository
                     AND um.last_viewed_at IS NOT NULL;
                 SQL;
 
-        return $this->getOne($sql, ['userId'=>$userId], ['userId'=>ParameterType::INTEGER]);
+        return $this->getOne($sql, ['userId' => $userId], ['userId' => ParameterType::INTEGER]);
     }
 
     public function getAll($sql, array $params = [], array $types = []): array
