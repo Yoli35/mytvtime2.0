@@ -169,21 +169,11 @@
                                     <div class="rating">
                                         <div class="rating-stars">
                                             <div class="stars" data-trans-rating="Cancel rating|{{ 'Cancel rating'|trans }}" data-trans-star="star|{{ 'star'|trans }}" data-trans-stars="stars|{{ 'stars'|trans }}">
-                                                <div class="star {{ userMovie.rating >= 1 ? "active" }}" data-value="1" data-title="{{ (userMovie.rating >= 1 ? "Cancel rating":"x star")|trans({'x': 1}) }}">
-                                                    {{ ux_icon('mdi:star') }}
-                                                </div>
-                                                <div class="star {{ userMovie.rating >= 2 ? "active" }}" data-value="2" data-title="{{ (userMovie.rating >= 2 ? "Cancel rating":"x stars")|trans({'x': 2}) }}">
-                                                    {{ ux_icon('mdi:star') }}
-                                                </div>
-                                                <div class="star {{ userMovie.rating >= 3 ? "active" }}" data-value="3" data-title="{{ (userMovie.rating >= 3 ? "Cancel rating":"x stars")|trans({'x': 3}) }}">
-                                                    {{ ux_icon('mdi:star') }}
-                                                </div>
-                                                <div class="star {{ userMovie.rating >= 4 ? "active" }}" data-value="4" data-title="{{ (userMovie.rating >= 4 ? "Cancel rating":"x stars")|trans({'x': 4}) }}">
-                                                    {{ ux_icon('mdi:star') }}
-                                                </div>
-                                                <div class="star {{ userMovie.rating >= 5 ? "active" }}" data-value="5" data-title="{{ (userMovie.rating >= 5 ? "Cancel rating":"x stars")|trans({'x': 5}) }}">
-                                                    {{ ux_icon('mdi:star') }}
-                                                </div>
+                                                {% for i in 1..10 %}
+                                                    <div class="star {{ userMovie.rating >= i ? "active" }}" data-value="{{ i }}" data-title="{{ (userMovie.rating >= i ? "Cancel rating":"x star")|trans({'x': i}) }}">
+                                                        {{ ux_icon('mdi:star') }}
+                                                    </div>
+                                                {% endfor %}
                                             </div>
                                         </div>
                                     </div>
