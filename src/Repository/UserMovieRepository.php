@@ -217,6 +217,58 @@ class UserMovieRepository extends ServiceEntityRepository
         return $this->getOne($sql, ['userId' => $userId], ['userId' => ParameterType::INTEGER]);
     }
 
+    public function findPreviousUserMovie(int $userId, int $id): array
+    {
+        $sqlPrevious = <<<SQL
+                SELECT um.id, m.title, YEAR(m.release_date) AS year, m.poster_path
+                FROM user_movie um
+                    INNER JOIN movie m ON um.movie_id=m.id
+                WHERE um.user_id=:userId AND um.id < :id
+                ORDER BY um.id DESC
+                LIMIT 1;
+            SQL;
+        $sqlLast = <<<SQL
+                SELECT um.id, m.title, YEAR(m.release_date) AS year, m.poster_path
+                FROM user_movie um
+                    INNER JOIN movie m ON um.movie_id=m.id
+                WHERE um.user_id=:userId
+                ORDER BY um.id DESC
+                LIMIT 1;
+            SQL;
+
+        $prev = $this->getAssociative($sqlPrevious, ['userId' => $userId, 'id' => $id], ['userId' => ParameterType::INTEGER, 'id' => ParameterType::INTEGER]);
+        if ($prev === false)
+            return $this->getAssociative($sqlLast, ['userId' => $userId, 'id' => $id], ['userId' => ParameterType::INTEGER, 'id' => ParameterType::INTEGER]);
+
+        return $prev;
+    }
+
+    public function findNextUserMovie(int $userId, int $id): array
+    {
+        $sqlNext = <<<SQL
+                SELECT um.id, m.title, YEAR(m.release_date) AS year, m.poster_path
+                FROM user_movie um
+                    INNER JOIN movie m ON um.movie_id=m.id
+                WHERE um.user_id=:userId AND um.id > :id
+                ORDER BY um.id
+                LIMIT 1;
+            SQL;
+        $sqlFirst = <<<SQL
+                SELECT um.id, m.title, YEAR(m.release_date) AS year, m.poster_path
+                FROM user_movie um
+                    INNER JOIN movie m ON um.movie_id=m.id
+                WHERE um.user_id=:userId
+                ORDER BY um.id
+                LIMIT 1;
+            SQL;
+
+        $next = $this->getAssociative($sqlNext, ['userId' => $userId, 'id' => $id], ['userId' => ParameterType::INTEGER, 'id' => ParameterType::INTEGER]);
+        if ($next === false)
+            return $this->getAssociative($sqlFirst, ['userId' => $userId, 'id' => $id], ['userId' => ParameterType::INTEGER, 'id' => ParameterType::INTEGER]);
+
+        return $next;
+    }
+
     public function getAll($sql, array $params = [], array $types = []): array
     {
         try {
@@ -226,11 +278,20 @@ class UserMovieRepository extends ServiceEntityRepository
         }
     }
 
+    public function getAssociative($sql, array $params = [], array $types = []): array|false
+    {
+        try {
+            return $this->em->getConnection()->fetchAssociative($sql, $params, $types);
+        } catch (Exception) {
+            return false;
+        }
+    }
+
     public function getOne(string $sql, array $params = [], array $types = []): mixed
     {
         try {
             return $this->em->getConnection()->fetchOne($sql, $params, $types);
-        } catch (Exception $e) {
+        } catch (Exception) {
             /*$this->logger->error('Error: ' . $e->getMessage());*/
             return null;
         }

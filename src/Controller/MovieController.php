@@ -234,10 +234,8 @@ class MovieController extends AbstractController
 
     #[IsGranted('ROLE_USER')]
     #[Route('/show/{id}', name: 'show', requirements: ['id' => '\d+'])]
-    public function show(Request $request, UserMovie $userMovie): Response
+    public function show(#[CurrentUser] User $user, Request $request, UserMovie $userMovie): Response
     {
-        /** @var User $user */
-        $user = $this->getUser();
         $locale = $request->getLocale();
         $language = "en-US";//($user->getPreferredLanguage() ?? $locale) . '-' . ($user->getCountry() ?? ($locale === 'fr' ? 'FR' : 'US'));
         $country = $user->getCountry() ?? 'FR';
@@ -295,6 +293,9 @@ class MovieController extends AbstractController
         $this->getSources($movie);
         $movie['missing_translations'] = $this->keywordService->keywordsTranslation($movie['keywords']['keywords'], $request->getLocale());
 
+        $previousUserMovie = $this->userMovieRepository->findPreviousUserMovie($user->getId(), $userMovie->getId());
+        $nextUserMovie = $this->userMovieRepository->findNextUserMovie($user->getId(), $userMovie->getId());
+
         $translations = [
             'Localized overviews' => $this->translator->trans('Localized overviews'),
             'Additional overviews' => $this->translator->trans('Additional overviews'),
@@ -323,7 +324,9 @@ class MovieController extends AbstractController
             'blurredPosterPath' => $blurredPosterPath,
             'providers' => $providers,
             'translations' => $translations,
-            'timezone' => $user->getTimezone() ?? 'Europe/Paris',
+            'timezone' => null,//$user->getTimezone() ?? 'Europe/Paris',
+            'previousUserMovie' => $previousUserMovie,
+            'nextUserMovie' => $nextUserMovie
         ]);
     }
 

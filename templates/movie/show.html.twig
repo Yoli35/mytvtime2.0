@@ -142,11 +142,11 @@
             </header>
             <main>
                 <section>
-                        {% if movie.release_date|date("Y-m-d") > 'now'|date('Y-m-d') %}
-                            <div class="coming-soon-banner">
-                                {{ movie.release_date|format_date('relative_long')|capitalize }}
-                            </div>
-                        {% endif %}
+                    {% if movie.release_date|date("Y-m-d") > 'now'|date('Y-m-d') %}
+                        <div class="coming-soon-banner">
+                            {{ movie.release_date|format_date('relative_long')|capitalize }}
+                        </div>
+                    {% endif %}
                     <div class="details">
                         <div class="user-details">
                             <div class="user-actions">
@@ -220,6 +220,25 @@
                                     </div>
                                 </div>
                             </div>
+                        {% endif %}
+                    </div>
+                </section>
+                <section>
+                    <div class="navigation">
+                        {% if previousUserMovie %}
+                            <a href="{{ path('app_movie_show', {'id': previousUserMovie.id}) }}" class="previous" data-title="{{ previousUserMovie.title }}">
+                                {{ ux_icon('mdi:chevron-double-left') }}
+                                {{ previousUserMovie.title }} ({{ previousUserMovie.year }})
+                                <img src="/movies/posters{{ previousUserMovie.poster_path }}" alt="Previous movie">
+                            </a>
+                        {% endif %}
+                        <a href="{{ path('app_movie_index') }}" class="my-movies">{{ 'My movies'|trans }}</a>
+                        {% if nextUserMovie %}
+                            <a href="{{ path('app_movie_show', {'id': nextUserMovie.id}) }}" class="next" data-title="{{ nextUserMovie.title }}">
+                                {{ nextUserMovie.title }} ({{ nextUserMovie.year }})
+                                {{ ux_icon('mdi:chevron-double-right') }}
+                                <img src="/movies/posters{{ nextUserMovie.poster_path }}" alt="Next movie">
+                            </a>
                         {% endif %}
                     </div>
                 </section>
