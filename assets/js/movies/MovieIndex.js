@@ -87,11 +87,14 @@ export class MovieIndex {
         const limit = document.getElementById('limit');
         /** @type {HTMLInputElement} */
         const titleFilter = document.getElementById('title-filter');
-        let t0 = performance.now();
+        /* Filtre par titre : la requête part après une pause de saisie (debounce) */
+        const titleFilterDelay = 300;
+        let titleFilterTimer = null;
+        /* Requête de filtrage en cours, annulée si une nouvelle la remplace */
+        let filterController = null;
 
         collapseBoxes.forEach(box => {
             box.addEventListener('click', function () {
-                const icon = box.querySelector('svg');
                 const article = box.closest('article');
                 const forBox = box.getAttribute('data-for');
                 const selector = '.' + forBox;
@@ -111,12 +114,10 @@ export class MovieIndex {
         });
 
         titleFilter.addEventListener('input', function () {
-            // if (titleFilter.value.length > 2) {
-            const t1 = performance.now();
-            if (t1 - t0 > 500) {
-                getMovies(getParams().concat({key: 'page', value: 1}, {key: 'title', value: titleFilter.value}));
-                t0 = t1;
-            }
+            clearTimeout(titleFilterTimer);
+            titleFilterTimer = setTimeout(() => {
+                getMovies(getParams().concat({key: 'page', value: 1}));
+            }, titleFilterDelay);
         });
 
         sortSelect.addEventListener('change', function () {
@@ -137,8 +138,12 @@ export class MovieIndex {
         });
 
         function getMovies(params) {
+            /* La réponse de la requête précédente n'a plus d'intérêt */
+            filterController?.abort();
+            filterController = new AbortController();
             fetch('/' + lang + '/movie/filter', {
                 method: 'POST',
+                signal: filterController.signal,
                 headers: {
                     'Content-Type': 'application/json',
                     'X-Requested-With': 'XMLHttpRequest'
@@ -161,7 +166,9 @@ export class MovieIndex {
 
                     self.updatePaginations(paginationSections);
                 })
-                .catch(error => console.error(error));
+                .catch(error => {
+                    if (error.name !== 'AbortError') console.error(error);
+                });
         }
 
         /**

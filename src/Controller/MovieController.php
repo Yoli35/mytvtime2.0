@@ -85,25 +85,21 @@ class MovieController extends AbstractController
         }
         $page = 1;
         $settings = $this->settingsRepository->findOneBy(['user' => $user, 'name' => 'my movies']);
-        // Parameters count
-        if (!count($request->query->all())) {
-            if (!$settings) {
-                $settings = new Settings($user, 'my movies', MovieService::WATCHLIST_DEFAULT_FILTERS);
-                $this->settingsRepository->save($settings, true);
-            }
-        } else {
-            // /fr/series/all?sort=episodeAirDate&order=DESC&startStatus=series-not-started&endStatus=series-not-watched&limit=10
+        if (!$settings) {
+            $settings = new Settings($user, 'my movies', MovieService::WATCHLIST_DEFAULT_FILTERS);
+            $this->settingsRepository->save($settings, true);
+        }
+        if (count($request->query->all())) {
+            // /fr/movie/index?page=2 (liens de pagination) ou ?page=1&sort=name&order=ASC&limit=20&title=…
+            // Les paramètres absents de l'URL gardent la valeur enregistrée (cf. filter())
+            $saved = array_merge(MovieService::WATCHLIST_DEFAULT_FILTERS, $settings->getData() ?? []);
             $page = $request->query->getInt('page', 1);
-            $paramSort = $request->query->get('sort', 'releaseDate');
-            $paramOrder = $request->query->get('order', 'DESC');
-            $paramLimit = $request->query->getInt('limit', 10);
-            $paramTitle = $request->query->get('title');
             $settings->setData([
-                'order' => $paramOrder,
+                'order' => $request->query->get('order', $saved['order']),
                 'page' => $page,
-                'limit' => $paramLimit,
-                'sort' => $paramSort,
-                'title' => $paramTitle,
+                'limit' => $request->query->getInt('limit', $saved['limit']),
+                'sort' => $request->query->get('sort', $saved['sort']),
+                'title' => $request->query->get('title', $saved['title']),
             ]);
             $this->settingsRepository->save($settings, true);
         }
@@ -384,8 +380,21 @@ class MovieController extends AbstractController
             $this->imageService->saveImage("backdrops", $part['backdrop_path'], $this->imageConfiguration->getUrl('backdrop_sizes', 3), '/movies/');
         }
 
+        // Films de la collection déjà ajoutés par l'utilisateur (ids TMDB)
+        $user = $this->getUser();
+        $addedIds = [];
+        if ($user && count($collection['parts'])) {
+            $addedIds = array_column($this->userMovieRepository->userMoviesByTMDBIds($user, array_column($collection['parts'], 'id')), 'id');
+        }
+        $collection['parts'] = array_map(function ($part) use ($addedIds) {
+            $part['added'] = in_array($part['id'], $addedIds);
+            return $part;
+        }, $collection['parts']);
+        $missingCount = count(array_filter($collection['parts'], fn($part) => !$part['added']));
+
         return $this->render('movie/collection.html.twig', [
             'collection' => $collection,
+            'missingCount' => $user ? $missingCount : 0,
         ]);
     }
 
@@ -437,7 +446,7 @@ class MovieController extends AbstractController
         $userMovies = array_map(function ($movie) use ($user) {
             $this->imageService->saveImage("posters", $movie['posterPath'], $this->imageConfiguration->getUrl('poster_sizes', 5), '/movies/');
             // release_date: 2024-07-24 → 24 juillet 2024
-            $movie['releaseDateString'] = ucfirst($this->dateService->formatDateLong($movie['releaseDate'], $user->getTimezone() ?? 'Europe/Paris', $user->getPreferredLanguage() ?? 'fr'));
+            $movie['releaseDateString'] = $movie['releaseDate'] ? ucfirst($this->dateService->formatDateLong($movie['releaseDate'], $user->getTimezone() ?? 'Europe/Paris', $user->getPreferredLanguage() ?? 'fr')) : null;
             $movie['lastViewedAtString'] = $movie['lastViewedAt'] ? ucfirst($this->dateService->formatDateLong($movie['lastViewedAt'], $user->getTimezone() ?? 'Europe/Paris', $user->getPreferredLanguage() ?? 'fr')) : null;
             return $movie;
         }, $this->movieRepository->getMovieCards($user, $filters));
