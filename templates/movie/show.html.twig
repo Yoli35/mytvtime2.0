@@ -24,11 +24,6 @@
     <div class="container-fluid backgroundImageOverlay">
         <div class="movie-show">
             <header>
-{#                {% if movie.backdrop_path %}#}
-{#                    <div class="backdrop">#}
-{#                        <img src="/movies/backdrops{{ movie.backdrop_path }}" alt="{{ movie.title }} {{ 'backdrop'|trans }}">#}
-{#                    </div>#}
-{#                {% endif %}#}
                 {% if movie.backdrop_path and movie.poster_path %}
                     <div class="backdrop">
                         <picture>
@@ -217,9 +212,9 @@
                     <div class="navigation">
                         {% if previousUserMovie %}
                             <a href="{{ path('app_movie_show', {'id': previousUserMovie.id}) }}" class="previous" data-title="{{ previousUserMovie.title }}">
+                                <div class="poster"><img src="/movies/posters{{ previousUserMovie.poster_path }}" alt="Previous movie"></div>
                                 {{ ux_icon('mdi:chevron-double-left') }}
                                 {{ previousUserMovie.title }} ({{ previousUserMovie.year }})
-                                <img src="/movies/posters{{ previousUserMovie.poster_path }}" alt="Previous movie">
                             </a>
                         {% endif %}
                         <a href="{{ path('app_movie_index') }}" class="my-movies">{{ 'My movies'|trans }}</a>
@@ -227,7 +222,7 @@
                             <a href="{{ path('app_movie_show', {'id': nextUserMovie.id}) }}" class="next" data-title="{{ nextUserMovie.title }}">
                                 {{ nextUserMovie.title }} ({{ nextUserMovie.year }})
                                 {{ ux_icon('mdi:chevron-double-right') }}
-                                <img src="/movies/posters{{ nextUserMovie.poster_path }}" alt="Next movie">
+                                <div class="poster"><img src="/movies/posters{{ nextUserMovie.poster_path }}" alt="Next movie"></div>
                             </a>
                         {% endif %}
                     </div>

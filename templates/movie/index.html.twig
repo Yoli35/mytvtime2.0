@@ -9,6 +9,13 @@
 {% endblock %}
 
 {% block body %}
+    {% if background %}
+        <script>
+            const bd = '{{ background }}';
+            const body = document.querySelector("body");
+            body.style.backgroundImage = "url(" + bd + ")";
+        </script>
+    {% endif %}
     {% include('_blocks/_menu.html.twig') %}
     <div class="container-fluid movie-index filter-page">
         <article>
@@ -80,7 +87,7 @@
 
     </div>
     {% include('_blocks/_footer.html.twig') %}
-    <div id="globs">
+    <div id="globs" style="display: none;">
         {
             "app_series_settings_save": "{{ path('app_series_settings_save') }}",
             "txt_no_poster": "{{ 'No poster'|trans }}"

@@ -23,6 +23,7 @@ use App\Repository\SourceRepository;
 use App\Repository\UserMovieRepository;
 
 //use App\Repository\WatchProviderRepository;
+use App\Service\BackgroundService;
 use App\Service\DateService;
 use App\Service\ImageConfiguration;
 use App\Service\ImageService;
@@ -45,6 +46,7 @@ use Twig\Extra\Intl\IntlExtension;
 class MovieController extends AbstractController
 {
     public function __construct(
+        private readonly BackgroundService            $backgroundService,
         private readonly DateService                  $dateService,
         private readonly HomeController               $homeController,
         private readonly ImageConfiguration           $imageConfiguration,
@@ -136,6 +138,7 @@ class MovieController extends AbstractController
             'filterBoxOpen' => $filterBoxOpen,
 //            'pageBoxOpen' => $pageBoxOpen,
             'filters' => $filters,
+            'background' => $this->backgroundService->getRandomBackgroundImage('/movies/posters_blurred'),
         ]);
     }
 
