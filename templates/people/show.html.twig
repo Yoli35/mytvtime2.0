@@ -24,7 +24,7 @@
                         <h4>{{ 'Personal Informations'|trans }}</h4>
                         <div class="info">
                             <div>{{ 'Known for Department'|trans }}</div>
-                            <div>{{ people.known_for_department|trans }}</div>
+                            <div>{{ people.known_for_department|department }}</div>
                         </div>
                         <div class="info">
                             <div>{{ 'Known appearances'|trans }}</div>
@@ -242,7 +242,7 @@
                             {% endif %}
                             {% if credits.crew|length %}
                                 {% for department, prod in credits.crew %}
-                                    <h2>{{ department|trans }}</h2>
+                                    <h2>{{ department|department }}</h2>
                                     <div class="sub-credits">
                                         {% for date, sub_prod in prod %}
                                             {% if loop.index0 %}
@@ -281,7 +281,7 @@
                                                     </div>
                                                 </a>
                                                 {% if sub_prod.job|length %}
-                                                    <div class="job">{{ 'as.job'|trans }} {{ ('job.' ~ sub_prod.job ~ (people.gender == 1 ? '.she':'.he'))|trans }}</div>
+                                                    <div class="job">{{ 'as.job'|trans }} {{ sub_prod.job|job(people.gender) }}</div>
                                                 {% endif %}
                                             </div>
                                             {% set lastDate = date|slice(0,4) %}

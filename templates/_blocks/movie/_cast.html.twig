@@ -1,4 +1,7 @@
 
+{% if isCrew and cast.jobs is defined %}
+    {% set job = cast.jobs|map(j => j|job(cast.gender))|join(', ') %}
+{% endif %}
 <div class="item">
     <a href="{{ path('app_people_show', {id: cast.id, slug: cast.slug}) }}">
         <div class="poster" data-title="{{ cast.name }}{% if job %} > {{ job }}{% endif %}">

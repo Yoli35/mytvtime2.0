@@ -12,7 +12,7 @@
             <div class="name">{{ people.name }}</div>
             <div class="jobs">
                 {% for job in people.jobs %}
-                    <div class="job">{{ job.job }}{% if not loop.last %}, {% endif %}</div>
+                    <div class="job">{{ job.job|job(people.gender) }}{% if not loop.last %}, {% endif %}</div>
                 {% endfor %}
             </div>
         </div>

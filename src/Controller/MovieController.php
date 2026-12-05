@@ -573,11 +573,24 @@ class MovieController extends AbstractController
             $people['slug'] = $slugger->slug($people['name']);
             return $people;
         }, $movie['credits']['cast']);
-        $movie['credits']['crew'] = array_map(function ($people) use ($slugger, $profileUrl) {
-            $people['profile_path'] = $people['profile_path'] ? $profileUrl . $people['profile_path'] : null;
-            $people['slug'] = $slugger->slug($people['name']);
+        /* Regroupe les postes d'une même personne sur une seule carte */
+        $crew = [];
+        foreach ($movie['credits']['crew'] as $people) {
+            $id = $people['id'];
+            if (!key_exists($id, $crew)) {
+                $people['profile_path'] = $people['profile_path'] ? $profileUrl . $people['profile_path'] : null;
+                $people['slug'] = $slugger->slug($people['name']);
+                $people['jobs'] = [];
+                $crew[$id] = $people;
+            }
+            if ($people['job'] && !in_array($people['job'], $crew[$id]['jobs'])) {
+                $crew[$id]['jobs'][] = $people['job'];
+            }
+        }
+        $movie['credits']['crew'] = array_values(array_map(function ($people) {
+            $people['job'] = implode(', ', $people['jobs']);
             return $people;
-        }, $movie['credits']['crew']);
+        }, $crew));
     }
 
     public function getBelongToCollection(array $movie): void

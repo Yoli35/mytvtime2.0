@@ -37,8 +37,8 @@ use App\Service\ImageService;
 use App\Service\ProviderService;
 use App\Service\SeasonService;
 use App\Service\SeriesService;
-
 use App\Service\TMDBService;
+use App\Twig\JobExtension;
 use DateMalformedStringException;
 use DateTimeImmutable;
 use DateTimeInterface;
@@ -85,6 +85,7 @@ final class SeriesShowController extends AbstractController
         private readonly TMDBService                        $tmdbService,
         private readonly TimezoneBookmarkRepository         $timezoneBookmarkRepository,
         private readonly TranslatorInterface                $translator,
+        private readonly JobExtension                       $jobExtension,
         private readonly UserEpisodeRepository              $userEpisodeRepository,
         private readonly UserSeasonRepository               $userSeasonRepository,
         private readonly UserSeriesRepository               $userSeriesRepository,
@@ -1513,7 +1514,7 @@ final class SeriesShowController extends AbstractController
                     $crew[$id] = $c;
                     $crew[$id]['jobs'] = [];
                 }
-                $crew[$id]['jobs'][] = $this->translator->trans($c['job']) . ' - ' . $this->translator->trans($c['department']);
+                $crew[$id]['jobs'][] = $this->jobExtension->job($c['job'], $c['gender'] ?? null) . ' - ' . $this->jobExtension->department($c['department']);
             }
             $crew = array_values($crew);
         } else {

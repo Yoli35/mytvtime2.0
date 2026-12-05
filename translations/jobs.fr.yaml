@@ -1,0 +1,1041 @@
+# Départements
+Directing: Réalisation
+Production: Production
+Actors: Acteurs
+'Visual Effects': 'Effets visuels'
+Writing: Écriture
+'Costume & Make-Up': 'Costume et Maquillage'
+Editing: Montage
+Crew: Équipe
+Camera: Caméra
+Lighting: Éclairage
+Sound: Son
+Art: Art
+
+# Directing
+'Action Director': "Réalisateur d'action"
+'Additional Second Assistant Director': 'Deuxième assistant réalisateur supplémentaire'
+'Additional Third Assistant Director': 'Troisième assistant réalisateur supplémentaire'
+'Assistant Director': 'Assistant réalisateur'
+'Assistant Director Trainee': 'Stagiaire assistant réalisateur'
+Co-Director: Co-réalisateur
+Continuity: Continuité
+'Crowd Assistant Director': 'Assistant réalisateur chargé de la figuration'
+Director: Réalisateur
+'Field Director': 'Réalisateur terrain'
+'First Assistant Director': 'Premier assistant réalisateur'
+'First Assistant Director (Prep)': 'Premier assistant réalisateur (préparation)'
+'First Assistant Director Trainee': 'Stagiaire premier assistant réalisateur'
+'Insert Unit Director': "Réalisateur de l'équipe inserts"
+'Insert Unit First Assistant Director': "Premier assistant réalisateur de l'équipe inserts"
+Layout: Layout
+Other: Autre
+'Script Coordinator': 'Coordinateur de script'
+'Script Supervisor': 'Superviseur de script'
+'Second Assistant Director': 'Deuxième assistant réalisateur'
+'Second Assistant Director Trainee': 'Stagiaire deuxième assistant réalisateur'
+'Second Second Assistant Director': 'Deuxième assistant réalisateur'
+'Second Unit Director': 'Réalisateur de la deuxième équipe'
+'Second Unit First Assistant Director': 'Premier assistant réalisateur de la deuxième équipe'
+'Series Director': 'Réalisateur de la série'
+'Special Guest Director': 'Réalisateur invité spécial'
+'Stage Director': 'Metteur en scène'
+'Third Assistant Director': 'Troisième assistant réalisateur'
+
+# Production
+Accountant: Comptable
+'Accounting Clerk Assistant': Aide-comptable
+'Accounting Supervisor': 'Superviseur comptable'
+'Accounting Trainee': 'Stagiaire comptable'
+'Additional Casting': 'Casting supplémentaire'
+'Additional Post-Production Supervisor': 'Superviseur de post-production supplémentaire'
+'Additional Production Assistant': 'Assistant de production supplémentaire'
+Administration: Administration
+'ADR Voice Casting': 'Casting voix ADR'
+'Art Department Production Assistant': 'Assistant de production du département artistique'
+'Assistant Accountant': 'Assistant comptable'
+'Assistant Extras Casting': 'Assistant casting de figurants'
+'Assistant Location Manager': 'Assistant responsable de la localisation'
+'Assistant Production Coordinator': 'Assistant coordinateur de production'
+'Assistant Production Manager': 'Assistant responsable de la production'
+'Assistant Unit Manager': "Assistant responsable de l'unité"
+'Associate Producer': 'Producteur associé'
+Attorney: Avocat
+'Back-up Set Production Assistant': 'Assistant de production de plateau de renfort'
+'Back-up Truck Production Assistant': 'Assistant de production camion de renfort'
+'Background Casting Director': 'Directeur de casting de figurants'
+'Broadcast Producer': 'Producteur de diffusion'
+'Business Affairs Coordinator': 'Coordinateur des affaires commerciales'
+Casting: Casting
+'Casting Assistant': 'Assistant de casting'
+'Casting Associate': 'Associé au casting'
+'Casting Consultant': 'Consultant en casting'
+'Casting Coordinator': 'Coordinateur de casting'
+'Casting Director': 'Directeur de casting'
+'Casting Producer': 'Producteur de casting'
+'Casting Researcher': 'Chargé de recherche casting'
+'Character Technical Supervisor': 'Superviseur technique des personnages'
+'Co-Executive Producer': 'Producteur co-exécutif'
+Co-Producer: Co-producteur
+'Consulting Accountant': 'Comptable consultant'
+'Consulting Producer': 'Producteur consultant'
+'Contract Manager': 'Responsable des contrats'
+Controller: Contrôleur
+'Coordinating Producer': 'Producteur coordonnateur'
+'Data Management Technician': 'Technicien de gestion des données'
+'Delegated Producer': 'Producteur délégué'
+'Development Manager': 'Responsable du développement'
+'Development Producer': 'Producteur de développement'
+'Director of Operations': 'Directeur des opérations'
+'Executive Assistant': 'Assistant exécutif'
+'Executive Co-Producer': 'Co-producteur exécutif'
+'Executive Consultant': 'Consultant exécutif'
+'Executive In Charge Of Post Production': 'Exécutif en charge de la post-production'
+'Executive In Charge Of Production': 'Exécutif en charge de la production'
+'Executive Producer': 'Producteur exécutif'
+"Executive Producer's Assistant": 'Assistant du producteur exécutif'
+'Extras Casting': "Casting d'extras"
+'Extras Casting Assistant': "Assistant casting d'extras"
+'Extras Casting Coordinator': 'Coordinateur du casting de figurants'
+'Feature Finishing Producer': 'Producteur de finition du long métrage'
+Finance: Finances
+'Finishing Producer': 'Producteur de finition'
+'First Assistant Accountant': 'Premier assistant comptable'
+'First Assistant Production Coordinator': 'Premier assistant coordinateur de production'
+'General Manager': 'Directeur général'
+'Grip Production Assistant': 'Assistant de production machinerie'
+'Head of Production': 'Responsable de la production'
+'Head of Programming': 'Directeur des programmes'
+'Head of Research': 'Responsable de la recherche documentaire'
+'Human Resources': 'Ressources humaines'
+'Insert Unit Location Manager': "Régisseur des extérieurs de l'équipe inserts"
+'Key Accountant': 'Chef comptable'
+'Key Art Production Assistant': 'Assistant de production affiche'
+'Key Grip Production Assistant': 'Assistant de production chef machiniste'
+'Key Production Assistant': 'Assistant de production principal'
+'Key Set Production Assistant': 'Assistant de production de plateau principal'
+'Line Producer': 'Producteur de ligne'
+'Local Casting': 'Casting local'
+'Locale Casting Director': 'Directeur de casting local'
+'Location Assistant': 'Assistant de localisation'
+'Location Casting': 'Casting de localisation'
+'Location Coordinator': 'Coordinateur de localisation'
+'Location Manager': 'Responsable de la localisation'
+'Location Production Assistant': 'Assistant de production de localisation'
+'Musical Casting': 'Casting musical'
+'Original Casting': 'Casting original'
+'Payroll Accountant': 'Comptable de paie'
+'Post Coordinator': 'Coordinateur de post-production'
+'Post Producer': 'Producteur de post-production'
+'Post Production Accountant': 'Comptable de post-production'
+'Post Production Coordinator': 'Coordinateur de post-production'
+'Post Production Producer': 'Producteur de post-production'
+'Post Production Technical Engineer': 'Ingénieur technique de post-production'
+Producer: Producteur
+"Producer's Assistant": 'Assistant du producteur'
+'Production Accountant': 'Comptable de production'
+'Production Assistant': 'Assistant de production'
+'Production Consultant': 'Consultant de production'
+'Production Coordinator': 'Coordinateur de production'
+'Production Designer': 'Concepteur de production'
+'Production Director': 'Directeur de production'
+'Production Driver': 'Conducteur de production'
+'Production Executive': 'Exécutif de production'
+'Production Manager': 'Responsable de la production'
+'Production Office Coordinator': 'Coordinateur de bureau de production'
+'Production Runner': 'Assistant de production'
+'Production Secretary': 'Secrétaire de production'
+'Production Supervisor': 'Superviseur de production'
+'Production Trainee': 'Stagiaire de production'
+Publicist: 'Attaché de presse'
+'Research Assistant': 'Assistant de recherche'
+Researcher: Chercheur
+'Script Researcher': 'Documentaliste scénario'
+'Second Assistant Accountant': 'Deuxième assistant comptable'
+'Second Assistant Production Coordinator': 'Deuxième assistant coordinateur de production'
+'Second Assistant Unit Manager': 'Deuxième assistant régisseur'
+'Second Unit Location Manager': 'Régisseur des extérieurs de la deuxième équipe'
+'Senior Executive Consultant': 'Consultant exécutif senior'
+'Street Casting': 'Casting sauvage'
+'Supervising Producer': 'Producteur superviseur'
+'Trainee Production Coordinator': 'Stagiaire coordinateur de production'
+'Travel Coordinator': 'Coordinateur de voyage'
+'Truck Production Assistant': 'Assistant de production camion'
+'Unit Manager': "Responsable de l'unité"
+'Unit Production Manager': 'Responsable de la production'
+'Unit Swing': 'Renfort régie'
+
+# Actors
+Actor: Acteur
+Cameo: Caméo
+'Special Guest': 'Invité spécial'
+'Stunt Double': 'Doublure de cascade'
+Voice: Voix
+
+# Visual Effects
+'24 Frame Playback': 'Lecture 24 images'
+'2D Artist': 'Artiste 2D'
+'2D Sequence Supervisor': 'Superviseur de séquence 2D'
+'2D Supervisor': 'Superviseur 2D'
+'3D Animator': 'Animateur 3D'
+'3D Artist': 'Artiste 3D'
+'3D Coordinator': 'Coordinateur 3D'
+'3D Director': 'Réalisateur 3D'
+'3D Generalist': 'Généraliste 3D'
+'3D Modeller': 'Modeleur 3D'
+'3D Sequence Supervisor': 'Superviseur de séquence 3D'
+'3D Supervisor': 'Superviseur 3D'
+'3D Tracking Layout': 'Tracking 3D et layout'
+'Additional Effects Development': "Développement d'effets supplémentaire"
+'Additional Visual Effects': 'Effets visuels supplémentaires'
+Animation: Animation
+'Animation Coordinator': "Coordinateur d'animation"
+'Animation Department Coordinator': 'Coordinateur du département animation'
+'Animation Director': "Directeur d'animation"
+'Animation Fix Coordinator': "Coordinateur des retouches d'animation"
+'Animation Manager': "Responsable de l'animation"
+'Animation Production Assistant': 'Assistant de production animation'
+'Animation Supervisor': "Superviseur d'animation"
+'Animation Technical Director': "Directeur technique de l'animation"
+'Battle Motion Coordinator': 'Coordinateur des mouvements de bataille'
+'CG Animator': 'Animateur CG'
+'CG Artist': 'Artiste CG'
+'CG Engineer': 'Ingénieur CG'
+'CG Painter': 'Peintre CG'
+'CGI Director': 'Réalisateur CGI'
+'Character Designer': 'Concepteur de personnages'
+'Character Modelling Supervisor': 'Superviseur de la modélisation des personnages'
+'Chief Technician / Stop-Motion Expert': 'Chef technicien / Expert en stop-motion'
+'Cloth Setup': 'Setup des vêtements'
+'Color Designer': 'Concepteur couleur'
+'Compositing Artist': 'Artiste de compositing'
+'Compositing Lead': 'Leader de compositing'
+'Compositing Supervisor': 'Superviseur de compositing'
+'Creature Design': 'Conception des créatures'
+'Creature Effects Technical Director': 'Directeur technique des effets créatures'
+'Creature Technical Director': 'Directeur technique créatures'
+'Cyber Scanning Supervisor': 'Superviseur du scan 3D'
+'Digital Compositor': 'Compositing numérique'
+'Digital Effects Producer': 'Producteur des effets numériques'
+'Digital Film Recording': 'Kinescopage numérique'
+'Director of Previsualization': 'Directeur de la prévisualisation'
+'Effects Supervisor': 'Superviseur des effets'
+'Fix Animator': 'Animateur de retouches'
+Generalist: Généraliste
+'Head of Animation': "Responsable de l'animation"
+'I/O Manager': 'Responsable I/O'
+'I/O Supervisor': 'Superviseur I/O'
+'Imaging Science': "Science de l'image"
+'Key Animation': 'Animation clé'
+'Layout Supervisor': 'Superviseur de mise en page'
+'Lead Animator': 'Animateur principal'
+'Lead Character Designer': 'Concepteur de personnages principal'
+'Lead Creature Designer': 'Concepteur de créatures principal'
+'Matchmove Supervisor': 'Superviseur matchmove'
+'Matte Painter': 'Peintre de matte'
+'Mechanical & Creature Designer': 'Concepteur mécanique et créatures'
+'Mechanical Designer': 'Concepteur mécanique'
+Modeling: Modélisation
+'Modelling Supervisor': 'Superviseur de la modélisation'
+'Opening/Ending Animation': "Animation d'ouverture/fermeture"
+'Photo Retouching': 'Retouche photo'
+'Pipeline Technical Director': 'Directeur technique de pipeline'
+'Pre-Visualization Coordinator': 'Coordinateur de pré-visualisation'
+'Pre-Visualization Supervisor': 'Superviseur de pré-visualisation'
+'Pyrotechnic Supervisor': 'Superviseur pyrotechnique'
+'Roto Supervisor': 'Superviseur rotoscopie'
+'Rotoscoping Artist': 'Artiste de rotoscopie'
+'Senior Animator': 'Animateur senior'
+'Senior Generalist': 'Généraliste senior'
+'Senior Modeller': 'Modeleur senior'
+'Senior Visual Effects Supervisor': 'Superviseur des effets visuels senior'
+Shading: Ombrage
+'Simulation & Effects Artist': 'Artiste simulation et effets'
+'Simulation & Effects Production Assistant': 'Assistant de production simulation et effets'
+'Smoke Artist': 'Artiste Smoke'
+'Special Effects Supervisor': 'Superviseur des effets spéciaux'
+'Stereoscopic Coordinator': 'Coordinateur stéréoscopique'
+'Stereoscopic Supervisor': 'Superviseur stéréoscopique'
+'Stereoscopic Technical Director': 'Directeur technique stéréoscopique'
+'Supervising Animation Director': "Directeur d'animation superviseur"
+'VFX Artist': 'Artiste VFX'
+'VFX Director of Photography': 'Directeur de la photographie VFX'
+'VFX Editor': 'Monteur VFX'
+'VFX Lighting Artist': "Artiste d'éclairage VFX"
+'VFX Production Coordinator': 'Coordinateur de production VFX'
+'VFX Supervisor': 'Superviseur VFX'
+'Visual Development': 'Développement visuel'
+'Visual Effects Assistant Editor': 'Assistant monteur des effets visuels'
+'Visual Effects Camera': 'Caméra effets visuels'
+'Visual Effects Compositor': 'Compositing des effets visuels'
+'Visual Effects Coordinator': 'Coordinateur des effets visuels'
+'Visual Effects Designer': 'Concepteur des effets visuels'
+'Visual Effects Director': 'Directeur des effets visuels'
+'Visual Effects Lineup': 'Lineup des effets visuels'
+'Visual Effects Producer': 'Producteur des effets visuels'
+'Visual Effects Production Assistant': 'Assistant de production des effets visuels'
+'Visual Effects Production Manager': 'Responsable de production des effets visuels'
+'Visual Effects Supervisor': 'Superviseur des effets visuels'
+'Visual Effects Technical Director': 'Directeur technique des effets visuels'
+
+# Writing
+Adaptation: Adaptation
+Author: Auteur
+Book: Livre
+Characters: Personnages
+Co-Writer: Co-auteur
+'Comic Book': 'Bande dessinée'
+'Creative Producer': 'Producteur créatif'
+Dialogue: Dialogue
+'Executive Story Editor': 'Scénariste exécutif'
+'Graphic Novel': 'Roman graphique'
+'Head of Story': "Responsable de l'histoire"
+Idea: Idée
+'Junior Story Editor': "Éditeur d'histoire junior"
+Lyricist: Parolier
+Musical: 'Comédie musicale'
+Novel: Roman
+Opera: Opéra
+'Original Concept': 'Concept original'
+'Original Film Writer': 'Scénariste original'
+'Original Series Creator': 'Créateur de la série originale'
+'Original Story': 'Histoire originale'
+'Scenario Writer': Scénariste
+Screenplay: Scénario
+Screenstory: Histoire
+'Script Consultant': 'Consultant en script'
+'Script Editor': 'Éditeur de script'
+'Senior Story Editor': "Éditeur d'histoire senior"
+'Series Composition': 'Composition de la série'
+'Short Story': Nouvelle
+'Staff Writer': Scénariste
+Story: Histoire
+'Story Artist': 'Artiste story-board'
+'Story Consultant': 'Consultant scénario'
+'Story Coordinator': "Coordinateur de l'histoire"
+'Story Developer': "Développeur d'histoire"
+'Story Editor': "Éditeur d'histoire"
+'Story Manager': "Responsable de l'histoire"
+'Story Supervisor': "Superviseur d'histoire"
+Storyboard: Storyboard
+Teleplay: Télétexte
+'Theatre Play': 'Pièce de théâtre'
+Writer: Scénariste
+"Writers' Assistant": 'Assistant des scénaristes'
+"Writers' Production": 'Production des scénaristes'
+
+# Costume & Make-Up
+'Additional Hairstylist': 'Coiffeur supplémentaire'
+'Additional Wardrobe Assistant': 'Assistant de garde-robe supplémentaire'
+Ager/Dyer: Vieillisseur/Teinturier
+'Assistant Costume Designer': 'Assistant costumier'
+'Assistant Hairdresser': 'Assistant coiffeur'
+'Assistant Hairstylist': 'Assistant coiffeur'
+'Assistant Makeup Artist': 'Assistant maquilleur'
+'Co-Costume Designer': 'Co-créateur de costumes'
+'Contact Lens Designer': 'Concepteur de lentilles de contact'
+'Contact Lens Painter': 'Peintre de lentilles de contact'
+'Contact Lens Technician': 'Technicien de lentilles de contact'
+'Costume Assistant': 'Assistant costumier'
+'Costume Consultant': 'Consultant en costumes'
+'Costume Coordinator': 'Coordinateur de costumes'
+'Costume Design': 'Conception de costumes'
+'Costume Designer': Costumier
+'Costume Illustrator': 'Illustrateur de costumes'
+'Costume Mistress': 'Maîtresse de costume'
+'Costume Set Supervisor': 'Superviseur de costumes'
+'Costume Standby': 'Costume de secours'
+'Costume Supervisor': 'Superviseur de costumes'
+Costumer: Costumier
+'Daily Makeup & Hair': 'Renfort maquillage et coiffure'
+'Daily Wardrobe': 'Renfort costumes'
+Dresser: Habilleur
+'Extras Dresser': 'Habilleur des figurants'
+'Extras Makeup Artist': "Maquilleur d'extras"
+'Facial Setup Artist': 'Artiste setup facial'
+'First Assistant Hairstylist': 'Premier assistant coiffeur'
+'First Assistant Makeup Artist': 'Premier assistant maquilleur'
+'Hair Assistant': 'Assistant coiffeur'
+'Hair Department Head': 'Chef de département coiffure'
+'Hair Designer': Coiffeur
+'Hair Setup': 'Setup des cheveux'
+'Hair Supervisor': 'Superviseur coiffure'
+Hairdresser: Coiffeur
+Hairstylist: Coiffeur
+'Key Costumer': 'Costumier principal'
+'Key Dresser': 'Chef habilleur'
+'Key Hair Stylist': 'Coiffeur principal'
+'Key Hairdresser': 'Chef coiffeur'
+'Key Makeup Artist': 'Maquilleur principal'
+'Key Set Costumer': 'Costumier de plateau principal'
+'Lead Costumer': 'Costumier principal'
+'Makeup & Hair': 'Maquillage et coiffure'
+'Makeup & Hair Assistant': 'Assistant maquillage et coiffure'
+'Makeup Artist': Maquilleur
+'Makeup Department Head': 'Chef de département maquillage'
+'Makeup Designer': Maquilleur
+'Makeup Effects Designer': "Concepteur d'effets de maquillage"
+'Makeup Supervisor': 'Superviseur de maquillage'
+'Makeup Trainee': 'Stagiaire maquilleur'
+'On Set Dresser': 'Décorateur de plateau'
+'Principal Costumer': 'Costumier principal'
+'Prosthetic Designer': 'Concepteur de prothèses'
+'Prosthetic Makeup Artist': 'Maquilleur prothétique'
+'Prosthetic Supervisor': 'Superviseur de prothèses'
+Prosthetics: Prothèses
+'Prosthetics Painter': 'Peintre de prothèses'
+'Prosthetics Sculptor': 'Sculpteur de prothèses'
+Seamstress: couturière
+'Set Costumer': 'Costumier de plateau'
+'Set Dressing Artist': Ensemblier
+'Set Dressing Manager': 'Responsable de la décoration de plateau'
+'Set Dressing Production Assistant': 'Assistant de production de décoration de plateau'
+'Set Dressing Supervisor': 'Superviseur de la décoration de plateau'
+'Shoe Design': 'Conception des chaussures'
+'Special Effects Key Makeup Artist': "Maquilleur d'effets spéciaux principal"
+'Special Effects Makeup Artist': "Maquilleur d'effets spéciaux"
+Tailor: tailleur
+'Tattoo Designer': 'Concepteur de tatouages'
+'Truck Costumer': 'Costumier de camion'
+'Truck Supervisor': 'Superviseur de camion'
+'Wardrobe Assistant': 'Assistant costumier'
+'Wardrobe Coordinator': 'Coordinateur costumes'
+'Wardrobe Designer': Costumier
+'Wardrobe Intern': 'Stagiaire costumes'
+'Wardrobe Master': 'Chef costumier'
+'Wardrobe Specialized Technician': 'Technicien spécialisé costumes'
+'Wardrobe Supervisor': 'Superviseur de garde-robe'
+'Wig Designer': 'Concepteur de perruques'
+Wigmaker: 'Fabricant de perruques'
+
+# Editing
+'3D Digital Colorist': 'Étalonneur numérique 3D'
+'3D Editor': 'Monteur 3D'
+'Additional Colorist': 'Coloriste supplémentaire'
+'Additional Editing': 'Montage supplémentaire'
+'Additional Editor': 'Monteur supplémentaire'
+'Additional Editorial Assistant': 'Assistant monteur supplémentaire'
+'Archival Footage Coordinator': "Coordinateur des images d'archives"
+'Archival Footage Research': "Recherche d'images d'archives"
+'Assistant Editor': 'Assistant monteur'
+'Assistant Picture Editor': 'Assistant monteur image'
+'Associate Editor': 'Monteur associé'
+'Atmos Editor': 'Monteur Atmos'
+Co-Editor: Co-monteur
+'Color Assistant': 'Assistant couleur'
+'Color Grading': Étalonnage
+'Color Timer': Étalonneur
+Colorist: Coloriste
+'Consulting Editor': 'Monteur consultant'
+'Dailies Manager': 'Responsable des rushes'
+'Dailies Operator': 'Opérateur de quotidiens'
+'Dailies Technician': 'Technicien des rushes'
+'Digital Color Timer': 'Étalonneur numérique'
+'Digital Colorist': 'Coloriste numérique'
+'Digital Conform Editor': 'Monteur conformation numérique'
+'Digital Intermediate': 'Intermédiaire numérique'
+'Digital Intermediate Assistant': 'Assistant intermédiaire numérique'
+'Digital Intermediate Colorist': 'Coloriste intermédiaire numérique'
+'Digital Intermediate Data Wrangler': 'Data manager intermédiaire numérique'
+'Digital Intermediate Editor': 'Monteur intermédiaire numérique'
+'Digital Intermediate Producer': 'Producteur intermédiaire numérique'
+Editor: Monteur
+'Editorial Consultant': 'Consultant montage'
+'Editorial Coordinator': 'Coordinateur montage'
+'Editorial Manager': 'Responsable éditorial'
+'Editorial Production Assistant': 'Assistant de production éditoriale'
+'Editorial Services': 'Services de montage'
+'EPK Editor': 'Monteur EPK'
+'First Assistant Editor': 'Premier assistant monteur'
+'First Assistant Picture Editor': 'Premier assistant monteur image'
+'Lead Editor': 'Monteur principal'
+'Negative Cutter': 'Monteur négatif'
+'Online Editor': 'Monteur en ligne'
+'Project Manager': 'Responsable de projet'
+'Senior Colorist': 'Coloriste senior'
+'Senior Digital Intermediate Colorist': 'Étalonneur intermédiaire numérique senior'
+'Stereoscopic Editor': 'Monteur stéréoscopique'
+'Supervising Editor': 'Monteur superviseur'
+'Supervising Film Editor': 'Chef monteur superviseur'
+
+# Crew
+'Acting Double': "Double d'acteur"
+"Actor's Assistant": "Assistant d'acteur"
+'Additional Dialogue': 'Dialogues supplémentaires'
+'Additional Music': 'Musique supplémentaire'
+'Additional Script Supervisor': 'Superviseur de script supplémentaire'
+'Additional Writing': 'Écriture supplémentaire'
+'Administrative Assistant': 'Assistant administratif'
+'Aerial Coordinator': 'Coordinateur aérien'
+'Animal Coordinator': 'Coordinateur animal'
+'Animal Wrangler': "Entraîneur d'animaux"
+'Animatronic and Prosthetic Effects': 'Effets animatroniques et prothèses'
+'Animatronics Designer': "Concepteur d'animatroniques"
+'Animatronics Supervisor': 'Superviseur des animatroniques'
+Armorer: Armurier
+'Armory Coordinator': "Coordinateur de l'armurerie"
+'Assistant Chef': 'Assistant chef'
+'Assistant Craft Service': 'Assistant régie cantine'
+'Assistant Picture Car Coordinator': 'Assistant coordinateur des voitures de cinéma'
+'Assistant Script': 'Assistant script'
+'Assistant Vehicles Coordinator': 'Assistant coordinateur des véhicules'
+'Associate Choreographer': 'Chorégraphe associé'
+'Base Camp Operator': 'Opérateur de camp de base'
+Cableman: Câbleur
+'Captain Driver': 'Chef des chauffeurs'
+Carpenter: Menuisier
+'Cast Driver': 'Chauffeur des comédiens'
+Catering: Restauration
+'Catering Head Chef': 'Chef cuisinier de la restauration'
+'CG Supervisor': 'Superviseur CG'
+'CGI Supervisor': 'Superviseur CGI'
+Chaperone: Accompagnateur
+'Chaperone Tutor': 'Accompagnateur et précepteur'
+'Charge Scenic Artist': 'Artiste de décor en chef'
+Chef: Chef
+'Child Wrangler': "Entraîneur d'enfants"
+Choreographer: Chorégraphe
+Cinematography: Cinématographie
+'Clearances Consultant': 'Consultant en droits et autorisations'
+'Clearances Coordinator': 'Coordinateur des autorisations'
+'Commissioning Editor': 'Éditeur de commande'
+Compositor: Compositing
+'Craft Service': 'Service de restauration'
+'Creative Consultant': 'Consultant créatif'
+Creator: Créateur
+'Department Administrator': 'Administrateur de département'
+'Dialect Coach': 'Entraîneur de dialecte'
+'Dialogue Coach': 'Entraîneur de dialogue'
+'Digital Effects Supervisor': 'Superviseur des effets numériques'
+'Digital Producer': 'Producteur numérique'
+'Digital Supervisor': 'Superviseur numérique'
+'Director of Communications': 'Directeur de la communication'
+'Documentation & Support': 'Documentation & Support'
+Dramaturgy: Dramaturgie
+Driver: Chauffeur
+'Drone Operator': 'Opérateur de drone'
+'Editorial Staff': Rédaction
+'Executive in Charge of Finance': 'Exécutif en charge des finances'
+'Executive Music Producer': 'Producteur musical exécutif'
+'Executive Visual Effects Producer': 'Producteur exécutif des effets visuels'
+'Fight Choreographer': 'Chorégraphe de combat'
+'File Footage': "Images d'archives"
+'Film Processor': 'Développeur de films'
+'Floor Runner': 'Assistant de plateau'
+'Generator Operator': Groupman
+'Graphic Novel Illustrator': 'Illustrateur du roman graphique'
+'Head Driver': 'Chef chauffeur'
+'Health and Safety': 'Santé et sécurité'
+'In Memory Of': 'En mémoire de'
+'Information Systems Manager': "Responsable des systèmes d'information"
+'Interactive Manager': 'Responsable interactif'
+Intern: Stagiaire
+'Key Scenic Artist': 'Artiste de décor principal'
+'Key Special Effects': 'Chef effets spéciaux'
+'Legal Services': 'Services juridiques'
+'Lighting Camera': 'Chef opérateur cadreur'
+Loader: Chargeur
+'Logistics Coordinator': 'Coordinateur logistique'
+Machinist: Machiniste
+'Makeup Effects': "Maquillage d'effets"
+'Manager of Operations': 'Responsable des opérations'
+'Marine Coordinator': 'Coordinateur maritime'
+'Marine Pilot': 'Pilote maritime'
+'Martial Arts Choreographer': "Chorégraphe d'arts martiaux"
+'Master at Arms': "Maître d'armes"
+'Medical Consultant': 'Consultant médical'
+'Military Consultant': 'Consultant militaire'
+'Mix Technician': 'Technicien de mixage'
+'Mixing Engineer': 'Ingénieur du son'
+'Motion Actor': 'Acteur en capture de mouvement'
+'Motion Capture Artist': 'Artiste de capture de mouvement'
+'Photoscience Manager': 'Responsable photoscience'
+'Picture Car Coordinator': 'Coordinateur de voiture de scène'
+Pilot: Pilote
+'Playback Coordinator': 'Coordinateur de lecture'
+Poem: Poème
+'Police Consultant': 'Consultant police'
+'Post Production Assistant': 'Assistant de post-production'
+'Post Production Consulting': 'Consultation de post-production'
+'Post Production Scripts': 'Scripts de post-production'
+'Post Production Supervisor': 'Superviseur de post-production'
+'Post-Production Manager': 'Responsable de la post-production'
+Presenter: Présentateur
+'Production Artist': 'Artiste de production'
+'Production Controller': 'Contrôleur de production'
+'Production Intern': 'Stagiaire de production'
+'Production Office Assistant': 'Assistant de bureau de production'
+Projection: Projection
+'Prop Maker': "Fabricant d'accessoires"
+Propmaker: "Fabricant d'accessoires"
+'Public Relations': 'Relations publiques'
+Pyrotechnician: Artificier
+'Quality Control Supervisor': 'Superviseur du contrôle qualité'
+'Radio Play': 'Pièce radiophonique'
+Receptionist: Réceptionniste
+'Scenic Artist': 'Artiste de décor'
+'Schedule Coordinator': 'Coordinateur du planning'
+'Scientific Consultant': 'Consultant scientifique'
+'Score Engineer': 'Ingénieur musique'
+Script: Scénario
+'Second Film Editor': 'Deuxième monteur'
+'Second Unit': 'Deuxième équipe'
+'Second Unit Cinematographer': 'Directeur de la photographie de la deuxième équipe'
+Security: Sécurité
+'Security Coordinator': 'Coordinateur de la sécurité'
+'Sequence Artist': 'Artiste de séquence'
+'Sequence Lead': 'Responsable de séquence'
+'Sequence Supervisor': 'Superviseur de séquence'
+'Series Publicist': 'Attaché de presse de la série'
+'Series Writer': 'Scénariste de la série'
+'Set Medic': 'Médecin de plateau'
+'Set Production Assistant': 'Assistant de production de plateau'
+'Set Production Intern': 'Stagiaire de production de plateau'
+'Set Runner': 'Assistant de plateau'
+'Sets & Props Artist': 'Artiste décors et accessoires'
+'Sets & Props Supervisor': 'Superviseur décors et accessoires'
+'Software Engineer': 'Ingénieur logiciel'
+'Software Team Lead': "Chef d'équipe logiciel"
+'Sound Design Assistant': 'Assistant conception sonore'
+'Special Effects': 'Effets spéciaux'
+'Special Effects Assistant': 'Assistant effets spéciaux'
+'Special Effects Best Boy': 'Assistant chef effets spéciaux'
+'Special Effects Coordinator': 'Coordinateur des effets spéciaux'
+'Special Effects Manager': 'Responsable effets spéciaux'
+'Special Effects Technician': 'Technicien des effets spéciaux'
+'Special Sound Effects': 'Effets sonores spéciaux'
+'Specialized Driver': 'Conducteur spécialisé'
+'Sponsorship Coordinator': 'Coordinateur des partenariats'
+'Sponsorship Director': 'Directeur des partenariats'
+'Stand In': Doublure
+Steadycam: Steadicam
+'Studio Teacher': 'Professeur de studio'
+'Stunt Coordinator': 'Coordinateur de cascades'
+'Stunt Driver': 'Conducteur de cascade'
+Stunts: Cascades
+'Supervising Animator': 'Animateur superviseur'
+'Supervising Armorer': 'Superviseur armurier'
+'Supervising Technical Director': 'Directeur technique superviseur'
+'Supervisor of Production Resources': 'Superviseur des ressources de production'
+'Systems Administrators & Support': 'Administrateurs systèmes et support'
+Tattooist: Tatoueur
+'Technical Advisor': 'Conseiller technique'
+'Technical Supervisor': 'Superviseur technique'
+'Techno Crane Operator': 'Opérateur de grue Techno'
+'Telecine Colorist': 'Étalonneur télécinéma'
+'Temp Music Editor': 'Monteur musique temporaire'
+'Temp Sound Editor': 'Monteur son temporaire'
+Thanks: Remerciements
+'Title Graphics': 'Graphisme du générique'
+Transcriptions: Transcriptions
+Translator: Traducteur
+'Transportation Captain': 'Capitaine de transport'
+'Transportation Co-Captain': 'Co-capitaine de transport'
+'Transportation Coordinator': 'Coordinateur de transport'
+Treatment: Traitement
+'Unit Medic': "Médecin de l'équipe"
+'Unit Publicist': 'Attaché de presse'
+'Utility Stunts': 'Cascadeur utilitaire'
+'Vehicles Coordinator': 'Coordinateur des véhicules'
+'Vehicles Wrangler': 'Responsable des véhicules'
+'Video Assist Operator': "Opérateur vidéo d'assistance"
+'Video Game': 'Jeu vidéo'
+'Visual Effects Art Director': 'Directeur artistique des effets visuels'
+'Visual Effects Design Consultant': "Consultant en conception d'effets visuels"
+'Visual Effects Editor': 'Monteur des effets visuels'
+'Weapons Master': "Maître d'armes"
+'Weapons Wrangler': 'Responsable des armes'
+
+# Camera
+'"A" Camera Operator': 'Opérateur de caméra "A"'
+'"B" Camera Operator': 'Opérateur de caméra "B"'
+'"C" Camera Operator': 'Opérateur de caméra "C"'
+'"D" Camera Operator': 'Opérateur de caméra "D"'
+'Additional Camera': 'Caméra supplémentaire'
+'Additional Director of Photography': 'Directeur de la photographie supplémentaire'
+'Additional First Assistant Camera': 'Premier assistant caméra supplémentaire'
+'Additional Grip': 'Grip supplémentaire'
+'Additional Key Grip': 'Chef machiniste supplémentaire'
+'Additional Photography': 'Photographie supplémentaire'
+'Additional Second Assistant Camera': 'Deuxième assistant caméra supplémentaire'
+'Additional Set Photographer': 'Photographe de plateau supplémentaire'
+'Additional Still Photographer': 'Photographe de plateau supplémentaire'
+'Additional Underwater Photography': 'Prises de vues sous-marines supplémentaires'
+'Aerial Camera': 'Caméra aérienne'
+'Aerial Camera Technician': 'Technicien caméra aérienne'
+'Aerial Director of Photography': 'Directeur de la photographie aérien'
+'Assistant Camera': 'Assistant caméra'
+'Assistant Grip': 'Assistant grip'
+'Best Boy Grip': 'Assistant chef grip'
+'BTS Footage': 'Images des coulisses'
+'BTS Photographer': 'Photographe des coulisses'
+'BTS Videographer': 'Vidéaste des coulisses'
+'Camera Car': 'Voiture travelling'
+'Camera Department Manager': 'Responsable du département caméra'
+'Camera Department Production Assistant': 'Assistant de production du département caméra'
+'Camera Intern': 'Stagiaire caméra'
+'Camera Loader': 'Chargeur de caméra'
+'Camera Operator': 'Opérateur de caméra'
+'Camera Production Assistant': 'Assistant de production caméra'
+'Camera Supervisor': 'Superviseur caméra'
+'Camera Technician': 'Technicien caméra'
+'Camera Trainee': 'Stagiaire caméra'
+'Camera Truck': 'Camion caméra'
+'Clapper Loader': 'Chargeur de clap'
+'Data Wrangler': 'Entraîneur de données'
+'Digital Imaging Technician': "Technicien d'imagerie numérique"
+'Director of Photography': 'Directeur de la photographie'
+'Dolly Grip': 'Grip dolly'
+'Drone Cinematographer': 'Cinéaste de drone'
+'Drone Pilot': 'Pilote de drone'
+'Epk Camera Operator': 'Opérateur de caméra EPK'
+'Epk Director': 'Réalisateur EPK'
+'Epk Producer': 'Producteur EPK'
+'First Assistant "A" Camera': 'Premier assistant caméra "A"'
+'First Assistant "B" Camera': 'Premier assistant caméra "B"'
+'First Assistant "C" Camera': 'Premier assistant caméra "C"'
+'First Assistant "D" Camera': 'Premier assistant caméra "D"'
+'First Assistant Camera': 'Premier assistant caméra'
+'First Company Grip': 'Grip de la première équipe'
+'Focus Puller': 'Tireur de mise au point'
+Grip: Grip
+'Head of Layout': 'Responsable du layout'
+'Helicopter Camera': 'Caméra hélicoptère'
+'Jimmy Jib Operator': 'Opérateur Jimmy Jib'
+'Key Grip': 'Grip principal'
+'Libra Head Technician': 'Technicien Libra'
+'Phantom Operator': 'Opérateur Phantom'
+'Red Technician': 'Technicien Red'
+'Russian Arm Operator': 'Opérateur de bras russe'
+'Second Assistant "A" Camera': 'Second assistant caméra "A"'
+'Second Assistant "B" Camera': 'Second assistant caméra "B"'
+'Second Assistant "C" Camera': 'Deuxième assistant caméra "C"'
+'Second Assistant "D" Camera': 'Deuxième assistant caméra "D"'
+'Second Assistant Camera': 'Deuxième assistant caméra'
+'Second Company Grip': 'Grip de la deuxième équipe'
+'Second Unit Director of Photography': 'Directeur de la photographie de la deuxième équipe'
+'Set Photographer': 'Photographe de plateau'
+'Steadicam Operator': 'Opérateur Steadicam'
+'Still Photographer': 'Photographe de plateau'
+'Third Assistant "A" Camera': 'Troisième assistant caméra "A"'
+'Third Assistant "B" Camera': 'Troisième assistant caméra "B"'
+'Third Assistant "C" Camera': 'Troisième assistant caméra "C"'
+'Third Assistant "D" Camera': 'Troisième assistant caméra "D"'
+'Third Assistant Camera': 'Troisième assistant caméra'
+'Ultimate Arm Operator': 'Opérateur Ultimate Arm'
+'Underwater Camera': 'Caméra sous-marine'
+'Underwater Director of Photography': 'Directeur de la photographie sous-marine'
+'Underwater Epk Photographer': 'Photographe EPK sous-marin'
+'Underwater Stills Photographer': 'Photographe de plateau sous-marin'
+'Video Report': 'Reportage vidéo'
+Videojournalist: "Journaliste reporter d'images"
+
+# Lighting
+'Additional Gaffer': 'Chef électricien supplémentaire'
+'Additional Lighting Technician': "Technicien d'éclairage supplémentaire"
+'Assistant Chief Lighting Technician': "Assistant chef technicien d'éclairage"
+'Assistant Electrician': 'Assistant électricien'
+'Assistant Gaffer': 'Assistant éclairagiste'
+'Best Boy Electric': "Assistant chef technicien d'éclairage"
+'Best Boy Electrician': 'Assistant chef électricien'
+'Best Boy Lighting Technician': "Assistant chef technicien d'éclairage"
+'Chief Lighting Technician': "Chef technicien d'éclairage"
+'Daily Electrics': 'Électriciens de renfort'
+'Directing Lighting Artist': "Directeur artistique de l'éclairage"
+Electrician: Électricien
+Gaffer: Éclairagiste
+'Genetator Operator': Groupman
+'Key Rigging Grip': 'Grip de gréement principal'
+'Lighting Artist': "Artiste d'éclairage"
+'Lighting Coordinator': 'Coordinateur éclairage'
+'Lighting Design': "Conception d'éclairage"
+'Lighting Director': 'Directeur de la photographie'
+'Lighting Manager': "Responsable de l'éclairage"
+'Lighting Production Assistant': 'Assistant de production éclairage'
+'Lighting Programmer': "Programmeur d'éclairage"
+'Lighting Supervisor': "Superviseur d'éclairage"
+'Lighting Technician': "Technicien d'éclairage"
+'Master Lighting Artist': "Artiste d'éclairage principal"
+'O.B. Lighting': 'Éclairage car régie'
+'Rigging Gaffer': 'Éclairagiste de gréement'
+'Rigging Grip': 'Grip de gréement'
+'Rigging Supervisor': 'Superviseur de gréement'
+'Standby Rigger': 'Rigger de permanence'
+'Underwater Gaffer': 'Chef électricien sous-marin'
+
+# Sound
+'Additional Music Supervisor': 'Superviseur musical supplémentaire'
+'Additional Production Sound Mixer': 'Ingénieur du son tournage supplémentaire'
+'Additional Sound Re-Recording Mixer': 'Mixeur son supplémentaire'
+'Additional Sound Re-Recordist': 'Mixeur son supplémentaire'
+'Additional Soundtrack': 'Bande sonore supplémentaire'
+'ADR & Dubbing': 'ADR et doublage'
+'ADR Coordinator': 'Coordinateur ADR'
+'ADR Editor': 'Monteur ADR'
+'ADR Engineer': 'Ingénieur ADR'
+'ADR Mixer': 'Mixeur ADR'
+'ADR Post Producer': 'Producteur de post-production ADR'
+'ADR Recording Engineer': "Ingénieur d'enregistrement ADR"
+'ADR Recordist': 'Enregistreur ADR'
+'ADR Supervisor': 'Superviseur ADR'
+'Apprentice Sound Editor': 'Apprenti monteur son'
+'Assistant Dialogue Editor': 'Assistant monteur dialogues'
+'Assistant Foley Artist': 'Assistant artiste Foley'
+'Assistant Music Supervisor': 'Assistant superviseur musical'
+'Assistant Sound Designer': 'Assistant concepteur sonore'
+'Assistant Sound Editor': 'Assistant monteur son'
+'Assistant Sound Engineer': 'Assistant ingénieur du son'
+'Audio Post Coordinator': 'Coordinateur de post-production audio'
+'Boom Operator': 'Opérateur de perche'
+Conductor: "Chef d'orchestre"
+'Dialogue Editor': 'Monteur dialogue'
+'Digital Foley Artist': 'Bruiteur numérique'
+'Dolby Consultant': 'Consultant Dolby'
+'First Assistant Sound Editor': 'Premier assistant monteur son'
+Foley: Foley
+'Foley Artist': 'Artiste Foley'
+'Foley Editor': 'Monteur Foley'
+'Foley Mixer': 'Mixeur Foley'
+'Foley Recording Engineer': "Ingénieur d'enregistrement bruitages"
+'Foley Recordist': 'Enregistreur Foley'
+'Foley Supervisor': 'Superviseur Foley'
+'Joint ADR Mixer': 'Co-mixeur ADR'
+'Keyboard Programmer': 'Programmeur claviers'
+'Location Sound Assistant': 'Assistant son tournage'
+'Location Sound Mixer': 'Ingénieur du son tournage'
+'Location Sound Recordist': 'Preneur de son'
+'Loop Group Coordinator': 'Coordinateur du groupe de voix additionnelles'
+'Main Title Theme Composer': 'Compositeur du thème principal'
+Music: Musique
+'Music Arranger': 'Arrangeur musical'
+'Music Co-Supervisor': 'Co-superviseur musical'
+'Music Consultant': 'Consultant musical'
+'Music Coordinator': 'Coordinateur musical'
+'Music Director': 'Directeur musical'
+'Music Editor': 'Monteur musical'
+'Music Producer': 'Producteur musical'
+'Music Programmer': 'Programmeur musical'
+'Music Score Producer': 'Producteur de musique'
+'Music Sound Design and Processing': 'Conception et traitement sonore de la musique'
+'Music Supervision Assistant': 'Assistant à la supervision musicale'
+'Music Supervisor': 'Superviseur musical'
+Musician: Musicien
+'O.B. Sound': 'Son car régie'
+Orchestrator: Orchestrateur
+'Original Music Composer': 'Compositeur de musique originale'
+'Playback Singer': 'Chanteur de playback'
+'Production Sound Mixer': 'Mixeur son (production)'
+'Recording Supervision': "Supervision de l'enregistrement"
+'Scoring Mixer': 'Mixeur de musique'
+'Second Assistant Sound': 'Deuxième assistant son'
+Songs: Paroles
+'Sound Assistant': 'Assistant son'
+'Sound Designer': 'Concepteur sonore'
+'Sound Director': 'Directeur du son'
+'Sound Editor': 'Monteur son'
+'Sound Effects': 'Effets sonores'
+'Sound Effects Designer': 'Concepteur sonore'
+'Sound Effects Editor': 'Monteur son'
+'Sound Engineer': 'Ingénieur du son'
+'Sound Mix Technician': 'Technicien de mixage son'
+'Sound Mixer': 'Mixeur son'
+'Sound Montage Associate': 'Monteur son associé'
+'Sound Post Production Coordinator': 'Coordinateur de post-production sonore'
+'Sound Post Supervisor': 'Superviseur de post-production sonore'
+'Sound Re-Recording Assistant': 'Assistant de mixage son'
+'Sound Re-Recording Mixer': 'Mixeur son'
+'Sound Recordist': 'Enregistreur son'
+'Sound Supervisor': 'Superviseur son'
+'Sound Technical Supervisor': 'Superviseur technique son'
+'Supervising ADR Editor': 'Superviseur du montage ADR'
+'Supervising Dialogue Editor': 'Superviseur du montage dialogue'
+'Supervising Music Editor': 'Monteur musical superviseur'
+'Supervising Sound Editor': 'Superviseur son'
+'Supervising Sound Effects Editor': 'Monteur son superviseur'
+'Theme Song Performance': 'Interprétation de la chanson thème'
+'Utility Sound': 'Son utilitaire'
+'Vocal Coach': 'Entraîneur vocal'
+Vocals: Voix
+
+# Art
+'Additional Construction': 'Construction supplémentaire'
+'Additional Construction Grip': 'Grip de construction supplémentaire'
+'Additional Key Construction Grip': 'Grip de construction principal supplémentaire'
+'Additional Set Dresser': 'Décorateur de plateau supplémentaire'
+'Additional Storyboarding': 'Storyboard supplémentaire'
+'Art Department Assistant': 'Assistant du département artistique'
+'Art Department Coordinator': 'Coordinateur du département artistique'
+'Art Department Manager': 'Responsable du département artistique'
+'Art Department Trainee': 'Stagiaire du département artistique'
+'Art Designer': 'Concepteur artistique'
+'Art Direction': 'Direction artistique'
+'Art Direction Intern': 'Stagiaire direction artistique'
+'Assistant Art Director': 'Assistant directeur artistique'
+'Assistant Decorator': 'Assistant décorateur'
+'Assistant Director of Photography': 'Assistant directeur de la photographie'
+'Assistant Production Design': 'Assistant à la conception de production'
+'Assistant Property Master': 'Assistant maître des accessoires'
+'Assistant Set Decoration': 'Décoration de plateau'
+'Assistant Set Decoration Buyer': 'Assistant acheteur de décoration de plateau'
+'Assistant Set Designer': 'Assistant concepteur de plateau'
+'Assistant Set Dresser': 'Assistant décorateur de plateau'
+'Assistant Set Propsman': 'Assistant accessoiriste de plateau'
+'Background Designer': 'Décorateur de fonds'
+'Co-Art Director': 'Co-directeur artistique'
+'Concept Artist': 'Artiste conceptuel'
+'Conceptual Design': 'Conception conceptuelle'
+'Conceptual Illustrator': 'Illustrateur conceptuel'
+'Construction Buyer': 'Acheteur de construction'
+'Construction Coordinator': 'Coordinateur de construction'
+'Construction Foreman': 'Contremaître de construction'
+'Construction Grip': 'Grip de construction'
+'Construction Manager': 'Responsable de la construction'
+'Creative Director': 'Directeur créatif'
+'Daily Grip': 'Machiniste de renfort'
+Decorator: Décorateur
+'Digital Storyboarding': 'Storyboard numérique'
+Draughtsman: Dessinateur
+'Dressing Prop': 'Accessoire de décoration'
+'First Assistant Art Direction': 'Premier assistant direction artistique'
+'First Assistant Property Master': 'Premier assistant maître des accessoires'
+'Graphic Designer': Graphiste
+Greensman: Jardinier
+'Gun Wrangler': 'Responsable des armes'
+'Head Carpenter': 'Chef menuisier'
+'Head Decorator': 'Chef décorateur'
+'Head Designer': 'Concepteur en chef'
+'Head Greensman': 'Chef des jardiniers'
+'Helping Hand': Renfort
+'Interior Designer': "Designer d'intérieur"
+'Key Carpenter': 'Menuisier principal'
+'Key Construction Grip': 'Grip de construction principal'
+'Key Set Painter': 'Chef peintre de plateau'
+'Lead Painter': 'Peintre principal'
+'Lead Set Dresser': 'Décorateur de plateau principal'
+Leadman: "Chef d'équipe"
+'Location Scout': 'Chercheur de lieux'
+'Main Title Designer': 'Concepteur du générique'
+'On Set Computer Graphics': 'Graphismes informatiques sur le plateau'
+'On Set Key Props': 'Accessoiriste sur le plateau'
+'On Set Props': 'Accessoiriste de plateau'
+'Opening Title Sequence': "Générique d'ouverture"
+'Original Series Design': 'Conception de la série originale'
+'Paint Coordinator': 'Coordinateur de peinture'
+Painter: Peintre
+'Petty Cash Buyer': 'Acheteur de petite caisse'
+'Production Design': 'Conception (production)'
+'Production Illustrator': 'Illustrateur de production'
+'Prop Designer': "Concepteur d'accessoires"
+'Property Builder': "Constructeur d'accessoires"
+'Property Buyer': "Acheteur d'accessoires"
+'Property Graphic Designer': 'Graphiste accessoires'
+'Property Master': 'Maître des accessoires'
+Props: Accessoires
+'Runner Art Department': 'Assistant du département artistique'
+Sculptor: Sculpteur
+'Second Assistant Art Director': 'Deuxième assistant directeur artistique'
+'Set Buyer': 'Acheteur de plateau'
+'Set Decorating Coordinator': 'Coordinateur de décoration de plateau'
+'Set Decoration': Décoration
+'Set Decoration Buyer': 'Acheteur de décoration de plateau'
+'Set Designer': 'Concepteur de plateau'
+'Set Dresser': 'Décorateur de plateau'
+'Set Dressing Buyer': 'Acheteur de décoration de plateau'
+'Set Painter': 'Peintre de plateau'
+'Set Propsman': 'Accessoiriste de plateau'
+'Set Supervisor': 'Superviseur de plateau'
+Settings: Réglages
+'Shop Electric': "Électricien d'atelier"
+'Sign Painter': 'Peintre en lettres'
+'Special Props': 'Accessoires spéciaux'
+'Standby Art Director': 'Directeur artistique de secours'
+'Standby Carpenter': 'Menuisier de secours'
+'Standby Painter': 'Peintre de secours'
+'Standby Property Master': 'Maître des accessoires de secours'
+'Storyboard Artist': 'Artiste de storyboard'
+'Storyboard Assistant': 'Assistant storyboard'
+'Storyboard Designer': Storyboarder
+'Supervising Art Director': 'Directeur artistique superviseur'
+'Supervising Carpenter': 'Menuisier superviseur'
+Swing: Renfort
+'Textile Artist': 'Artiste textile'
+'Title Designer': 'Concepteur de générique'
+'Title Illustration': 'Illustration du générique'
+'Web Designer': 'Web designer'
+
+# Autres
+Animator: Animateur
+Compositors: Compositing
+'Post Production': Post-production
+
+# Postes genrés (job.<Job>.he|she)
+"job.Actor's Assistant.he": "Assistant d'acteur"
+job.Adaptation.he: Adaptation
+job.Animation.she: Animatrice
+'job.Assistant Director.he': 'Assistant réalisateur'
+'job.Associate Producer.he': 'Producteur associé'
+'job.Associate Producer.she': 'Productrice associée'
+job.Author.he: Auteur
+job.Book.he: Livre
+job.Characters.he: 'Créateur (personnages)'
+job.Cinematography.he: Cinématographie
+'job.Co-Executive Producer.he': 'Producteur co-exécutif'
+'job.Co-Executive Producer.she': 'Productrice co-exécutive'
+job.Co-Producer.he: Co-producteur
+job.Co-Producer.she: Co-productrice
+job.Co-Writer.he: Co-auteur
+job.Co-Writer.she: Co-auteure
+'job.Comic Book.he': 'Bande dessinée'
+job.Conductor.he: "Chef d'orchestre"
+'job.Consulting Producer.he': 'Producteur consultant'
+'job.Consulting Producer.she': 'Productrice consultante'
+'job.Creative Consultant.he': 'Consultant créatif'
+'job.Creative Consultant.she': 'Consultante créative'
+'job.Creative Producer.he': 'Producteur créatif'
+job.Creator.he: Créateur
+job.Creator.she: Créatrice
+'job.Development Producer.he': 'Producteur de développement'
+'job.Development Producer.she': 'Productrice de développement'
+job.Dialogue.he: Dialogue
+'job.Director of Photography.he': 'Directeur de la photographie'
+job.Director.he: Réalisateur
+job.Director.she: Réalisatrice
+'job.Documentation & Support.he': 'Documentation & Support'
+'job.Documentation & Support.she': 'Documentation & Support'
+job.Editor.he: 'Rédacteur en chef'
+'job.Executive Co-Producer.he': 'Producteur co-exécutif'
+'job.Executive Co-Producer.she': 'Producteur co-exécutive'
+'job.Executive Producer.he': 'Producteur exécutif'
+'job.Executive Producer.she': 'Productrice exécutive'
+job.Idea.he: Idée
+job.Idea.she: Idée
+'job.Lighting Technician.he': "Technicien d'éclairage"
+'job.Music Director.he': 'Directeur musical'
+'job.Music Supervisor.he': 'Superviseur musical'
+job.Music.he: Musique
+job.Novel.he: Nouvelle
+'job.Original Music Composer.he': 'Compositeur de musique originale'
+'job.Original Story.he': 'Histoire originale'
+job.Presenter.he: Présentateur
+job.Producer.he: Producteur
+job.Producer.she: Productrice
+'job.Production Assistant.he': 'Assistant de production'
+'job.Production Design.he': 'Conception (production)'
+'job.Production Executive.he': 'Production executive'
+'job.Production Sound Mixer.he': 'Mixeur son (production)'
+job.Screenplay.he: Scénariste
+job.Screenstory.he: Scénario
+job.Script.he: Écriture
+job.Songs.he: Paroles
+job.Songs.she: Paroles
+'job.Sound Mixer.he': 'Mixeur son'
+job.Story.he: 'Auteur (histoire)'
+'job.Stunt Double.he': Cascadeur
+'job.Stunt Double.she': Cascadeuse
+job.Stunts.he: Cascadeur
+job.Teleplay.he: Télétexte
+job.Thanks.he: Remerciements
+job.Thanks.she: Remerciements
+'job.Theme Song Performance.he': 'Interprète de la chanson de thème'
+job.Writer.he: Auteur
+job.Writer.she: Auteure
