@@ -20,6 +20,7 @@ import {PVideo} from "PVideo";
 import {PVideoUpload} from "PVideoUpload";
 import {Map} from 'Map';
 import {Menu} from 'Menu';
+import {MovieCollection} from "MovieCollection";
 import {MovieDiscover} from "MovieDiscover";
 import {MovieIndex} from 'MovieIndex';
 import {Movie} from 'Movie';
@@ -286,6 +287,11 @@ window.addEventListener("DOMContentLoaded", () => {
             }
             navBar.navBarColor(hsl);
         }
+    }
+
+    const movieCollection = document.querySelector(".collection-show");
+    if (movieCollection) {
+        new MovieCollection(toolTips);
     }
 
     const movieDiscover = document.querySelector(".movie-discover");

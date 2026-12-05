@@ -51,6 +51,7 @@ return [
     'Map' => ['path' => './assets/js/Map.js'],
     'Menu' => ['path' => './assets/js/Menu.js'],
     'Movie' => ['path' => './assets/js/movies/Movie.js'],
+    'MovieCollection' => ['path' => './assets/js/movies/MovieCollection.js'],
     'MovieComments' => ['path' => './assets/js/movies/MovieComments.js'],
     'MovieDiscover' => ['path' => './assets/js/movies/MovieDiscover.js'],
     'MovieIndex' => ['path' => './assets/js/movies/MovieIndex.js'],

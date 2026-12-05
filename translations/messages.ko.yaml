@@ -1916,3 +1916,8 @@ logo: 로고
 'Resend the verification email': '인증 이메일 다시 보내기'
 'A new verification email has been sent to you. Please check your inbox (and your spam folder).': '새 인증 이메일을 보냈습니다. 받은 편지함(및 스팸함)을 확인하세요.'
 'An email has been sent to you. Please check your inbox to verify your email address.': '이메일을 보냈습니다. 받은 편지함에서 이메일 주소를 인증하세요.'
+'Add the missing movie': '누락된 영화 추가'
+'Add the %count% missing movies': '누락된 영화 %count%편 추가'
+'Add all %count% movies': '영화 %count%편 모두 추가'
+'Adding movies… %done% / %total%': '영화 추가 중… %done% / %total%'
+'All the movies of the collection are in your list': '컬렉션의 모든 영화가 목록에 있습니다'

@@ -30,6 +30,30 @@
                         {{ collection.name }}
                     </h1>
                 </div>
+                {% if app.user %}
+                    {% set partCount = collection.parts|length %}
+                    <div class="collection-add">
+                        <button type="button" id="add-missing-movies"{% if missingCount == 0 %} class="done" disabled{% endif %}
+                                data-label-one="{{ 'Add the missing movie'|trans }}"
+                                data-label-many="{{ 'Add the %count% missing movies'|trans }}"
+                                data-label-progress="{{ 'Adding movies… %done% / %total%'|trans }}"
+                                data-label-done="{{ 'All the movies of the collection are in your list'|trans }}">
+                            {{ ux_icon('mdi:plus', {class: 'icon-add'}) }}
+                            {{ ux_icon('mdi:check', {class: 'icon-added'}) }}
+                            <span>
+                                {%- if missingCount == 0 -%}
+                                    {{ 'All the movies of the collection are in your list'|trans }}
+                                {%- elseif missingCount == 1 -%}
+                                    {{ 'Add the missing movie'|trans }}
+                                {%- elseif missingCount == partCount -%}
+                                    {{ 'Add all %count% movies'|trans({'%count%': missingCount}) }}
+                                {%- else -%}
+                                    {{ 'Add the %count% missing movies'|trans({'%count%': missingCount}) }}
+                                {%- endif -%}
+                            </span>
+                        </button>
+                    </div>
+                {% endif %}
                 {% if collection.overview %}
                     <div class="movie-overview">{{ collection.overview }}</div>
                 {% endif %}
@@ -51,8 +75,17 @@
                                 </div>
                             {% endif %}
                             <div class="title">
+                                {% if app.user %}
+                                    <button type="button" class="add-movie{% if movie.added %} added{% endif %}"
+                                            data-link="{{ path('api_watchlist_add_movie', {id: movie.id}) }}"
+                                            data-title="{{ movie.added ? 'Added to your watchlist'|trans : 'Add this movie'|trans }}"
+                                            data-title-added="{{ 'Added to your watchlist'|trans }}">
+                                        {{ ux_icon('mdi:plus', {class: 'icon-add'}) }}
+                                        {{ ux_icon('mdi:check', {class: 'icon-added'}) }}
+                                    </button>
+                                {% endif %}
                                 <h2>
-                                    {{ movie.title }}{% if movie.original_title and movie.original_title != movie.title %}<br><span>{{ movie.original_title }}</span>{% endif %} ({{ movie.release_date|date("Y") }})
+                                    {{ movie.title }}{% if movie.original_title and movie.original_title != movie.title %}<br><span>{{ movie.original_title }}</span>{% endif %} {% if movie.release_date %}({{ movie.release_date|date("Y") }}){% endif %}
                                 </h2>
                             </div>
                             <div class="movie-overview">{{ movie.overview }}</div>

@@ -1910,3 +1910,8 @@ logo: logo
 'Offset': 'Offset'
 'Next batch': 'Next batch'
 'Only show watched episodes no longer on TMDB': 'Only show watched episodes no longer on TMDB'
+'Add the missing movie': 'Add the missing movie'
+'Add the %count% missing movies': 'Add the %count% missing movies'
+'Add all %count% movies': 'Add all %count% movies'
+'Adding movies… %done% / %total%': 'Adding movies… %done% / %total%'
+'All the movies of the collection are in your list': 'All the movies of the collection are in your list'

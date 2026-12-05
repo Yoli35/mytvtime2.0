@@ -1931,3 +1931,8 @@ logo: logo
 'Resend the verification email': "Renvoyer l'e-mail de vérification"
 'A new verification email has been sent to you. Please check your inbox (and your spam folder).': 'Un nouvel e-mail de vérification vous a été envoyé. Consultez votre boîte de réception (et vos spams).'
 'An email has been sent to you. Please check your inbox to verify your email address.': 'Un e-mail vous a été envoyé. Consultez votre boîte de réception pour vérifier votre adresse e-mail.'
+'Add the missing movie': 'Ajouter le film manquant'
+'Add the %count% missing movies': 'Ajouter les %count% films manquants'
+'Add all %count% movies': 'Ajouter les %count% films'
+'Adding movies… %done% / %total%': 'Ajout des films… %done% / %total%'
+'All the movies of the collection are in your list': 'Tous les films de la collection sont dans votre liste'
