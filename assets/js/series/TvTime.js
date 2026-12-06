@@ -901,6 +901,7 @@ export class TvTime {
             .then((response) => response.json())
             .then((data) => {
                 console.log(data);
+                self.toolsTips.hide();
                 const seriesCard = document.querySelector('.tv-card[data-prev-id="' + id + '"]');
                 if (seriesCard) { // Pour les multiples épisodes, la carte n'apparaitra qu'après leurs lectures
                     const seriesCardVoteDiv = seriesCard.querySelector('.vote');

@@ -1258,7 +1258,10 @@ body.screen-saver {
                     align-items: center;
                     display: flex;
                     gap: 1rem;
+                    overflow: hidden;
                     position: relative;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
 
                     span.year,
                     span.episode-runtime {
@@ -1298,6 +1301,7 @@ body.screen-saver {
                 .esn-name {
                     font-size: .875rem;
                     max-width: 100%;
+                    overflow: hidden;
                     text-overflow: ellipsis;
                     white-space: nowrap;
                 }
