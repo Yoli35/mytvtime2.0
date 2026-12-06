@@ -69,18 +69,17 @@ export class MovieComments {
         })
             .then((response) => response.json())
             .then(data => {
-                const dialog = document.querySelector("dialog.answer-dialog");
+                const dialog = form.closest("dialog.answer-dialog");
                 if (data['ok'] === false) {
                     dialog?.close();
                     return;
                 }
+                self.resetCommentImages(form);
                 const newMessage = self.createMessage(data['comment'], data['images']);
                 self.toolTips.init(newMessage);
                 if (replyToId === "0") {
                     input.value = '';
                     input.focus();
-                    imageFilesInput.value = '';
-                    form.querySelector(".count-badge")?.remove();
                     self.commentsDiv.querySelector(".movie-comments-content").appendChild(newMessage);
                     return;
                 }
@@ -89,6 +88,22 @@ export class MovieComments {
                 commentDiv.querySelector(".message").appendChild(newMessage);
             })
             .catch(err => console.log(err));
+    }
+
+    resetCommentImages(form) {
+        /* Formulaire du commentaire : fichiers sélectionnés et badge du bouton image */
+        const filesInput = form.querySelector('input[type="file"]');
+        if (filesInput) {
+            filesInput.value = '';
+        }
+        form.querySelector(".add-image-button .count-badge")?.remove();
+
+        /* Dialogue des images : input et aperçus */
+        const commentImagesDialog = document.querySelector("#commentImagesDialog");
+        const commentImageInput = document.getElementById('comment-image-input');
+        commentImageInput.value = '';
+        commentImagesDialog.querySelector(".preview-image-files").innerHTML = '';
+        self.currentForm = null;
     }
 
     getFormData(imageFilesInput, message, replyToId) {

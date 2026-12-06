@@ -92,11 +92,12 @@ export class SeasonComments {
             .then((response) => response.json())
             .then(data => {
                 /*console.log(data);*/
-                const dialog = document.querySelector("dialog.answer-dialog");
+                const dialog = form.closest("dialog.answer-dialog");
                 if (data['ok'] === false) {
-                    dialog.close();
+                    dialog?.close();
                     return;
                 }
+                self.resetCommentImages(form);
                 const comment = data['comment'];
                 const newMessage = self.createMessage(comment, data['images']);
                 self.adjustCommentBadge(comment['tmdbId']);
@@ -117,6 +118,23 @@ export class SeasonComments {
 
             })
             .catch(err => console.log(err));
+    }
+
+    resetCommentImages(form) {
+        /* Formulaire du commentaire : fichiers sélectionnés et badge du bouton image */
+        const filesInput = form.querySelector('input[type="file"]');
+        if (filesInput) {
+            filesInput.value = '';
+        }
+        form.querySelector(".add-image-button .count-badge")?.remove();
+
+        /* Dialogue des images : input et aperçus */
+        const commentImagesDialog = document.querySelector("#commentImagesDialog");
+        const commentImageInput = document.getElementById('comment-image-input');
+        commentImageInput.value = '';
+        commentImagesDialog.querySelector(".preview-image-files").innerHTML = '';
+        commentImagesDialog.querySelector("#comment-image-episode-id").value = '';
+        self.commentImagesForm = null;
     }
 
     getFormData(imageFilesInput, message, episodeId, episodeNumber, replyToId) {
@@ -204,6 +222,7 @@ export class SeasonComments {
         const episodeIdInput = commentImagesDialog.querySelector("#comment-image-episode-id");
 
         episodeIdInput.value = episodeId;
+        self.commentImagesForm = commentForm;
         commentImageInput.files = filesInput.files;
 
         self.displayFiles({currentTarget: commentImageInput});
@@ -218,7 +237,8 @@ export class SeasonComments {
         /** @Type {HTMLInputElement} */
         const commentImageInput = document.getElementById('comment-image-input');
         const episodeId = commentImagesDialog.querySelector("#comment-image-episode-id").value;
-        const commentForm = document.querySelector('.add-image-button[data-ep-id="' + episodeId + '"]').closest("form");
+        const commentForm = self.commentImagesForm
+            ?? document.querySelector('.add-image-button[data-ep-id="' + episodeId + '"]').closest("form");
         const filesInput = commentForm.querySelector('input[type="file"]');
 
         filesInput.files = commentImageInput.files;
@@ -467,6 +487,7 @@ export class SeasonComments {
         const dialog = document.createElement("dialog");
         dialog.classList.add("answer-dialog");
         dialog.appendChild(form);
+        dialog.addEventListener("close", () => dialog.remove());
         document.body.appendChild(dialog);
         dialog.showModal();
     }
