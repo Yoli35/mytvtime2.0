@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Service;
 
 use App\Entity\Settings;
@@ -98,10 +100,6 @@ readonly class TvTimeService
             return $defaults;
         }
         $data = $s->getData();
-        // Anciens réglages : reprise de 'kind' dans 'series-kind'
-        if (!isset($data['series-kind']) && isset($data['kind'])) {
-            $data['series-kind'] = $data['kind'];
-        }
         return $data + $defaults;
     }
 
@@ -217,7 +215,7 @@ readonly class TvTimeService
             ];
             $noVoteArr = $lastEpisodeWithNoVoteArr;
         } else {
-            $noVoteArr = []; // Les épisodes non notés ne s'affichent que dans l'onglet « Séries »
+            $noVoteArr = []; // Les épisodes non notés ne s'affichent que dans l'onglet « Séries ».
             $series = [
                 'content' => [],
                 'watchLinks' => [],
@@ -242,11 +240,11 @@ readonly class TvTimeService
         }
         if ($settings['tab'] === 2) {// coming
             if ($settings['coming-kind'] == 0) {
-                $media = [];
+                $media = ['in my list'];
                 $actors = [];
             } else {
                 $media = [];
-                $actors = [];
+                $actors = ['actors'];
             }
             $coming = [
                 'media' => $media,
@@ -300,10 +298,13 @@ readonly class TvTimeService
     public function getWatchLinks(array $ids): array
     {
         $providerUrl = $this->imageConfiguration->getUrl('logo_sizes', 3);
-        return array_map(function ($wp) use ($providerUrl) {
-            $wp['providerLogoPath'] = $this->providerService->getProviderLogoFullPath($wp['providerLogoPath'], $providerUrl);
-            return $wp;
-        }, $this->userSeriesRepository->availableSeriesWatchLinks(array_unique($ids)));
+        return $ids
+                |> array_unique(...)
+                |> $this->userSeriesRepository->availableSeriesWatchLinks(...)
+                |> (fn($x) => array_map(function ($wp) use ($providerUrl) {
+                    $wp['providerLogoPath'] = $this->providerService->getProviderLogoFullPath($wp['providerLogoPath'], $providerUrl);
+                    return $wp;
+                }, $x));
     }
 
     public function getTvTimeEpisodeShowCast(int $tmdbId, int $seasonNumber, int $episodeNumber): array
