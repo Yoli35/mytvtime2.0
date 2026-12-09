@@ -24,7 +24,6 @@
                         {{ series.name }}
                         <span class="year">{{ series.year }}</span>
                         {% if series.episode_runtime %}<span class="episode-runtime">{{ series.episode_runtime }} minutes</span>{% endif %}
-                        {% if series.episode_overview %}<div class="episode-overview" data-title="{{ series.episode_overview }}" data-title-width="40ch">{{ ux_icon('mdi:text-box') }}</div>{% endif %}
                     </div>
                     <div class="episode-number">{{ 'S%02dE%02d'|format(series.episode_season, series.episode_number) }}</div>
                     {% if series.isLastEpisode > 0 %}
@@ -53,6 +52,7 @@
                         </a>
                         <button type="button" class="button-vote btn" data-id="{{ series.episode_id }}" data-is-last-episode="{{ series.isLastEpisode }}">{{ 'Vote'|trans }}</button>
                     </div>
+                    {% if series.episode_overview %}<div class="episode-overview" data-title="{{ series.episode_overview }}" data-title-width="40ch">{{ ux_icon('mdi:text-box') }}</div>{% endif %}
                 </div>
             </div>
         </div>

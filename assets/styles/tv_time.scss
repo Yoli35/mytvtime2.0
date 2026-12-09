@@ -1252,6 +1252,7 @@ body.screen-saver {
                 gap: .25rem;
                 justify-content: center;
                 padding: 1rem;
+                position: relative;
                 width: 24rem;
 
                 .name {
@@ -1259,7 +1260,6 @@ body.screen-saver {
                     display: flex;
                     gap: 1rem;
                     overflow: hidden;
-                    position: relative;
                     text-overflow: ellipsis;
                     white-space: nowrap;
 
@@ -1268,20 +1268,20 @@ body.screen-saver {
                         color: hsl(from var(--green) h 0% l);
                         flex-shrink: 0;
                     }
+                }
 
-                    .episode-overview {
-                        align-items: center;
-                        background-color: var(--orange);
-                        border-radius: 5rem;
-                        display: flex;
-                        flex-shrink: 0;
-                        height: 2rem;
-                        justify-content: center;
-                        position: absolute;
-                        right: -1.5rem;
-                        top: -1.5rem;
-                        width: 2rem;
-                    }
+                .episode-overview {
+                    align-items: center;
+                    background-color: var(--orange);
+                    border-radius: 5rem;
+                    display: flex;
+                    flex-shrink: 0;
+                    height: 2rem;
+                    justify-content: center;
+                    position: absolute;
+                    right: .5rem;
+                    top: .5rem;
+                    width: 2rem;
                 }
 
                 .episode-number {
