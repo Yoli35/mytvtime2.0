@@ -214,13 +214,13 @@
                             <a href="{{ path('app_movie_show', {'id': previousUserMovie.id}) }}" class="previous" data-title="{{ previousUserMovie.title }}">
                                 <div class="poster"><img src="/movies/posters{{ previousUserMovie.poster_path }}" alt="Previous movie"></div>
                                 {{ ux_icon('mdi:chevron-double-left') }}
-                                {{ previousUserMovie.title }} ({{ previousUserMovie.year }})
+                                <div class="title">{{ previousUserMovie.title }}</div><div class="year">({{ previousUserMovie.year }})</div>
                             </a>
                         {% endif %}
                         <a href="{{ path('app_movie_index') }}" class="my-movies">{{ 'My movies'|trans }}</a>
                         {% if nextUserMovie %}
                             <a href="{{ path('app_movie_show', {'id': nextUserMovie.id}) }}" class="next" data-title="{{ nextUserMovie.title }}">
-                                {{ nextUserMovie.title }} ({{ nextUserMovie.year }})
+                                <div class="title">{{ nextUserMovie.title }}</div><div class="year">({{ nextUserMovie.year }})</div>
                                 {{ ux_icon('mdi:chevron-double-right') }}
                                 <div class="poster"><img src="/movies/posters{{ nextUserMovie.poster_path }}" alt="Next movie"></div>
                             </a>

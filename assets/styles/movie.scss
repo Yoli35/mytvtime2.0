@@ -347,7 +347,7 @@ body {
             height: fit-content;
             justify-content: center;
             margin-block: auto 5rem;
-            margin-inline: 5rem;
+            margin-inline: auto;
             padding: 2rem;
             position: relative;
             width: 100%;
@@ -434,6 +434,7 @@ body {
                     padding: 1rem;
                     transition: opacity 0.3s ease-in-out, height 0.3s ease-in-out;
                     transition-behavior: allow-discrete;
+                    width: min(60ch, 100%);
                 }
 
                 .localized-h4, .additional-h4 {
@@ -471,7 +472,7 @@ body {
                         gap: .5rem;
                         line-height: clamp(1rem, 1.1vw, 2rem);
                         justify-content: flex-start;
-                        width: 100%;
+                        width: min(60ch, 100%);
 
                         &.localized, &.additional {
                             border-left: 2px solid var(--orange-50);
@@ -872,8 +873,19 @@ body {
                 height: 3rem;
                 outline: 4px solid hsl(from var(--ardoise-10) h s l / .25);
 
+                .title {
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                }
+
+                .year {
+                    flex-shrink: 0;
+                }
+
                 .poster {
                     aspect-ratio: 1;
+                    flex-shrink: 0;
                     height: 100%;
 
                     img {
@@ -885,6 +897,7 @@ body {
                 }
 
                 svg {
+                    flex-shrink: 0;
                     height: 1.5rem;
                     width: 1.5rem;
                 }
