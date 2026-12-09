@@ -9,6 +9,9 @@ use App\Entity\User;
 use App\Repository\SettingsRepository;
 use App\Repository\UserMovieRepository;
 use App\Repository\UserSeriesRepository;
+use Closure;
+use Symfony\Bundle\FrameworkBundle\Controller\ControllerHelper;
+use Symfony\Component\DependencyInjection\Attribute\AutowireMethodOf;
 
 readonly class TvTimeService
 {
@@ -16,10 +19,13 @@ readonly class TvTimeService
     private array $specialEpisodes;
 
     public function __construct(
+        #[AutowireMethodOf(ControllerHelper::class)]
+        private Closure              $addFlash,
         private DateService          $dateService,
         private UserMovieRepository  $userMovieRepository,
         private UserSeriesRepository $userSeriesRepository,
         private ImageConfiguration   $imageConfiguration,
+        private ImageService         $imageService,
         private ProviderService      $providerService,
         private SettingsRepository   $settingsRepository,
         private TMDBService          $tmdbService
@@ -114,12 +120,15 @@ readonly class TvTimeService
         $this->settingsRepository->save($s, true);
     }
 
-    public function getTvTimeData(?User $user, string $locale): array
+    public function getTvTimeData(?User $user, string $locale, bool $checkPosters = false): array
     {
+        $t0 = microtime(true);
         $userId = $user->getId();
         $userAdmin = array_find($user->getRoles(), fn($role) => $role === 'ROLE_ADMIN');
         $settings = $this->getTvTimeSettings($user);
         $providerUrl = $this->imageConfiguration->getUrl('logo_sizes', 3);
+        $posterPath = $this->imageConfiguration->getUrl('poster_sizes', 5);
+        $timeMessages = [];
 
         // Reload page at midnight plus 1 to 60 secondes
         $now = $this->dateService->getNow($user->getTimezone() ?? 'Europe/Paris');
@@ -134,11 +143,28 @@ readonly class TvTimeService
             $ids = [];
             $tmdbIds = [];
             $users = [];
+            if ($userAdmin && $checkPosters) {
+                $t1 = microtime(true);
+                $timeMessages[] = '1- from start ' . round($t1 - $t0, 4) . 'sec';
+            }
 
             $upToDateSeries = $this->userSeriesRepository->findUpToDateSeries($userId, $sort, $locale);
+            if ($userAdmin && $checkPosters) {
+                $t2 = microtime(true);
+                $timeMessages[] = '2- findUpToDateSeries ' . round($t2 - $t1, 4) . 'sec / from start ' . round($t2 - $t0, 4) . 'sec';
+            }
+            if ($checkPosters) $this->imageService->savePosters($upToDateSeries, $posterPath);
+            if ($userAdmin && $checkPosters) {
+                $t3 = microtime(true);
+                $timeMessages[] = '3- savePosters ' . round($t3 - $t2, 4) . 'sec / from start ' . round($t3 - $t0, 4) . 'sec';
+            }
 
             if ($kind === 0) {
                 $content['available']['items'] = $this->userSeriesRepository->findAvailableSeries($userId, $locale);
+                if ($userAdmin && $checkPosters) {
+                    $t4 = microtime(true);
+                    $timeMessages[] = '4- findAvailableSeries ' . round($t4 - $t3, 4) . 'sec / from start ' . round($t4 - $t0, 4) . 'sec';
+                }
                 $content['available']['count'] = count($content['available']['items']);
                 $content['upToDate']['items'] = $upToDateSeries;
                 $content['upToDate']['count'] = count($upToDateSeries);
@@ -146,9 +172,21 @@ readonly class TvTimeService
                     $ep['providerLogoPath'] = $this->providerService->getProviderLogoFullPath($ep['providerLogoPath'], $providerUrl);
                     return $ep;
                 }, $this->userSeriesRepository->findUpToDateEndedSeries($userId, $sort, $locale));
+                if ($userAdmin && $checkPosters) {
+                    $t5 = microtime(true);
+                    $timeMessages[] = '5- findUpToDateEndedSeries ' . round($t5 - $t4, 4) . 'sec / from start ' . round($t5 - $t0, 4) . 'sec';
+                }
                 $content['ended']['count'] = count($content['ended']['items']);
                 $content['upToDateInAWhile']['items'] = $this->userSeriesRepository->findUpToDateSeriesInAWhile($userId, $sort, $locale);
+                if ($userAdmin && $checkPosters) {
+                    $t6 = microtime(true);
+                    $timeMessages[] = '6- findUpToDateSeriesInAWhile ' . round($t6 - $t5, 4) . 'sec / from start ' . round($t6 - $t0, 4) . 'sec';
+                }
                 $content['upToDateInAWhile']['count'] = $this->userSeriesRepository->countUpToDateSeriesInAWhile($userId);
+                if ($userAdmin && $checkPosters) {
+                    $t7 = microtime(true);
+                    $timeMessages[] = '7- countUpToDateSeriesInAWhile ' . round($t7 - $t6, 4) . 'sec / from start ' . round($t7 - $t0, 4) . 'sec';
+                }
                 $ids = array_unique(
                     array_merge(
                         array_column($content['available']['items'], 'id'),
@@ -156,11 +194,19 @@ readonly class TvTimeService
                         array_column($content['upToDateInAWhile']['items'], 'id')
                     )
                 );
-                if ($userAdmin) {
+                if ($userAdmin && $checkPosters) {
+                    $t8 = microtime(true);
+                    $timeMessages[] = '8- ids array_unique ' . round($t8 - $t7, 4) . 'sec / from start ' . round($t8 - $t0, 4) . 'sec';
+                }
+                if ($userAdmin && $userAdmin) {
                     $availableIds = array_column($content['available']['items'], 'id');
                     foreach ($this->userSeriesRepository->findUsersInAvailableSeries($userId, $availableIds) as $u) {
                         $users[$u['seriesId']][] = $u;
                     }
+                }
+                if ($userAdmin && $checkPosters) {
+                    $t9 = microtime(true);
+                    $timeMessages[] = '9- findUsersInAvailableSeries ' . round($t9 - $t8, 4) . 'sec / from star t' . round($t9 - $t0, 4) . 'sec';
                 }
 
                 $todaySeries = array_filter($content['upToDate']['items'], fn($s) => $s['remainingDays'] == 0);
@@ -173,6 +219,10 @@ readonly class TvTimeService
                         $remainingSecondes = rand(1, 60) + $reloadAt->getTimestamp() - $now->getTimestamp();
                     }
                 }
+                if ($userAdmin && $checkPosters) {
+                    $t10 = microtime(true);
+                    $timeMessages[] = '10- reloadAt ' . round($t10 - $t9, 4) . 'sec / from start ' . round($t10 - $t0, 4) . 'sec';
+                }
 
                 $tmdbIds = array_unique(
                     array_merge(
@@ -182,6 +232,11 @@ readonly class TvTimeService
                         array_column($content['upToDateInAWhile']['items'], 'tmdb_id')
                     )
                 );
+                if ($userAdmin && $checkPosters) {
+                    $t11 = microtime(true);
+                    $timeMessages[] = '11- tmdbIds ' . round($t11 - $t10, 4) . 'sec / from start ' . round($t11 - $t0, 4) . 'sec';
+                    foreach ($timeMessages as $m) ($this->addFlash)('timeMessages', $m);
+                }
             }
 
             if ($kind == 1) {

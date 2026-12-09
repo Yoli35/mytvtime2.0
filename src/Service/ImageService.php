@@ -700,6 +700,14 @@ class ImageService
         return true;
     }
 
+    public function savePosters(array $arr, string $imageUrl, string $localPath = "/series/"): bool
+    {
+        foreach ($arr as $item) {
+            $this->saveImage('posters', '/' . basename($item['poster_path']), $imageUrl, $localPath);
+        }
+        return true;
+    }
+
     public function saveImage($type, $imagePath, $imageUrl, $localPath = "/series/"): bool
     {
         if (!$imagePath) return false;
@@ -722,13 +730,6 @@ class ImageService
 
     public function saveImageFromUrl(string $imageUrl, string $localeFile): bool
     {
-        /*if (file_exists($localeFile) && filesize($localeFile) == 0) {
-            unlink($localeFile);
-        }
-
-        if (file_exists($localeFile)) {
-            return true;
-        }*/
         $fileExists = file_exists($localeFile);
         if ($fileExists) {
             $localSize = filesize($localeFile);
