@@ -312,17 +312,30 @@ class SeriesRepository extends ServiceEntityRepository
     {
         $offset = ($page - 1) * $limit;
         $params = [
-            'sort' => $sort,
             'limit' => $limit,
             'offset' => $offset,
             'locale' => $locale,
         ];
         $types = [
-            'sort' => ParameterType::STRING,
             'limit' => ParameterType::INTEGER,
             'offset' => ParameterType::INTEGER,
             'locale' => ParameterType::STRING,
         ];
+        $orderBy = match ($sort) {
+            'id' => 'ORDER BY s.id',
+            'tmdb_id' => 'ORDER BY s.tmdb_id',
+            'name' => 'ORDER BY s.name',
+            'localized_name' => 'ORDER BY sln.name',
+            'number_of_season' => 'ORDER BY s.number_of_season',
+            'number_of_episode' => 'ORDER BY s.number_of_episode',
+            'origin_country' => 'ORDER BY s.origin_country',
+            'first_air_date' => 'ORDER BY s.first_air_date',
+            'status' => 'ORDER BY s.status',
+            default => '',
+        };
+        if ($orderBy && $order === 'desc') {
+            $orderBy .= ' ' . strtoupper($order);
+        }
         $sql = <<<SQL
             SELECT
                 s.first_air_date,
@@ -347,7 +360,7 @@ class SeriesRepository extends ServiceEntityRepository
                  LIMIT 1) as logo2
             FROM series s
                     LEFT JOIN series_localized_name sln ON s.id = sln.series_id AND sln.locale = :locale
-            ORDER BY :sort $order
+            $orderBy
             LIMIT :limit OFFSET :offset
         SQL;
 
