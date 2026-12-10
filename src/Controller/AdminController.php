@@ -912,7 +912,6 @@ class AdminController extends AbstractController
         $logoUrl = $this->imageConfiguration->getUrl('logo_sizes', 3);
         $movie['origin_country'] = json_decode($movie['origin_country'], true);
 
-        $movieAdditionalOverviews = $this->movieRepository->movieAdditionalOverviews($id);
         $movieImages = $this->movieRepository->movieImagesById($id);
         $movieLocalizedNames = $this->movieRepository->movieLocalizedNames($id);
         $movieLocalizedOverviews = $this->movieRepository->movieLocalizedOverviews($id);
@@ -956,7 +955,6 @@ class AdminController extends AbstractController
             'movieLink' => $movieLink,
             'movie' => $movie,
             'tmdbMovie' => $tmdbMovie,
-            'movieAdditionalOverviews' => $movieAdditionalOverviews,
             'movieImages' => $movieImages,
             'movieLocalizedNames' => $movieLocalizedNames,
             'movieLocalizedOverviews' => $movieLocalizedOverviews,

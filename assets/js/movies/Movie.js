@@ -1,6 +1,7 @@
 import {Keyword} from "Keyword";
 import {MovieComments} from "MovieComments";
 import {TranslationsForms} from "TranslationsForms";
+import {OverviewConflict} from "OverviewConflict";
 import {Diaporama} from "Diaporama";
 import {ToolTips} from "ToolTips";
 import {AverageColor} from "AverageColor";
@@ -171,6 +172,7 @@ export class Movie {
          * Menu to add a localized name or an overview and additional overview        *
          ******************************************************************************/
         new TranslationsForms(this.userMovieId, 'movie', this.tooltips, this.translations);
+        new OverviewConflict();
 
         /******************************************************************************
          * Keyword translation                                                        *

@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Repository\MovieLocalizedOverviewRepository;
+use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -16,19 +17,31 @@ class MovieLocalizedOverview
 
     #[ORM\ManyToOne(inversedBy: 'movieLocalizedOverviews')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?Movie $movie = null;
+    private ?Movie $movie;
 
     #[ORM\Column(type: Types::TEXT)]
-    private ?string $overview = null;
+    private ?string $overview;
 
-    #[ORM\Column(length: 8)]
-    private ?string $locale = null;
+    /* Dernière version TMDB connue : si elle diffère de $overview, le résumé a été corrigé à la main */
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $tmdbOverview = null;
 
-    public function __construct(Movie $movie, string $overview, string $locale)
+    #[ORM\Column]
+    private ?DateTimeImmutable $updatedAt;
+
+    #[ORM\Column(length: 2)]
+    private ?string $iso_3166_1;
+
+    #[ORM\Column(length: 2)]
+    private ?string $iso_639_1;
+
+    public function __construct(Movie $movie, string $overview, string $iso_3166_1, string $iso_639_1)
     {
         $this->movie = $movie;
         $this->overview = $overview;
-        $this->locale = $locale;
+        $this->iso_3166_1 = $iso_3166_1;
+        $this->iso_639_1 = $iso_639_1;
+        $this->updatedAt = new DateTimeImmutable();
     }
 
     public function getId(): ?int
@@ -60,14 +73,55 @@ class MovieLocalizedOverview
         return $this;
     }
 
-    public function getLocale(): ?string
+    public function getTmdbOverview(): ?string
     {
-        return $this->locale;
+        return $this->tmdbOverview;
     }
 
-    public function setLocale(string $locale): static
+    public function setTmdbOverview(?string $tmdbOverview): static
     {
-        $this->locale = $locale;
+        $this->tmdbOverview = $tmdbOverview;
+
+        return $this;
+    }
+
+    public function isManual(): bool
+    {
+        return $this->overview !== $this->tmdbOverview;
+    }
+
+    public function getUpdatedAt(): DateTimeImmutable
+    {
+        return $this->updatedAt;
+    }
+
+    public function setUpdatedAt(DateTimeImmutable $updatedAt): static
+    {
+        $this->updatedAt = $updatedAt;
+
+        return $this;
+    }
+
+    public function getIso_3166_1(): string
+    {
+        return $this->iso_3166_1;
+    }
+
+    public function setIso_3166_1(string $iso_3166_1): static
+    {
+        $this->iso_3166_1 = $iso_3166_1;
+
+        return $this;
+    }
+
+    public function getIso_639_1(): string
+    {
+        return $this->iso_639_1;
+    }
+
+    public function setIso_639_1(string $iso_639_1): static
+    {
+        $this->iso_639_1 = $iso_639_1;
 
         return $this;
     }

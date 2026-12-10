@@ -1,0 +1,24 @@
+{% if overviewConflict %}
+    <dialog class="overview-conflict-dialog" data-id="{{ overviewConflict.id }}" data-url="{{ path('api_movie_overview_resolve', {id: overviewConflict.id}) }}">
+        <div class="dialog-content">
+            <h2>{{ 'A new overview is available on TMDB'|trans }}</h2>
+            <p>{{ 'You have edited this overview. Which version do you want to keep?'|trans }}</p>
+            <div class="versions">
+                <div class="version">
+                    <h3>{{ 'Your version'|trans }}</h3>
+                    <div class="text">{{ overviewConflict.overview|nl2br }}</div>
+                    <button type="button" value="keep">{{ 'Keep my version'|trans }}</button>
+                </div>
+                <div class="version">
+                    <h3>{{ 'TMDB version'|trans }}</h3>
+                    <div class="text" data-overview="{{ overviewConflict.tmdbOverview }}">{{ overviewConflict.tmdbOverview|nl2br }}</div>
+                    <button type="button" value="tmdb">{{ 'Use the TMDB version'|trans }}</button>
+                </div>
+            </div>
+            <div class="error" data-message="{{ 'An error occurred, please try again later'|trans }}"></div>
+            <div class="actions">
+                <button type="button" value="later">{{ 'Decide later'|trans }}</button>
+            </div>
+        </div>
+    </dialog>
+{% endif %}

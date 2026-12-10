@@ -7,6 +7,9 @@
         {% if type in ['movie', 'series'] %}
             <div id="localized-name">{{ 'Suggest a localized name'|trans }}</div>
             <div id="localized-overview">{{ 'Add a localized overview'|trans }}</div>
+        {% endif %}
+
+        {% if type in ['series'] %}
             <div id="additional-overview">{{ 'Add an additional overview'|trans }}</div>
         {% endif %}
 

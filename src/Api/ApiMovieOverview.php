@@ -2,32 +2,34 @@
 
 namespace App\Api;
 
-use App\Entity\MovieAdditionalOverview;
 use App\Entity\MovieLocalizedOverview;
+use App\Entity\User;
 use App\Entity\UserMovie;
-use App\Repository\MovieAdditionalOverviewRepository;
 use App\Repository\MovieLocalizedOverviewRepository;
 use App\Repository\MovieRepository;
-use App\Repository\SourceRepository;
+use App\Service\MovieService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Requirement\Requirement;
+use Symfony\Component\Security\Http\Attribute\CurrentUser;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/api/movie/overview', name: 'api_movie_overview_')]
 class ApiMovieOverview extends abstractController
 {
     public function __construct(
-        private readonly MovieAdditionalOverviewRepository $movieAdditionalOverviewRepository,
-        private readonly MovieLocalizedOverviewRepository $movieLocalizedOverviewRepository,
-        private readonly MovieRepository $movieRepository,
-        private readonly SourceRepository $sourceRepository,
-    ) {}
+        private readonly MovieLocalizedOverviewRepository  $movieLocalizedOverviewRepository,
+        private readonly MovieRepository                   $movieRepository,
+        private readonly MovieService                      $movieService,
+    )
+    {
+    }
 
-//    #[IsGranted('ROLE_USER')]
+    #[IsGranted('ROLE_USER')]
     #[Route('/add/{id}', name: 'add', requirements: ['id' => Requirement::DIGITS], methods: ['POST'])]
-    public function add(Request $request, UserMovie $userMovie): Response
+    public function add(#[CurrentUser] User $user, Request $request, UserMovie $userMovie): Response
     {
         $movie = $userMovie->getMovie();
         $data = json_decode($request->getContent(), true);
@@ -36,66 +38,74 @@ class ApiMovieOverview extends abstractController
         $overviewId = $overviewId == "-1" ? null : intval($overviewId);
         $overviewType = $data['type'];
         $overview = $data['overview'];
-        $locale = $data['locale'];
-        $source = null;
+        $locale = $user->getPreferredLanguage() ?? $data['locale'];
 
-        if ($overviewType == "additional") {
-            $sourceId = $data['source'];
-            $source = $this->sourceRepository->findOneBy(['id' => $sourceId]);
-            if ($overviewId) {
-                $movieAdditionalOverview = $this->movieAdditionalOverviewRepository->findOneBy(['id' => $overviewId]);
-                $movieAdditionalOverview->setOverview($overview);
-                $movieAdditionalOverview->setSource($source);
-                $this->movieAdditionalOverviewRepository->save($movieAdditionalOverview, true);
-            } else {
-                $seriesAdditionalOverview = new MovieAdditionalOverview($movie, $overview, $locale, $source);
-                $this->movieAdditionalOverviewRepository->save($seriesAdditionalOverview, true);
-                $overviewId = $seriesAdditionalOverview->getId();
-            }
-        }
         if ($overviewType == "localized") {
-            if ($overviewId) {
-                $movieLocalizedOverview = $this->movieLocalizedOverviewRepository->findOneBy(['id' => $overviewId]);
-                $movieLocalizedOverview->setOverview($overview);
-                $this->movieLocalizedOverviewRepository->save($movieLocalizedOverview, true);
-            } else {
-                $movieLocalizedOverview = new MovieLocalizedOverview($movie, $overview, $locale);
-                $this->movieLocalizedOverviewRepository->save($movieLocalizedOverview, true);
-                $overviewId = $movieLocalizedOverview->getId();
-            }
+            $id = $this->movieService->saveLocalizedOverview($movie, $overview, $overviewId, $user->getCountry(), $locale);
+
+            return $this->json([
+                'success' => $id !== null,
+                'id' => $id,
+                'source' => null,
+            ]);
+        }
+
+        return $this->json([
+            'success' => false,
+            'id' => null,
+            'source' => null,
+        ]);
+    }
+
+    #[IsGranted('ROLE_USER')]
+    #[Route('/resolve/{id}', name: 'resolve', requirements: ['id' => Requirement::DIGITS], methods: ['POST'])]
+    public function resolve(Request $request, int $id): Response
+    {
+        $data = json_decode($request->getContent(), true);
+        $choice = $data['choice'] ?? '';
+        $tmdbOverview = $data['tmdbOverview'] ?? '';
+        $mlo = $this->movieLocalizedOverviewRepository->findOneBy(['id' => $id]);
+
+        if (!$mlo || !in_array($choice, ['keep', 'tmdb'], true) || trim($tmdbOverview) === '') {
+            return $this->json([
+                'success' => false,
+                'overview' => null,
+            ]);
         }
 
         return $this->json([
             'success' => true,
-            'id' => $overviewId,
-            'source' => $source ? ['id' => $source->getId(), 'name' => $source->getName(), 'path' => $source->getPath(), 'logoPath' => $source->getLogoPath()] : null,
+            'overview' => $this->movieService->resolveLocalizedOverviewConflict($mlo, $choice, $tmdbOverview),
         ]);
     }
 
-    #[Route('/remove/{id}', name: 'remove', requirements: ['id' => Requirement::DIGITS], methods: ['POST'])]
+    #[IsGranted('ROLE_USER')]
+    #[Route('/remove/{id}', name: 'remove', requirements: ['id' => Requirement::DIGITS], methods: ['DELETE'])]
     public function remove(Request $request, int $id): Response
     {
         $data = json_decode($request->getContent(), true);
         $overviewType = $data['overviewType'];
-        if ($overviewType == "additional") {
-            $overview = $this->movieAdditionalOverviewRepository->findOneBy(['id' => $id]);
-        } else {
+        if ($overviewType == "localized") {
             $overview = $this->movieLocalizedOverviewRepository->findOneBy(['id' => $id]);
-        }
-        if ($overview) {
-            $movie = $overview->getMovie();
-            if ($overviewType == "additional") {
-                $movie->removeMovieAdditionalOverview($overview);
-                $this->movieAdditionalOverviewRepository->remove($overview);
-            } else {
+
+            if ($overview) {
+                $movie = $overview->getMovie();
+
                 $movie->removeMovieLocalizedOverview($overview);
                 $this->movieLocalizedOverviewRepository->remove($overview);
+
+                $this->movieRepository->save($movie, true);
+
+                return $this->json([
+                    'success' => true,
+                    'message' => 'Overview removed',
+                ]);
             }
-            $this->movieRepository->save($movie, true);
         }
 
         return $this->json([
-            'success' => true,
+            'success' => false,
+            'message' => 'Overview not found',
         ]);
     }
 

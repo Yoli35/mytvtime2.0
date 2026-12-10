@@ -490,7 +490,7 @@ export class TranslationsForms {
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
-                    self.hideForm(this.deleteOverviewForm);
+                    self.hideForm(this.deleteOverviewFormContainer);
                     const overviewDiv = document.querySelector('.' + overviewType + '.overview[data-id="' + overviewId + '"]');
                     overviewDiv.remove();
                     if (this.seasonNumber) {

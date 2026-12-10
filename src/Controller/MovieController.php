@@ -5,24 +5,17 @@ namespace App\Controller;
 use App\Api\ApiWatchLink;
 use App\DTO\MovieSearchDTO;
 use App\Entity\Movie;
-use App\Entity\MovieAdditionalOverview;
 use App\Entity\MovieDirectLink;
-use App\Entity\MovieLocalizedName;
-use App\Entity\MovieLocalizedOverview;
 use App\Entity\Settings;
 use App\Entity\User;
 use App\Entity\UserMovie;
 use App\Form\MovieSearchType;
-use App\Repository\MovieAdditionalOverviewRepository;
 use App\Repository\MovieDirectLinkRepository;
 use App\Repository\MovieLocalizedNameRepository;
-use App\Repository\MovieLocalizedOverviewRepository;
 use App\Repository\MovieRepository;
 use App\Repository\SettingsRepository;
 use App\Repository\SourceRepository;
 use App\Repository\UserMovieRepository;
-
-//use App\Repository\WatchProviderRepository;
 use App\Service\BackgroundService;
 use App\Service\DateService;
 use App\Service\ImageConfiguration;
@@ -241,6 +234,7 @@ class MovieController extends AbstractController
 
         $tmdbId = $userMovie->getMovie()->getTmdbId();
         $dbMovie = $userMovie->getMovie();
+        $overviewConflict = null;
 
         $movie = json_decode($this->tmdbService->getMovie($tmdbId, $language, [
             "credits",
@@ -263,7 +257,7 @@ class MovieController extends AbstractController
                 $this->imageService->saveImage("posters", $movie['belongs_to_collection']['poster_path'], $this->imageConfiguration->getUrl('poster_sizes', 5), '/movies/');
                 $this->imageService->saveImage("backdrops", $movie['belongs_to_collection']['backdrop_path'], $this->imageConfiguration->getUrl('backdrop_sizes', 3), '/movies/');
             }
-            $movie['translations'] = $this->movieService->getTranslations($movie, $user);
+            $movie['translations'] = $this->movieService->getTranslations($movie['translations']['translations'], $userMovie, $overviewConflict);
             $updated = $this->movieService->checkMovieImage('', $movie, $dbMovie, 'backdrop');
             $updated = $this->movieService->checkMovieImage('', $movie, $dbMovie, 'poster') || $updated;
 
@@ -286,7 +280,6 @@ class MovieController extends AbstractController
         $this->getReleaseDates($movie);
         $this->getRecommandations($movie);
         $this->getWatchLinks($movie, $dbMovie);
-        $this->getAdditionalOverviews($movie, $dbMovie);
         $this->getLocalizedName($movie, $dbMovie);
         $this->getLocalizedOverviews($movie, $dbMovie);
         $this->getSources($movie);
@@ -314,10 +307,10 @@ class MovieController extends AbstractController
             'Send your comment' => $this->translator->trans('Send your comment'),
         ];
         $providers = $this->watchLinkApi->getWatchProviders($user->getCountry() ?? 'FR');
-
         return $this->render('movie/show.html.twig', [
             'userMovie' => $userMovie,
             'movie' => $movie,
+            'overviewConflict' => $overviewConflict,
             'dbMovie' => $dbMovie,
             'images' => $this->getImages($movie['id'], $locale),
             'blurredPosterPath' => $blurredPosterPath,
@@ -748,14 +741,6 @@ class MovieController extends AbstractController
     public function getWatchLinks(array &$movie, Movie $dbMovie): void
     {
         $movie['watchLinks'] = $dbMovie->getMovieDirectLinks()->toArray();
-    }
-
-    public function getAdditionalOverviews(array &$movie, Movie $dbMovie): void
-    {
-        if ($movie['overview'] == null || $movie['overview'] == "") {
-            $movie['overview'] = $dbMovie->getOverview();
-        }
-        $movie['additional_overviews'] = $dbMovie->getMovieAdditionalOverviews()->toArray();
     }
 
     public function getLocalizedName(array &$movie, Movie $dbMovie): void

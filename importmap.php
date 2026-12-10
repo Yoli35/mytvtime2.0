@@ -74,6 +74,7 @@ return [
     'SeriesStatistics' => ['path' => './assets/js/home/SeriesStatistics.js'],
     'Show' => ['path' => './assets/js/series/Show.js'],
     'ToolTips' => ['path' => './assets/js/ToolTips.js'],
+    'OverviewConflict' => ['path' => './assets/js/translations/OverviewConflict.js'],
     'TranslationsForms' => ['path' => './assets/js/translations/TranslationsForms.js'],
     'TvTime' => ['path' => './assets/js/series/TvTime.js'],
     'UserList' => ['path' => './assets/js/list/UserList.js'],

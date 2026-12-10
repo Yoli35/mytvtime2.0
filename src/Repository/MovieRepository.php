@@ -239,19 +239,6 @@ class MovieRepository extends ServiceEntityRepository
         return $this->getOne($sql, $params, $types);
     }
 
-    public function movieAdditionalOverviews(int $id): array
-    {
-        $params['id'] = $id;
-        $types['id'] = ParameterType::INTEGER;
-        $sql = <<<SQL
-            SELECT *
-                FROM movie_additional_overview mao
-                WHERE mao.movie_id=:id
-        SQL;
-
-        return $this->getAll($sql, $params, $types);
-    }
-
     public function movieImagesById(int $id): array
     {
         $params['id'] = $id;
