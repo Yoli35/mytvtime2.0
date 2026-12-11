@@ -68,7 +68,7 @@
                     <div class="infos-content">
                         <div class="name">
                             <h1>
-                                {% if tv.localized_name != series.name %}
+                                {% if tv.localized_name and tv.localized_name != series.name %}
                                     <span class="localization-span copy-text">{{ tv.localized_name.name }}</span><br>
                                 {% elseif tv.original_language != app.locale and tv.name == tv.original_name and tv.translations and tv.translations.data.name %}
                                     <span class="localization-span copy-text">{{ tv.translations.data.name }}</span><br>
