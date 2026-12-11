@@ -37,6 +37,7 @@ return [
     'Application' => ['path' => './assets/js/Application.js'],
     'AverageColor' => ['path' => './assets/js/images/AverageColor.js'],
     'CopyName' => ['path' => './assets/js/series/CopyName.js'],
+    'CopyText' => ['path' => './assets/js/CopyText.js'],
     'Diaporama' => ['path' => './assets/js/images/Diaporama.js'],
     'Episode' => ['path' => './assets/js/series/Episode.js'],
     'EpisodeActions' => ['path' => './assets/js/series/EpisodeActions.js'],

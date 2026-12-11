@@ -1017,28 +1017,6 @@ body.screen-saver {
             }
         }
     }
-
-    .copied {
-        background-color: var(--green);
-        border-radius: 1rem;
-        border: 2px solid;
-        color: var(--orange-90);
-        display: none;
-        left: 0;
-        opacity: 0;
-        padding: .5rem 1rem;
-        position: absolute;
-        top: 0;
-        z-index: 100;
-
-        &.show {
-            display: block;
-        }
-
-        &.active {
-            animation: copied 1s ease-in-out;
-        }
-    }
 }
 
 .series-tv-time:has(.wrapper.list) {
@@ -1066,23 +1044,6 @@ body.screen-saver {
                 display: none;
             }
         }
-    }
-}
-
-@keyframes copied {
-    0% {
-        opacity: 0;
-        transform: translateY(0);
-    }
-    20% {
-        opacity: 1;
-    }
-    60% {
-        opacity: 1;
-    }
-    100% {
-        opacity: 0;
-        transform: translate(1rem, -8rem);
     }
 }
 

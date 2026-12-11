@@ -1,3 +1,5 @@
+import {CopyText} from 'CopyText';
+
 let self;
 
 export class Application {
@@ -10,6 +12,10 @@ export class Application {
     }
 
     initialize() {
+        /******************************************************************************************
+         * Copy text from div with class copy-text to clipboard
+         ******************************************************************************************/
+        new CopyText();
 
         /******************************************************************************************
          * Scroll to top
