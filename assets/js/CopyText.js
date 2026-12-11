@@ -1,12 +1,12 @@
 let self = null;
 export class CopyText {
-    constructor() {
+    constructor(element = null) {
         self = this;
-        this.initCopyText();
+        this.initCopyText(element);
     }
 
-    initCopyText() {
-        const textDivs = document.querySelectorAll('.copy-text');
+    initCopyText(element) {
+        const textDivs = element ? element.querySelectorAll('.copy-text') : document.querySelectorAll('.copy-text');
         textDivs.forEach(textDiv => {
             textDiv.addEventListener('click', (e) => {
                 e.preventDefault();
@@ -26,7 +26,7 @@ export class CopyText {
         copiedDiv.classList.add('copied');
         copiedDiv.innerText = 'Copied!';
         copiedDiv.style.left = mousePosition.x - 16 + 'px';
-        copiedDiv.style.top = mousePosition.y - 16 + 'px';
+        copiedDiv.style.top = document.documentElement.scrollTop + mousePosition.y - 16 + 'px';
         copiedDiv.classList.add('show');
         copiedDiv.classList.add('active');
         document.querySelector('.container-fluid').appendChild(copiedDiv);

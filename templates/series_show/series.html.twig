@@ -68,12 +68,12 @@
                     <div class="infos-content">
                         <div class="name">
                             <h1>
-                                {% if tv.localized_name %}
-                                    <span class="localization-span">{{ tv.localized_name.name }}</span><br>
+                                {% if tv.localized_name != series.name %}
+                                    <span class="localization-span copy-text">{{ tv.localized_name.name }}</span><br>
                                 {% elseif tv.original_language != app.locale and tv.name == tv.original_name and tv.translations and tv.translations.data.name %}
-                                    <span class="localization-span">{{ tv.translations.data.name }}</span><br>
+                                    <span class="localization-span copy-text">{{ tv.translations.data.name }}</span><br>
                                 {% endif %}
-                                <span class="name-span">{{ series.name }}</span>
+                                <span class="name-span copy-text">{{ series.name }}</span>
                                 {% if series.firstAirDate %}
                                     <span title="{{ series.firstAirDate|date("d/m/Y") }}">({{ series.firstAirDate|date("Y") }})</span>
                                 {% elseif series.schedules|length %}
@@ -96,13 +96,13 @@
                             {% endif %}
                             {{ n }} {{ (n > 1 ? 'visits':'visit')|trans }} - {{ 'Added at'|trans }} {{ userSeries.addedAt|format_date('long') }}
                         </h5>
-                        <div class="series-overview"><div class="content">{{ tv.overview }}</div></div>
+                        <div class="series-overview copy-text"><div class="content">{{ tv.overview }}</div></div>
                         <div class="localized overviews">
                             <h4 class="localized-h4">{{ 'Localized overviews'|trans }}</h4>
                             {% if tv.localized_overviews|length %}
                                 {% for overview in tv.localized_overviews %}
                                     <div class="localized overview" data-id="{{ overview.id }}">
-                                        <div class="content" data-overview="{{ overview.overview }}">
+                                        <div class="content copy-text" data-overview="{{ overview.overview }}">
                                             {{ overview.overview|nl2br }}
                                         </div>
                                         <div class="tools">
@@ -123,7 +123,7 @@
                             {% if tv.additional_overviews|length %}
                                 {% for overview in tv.additional_overviews %}
                                     <div class="additional overview" data-id="{{ overview.id }}" data-source-id="{{ overview.source.id }}">
-                                        <div class="content" data-overview="{{ overview.overview }}">
+                                        <div class="content copy-text" data-overview="{{ overview.overview }}">
                                             <img src="{{ overview.source.LogoPath }}" alt="{{ overview.source.name }}">{{ overview.overview|nl2br }}
                                         </div>
                                         <div class="tools">

@@ -52,9 +52,9 @@
                         <div class="name">
                             <h1>
                                 {% if localizedName %}
-                                    <span class="localization-span">{{ localizedName }}</span><br>
+                                    <span class="localization-span copy-text">{{ localizedName }}</span><br>
                                 {% endif %}
-                                {{ tv.name }}
+                                <span class="copy-text">{{ tv.name }}</span>
                                 {% if tv.first_air_date %}
                                     ({{ tv.first_air_date|date("Y") }})
                                 {% endif %}
@@ -63,11 +63,11 @@
                                 <div class="vote-average"><span>{{ ux_icon('mdi:star') }}</span>{{ tv.vote_average|round(1) }}</div>
                             {% endif %}
                         </div>
-                        <div class="series-overview">
+                        <div class="series-overview copy-text">
                             {{ tv.overview|nl2br }}
                         </div>
                         {% if tv.overview|length == 0 and localizedOverview %}
-                            <div class="series-overview">
+                            <div class="series-overview copy-text">
                                 {{ localizedOverview }}
                             </div>
                         {% endif %}

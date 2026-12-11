@@ -47,9 +47,9 @@
                         <div class="name">
                             <h1>
                                 {% if season.series_localized_name %}
-                                    <span class="localization-span">{{ season.series_localized_name.name }}</span><br>
+                                    <span class="localization-span copy-text">{{ season.series_localized_name.name }}</span><br>
                                 {% endif %}
-                                <span class="name-span">{{ series.name }}</span>&nbsp;<span>({{ series.firstAirDate|date("Y") }})</span>
+                                <span class="name-span copy-text">{{ series.name }}</span>&nbsp;<span>({{ series.firstAirDate|date("Y") }})</span>
                             </h1>
                             {{ include('_blocks/translations/_tools.html.twig', {type: 'season', hidden: season.season_localized_overview|length}) }}
                         </div>
@@ -62,7 +62,7 @@
                             {% if season.season_localized_overview|length %}
                                 {% set overview = season.season_localized_overview %}
                                 <div class="localized overview" data-id="{{ overview.id }}">
-                                    <div class="content" data-overview="{{ overview.overview }}">
+                                    <div class="content copy-text" data-overview="{{ overview.overview }}">
                                         {{ overview.overview|nl2br }}
                                     </div>
                                     <div class="tools">
@@ -86,7 +86,7 @@
                                         {{ 'Overview for the season'|trans }}
                                     {% endif %}
                                 </div>
-                                <div class="season-overview-body">{{ season.overview|nl2br }}</div>
+                                <div class="season-overview-body copy-text">{{ season.overview|nl2br }}</div>
                             </div>
                         {% endif %}
                         {% if season.series_localized_overviews|length %}
@@ -94,7 +94,7 @@
                                 <div class="season-overview-header">{{ 'Localized overviews for the series'|trans }}</div>
                                 <div class="season-overview-body">
                                     {% for overview in season.series_localized_overviews %}
-                                        <div class="content" data-overview="{{ overview.overview }}" data-id="{{ overview.id }}">
+                                        <div class="content copy-text" data-overview="{{ overview.overview }}" data-id="{{ overview.id }}">
                                             {{ overview.overview|nl2br }}
                                             <div class="tools">
                                                 <div class="locale">{{ overview.locale|upper }}</div>
@@ -115,7 +115,7 @@
                                 <div class="season-overview-header">{{ 'Additional overviews for the series'|trans }}</div>
                                 <div class="season-overview-body">
                                     {% for overview in season.series_additional_overviews %}
-                                        <div class="content" data-overview="{{ overview.overview }}" data-id="{{ overview.id }}" data-source-id="{{ overview.source.id }}">
+                                        <div class="content copy-text" data-overview="{{ overview.overview }}" data-id="{{ overview.id }}" data-source-id="{{ overview.source.id }}">
                                             {{ overview.overview|nl2br }}
                                             <div class="tools">
                                                 <div class="source">
@@ -256,9 +256,9 @@
                                         <div class="infos">
                                             <div class="infos-content">
                                                 <div class="episode-name">
-                                                    <div class="name">{{ episode.name }}</div>
+                                                    <div class="name copy-text">{{ episode.name }}</div>
                                                     {% if ue.substitute_name %}
-                                                        <div class="substitute{% if ue and ue.watched_at %} watched{% endif %}">
+                                                        <div class="substitute copy-text{% if ue and ue.watched_at %} watched{% endif %}">
                                                             {{ ue.substitute_name }}
                                                         </div>
                                                     {% endif %}
@@ -275,12 +275,12 @@
                                                 {{ include('_blocks/series/_episode_stats.html.twig', {episode: episode}) }}
                                                 <div class="episode-overview" data-id="{{ episode.id }}">
                                                     {% if episode.overview %}
-                                                        <div class="overview">
+                                                        <div class="overview copy-text">
                                                             {{ episode.overview }}
                                                         </div>
                                                     {% endif %}
                                                     {% if ue.localized_overview|length %}
-                                                        <div class="overview additional">
+                                                        <div class="overview additional copy-text">
                                                             {{ ue.localized_overview|nl2br }}
                                                         </div>
                                                     {% endif %}

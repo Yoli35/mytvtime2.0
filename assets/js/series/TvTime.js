@@ -793,7 +793,7 @@ export class TvTime {
         copiedDiv.classList.add('copied');
         copiedDiv.innerText = 'Copied!';
         copiedDiv.style.left = `${elRectBound.left}px`;
-        copiedDiv.style.top = elRectBound.top - 80 + 'px';
+        copiedDiv.style.top = document.documentElement.scrollTop + elRectBound.top - 80 + 'px';
         copiedDiv.classList.add('show');
         copiedDiv.classList.add('active');
         document.querySelector('.series-tv-time').appendChild(copiedDiv);

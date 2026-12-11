@@ -1,3 +1,5 @@
+import {CopyText} from 'CopyText';
+
 let self = null;
 
 export class FetchEpisodeCards {
@@ -66,6 +68,8 @@ export class FetchEpisodeCards {
                 }
 
                 self.toolTips.init(newEpisodeCardsDiv);
+
+                new CopyText(newEpisodeCardsDiv);
 
                 self.initVoteBlock(newEpisodeCardsDiv.querySelectorAll('.episode-vote-block'), episodeActions);
                 episodeActions.initEpisodeCards();

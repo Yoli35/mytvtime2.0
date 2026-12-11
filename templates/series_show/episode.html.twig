@@ -49,7 +49,7 @@
                 <div class="infos">
                     <div class="name-block">
                         {% set name = episode.user_episode.substitute_name ?: episode.name %}
-                        <h1>{{ episode.episode_number }} / {{ season.episode_count }}. <span>{{ name }}</span></h1>
+                        <h1>{{ episode.episode_number }} / {{ season.episode_count }}. <span class="copy-text">{{ name }}</span></h1>
                         <button class="name-edit" popovertarget="episode-name-edit" popovertargetaction="show" data-name="{{ 'Edit episode name'|trans }}">
                             {{ ux_icon('mdi:pencil', {height: '24px', width: '24px'}) }}
                         </button>
@@ -81,7 +81,7 @@
                     {{ include('_blocks/series/_episode_stats.html.twig', {episode: episode}) }}
                     <div class="overview-block">
                         {% set overview = episode.user_episode.localized_overview ?: episode.overview %}
-                        <div class="overview">{{ overview|nl2br }}</div>
+                        <div class="overview copy-text">{{ overview|nl2br }}</div>
                         <button class="overview-edit" popovertarget="episode-overview-edit" popovertargetaction="show" data-title="{{ 'Edit episode overview'|trans }}">
                             {{ ux_icon('mdi:pencil', {height: '24px', width: '24px'}) }}
                         </button>
@@ -143,15 +143,6 @@
             </header>
             <aside id="episode-cards">
                 <div class="episode__cards" data-id="{{ series.id }}" data-tmdb-id="{{ series.tmdbId }}" data-season-number="{{ season.season_number }}" data-series-slug="{{ season.series_localized_name.slug ?? series.slug }}">
-{#                    <div class="episode-loader on">#}
-{#                        <div class="blue-light" style="--delay: 0"></div>#}
-{#                        <div class="blue-light" style="--delay: 100ms"></div>#}
-{#                        <div class="blue-light" style="--delay: 200ms"></div>#}
-{#                        <div class="blue-light" style="--delay: 300ms"></div>#}
-{#                        <div class="blue-light" style="--delay: 400ms"></div>#}
-{#                        <div class="blue-light" style="--delay: 500ms"></div>#}
-{#                        <div class="blue-light" style="--delay: 600ms"></div>#}
-{#                    </div>#}
                     {% for ep in season.episodes %}
                         {{ include('_blocks/series/_season_episode_card_preview.html.twig', {episode: ep, thisIsMyPage: ep.id === episode.id}) }}
                     {% endfor %}
