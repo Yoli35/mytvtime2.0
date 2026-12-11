@@ -1978,4 +1978,9 @@ readonly class SeriesService
             'localizedOverview' => $this->seriesLocalizedOverviewRepository->findOneBy(['series' => $id, 'locale' => $locale]),
         ];
     }
+
+    public function getRandomSeries(User $user, string $locale, int $limit): array
+    {
+        return $this->userSeriesRepository->getRandomSeries($user->getId(), $locale, $limit);
+    }
 }

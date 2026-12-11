@@ -1420,6 +1420,25 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getOne($sql, ['userId' => $userId], ['userId' => Types::INTEGER]);
     }
 
+    public function getRandomSeries(?int $userId, string $locale, int $limit): array
+    {
+        $params = ['userId' => $userId, 'locale' => $locale, 'limit' => $limit];
+        $types = ['userId' => Types::INTEGER, 'locale' => Types::STRING, 'limit' => Types::INTEGER];
+
+        $sql = <<<SQL
+            SELECT s.id AS id, s.poster_path AS poster_path, IFNULL(sln.name, s.name) AS name
+            FROM user_series us
+                LEFT JOIN series s ON s.id=us.series_id
+                LEFT JOIN series_localized_name sln ON sln.series_id=s.id AND sln.locale=:locale
+            WHERE us.user_id=:userId AND s.poster_path IS NOT NULL
+            ORDER BY RAND()
+            LIMIT :limit;
+        SQL;
+
+        return $this->getAll($sql, $params, $types);
+
+    }
+
     public function getAll(string $sql, array $params = [], array $types = []): array
     {
         try {

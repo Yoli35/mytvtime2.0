@@ -1,0 +1,74 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tools → Carousel 3D!{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/tools.scss') }}">
+{% endblock %}
+
+{% block body %}
+    {% if background %}
+        <script>
+            const bd = '{{ background }}';
+            const body = document.querySelector("body");
+            body.style.backgroundImage = "url(" + bd + ")";
+        </script>
+    {% endif %}
+    {% include('_blocks/_menu.html.twig') %}
+    <div class="container-fluid">
+        <div class="content">
+            <div class="carousel-scene">
+                <div class="carousel-3d" id="carousel">
+                    {% for series in arr %}
+                        <div class="carousel-card">
+                            <a href="{{ path('app_tv_series', {id: series.id, slug: series.name|slug}) }}">
+                                <img src="/series/posters{{ series.poster_path }}" alt="{{ series.name }}">
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <script>
+                document.addEventListener('DOMContentLoaded', init);
+                function init() {
+                    const carousel = document.getElementById('carousel');
+                    const cells = carousel.querySelectorAll('.carousel-card');
+                    const cellCount = cells.length;
+                    const theta = 360 / cellCount;
+                    const cellWidth = 6 * 16;
+
+                    // Calcul du rayon optimal
+                    const radius = Math.round(
+                        (cellWidth / 2) /
+                        Math.tan(Math.PI / cellCount)
+                    );
+
+                    let currentIndex = 0;
+
+                    // Positionner chaque cellule dans l'espace 3D
+                    cells.forEach((cell, i) => {
+                        const angle = theta * i;
+                        cell.style.transform =
+                            `rotateY(${angle}deg) translateZ(${radius}px)`;
+                    });
+                    rotateCarousel(-1);
+                    setInterval(() => {
+                        rotateCarousel(-1);
+                    }, 1000);
+
+                    // Rotation du carousel
+                    function rotateCarousel(direction) {
+                        currentIndex += direction;
+                        const angle = theta * currentIndex * -1;
+                        carousel.style.transform =
+                            `rotateY(${angle}deg)`;
+                    }
+                }
+            </script>
+        </div>
+        {% include('_blocks/_footer.html.twig') %}
+    </div>
+{% endblock %}
+{% block javascripts %}
+{% endblock %}
