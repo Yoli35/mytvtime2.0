@@ -24,6 +24,11 @@
                         <div class="carousel-card">
                             <a href="{{ path('app_tv_series', {id: series.id, slug: series.name|slug}) }}">
                                 <img src="/series/posters{{ series.poster_path }}" alt="{{ series.name }}">
+                                <div class="dot-container">
+                                    {% if random(10) < 5 %}
+                                        <div class="dot"></div>
+                                    {% endif %}
+                                </div>
                             </a>
                         </div>
                     {% endfor %}
@@ -31,7 +36,9 @@
             </div>
             <script>
                 document.addEventListener('DOMContentLoaded', init);
+
                 function init() {
+                    /** @type {HTMLElement} */
                     const carousel = document.getElementById('carousel');
                     const cells = carousel.querySelectorAll('.carousel-card');
                     const cellCount = cells.length;
@@ -53,12 +60,29 @@
                             `rotateY(${angle}deg) translateZ(${radius}px)`;
                     });
                     rotateCarousel(-1);
-                    setInterval(() => {
+                    let intervalId = setInterval(() => {
                         rotateCarousel(-1);
-                    }, 1000);
+                    }, 2000);
+
+                    // Si la fenêtre n'est plus visible, on arrête
+                    window.addEventListener('visibilitychange', () => {
+                        if (document.visibilityState === 'hidden') {
+                            clearInterval(intervalId);
+                        }
+                    });
+                    // Si la fenêtre redevient visible, on redémarre
+                    window.addEventListener('visibilitychange', () => {
+                        if (document.visibilityState === 'visible') {
+                            rotateCarousel(-1);
+                            intervalId = setInterval(() => {
+                                rotateCarousel(-1);
+                            }, 2000);
+                        }
+                    });
 
                     // Rotation du carousel
                     function rotateCarousel(direction) {
+                        console.log('Rotation du carousel');
                         currentIndex += direction;
                         const angle = theta * currentIndex * -1;
                         carousel.style.transform =

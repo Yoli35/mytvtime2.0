@@ -130,7 +130,7 @@ body {
                 height: 100%;
                 position: relative;
                 transform-style: preserve-3d;
-                transition: transform 1s linear;
+                transition: transform 2s linear;
                 width: 100%;
 
                 .carousel-card {
@@ -145,6 +145,21 @@ body {
                         aspect-ratio: 2 / 3;
                         border-radius: .25rem;
                         height: 9rem;
+                    }
+
+                    .dot-container {
+                        align-items: center;
+                        display: flex;
+                        height: 1rem;
+                        justify-content: center;
+                        width: 100%;
+
+                        .dot {
+                            background-color: var(--orange);
+                            border-radius: 50%;
+                            height: .5rem;
+                            width: .5rem;
+                        }
                     }
                 }
             }
