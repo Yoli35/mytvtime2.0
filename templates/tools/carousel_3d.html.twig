@@ -33,6 +33,8 @@
                         </div>
                     {% endfor %}
                 </div>
+                <div class="button left">{{ ux_icon('mdi:chevron-left') }}</div>
+                <div class="button right">{{ ux_icon('mdi:chevron-right') }}</div>
             </div>
             <script>
                 document.addEventListener('DOMContentLoaded', init);
@@ -41,9 +43,13 @@
                     /** @type {HTMLElement} */
                     const carousel = document.getElementById('carousel');
                     const cells = carousel.querySelectorAll('.carousel-card');
+                    const leftButton = document.querySelector('.button.left');
+                    const rightButton = document.querySelector('.button.right');
                     const cellCount = cells.length;
                     const theta = 360 / cellCount;
                     const cellWidth = 6 * 16;
+                    let way = -1;
+                    let intervalId = null;
 
                     // Calcul du rayon optimal
                     const radius = Math.round(
@@ -59,34 +65,53 @@
                         cell.style.transform =
                             `rotateY(${angle}deg) translateZ(${radius}px)`;
                     });
-                    rotateCarousel(-1);
-                    let intervalId = setInterval(() => {
-                        rotateCarousel(-1);
-                    }, 2000);
+                    startAutorotate();
+
+                    leftButton.addEventListener('click', () => {
+                        way = 1;
+                        rotateCarousel(way);
+                    });
+                    rightButton.addEventListener('click', () => {
+                        way = -1;
+                        rotateCarousel(way);
+                    });
 
                     // Si la fenêtre n'est plus visible, on arrête
                     window.addEventListener('visibilitychange', () => {
                         if (document.visibilityState === 'hidden') {
-                            clearInterval(intervalId);
+                            stopAutoRotate();
                         }
                     });
                     // Si la fenêtre redevient visible, on redémarre
                     window.addEventListener('visibilitychange', () => {
                         if (document.visibilityState === 'visible') {
-                            rotateCarousel(-1);
-                            intervalId = setInterval(() => {
-                                rotateCarousel(-1);
-                            }, 2000);
+                            startAutorotate();
                         }
                     });
+                    // Interruption sur la souris
+                    carousel.addEventListener('mouseenter', stopAutoRotate);
+                    carousel.addEventListener('mouseleave', startAutorotate);
+
 
                     // Rotation du carousel
                     function rotateCarousel(direction) {
-                        console.log('Rotation du carousel');
                         currentIndex += direction;
                         const angle = theta * currentIndex * -1;
-                        carousel.style.transform =
-                            `rotateY(${angle}deg)`;
+                        carousel.style.transform = `rotateY(${angle}deg)`;
+                    }
+
+                    function stopAutoRotate() {
+                        if (intervalId) {
+                            clearInterval(intervalId);
+                            intervalId = null;
+                        }
+                    }
+
+                    function startAutorotate() {
+                        rotateCarousel(way);
+                        intervalId = setInterval(() => {
+                            rotateCarousel(way);
+                        }, 2000);
                     }
                 }
             </script>
