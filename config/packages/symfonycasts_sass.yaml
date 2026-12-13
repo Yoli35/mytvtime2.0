@@ -1,5 +1,6 @@
 symfonycasts_sass:
     root_sass:
         - '%kernel.project_dir%/assets/styles/app.scss'
+        - '%kernel.project_dir%/assets/styles/home.scss'
         - '%kernel.project_dir%/assets/styles/tv_time.scss'
         - '%kernel.project_dir%/assets/styles/tools.scss'

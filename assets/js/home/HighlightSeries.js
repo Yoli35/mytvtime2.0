@@ -33,7 +33,9 @@ export class HighlightSeries {
         this.transition = 300;
     }
 
-    /** @param {Globs} globs */
+    /**
+     * @param {Globs} globs
+     */
     init(globs) {
         this.series = globs.highlightedSeries;
         this.app_tv_tmdb = globs.app_tv_tmdb;

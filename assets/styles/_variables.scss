@@ -239,3 +239,80 @@
         }
     }
 }
+
+@mixin carousel-scene() {
+    background-color: hsl(from var(--green) h s 20% / .25);
+    border-radius: 1rem;
+    box-shadow: 0 0 1rem hsl(from var(--green) h s 5% / .25) inset;
+    height: 20rem;
+    margin-block-end: 4rem;
+    perspective: 1000px;
+    position: relative;
+    width: 100%;
+
+    .carousel-3d {
+        height: 100%;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 2s linear;
+        width: 100%;
+
+        .carousel-card {
+            backface-visibility: hidden;
+            left: 50%;
+            margin-block-start: -5rem;
+            margin-inline-start: -3rem;
+            position: absolute;
+            top: 50%;
+
+            img {
+                aspect-ratio: 2 / 3;
+                border-radius: .25rem;
+                height: 9rem;
+            }
+
+            .dot-container {
+                align-items: center;
+                display: flex;
+                height: 1rem;
+                justify-content: center;
+                width: 100%;
+
+                .dot {
+                    background-color: var(--orange);
+                    border-radius: 50%;
+                    height: .5rem;
+                    width: .5rem;
+                }
+            }
+        }
+    }
+
+    .button {
+        align-items: center;
+        background-color: hsl(from var(--orange-80) h s l / .25);
+        border-radius: 50%;
+        color: var(--orange-80);
+        cursor: pointer;
+        display: flex;
+        height: 2rem;
+        justify-content: center;
+        position: absolute;
+        top: calc(100% + 2rem);
+        transform: translateY(-50%);
+        width: 2rem;
+
+        &.left {
+            left: calc(50% - 3rem);
+        }
+
+        &.right {
+            right:  calc(50% - 3rem);
+        }
+
+        svg {
+            height: 1.5rem;
+            width: 1.5rem;
+        }
+    }
+}

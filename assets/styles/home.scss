@@ -1,3 +1,5 @@
+@import "_variables.scss";
+
 :root {
     --highlight-bg: var(--ardoise-40);
     --highlight-progress: var(--ardoise-40);
@@ -308,6 +310,10 @@
                 }
             }
         }
+    }
+
+    .carousel-scene {
+        @include carousel-scene();
     }
 
     .highlight-progress {

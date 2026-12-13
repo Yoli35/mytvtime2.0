@@ -11,6 +11,7 @@ import {AdminTools} from "AdminTools";
 import {AlbumShow} from "AlbumShow";
 import {Application} from "Application";
 import {AverageColor} from 'AverageColor';
+import {Carousel} from 'Carousel';
 import {EpisodeHistory} from "EpisodeHistory";
 import {Episode} from "Episode";
 import {FlashMessage} from 'FlashMessage';
@@ -101,9 +102,13 @@ window.addEventListener("DOMContentLoaded", () => {
         const seriesStatistics = new SeriesStatistics();
         const providerRanking = new ProviderRanking();
         const globs = JSON.parse(document.querySelector("#global-data").textContent);
+
+        const carousel = new Carousel();
+
         episodeHistory.init(globs);
         providerSelect.init(globs, toolTips);
         highlightSeries.init(globs);
+        carousel.init();
         seriesStatistics.init();
         providerRanking.init();
 

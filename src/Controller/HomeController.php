@@ -13,6 +13,7 @@ use App\Service\DateService;
 use App\Service\ImageConfiguration;
 use App\Service\ImageService;
 use App\Service\ProviderService;
+use App\Service\SeriesService;
 use App\Service\TMDBService;
 use App\Service\WhatNextSettingsService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -32,6 +33,7 @@ class HomeController extends AbstractController
         private readonly ImageService            $imageService,
         private readonly ProviderService         $providerService,
         private readonly SeriesController        $seriesController,
+        private readonly SeriesService           $seriesService,
         private readonly UserEpisodeRepository   $userEpisodeRepository,
         private readonly UserMovieRepository     $userMovieRepository,
         private readonly UserSeriesRepository    $userSeriesRepository,
@@ -60,6 +62,7 @@ class HomeController extends AbstractController
     public function index(Request $request): Response
     {
         $user = $this->getUser();
+        $locale = $request->getLocale();
         $language = $user?->getPreferredLanguage() ?? "fr" . "-" . $user?->getCountry() ?? "FR";
         $country = $user?->getCountry() ?? "FR";
         $timezone = $user?->getTimezone() ?? "Europe/Paris";
@@ -191,6 +194,7 @@ class HomeController extends AbstractController
         $keywordSeries = $this->getKeywordSeries($user, $request->getLocale());
 
         return $this->render('home/index.html.twig', [
+            'carouselArr' => $this->seriesService->getRandomSeries($user, $locale, 30),
             'highlightedSeries' => $seriesSelection,
             'highlightedMovies' => $movieSelection,
             'keywordSeries' => $keywordSeries,

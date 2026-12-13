@@ -69,6 +69,28 @@
                 {#                </div> #}
                 {#            </div> #}
             </div>
+            {% if carouselArr|length > 10 %}
+                <div class="series-group">
+                    <div class="carousel-scene">
+                        <div class="carousel-3d" id="carousel">
+                            {% for series in carouselArr %}
+                                <div class="carousel-card">
+                                    <a href="{{ path('app_tv_series', {id: series.id, slug: series.name|slug}) }}">
+                                        <img src="/series/posters{{ series.poster_path }}" alt="{{ series.name }}">
+                                        <div class="dot-container">
+                                            {% if random(10) < 5 %}
+                                                <div class="dot"></div>
+                                            {% endif %}
+                                        </div>
+                                    </a>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        <div class="button left">{{ ux_icon('mdi:chevron-left') }}</div>
+                        <div class="button right">{{ ux_icon('mdi:chevron-right') }}</div>
+                    </div>
+                </div>
+            {% endif %}
             <div class="series-group">
                 <h2>{{ 'Recent series'|trans }}</h2>
                 <div class="wrapper">
@@ -274,16 +296,18 @@
                         </div>
                     </div>
                 {% endif %}
-                <div class="series-group">
-                    <h2>{{ 'Series history'|trans }}</h2>
-                    <div class="wrapper">
-                        <div class="content">
-                            {% for s in historySeries %}
-                                {{ include('_blocks/series/_episode_card.html.twig', { series: s, dataTitle: s.localized_name ?? s.name, home: 1 }) }}
-                            {% endfor %}
+                {% if historySeries|length > 10 %}
+                    <div class="series-group">
+                        <h2>{{ 'Series history'|trans }}</h2>
+                        <div class="wrapper">
+                            <div class="content">
+                                {% for s in historySeries %}
+                                    {{ include('_blocks/series/_episode_card.html.twig', { series: s, dataTitle: s.localized_name ?? s.name, home: 1 }) }}
+                                {% endfor %}
+                            </div>
                         </div>
                     </div>
-                </div>
+                {% endif %}
                 {% if historyEpisode|length > 10 %}
                     <div class="series-group">
                         <div class="header">
