@@ -5559,12 +5559,12 @@ aside:has(.episode__cards) {
 
             span {
                 background-color: hsl(from var(--green) h s 38%);
-                border-radius: 5rem;
+                border-radius: .5rem;
                 font-weight: 300;
                 margin-block: .25rem;
-                margin-inline-start: auto;
                 padding: .25rem .75rem;
-                width: fit-content;
+                text-wrap: pretty;
+                max-width: min(75ch, 100%);
             }
 
             .comment {
