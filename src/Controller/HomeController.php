@@ -11,7 +11,6 @@ use App\Repository\UserSeriesRepository;
 use App\Repository\WatchProviderRepository;
 use App\Service\DateService;
 use App\Service\ImageConfiguration;
-use App\Service\ImageService;
 use App\Service\ProviderService;
 use App\Service\SeriesService;
 use App\Service\TMDBService;
@@ -30,7 +29,6 @@ class HomeController extends AbstractController
     public function __construct(
         private readonly DateService             $dateService,
         private readonly ImageConfiguration      $imageConfiguration,
-        private readonly ImageService            $imageService,
         private readonly ProviderService         $providerService,
         private readonly SeriesController        $seriesController,
         private readonly SeriesService           $seriesService,
@@ -151,6 +149,7 @@ class HomeController extends AbstractController
             $providerFirstDate = $this->userSeriesRepository->getFirstDate($user);
 
             $lastViewedMovies = $this->userMovieRepository->lastViewedMovies($user->getId());
+            $carouselArr = $this->seriesService->getRandomSeries($user, $locale, 30);
         } else {
             $userSeries = [];
             $episodesOfTheDay = [];
@@ -158,6 +157,7 @@ class HomeController extends AbstractController
             $lastAddedSeries = [];
             $historyEpisode = [];
             $lastViewedMovies = [];
+            $carouselArr = [];
             $dayCount = 0;
             $historySeries = [];
             $statusArray = [];
@@ -194,7 +194,7 @@ class HomeController extends AbstractController
         $keywordSeries = $this->getKeywordSeries($user, $request->getLocale());
 
         return $this->render('home/index.html.twig', [
-            'carouselArr' => $this->seriesService->getRandomSeries($user, $locale, 30),
+            'carouselArr' => $carouselArr,
             'highlightedSeries' => $seriesSelection,
             'highlightedMovies' => $movieSelection,
             'keywordSeries' => $keywordSeries,
@@ -401,18 +401,18 @@ class HomeController extends AbstractController
             $name = 'name';
             $date = 'first_air_date';
         }
+        $posterUrl = $this->imageConfiguration->getUrl('poster_sizes', 5);
         $backdropUrl = $this->imageConfiguration->getUrl('backdrop_sizes', 3);
 
-        return array_map(function ($tv) use ($slugger, $root, $backdropUrl, $media, $name, $date, $country, $timezone, $preferredLanguage) {
+        return array_map(function ($tv) use ($slugger, $root, $posterUrl, $backdropUrl, $media, $name, $date, $country, $timezone, $preferredLanguage) {
 
             $tv['tmdb'] = true;
-            $this->imageService->saveImage("posters", $tv['poster_path'], $this->imageConfiguration->getUrl('poster_sizes', 5), $media === 'movie' ? '/movies/' : '/series/');
             if ($tv['poster_path']) {
                 $localPath = ($media === 'movie' ? '/movies/' : '/series/') . 'posters' . $tv['poster_path'];
                 if (file_exists($root . $localPath)) {
                     $tv['poster_path'] = $localPath;
                 } else {
-                    $tv['poster_path'] = $this->imageConfiguration->getUrl('poster_sizes', 5) . $tv['poster_path'];
+                    $tv['poster_path'] = $posterUrl . $tv['poster_path'];
                 }
             } else {
                 $tv['poster_path'] = null;
@@ -445,7 +445,6 @@ class HomeController extends AbstractController
         foreach ($list as $item) {
             $tv = $item;//json_decode($this->tmdbService->getTv($item['id'], $preferredLanguage, ['watch/providers']), true);
 
-//            $this->imageService->saveImage("posters", $tv['poster_path'], $this->imageConfiguration->getUrl('poster_sizes', 5));
 
             $tvs[] = [
                 'date' => $this->dateService->newDateImmutable($tv['first_air_date'], $timezone)->format('d/m/Y'),

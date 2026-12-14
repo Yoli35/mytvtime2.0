@@ -98,7 +98,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if (document.querySelector(".home")) {
         const episodeHistory = new EpisodeHistory();
         const providerSelect = new ProviderSelect();
-        const highlightSeries = new HighlightSeries(navBar);
+        const highlightSeries = new HighlightSeries();
         const seriesStatistics = new SeriesStatistics();
         const providerRanking = new ProviderRanking();
         const globs = JSON.parse(document.querySelector("#global-data").textContent);

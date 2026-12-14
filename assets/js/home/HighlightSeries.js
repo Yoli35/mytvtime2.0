@@ -1,248 +1,220 @@
-import {AverageColor} from "AverageColor";
 import {ToolTips} from "ToolTips";
 
-let self = null;
 /**
  * @typedef Globs
  * @type {Object}
  * @property {Array} highlightedSeries
- * @property {Array} watchProviders
- * @property {Array} app_home_load_provider_series
  * @property {String} app_tv_tmdb
  */
 
+/**
+ * Séries mises en avant : les affiches et les fonds se succèdent en fondu enchaîné (deux calques par image,
+ * comme le diaporama de TvTime). Chaque série n'est affichée qu'une fois ; une fois la liste épuisée, une
+ * nouvelle sélection est chargée.
+ */
 export class HighlightSeries {
-    constructor(navBar) {
-        self = this;
+    constructor() {
         this.lang = document.documentElement.lang;
-        this.count = 0;
         this.fetchCount = 0;
-        this.highlightDiv = null;
-        this.highlightProgressDiv = null;
-        this.interval = null;
-        this.intervalDuration = 20000;
-        this.maxDisplayPerPoster = 1;
-        this.navBarColor = navBar.navBarColor;
-        this.posterListDiv = null;
-        this.root = null;
         this.series = [];
+        this.queue = [];        // Index des séries restant à afficher, dans un ordre aléatoire
+        this.current = 0;       // Calque visible (0 ou 1)
         this.seriesIndex = 0;
-        this.seriesIndexes = [];
-        this.timeToChangeSeries = false;
+        this.timeoutId = -1;
+        this.duration = 20000;  // --highlight-duration
+        this.transition = 300;  // --highlight-transition (fondu du texte)
         this.toolTips = new ToolTips();
-        this.transition = 300;
     }
 
     /**
      * @param {Globs} globs
      */
     init(globs) {
+        this.highlightDiv = document.querySelector(".highlighted-series");
+        if (!this.highlightDiv) return;
         this.series = globs.highlightedSeries;
         this.app_tv_tmdb = globs.app_tv_tmdb;
-        this.count = this.series.length;
-        this.root = document.documentElement;
-        this.home = document.querySelector(".home");
-        this.highlightDiv = document.querySelector(".highlighted-series");
-        this.highlightProgressDiv = document.querySelector(".highlight-progress");
-        this.posterListDiv = document.querySelector(".poster-list");
-        this.loadingDiv = document.querySelector(".loading");
-        /*this.loadingV2Div = null;
-        this.loadingV2Rect = null;*/
-        this.averageColor = new AverageColor();
-        let duration = this.root.style.getPropertyValue("--highlight-duration");
-        let transition = this.root.style.getPropertyValue("--highlight-transition");
-        if (duration.length) { // s
-            this.intervalDuration = duration.slice(0, -1) * 1000;
-        }
-        if (transition.length) { // ms
-            this.transition = transition.slice(0, -2) * 1;
-        }
+        if (!this.series.length) return;
 
-        this.displaySeries();
+        this.posterListDiv = this.highlightDiv.querySelector(".poster-list");
+        this.loadingDiv = this.highlightDiv.querySelector(".loading");
+        this.detailsDiv = this.highlightDiv.querySelector(".details");
+        this.posterLink = this.highlightDiv.querySelector(".poster a");
+        this.posterImgs = [...this.highlightDiv.querySelectorAll(".poster img")];
+        this.backdropImgs = [...this.highlightDiv.querySelectorAll(".backdrop img")];
+        this.nameLink = this.detailsDiv.querySelector("a");
+        this.nameDiv = this.detailsDiv.querySelector(".name");
+        this.overviewDiv = this.detailsDiv.querySelector(".overview");
+        this.providerDiv = this.detailsDiv.querySelector(".providers .wrapper");
 
-        /*this.loadingV2();
+        const style = getComputedStyle(document.documentElement);
+        this.duration = this.parseTime(style.getPropertyValue("--highlight-duration"), this.duration);
+        this.transition = this.parseTime(style.getPropertyValue("--highlight-transition"), this.transition);
 
-        new ResizeObserver(() => {
-            this.loadingV2Rect = this.loadingV2Div.getBoundingClientRect();
-        }).observe(this.highlightDiv);*/
+        // Une seule initialisation : l'infobulle lit "data-title", mis à jour à chaque série
+        this.toolTips.init(this.detailsDiv, "highlight");
+
+        this.attachThumbs();
+        // La première série est rendue par Twig : elle ouvre la liste
+        this.seriesIndex = 0;
+        this.markAsViewed(0);
+        this.queue = this.shuffledIndexes(1);
+        this.schedule();
     }
 
-    displaySeries() {
-        this.series.forEach((series) => {
-            series['thumb'] = this.highlightDiv.querySelector("#thumb-" + series['id']);
-            series['countDiv'] = series['thumb'].parentElement.querySelector(".count");
-            series['count'] = 0;
+    // "20s" → 20000, "300ms" → 300
+    parseTime(value, fallback) {
+        const n = parseFloat(value);
+        if (isNaN(n)) return fallback;
+        return value.trim().endsWith("ms") ? n : n * 1000;
+    }
+
+    shuffledIndexes(start = 0) {
+        const indexes = [];
+        for (let i = start; i < this.series.length; i++) indexes.push(i);
+        for (let i = indexes.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [indexes[i], indexes[j]] = [indexes[j], indexes[i]];
+        }
+        return indexes;
+    }
+
+    attachThumbs() {
+        this.series.forEach(series => {
+            series['thumb'] = this.posterListDiv.querySelector("#thumb-" + series['id']);
+            series['countDiv'] = series['thumb']?.parentElement.querySelector(".count");
         });
-        for (let i = 0; i < this.count; i++) {
-            this.seriesIndexes.push(i);
-        }
-
-        this.seriesIndex = Math.floor(Math.random() * this.count);
-        this.setSeries(this.seriesIndex);
-        this.interval = setInterval(this.cycle.bind(this), this.intervalDuration);
     }
 
-    cycle() {
-        const poster = this.highlightDiv.querySelector('.poster');
-        const backdrop = this.highlightDiv.querySelector('.backdrop');
-        const details = this.highlightDiv.querySelector('.details');
-        if (poster) poster.classList.remove('show');
-        if (backdrop) backdrop.classList.remove('show');
-        if (details) details.classList.remove('show');
-        this.highlightProgressDiv.classList.remove('show');
-        if (this.timeToChangeSeries) {
-            clearInterval(this.interval);
-            this.loadNewSeries();
+    markAsViewed(index) {
+        const series = this.series[index];
+        series['thumb']?.classList.add('active');
+        series['countDiv']?.appendChild(document.createElement("div"));
+    }
+
+    schedule() {
+        clearTimeout(this.timeoutId);
+        this.timeoutId = setTimeout(() => this.next(), this.duration);
+    }
+
+    async next() {
+        // Onglet caché : personne ne verrait le fondu, et on évite de recharger des sélections pour rien
+        if (document.hidden) {
+            this.schedule();
             return;
         }
-        setTimeout(() => {
-            this.series[this.seriesIndex]['thumb'].classList.remove('active');
-            this.seriesIndex = this.seriesIndexes[Math.floor(Math.random() * this.seriesIndexes.length)];
-            this.setSeries(this.seriesIndex);
-        }, this.transition);
-    }
-
-    setSeries() {
-        let backdropDiv = this.highlightDiv.querySelector(".backdrop");
-        let backdropImg = backdropDiv?.querySelector("img");
-        const posterDiv = this.highlightDiv.querySelector(".poster");
-        const posterImg = posterDiv.querySelector("img");
-        const aPoster = posterDiv.querySelector("a");
-        const nameDiv = this.highlightDiv.querySelector(".name");
-        const aDetails = this.highlightDiv.querySelector(".details").querySelector("a");
-        const overviewDiv = this.highlightDiv.querySelector(".overview");
-        const providerDiv = this.highlightDiv.querySelector(".providers").querySelector(".wrapper");
-        const series = this.series[this.seriesIndex];
-        const link = this.app_tv_tmdb + series['id'] + "-" + series['slug'];
-
-        if (series['backdrop_path']) {
-            if (!backdropDiv) {
-                backdropDiv = document.createElement("div");
-                backdropDiv.classList.add("backdrop");
-                this.highlightDiv.insertBefore(backdropDiv, posterDiv);
-                backdropImg = document.createElement("img");
-                backdropDiv.appendChild(backdropImg);
-            }
-            backdropImg.src = series['backdrop_path'];
-            backdropImg.alt = series['name'];
-            backdropImg.title = series['name'];
+        if (!this.queue.length) {
+            await this.loadNewSeries();
         } else {
-            backdropDiv?.remove();
+            const index = this.queue.shift();
+            await this.show(index);
         }
-
-        posterDiv.style.rotate = (5 * (Math.random() - .5)) + "deg";
-        posterImg.src = series['poster_path'];
-        aPoster.href = link;
-        posterImg.alt = series['name'];
-        aDetails.href = link;
-        posterImg.title = series['name'];
-        nameDiv.textContent = series['name'] + (series['year'] ? " (" + series['year'] + ")" : "");
-        if (series['date']) nameDiv.setAttribute('data-title', series['date']);
-        overviewDiv.textContent = series['overview'];
-        providerDiv.innerHTML = "";
-        series['watch_providers'].forEach(provider => {
-            const div = document.createElement("div");
-            const img = document.createElement("img");
-            const name = document.createElement("div");
-            div.classList.add('provider');
-            img.src = provider['logo_path'];
-            img.alt = provider['provider_name'];
-            img.title = provider['provider_name'];
-            name.innerText = provider['provider_name'];
-            name.classList.add('name');
-            div.appendChild(img);
-            div.appendChild(name);
-            providerDiv.appendChild(div);
-        });
-        this.toolTips.init(this.highlightDiv, "highlight");
-        posterImg.onload = () => {
-            const color = this.averageColor.getColor(posterImg);
-            const hsl = this.averageColor.rgbToHsl(color);
-
-            this.navBarColor(hsl);
-
-            const toolTips = document.querySelector(".tool-tips.highlight");
-            if (toolTips) {
-                this.root.style.setProperty("--tooltips-bg", "hsl(" + hsl.h + ", " + hsl.s + "%, 50%)");
-                this.root.style.setProperty("--tooltips-color", "hsl(" + hsl.h + ", " + hsl.s + "%, 80%)");
-            }
-
-            this.root.style.setProperty("--highlight-progress", "hsl(" + ((hsl.h + 180) % 360) + ", " + hsl.s + "%, " + (hsl.l < 95 ? hsl.l + 5 : 100) + "%)");
-            this.root.style.setProperty("--highlight-head", "hsl(" + ((hsl.h + 180) % 360) + ", " + hsl.s + "%, " + (hsl.l < 75 ? hsl.l + 25 : 100) + "%)");
-            this.root.style.setProperty("--highlight-bg", "hsl(" + ((hsl.h + 180) % 360) + ", " + hsl.s + "%, " + hsl.l + "%)");
-            this.root.style.setProperty("--highlight-color", "hsl(" + ((hsl.h + 180) % 360) + ", " + hsl.s + "%, " + (hsl.l > 60 ? "10" : "90") + "%)");
-            this.highlightDiv.querySelector('.poster').classList.add('show');
-            this.highlightDiv.querySelector('.backdrop')?.classList.add('show');
-            this.highlightDiv.querySelector('.details').classList.add('show');
-            this.highlightProgressDiv.classList.add('show');
-        };
-
-        this.series[this.seriesIndex]['thumb'].classList.add('active');
-        const div = document.createElement("div");
-        this.series[this.seriesIndex]['countDiv'].appendChild(div);
-        this.series[this.seriesIndex]['count']++;
-
-        if (this.series[this.seriesIndex]['count'] >= this.maxDisplayPerPoster) {
-            let index = this.seriesIndexes.indexOf(this.seriesIndex);
-            this.seriesIndexes.splice(index, 1);
-            // console.log(this.seriesIndexes);
-            this.timeToChangeSeries = this.seriesIndexes.length === 0;
-        }
+        this.schedule();
     }
 
-    loadNewSeries() {
-        this.loadingDiv.classList.add('show');
-        fetch('/' + self.lang + '/load-new-series', {
-            method: 'GET',
-            headers: {
-                'Content-Type': 'application/json',
-            }
-        }).then(response => {
-            return response.json();
-        }).then(data => {
-            if (data['status'] === 'success') {
-                this.posterListDiv.replaceChildren();
-                this.series = data['series'];
-                this.count = this.series.length;
-                for (let i = 0; i < this.count; i++) {
-                    this.seriesIndexes.push(i);
-                }
-                this.series.forEach((series) => {
-                    const a = document.createElement("a");
-                    const div = document.createElement("div");
-                    const thumb = document.createElement("div");
-                    const img = document.createElement("img");
-                    const count = document.createElement("div");
-                    a.href = this.app_tv_tmdb + series['id'] + "-" + series['slug'];
-                    div.classList.add('item');
-                    thumb.classList.add('poster-item');
-                    thumb.id = "thumb-" + series['id'];
-                    img.src = series['poster_path'];
-                    img.alt = series['name'];
-                    count.classList.add('count');
-                    thumb.appendChild(img);
-                    div.appendChild(thumb);
-                    div.appendChild(count);
-                    a.appendChild(div);
-                    this.posterListDiv.appendChild(a);
-                    series['thumb'] = this.highlightDiv.querySelector("#thumb-" + series['id']);
-                    series['countDiv'] = series['thumb'].parentElement.querySelector(".count");
-                    series['count'] = 0;
-                });
-                this.fetchCount++;
-                const div = document.createElement("div");
-                div.classList.add('item');
-                div.classList.add('counter');
-                const counter = document.createElement("div");
-                counter.innerText = this.fetchCount;
-                div.appendChild(counter);
-                this.posterListDiv.insertBefore(div, this.posterListDiv.firstChild);
-                this.loadingDiv.classList.remove('show');
+    async show(index) {
+        const series = this.series[index];
+        const link = this.app_tv_tmdb + series['id'] + "-" + series['slug'];
+        const next = 1 - this.current;
+        const posterImg = this.posterImgs[next];
+        const backdropImg = this.backdropImgs[next];
 
-                this.seriesIndex = Math.floor(Math.random() * this.count);
-                this.setSeries(this.seriesIndex);
-                this.interval = setInterval(this.cycle.bind(this), this.intervalDuration);
-            }
+        // Préchargement sur le calque caché
+        posterImg.src = series['poster_path'];
+        posterImg.alt = series['name'];
+        if (series['backdrop_path']) {
+            backdropImg.src = series['backdrop_path'];
+        } else {
+            backdropImg.removeAttribute('src');
+        }
+        await Promise.all([
+            posterImg.decode().catch(() => null),
+            series['backdrop_path'] ? backdropImg.decode().catch(() => null) : null,
+        ]);
+
+        // Texte : fondu sortant court, mise à jour, fondu entrant
+        this.detailsDiv.classList.remove('show');
+        posterImg.style.setProperty('--rotation', (5 * (Math.random() - .5)).toFixed(2) + 'deg');
+        this.posterImgs[this.current].classList.remove('visible');
+        this.backdropImgs[this.current].classList.remove('visible');
+        posterImg.classList.add('visible');
+        backdropImg.classList.add('visible');
+        this.posterLink.href = link;
+        this.current = next;
+
+        this.series[this.seriesIndex]['thumb']?.classList.remove('active');
+        this.seriesIndex = index;
+        this.markAsViewed(index);
+
+        await new Promise(resolve => setTimeout(resolve, this.transition));
+        this.nameLink.href = link;
+        this.nameDiv.textContent = series['name'] + (series['year'] ? " (" + series['year'] + ")" : "");
+        this.nameDiv.dataset.title = series['date'] ?? '';
+        this.overviewDiv.textContent = series['overview'];
+        this.providerDiv.replaceChildren(...series['watch_providers'].map(provider => this.createProvider(provider)));
+        this.detailsDiv.classList.add('show');
+    }
+
+    createProvider(provider) {
+        const div = document.createElement("div");
+        const img = document.createElement("img");
+        const name = document.createElement("div");
+        div.classList.add('provider');
+        img.src = provider['logo_path'];
+        img.alt = provider['provider_name'];
+        img.title = provider['provider_name'];
+        name.innerText = provider['provider_name'];
+        name.classList.add('name');
+        div.append(img, name);
+        return div;
+    }
+
+    async loadNewSeries() {
+        this.loadingDiv.classList.add('show');
+        let data = null;
+        try {
+            const response = await fetch('/' + this.lang + '/load-new-series');
+            data = await response.json();
+        } catch (error) {
+            console.error('Error:', error);
+        }
+        this.loadingDiv.classList.remove('show');
+        // Échec : la file reste vide, nouvel essai au prochain tour
+        if (data?.status !== 'success' || !data.series?.length) return;
+
+        this.series = data.series;
+        this.posterListDiv.replaceChildren();
+        this.series.forEach(series => {
+            const a = document.createElement("a");
+            const div = document.createElement("div");
+            const thumb = document.createElement("div");
+            const img = document.createElement("img");
+            const count = document.createElement("div");
+            a.href = this.app_tv_tmdb + series['id'] + "-" + series['slug'];
+            div.classList.add('item');
+            thumb.classList.add('poster-item');
+            thumb.id = "thumb-" + series['id'];
+            img.src = series['poster_path'];
+            img.alt = series['name'];
+            count.classList.add('count');
+            thumb.appendChild(img);
+            div.append(thumb, count);
+            a.appendChild(div);
+            this.posterListDiv.appendChild(a);
         });
+        this.attachThumbs();
+
+        this.fetchCount++;
+        const div = document.createElement("div");
+        div.classList.add('item', 'counter');
+        const counter = document.createElement("div");
+        counter.innerText = this.fetchCount;
+        div.appendChild(counter);
+        this.posterListDiv.prepend(div);
+
+        // L'ancienne série active n'existe plus : son index ne doit pas servir à désactiver une vignette
+        this.seriesIndex = 0;
+        this.queue = this.shuffledIndexes();
+        await this.show(this.queue.shift());
     }
 }

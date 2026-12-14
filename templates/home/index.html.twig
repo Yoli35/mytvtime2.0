@@ -15,32 +15,34 @@
                         <p>Vous pouvez également consulter les séries les plus populaires, les séries les mieux notées, ou encore les séries les plus récentes.</p>
                         <p>Enfin, vous pouvez filtrer les séries par plateforme de streaming pour savoir où les regarder.</p>
         </div> #}
-        <div class="highlight-progress">
-            <div class="head"></div>
-        </div>
 
         <div class="home-content" dir="ltr">
             <div class="highlighted-series">
-                {% if highlightedSeries.0.backdrop_path %}
-                    <div class="backdrop">
-                        <img src="{{ highlightedSeries.0.backdrop_path }}" alt="{{ highlightedSeries.0.name }}">
-                    </div>
-                {% endif %}
+                {# Deux calques par image pour le fondu enchaîné (HighlightSeries.js) #}
+                <div class="backdrop">
+                    {% if highlightedSeries.0.backdrop_path %}
+                        <img class="visible" src="{{ highlightedSeries.0.backdrop_path }}" alt="">
+                    {% else %}
+                        <img alt="">
+                    {% endif %}
+                    <img alt="">
+                </div>
                 <div class="poster">
                     <a href="{{ path('app_tv_tmdb', {'id': highlightedSeries.0.id, 'slug': highlightedSeries.0.slug}) }}">
-                        <img src="{{ highlightedSeries.0.poster_path }}" alt="{{ highlightedSeries.0.name }}">
+                        <img class="visible" src="{{ highlightedSeries.0.poster_path }}" alt="{{ highlightedSeries.0.name }}">
+                        <img alt="">
                     </a>
                 </div>
                 <div class="infos">
-                    <div class="details">
+                    <div class="details show">
                         <a href="{{ path('app_tv_tmdb', {'id': highlightedSeries.0.id, 'slug': highlightedSeries.0.slug}) }}">
-                            <div class="name">{{ highlightedSeries.0.name }}</div>
+                            <div class="name" data-title="{{ highlightedSeries.0.date }}">{{ highlightedSeries.0.name }}{% if highlightedSeries.0.year %} ({{ highlightedSeries.0.year }}){% endif %}</div>
                         </a>
                         <div class="overview">{{ highlightedSeries.0.overview }}</div>
                         <div class="providers">
                             <div class="wrapper">
                                 {% for provider in highlightedSeries.0.watch_providers %}
-                                    <div class="provider"><img src="{{ provider.logo_path }}" alt=""></div>
+                                    <div class="provider"><img src="{{ provider.logo_path }}" alt="{{ provider.provider_name }}" title="{{ provider.provider_name }}"><div class="name">{{ provider.provider_name }}</div></div>
                                 {% endfor %}
                             </div>
                         </div>
