@@ -98,12 +98,11 @@ window.addEventListener("DOMContentLoaded", () => {
     if (document.querySelector(".home")) {
         const episodeHistory = new EpisodeHistory();
         const providerSelect = new ProviderSelect();
-        const highlightSeries = new HighlightSeries();
+        const carousel = new Carousel();
+        const highlightSeries = new HighlightSeries(carousel);
         const seriesStatistics = new SeriesStatistics();
         const providerRanking = new ProviderRanking();
         const globs = JSON.parse(document.querySelector("#global-data").textContent);
-
-        const carousel = new Carousel();
 
         episodeHistory.init(globs);
         providerSelect.init(globs, toolTips);

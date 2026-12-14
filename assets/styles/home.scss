@@ -179,76 +179,6 @@
                     }
                 }
             }
-
-            .poster-list {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                width: 100%;
-
-                .item {
-                    align-items: center;
-                    display: flex;
-                    flex-direction: column;
-                    gap: .25rem;
-
-                    &.counter {
-                        height: 5vw;
-                        margin-block-start: 1vw;
-                        margin-inline-end: 1vw;
-                        max-width: unset;
-                        width: 5vw;
-
-                        div {
-                            align-items: center;
-                            aspect-ratio: 1;
-                            background-color: var(--orange-50);
-                            border: .125rem solid var(--orange-90);
-                            border-radius: 50%;
-                            color: var(--orange-90);
-                            display: flex;
-                            font-size: 3vw;
-                            height: 100%;
-                            justify-content: center;
-                            margin-inline-end: .25rem;
-                            width: 100%;
-                        }
-                    }
-
-                    .poster-item {
-                        aspect-ratio: 2 / 3;
-                        border: .125rem solid transparent;
-                        border-radius: .375rem;
-                        width: 4vw;
-
-                        &.active {
-                            border-color: var(--orange-50);
-                        }
-
-                        img {
-                            border-radius: .25rem;
-                            height: 100%;
-                            object-fit: cover;
-                            width: 100%;
-                        }
-                    }
-
-                    .count {
-                        display: flex;
-                        flex-wrap: wrap;
-                        height: .75rem;
-                        justify-content: center;
-                        width: 100%;
-
-                        > div {
-                            background-color: var(--orange-50);
-                            border-radius: 50%;
-                            height: .25rem;
-                            width: .25rem;
-                        }
-                    }
-                }
-            }
         }
 
         .loading {
@@ -322,6 +252,57 @@
 
     .carousel-scene {
         @include carousel-scene();
+
+        .button.pause {
+            border: none;
+            left: 50%;
+            padding: 0;
+            transform: translate(-50%, -50%);
+
+            .icon-play {
+                display: none;
+            }
+
+            &.paused {
+                .icon-pause {
+                    display: none;
+                }
+
+                .icon-play {
+                    display: block;
+                }
+            }
+        }
+
+        /* Rotation et flèches : animation JS (Carousel.js), sans transition CSS */
+        .carousel-3d {
+            transition: none;
+        }
+
+        .carousel-3d .carousel-card.active img {
+            outline: .25rem solid var(--orange);
+        }
+
+        /* Nombre de sélections chargées depuis l'ouverture de la page */
+        .counter {
+            align-items: center;
+            aspect-ratio: 1;
+            background-color: var(--orange-50);
+            border: .125rem solid var(--orange-90);
+            border-radius: 50%;
+            color: var(--orange-90);
+            display: none;
+            font-size: 1.5rem;
+            justify-content: center;
+            left: 1rem;
+            position: absolute;
+            top: 1rem;
+            width: 3rem;
+
+            &.show {
+                display: flex;
+            }
+        }
     }
 
     .series-status {
@@ -947,10 +928,6 @@
 
             .poster {
                 transform-origin: left bottom;
-            }
-
-            .infos .poster-list .item .poster-item {
-                width: 3.5rem;
             }
         }
     }

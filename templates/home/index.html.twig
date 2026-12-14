@@ -47,18 +47,6 @@
                             </div>
                         </div>
                     </div>
-                    <div class="poster-list">
-                        {% for s in highlightedSeries %}
-                            <a href="{{ path('app_tv_tmdb', {'id': s.id, 'slug': s.slug}) }}">
-                                <div class="item">
-                                    <div class="poster-item" id="thumb-{{ s.id }}">
-                                        <img src="{{ s.poster_path }}" alt="{{ s.name }}">
-                                    </div>
-                                    <div class="count"></div>
-                                </div>
-                            </a>
-                        {% endfor %}
-                    </div>
                 </div>
                 <div class="loading">
                     <div class="loading-item"></div>
@@ -71,28 +59,31 @@
                 {#                </div> #}
                 {#            </div> #}
             </div>
-            {% if carouselArr|length > 10 %}
-                <div class="series-group">
-                    <div class="carousel-scene">
-                        <div class="carousel-3d" id="carousel">
-                            {% for series in carouselArr %}
-                                <div class="carousel-card">
-                                    <a href="{{ path('app_tv_series', {id: series.id, slug: series.name|slug}) }}">
-                                        <img src="/series/posters{{ series.poster_path }}" alt="{{ series.name }}">
-                                        <div class="dot-container">
-                                            {% if random(10) < 5 %}
-                                                <div class="dot"></div>
-                                            {% endif %}
-                                        </div>
-                                    </a>
-                                </div>
-                            {% endfor %}
-                        </div>
-                        <div class="button left">{{ ux_icon('mdi:chevron-left') }}</div>
-                        <div class="button right">{{ ux_icon('mdi:chevron-right') }}</div>
+            {# Séries mises en avant : un point par affichage (HighlightSeries.js) #}
+            <div class="series-group">
+                <div class="carousel-scene">
+                    <div class="carousel-3d" id="carousel">
+                        {% for s in highlightedSeries %}
+                            <div class="carousel-card" id="thumb-{{ s.id }}">
+                                <a href="{{ path('app_tv_tmdb', {'id': s.id, 'slug': s.slug}) }}">
+                                    <img src="{{ s.poster_path }}" alt="{{ s.name }}">
+                                    <div class="dot-container"></div>
+                                </a>
+                            </div>
+                        {% endfor %}
                     </div>
+                    <div class="counter"></div>
+                    <div class="button left">{{ ux_icon('mdi:chevron-left') }}</div>
+                    <button type="button" class="button pause"
+                            title="{{ 'Pause the carousel'|trans }}"
+                            data-title-pause="{{ 'Pause the carousel'|trans }}"
+                            data-title-resume="{{ 'Resume the carousel'|trans }}">
+                        {{ ux_icon('mdi:pause', {class: 'icon-pause'}) }}
+                        {{ ux_icon('mdi:play', {class: 'icon-play'}) }}
+                    </button>
+                    <div class="button right">{{ ux_icon('mdi:chevron-right') }}</div>
                 </div>
-            {% endif %}
+            </div>
             <div class="series-group">
                 <h2>{{ 'Recent series'|trans }}</h2>
                 <div class="wrapper">

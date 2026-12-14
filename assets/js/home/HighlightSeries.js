@@ -9,11 +9,15 @@ import {ToolTips} from "ToolTips";
 
 /**
  * Séries mises en avant : les affiches et les fonds se succèdent en fondu enchaîné (deux calques par image,
- * comme le diaporama de TvTime). Chaque série n'est affichée qu'une fois ; une fois la liste épuisée, une
- * nouvelle sélection est chargée.
+ * comme le diaporama de TvTime). Chaque série n'est affichée qu'une fois, ce que marque un point sous son
+ * affiche dans le carrousel ; une fois la liste épuisée, une nouvelle sélection est chargée.
  */
 export class HighlightSeries {
-    constructor() {
+    /**
+     * @param {Carousel} carousel
+     */
+    constructor(carousel) {
+        this.carousel = carousel;
         this.lang = document.documentElement.lang;
         this.fetchCount = 0;
         this.series = [];
@@ -36,7 +40,8 @@ export class HighlightSeries {
         this.app_tv_tmdb = globs.app_tv_tmdb;
         if (!this.series.length) return;
 
-        this.posterListDiv = this.highlightDiv.querySelector(".poster-list");
+        this.cardsDiv = document.querySelector(".carousel-scene .carousel-3d");
+        this.counterDiv = document.querySelector(".carousel-scene .counter");
         this.loadingDiv = this.highlightDiv.querySelector(".loading");
         this.detailsDiv = this.highlightDiv.querySelector(".details");
         this.posterLink = this.highlightDiv.querySelector(".poster a");
@@ -81,15 +86,17 @@ export class HighlightSeries {
 
     attachThumbs() {
         this.series.forEach(series => {
-            series['thumb'] = this.posterListDiv.querySelector("#thumb-" + series['id']);
-            series['countDiv'] = series['thumb']?.parentElement.querySelector(".count");
+            series['thumb'] = this.cardsDiv?.querySelector("#thumb-" + series['id']);
+            series['countDiv'] = series['thumb']?.querySelector(".dot-container");
         });
     }
 
     markAsViewed(index) {
         const series = this.series[index];
         series['thumb']?.classList.add('active');
-        series['countDiv']?.appendChild(document.createElement("div"));
+        const dot = document.createElement("div");
+        dot.classList.add('dot');
+        series['countDiv']?.appendChild(dot);
     }
 
     schedule() {
@@ -169,6 +176,22 @@ export class HighlightSeries {
         return div;
     }
 
+    createCard(series) {
+        const card = document.createElement("div");
+        const a = document.createElement("a");
+        const img = document.createElement("img");
+        const dots = document.createElement("div");
+        card.classList.add('carousel-card');
+        card.id = "thumb-" + series['id'];
+        a.href = this.app_tv_tmdb + series['id'] + "-" + series['slug'];
+        img.src = series['poster_path'];
+        img.alt = series['name'];
+        dots.classList.add('dot-container');
+        a.append(img, dots);
+        card.appendChild(a);
+        return card;
+    }
+
     async loadNewSeries() {
         this.loadingDiv.classList.add('show');
         let data = null;
@@ -180,37 +203,18 @@ export class HighlightSeries {
         }
         this.loadingDiv.classList.remove('show');
         // Échec : la file reste vide, nouvel essai au prochain tour
-        if (data?.status !== 'success' || !data.series?.length) return;
+        if (data === null || data.status !== 'success' || !data.series?.length) return;
 
         this.series = data.series;
-        this.posterListDiv.replaceChildren();
-        this.series.forEach(series => {
-            const a = document.createElement("a");
-            const div = document.createElement("div");
-            const thumb = document.createElement("div");
-            const img = document.createElement("img");
-            const count = document.createElement("div");
-            a.href = this.app_tv_tmdb + series['id'] + "-" + series['slug'];
-            div.classList.add('item');
-            thumb.classList.add('poster-item');
-            thumb.id = "thumb-" + series['id'];
-            img.src = series['poster_path'];
-            img.alt = series['name'];
-            count.classList.add('count');
-            thumb.appendChild(img);
-            div.append(thumb, count);
-            a.appendChild(div);
-            this.posterListDiv.appendChild(a);
-        });
+        this.cardsDiv?.replaceChildren(...this.series.map(series => this.createCard(series)));
+        this.carousel?.refresh();
         this.attachThumbs();
 
         this.fetchCount++;
-        const div = document.createElement("div");
-        div.classList.add('item', 'counter');
-        const counter = document.createElement("div");
-        counter.innerText = this.fetchCount;
-        div.appendChild(counter);
-        this.posterListDiv.prepend(div);
+        if (this.counterDiv) {
+            this.counterDiv.textContent = this.fetchCount;
+            this.counterDiv.classList.add('show');
+        }
 
         // L'ancienne série active n'existe plus : son index ne doit pas servir à désactiver une vignette
         this.seriesIndex = 0;

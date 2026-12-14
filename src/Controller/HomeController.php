@@ -31,7 +31,6 @@ class HomeController extends AbstractController
         private readonly ImageConfiguration      $imageConfiguration,
         private readonly ProviderService         $providerService,
         private readonly SeriesController        $seriesController,
-        private readonly SeriesService           $seriesService,
         private readonly UserEpisodeRepository   $userEpisodeRepository,
         private readonly UserMovieRepository     $userMovieRepository,
         private readonly UserSeriesRepository    $userSeriesRepository,
@@ -60,9 +59,8 @@ class HomeController extends AbstractController
     public function index(Request $request): Response
     {
         $user = $this->getUser();
-        $locale = $request->getLocale();
-        $language = $user?->getPreferredLanguage() ?? "fr" . "-" . $user?->getCountry() ?? "FR";
         $country = $user?->getCountry() ?? "FR";
+        $language = ($user?->getPreferredLanguage() ?? "fr") . "-" . $country;
         $timezone = $user?->getTimezone() ?? "Europe/Paris";
 
         if ($user) {
@@ -149,7 +147,6 @@ class HomeController extends AbstractController
             $providerFirstDate = $this->userSeriesRepository->getFirstDate($user);
 
             $lastViewedMovies = $this->userMovieRepository->lastViewedMovies($user->getId());
-            $carouselArr = $this->seriesService->getRandomSeries($user, $locale, 30);
         } else {
             $userSeries = [];
             $episodesOfTheDay = [];
@@ -157,7 +154,6 @@ class HomeController extends AbstractController
             $lastAddedSeries = [];
             $historyEpisode = [];
             $lastViewedMovies = [];
-            $carouselArr = [];
             $dayCount = 0;
             $historySeries = [];
             $statusArray = [];
@@ -194,7 +190,6 @@ class HomeController extends AbstractController
         $keywordSeries = $this->getKeywordSeries($user, $request->getLocale());
 
         return $this->render('home/index.html.twig', [
-            'carouselArr' => $carouselArr,
             'highlightedSeries' => $seriesSelection,
             'highlightedMovies' => $movieSelection,
             'keywordSeries' => $keywordSeries,
