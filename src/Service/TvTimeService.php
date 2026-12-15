@@ -199,7 +199,7 @@ readonly class TvTimeService
                     $t8 = microtime(true);
                     $timeMessages[] = '8- ids array_unique ' . round($t8 - $t7, 4) . 'sec / from start ' . round($t8 - $t0, 4) . 'sec';
                 }
-                if ($userAdmin && $userAdmin) {
+                if ($userAdmin) {
                     $availableIds = array_column($content['available']['items'], 'id');
                     foreach ($this->userSeriesRepository->findUsersInAvailableSeries($userId, $availableIds) as $u) {
                         $users[$u['seriesId']][] = $u;

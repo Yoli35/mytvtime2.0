@@ -972,10 +972,10 @@ class UserSeriesRepository extends ServiceEntityRepository
                     ue.`episode_id`,
                     ue.`season_number`,
                     ue.`episode_number`,
-                    e.`name`                     AS episode_name,
-                    e.`overview`                 AS episode_overview,
-                    e.`runtime`                  AS episode_runtime,
-                    esn.`name` AS esn_name,
+                    e.`name`                             AS episode_name,
+                    IFNULL(elo.`overview`, e.`overview`) AS episode_overview,
+                    e.`runtime`                          AS episode_runtime,
+                    esn.`name`                           AS esn_name,
                     DATEDIFF(IFNULL(sbd.date, ue.air_date), NOW()) * -1 AS sinceDays,
                     (SELECT COUNT(remain.`id`)
                      FROM user_episode remain
@@ -1000,6 +1000,7 @@ class UserSeriesRepository extends ServiceEntityRepository
                     LEFT JOIN `episode` e ON e.`tmdb_id`=ue.`episode_id`
                     LEFT JOIN `series_broadcast_date` sbd ON sbd.`episode_id`=ue.`episode_id`
                     LEFT JOIN `series_localized_name` sln ON sln.`series_id`=s.`id` AND sln.`locale`=:locale
+                    LEFT JOIN `episode_localized_overview` elo ON elo.`episode_id`=ue.`episode_id` AND elo.`locale`=:locale
                     LEFT JOIN `episode_substitute_name` esn ON esn.`episode_id`=ue.`episode_id`
                     LEFT JOIN `user_episode` next ON next.`user_series_id`=us.`id` AND next.`season_number`=ue.`season_number` AND next.`episode_number`=ue.`episode_number`+1
                 WHERE ue.`user_id`=:id
@@ -1042,19 +1043,19 @@ class UserSeriesRepository extends ServiceEntityRepository
                     s.`id`,
                     s.`tmdb_id`,
                     us.`last_watched_at`,
-                    IF(sln.`id`, sln.`name` , s.name) AS name,
-                    YEAR(s.first_air_date) AS year,
-                    CONCAT(:label, ue.`episode_number`) AS number,
-                    e.`name`                     AS episode_name,
-                    e.`overview`                 AS episode_overview,
-                    e.`runtime`                  AS episode_runtime,
+                    IF(sln.`id`, sln.`name` , s.name)    AS name,
+                    YEAR(s.first_air_date)               AS year,
+                    CONCAT(:label, ue.`episode_number`)  AS number,
+                    e.`name`                             AS episode_name,
+                    IFNULL(elo.`overview`, e.`overview`) AS episode_overview,
+                    e.`runtime`                          AS episode_runtime,
                     s.`poster_path`,
-                    NULL AS season_poster_path,
-                    ue.`id` AS userEpisodeId,
+                    NULL                                 AS season_poster_path,
+                    ue.`id`                              AS userEpisodeId,
                     ue.`episode_id`,
                     ue.`episode_number`,
                     ue.season_number,
-                    esn.`name` AS esn_name,
+                    esn.`name`                           AS esn_name,
                     DATEDIFF(IFNULL(sbd.date, ue.air_date), NOW()) * -1 AS sinceDays,
                     (SELECT COUNT(remain.`id`)
                      FROM user_episode remain
@@ -1078,6 +1079,7 @@ class UserSeriesRepository extends ServiceEntityRepository
                     LEFT JOIN `episode` e ON e.`tmdb_id`=ue.`episode_id`
                     LEFT JOIN `series_broadcast_date` sbd ON sbd.`episode_id`=ue.`episode_id`
                     LEFT JOIN `series_localized_name` sln ON sln.`series_id`=s.`id` AND sln.`locale`=:locale
+                    LEFT JOIN `episode_localized_overview` elo ON elo.`episode_id`=ue.`episode_id` AND elo.`locale`=:locale
                     LEFT JOIN `episode_substitute_name` esn ON esn.`episode_id`=ue.`episode_id`
                     LEFT JOIN `user_episode` next ON next.`user_series_id`=us.`id` AND next.`season_number`=ue.`season_number` AND next.`episode_number`=ue.`episode_number`+1
                 WHERE ue.`user_id`=:id
@@ -1130,27 +1132,27 @@ class UserSeriesRepository extends ServiceEntityRepository
                     IFNULL((SELECT sln.`name`
                             FROM `series_localized_name` sln
                             WHERE sln.`series_id`=s.`id` AND sln.`locale`=:locale
-                            ORDER BY sln.`id` LIMIT 1), s.`name`) AS name,
+                            ORDER BY sln.`id` LIMIT 1), s.`name`)  AS name,
                     YEAR(s.first_air_date) AS year,
                     CONCAT('S', LPAD(ue.`season_number`, 2, '0'), 'E', LPAD(ue.`episode_number`, 2, '0')) AS `number`,
                     us.`last_watched_at`,
                     s.`poster_path`,
-                    NULL AS season_poster_path,
+                    NULL                                           AS season_poster_path,
                     ue.`episode_id`,
-                    ue.`id` AS userEpisodeId,
+                    ue.`id`                                        AS userEpisodeId,
                     ue.`season_number`,
                     ue.`episode_number`,
-                    e.`name`                     AS episode_name,
-                    e.`overview`                 AS episode_overview,
-                    e.`runtime`                  AS episode_runtime,
-                    esn.`name` AS esn_name,
+                    e.`name`                                       AS episode_name,
+                    IFNULL(elo.`overview`, e.`overview`)           AS episode_overview,
+                    e.`runtime`                                    AS episode_runtime,
+                    esn.`name`                                     AS esn_name,
                     DATEDIFF(IFNULL(sbd.date, ue.air_date), NOW()) AS remainingDays,
                     sbs.air_at,
                     IFNULL(sbd.date, CONCAT(ue.air_date, ' ', IFNULL(sbs.air_at, '00:00:00'))) AS nextEpisodeAirAtDate,
-                    prev.`id`             AS prev_episode_id,
-                    prev.`vote`           AS prev_episode_vote,
-                    prev.`season_number`  AS prev_episode_season,
-                    prev.`episode_number` AS prev_episode_number,
+                    prev.`id`                                      AS prev_episode_id,
+                    prev.`vote`                                    AS prev_episode_vote,
+                    prev.`season_number`                           AS prev_episode_season,
+                    prev.`episode_number`                          AS prev_episode_number,
                     (SELECT COUNT(remain.`id`)
                      FROM user_episode remain
                      WHERE remain.`user_series_id`=us.`id`  AND remain.`season_number`=ue.`season_number`  AND remain.`episode_number`>ue.`episode_number`) + 1 AS remainingEpisodeCount
@@ -1161,6 +1163,7 @@ class UserSeriesRepository extends ServiceEntityRepository
                     LEFT JOIN `series_broadcast_schedule` sbs ON sbs.id=usa_sbs.`series_broadcast_schedule_id`
                     LEFT JOIN `series_broadcast_date` sbd ON sbd.`episode_id`=ue.`episode_id`
                     LEFT JOIN `episode_substitute_name` esn ON esn.`episode_id`=ue.`episode_id`
+                    LEFT JOIN `episode_localized_overview` elo ON elo.`episode_id`=ue.`episode_id` AND elo.`locale`=:locale
                     INNER JOIN `series` s ON s.`id`=us.`series_id`
                     LEFT JOIN `episode` e ON e.`tmdb_id`=ue.`episode_id`
                     LEFT JOIN `user_episode` prev ON prev.`id` = (
@@ -1188,27 +1191,27 @@ class UserSeriesRepository extends ServiceEntityRepository
     public function findUpToDateEndedSeries(int $userId, int $sort, string  $locale, string $path="/series/posters"): array
     {
         $sql = <<<SQL
-                -- Séries en cours de visionnage dans la diffusion est terminée
+                -- Séries en cours de visionnage dont la diffusion est terminée
                 SELECT
-                    s.`id`                           AS id,
-                    s.`tmdb_id`                      AS tmdbId,
-                    IFNULL(sln.name, s.name)         AS name,
-                    YEAR(s.first_air_date)           AS year,
-                    DATEDIFF(ue.air_date, NOW())     AS remainingDays,
-                    CONCAT(:path, s.`poster_path`)   AS posterPath,
-                    NULL                             AS season_poster_path,
+                    s.`id`                               AS id,
+                    s.`tmdb_id`                          AS tmdbId,
+                    IFNULL(sln.name, s.name)             AS name,
+                    YEAR(s.first_air_date)               AS year,
+                    DATEDIFF(ue.air_date, NOW())         AS remainingDays,
+                    CONCAT(:path, s.`poster_path`)       AS posterPath,
+                    NULL                                 AS season_poster_path,
                     CONCAT('S', LPAD(ue.`season_number`, 2, '0'), 'E', LPAD(ue.`episode_number`, 2, '0'))
-                                                     AS `number`,
-                    ue.`id`                          AS userEpisodeId,
-                    ue.`episode_id`                  AS episodeId,
-                    ue.`season_number`               AS seasonNumber,
-                    ue.`episode_number`              AS episodeNumber,
-                    ue.`vote`                        AS episodeVote,
-                    wp.`logo_path`                   AS providerLogoPath,
-                    wp.`provider_name`               AS providerName,
-                    IFNULL(esn.`name`, e.`name`)     AS episodeName,
-                    e.`overview`                     AS episodeOverview,
-                    e.`runtime`                      AS episodeRuntime
+                                                         AS `number`,
+                    ue.`id`                              AS userEpisodeId,
+                    ue.`episode_id`                      AS episodeId,
+                    ue.`season_number`                   AS seasonNumber,
+                    ue.`episode_number`                  AS episodeNumber,
+                    ue.`vote`                            AS episodeVote,
+                    wp.`logo_path`                       AS providerLogoPath,
+                    wp.`provider_name`                   AS providerName,
+                    IFNULL(esn.`name`, e.`name`)         AS episodeName,
+                    IFNULL(elo.`overview`, e.`overview`) AS episodeOverview,
+                    e.`runtime`                          AS episodeRuntime
                 FROM user_episode ue
                     INNER JOIN `user_series` us ON us.`last_user_episode_id` = ue.`id` AND us.`next_user_episode_id` IS NOT NULL
                     INNER JOIN series s ON s.id=us.series_id AND (SELECT COUNT(*) FROM episode e2 WHERE e2.series_id=s.id AND e2.air_date>SUBDATE(CURDATE(), INTERVAL 3 WEEK))=0 -- Diffusion terminée
@@ -1216,6 +1219,7 @@ class UserSeriesRepository extends ServiceEntityRepository
                     LEFT JOIN episode e ON e.tmdb_id=ue.episode_id
                     LEFT JOIN `series_localized_name` sln ON sln.`series_id` = s.`id` AND sln.`locale` = :locale
                     LEFT JOIN `episode_substitute_name` esn ON esn.`episode_id` = ue.`episode_id`
+                    LEFT JOIN `episode_localized_overview` elo ON elo.`episode_id`=ue.`episode_id` AND elo.`locale`=:locale
                     LEFT JOIN `watch_provider` wp ON wp.provider_id=ue.provider_id
                 WHERE ue.user_id=:id
                   AND ue.watched_at >= SUBDATE(CURDATE(), INTERVAL 3 WEEK)
@@ -1252,10 +1256,10 @@ class UserSeriesRepository extends ServiceEntityRepository
                     ue.`episode_id`,
                     ue.`season_number`,
                     ue.`episode_number`,
-                    esn.`name` AS esn_name,
-                    e.`name`                     AS episode_name,
-                    e.`overview`                 AS episode_overview,
-                    e.`runtime`                  AS episode_runtime,
+                    esn.`name`                            AS esn_name,
+                    e.`name`                              AS episode_name,
+                    IFNULL(elo.`overview`, e.`overview`)  AS episode_overview,
+                    e.`runtime`                           AS episode_runtime,
                     DATEDIFF(NOW(), us.`last_watched_at`) AS sinceDays,
                     prev.`id`             AS prev_episode_id,
                     prev.`vote`           AS prev_episode_vote,
@@ -1271,6 +1275,7 @@ class UserSeriesRepository extends ServiceEntityRepository
                     LEFT JOIN `series_broadcast_schedule` sbs ON sbs.id=usa_sbs.`series_broadcast_schedule_id`
                     LEFT JOIN `series_broadcast_date` sbd ON sbd.`episode_id`=ue.`episode_id`
                     LEFT JOIN `episode_substitute_name` esn ON esn.`episode_id`=ue.`episode_id`
+                    LEFT JOIN `episode_localized_overview` elo ON elo.`episode_id`=ue.`episode_id` AND elo.`locale`=:locale
                     INNER JOIN `series` s ON s.`id`=us.`series_id`
                     LEFT JOIN `episode` e ON e.`tmdb_id`=ue.`episode_id`
                     LEFT JOIN `user_episode` prev ON prev.`id` = (
@@ -1316,23 +1321,23 @@ class UserSeriesRepository extends ServiceEntityRepository
         $sql = <<<SQL
                 -- Épisodes pas notés
                  SELECT
-                    s.id                         AS id,
-                    s.tmdb_id                    AS tmdb_id,
-                    IFNULL(sln.`name`, s.`name`) AS name,
-                    YEAR(s.first_air_date)       AS year,
-                    s.`poster_path`              AS poster_path,
+                    s.id                                        AS id,
+                    s.tmdb_id                                   AS tmdb_id,
+                    IFNULL(sln.`name`, s.`name`)                AS name,
+                    YEAR(s.first_air_date)                      AS year,
+                    s.`poster_path`                             AS poster_path,
                     REPLACE(sea.`poster_path`, '.jpg', '.webp') AS season_poster_path,
-                    ue.`id`                      AS episode_id,
-                    ue.`vote`                    AS episode_vote,
-                    ue.`season_number`           AS episode_season,
-                    ue.`episode_number`          AS episode_number,
-                    e.`name`                     AS episode_name,
-                    e.`overview`                 AS episode_overview,
-                    e.`runtime`                  AS episode_runtime,
-                    wp.provider_name             AS provider_name,
-                    wp.logo_path                 AS provider_logo_path,
-                    swl.`url`                    AS provider_url,
-                    esn.`name`                   AS esn_name,
+                    ue.`id`                                     AS episode_id,
+                    ue.`vote`                                   AS episode_vote,
+                    ue.`season_number`                          AS episode_season,
+                    ue.`episode_number`                         AS episode_number,
+                    e.`name`                                    AS episode_name,
+                    IFNULL(elo.`overview`, e.`overview`)        AS episode_overview,
+                    e.`runtime`                                 AS episode_runtime,
+                    wp.provider_name                            AS provider_name,
+                    wp.logo_path                                AS provider_logo_path,
+                    swl.`url`                                   AS provider_url,
+                    esn.`name`                                  AS esn_name,
                     (SELECT COUNT(remain.id)
                      FROM user_episode remain
                      WHERE remain.`user_series_id`=us.`id`  AND remain.`season_number`=ue.`season_number`  AND remain.`episode_number`>ue.`episode_number`)=0 AS isLastEpisode
@@ -1345,6 +1350,7 @@ class UserSeriesRepository extends ServiceEntityRepository
                     LEFT JOIN `episode` e ON e.`tmdb_id`=ue.`episode_id`
                     LEFT JOIN `series_localized_name` sln ON sln.`series_id`=s.`id` AND sln.`locale`=:locale
                     LEFT JOIN `episode_substitute_name` esn ON esn.`episode_id`=ue.`episode_id`
+                    LEFT JOIN `episode_localized_overview` elo ON elo.`episode_id`=ue.`episode_id` AND elo.`locale`=:locale
                     LEFT JOIN `watch_provider` wp ON wp.provider_id=ue.provider_id
                     LEFT JOIN `series_watch_link` swl ON swl.`series_id`=s.`id` AND swl.`provider_id`=ue.`provider_id` AND (swl.season_number=ue.season_number OR swl.season_number=-1)
                 WHERE ue.user_id = :userId
