@@ -27,7 +27,7 @@ class People
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $biography;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE)]
+    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
     private ?DateTimeInterface $birthday;
 
     #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
@@ -67,7 +67,7 @@ class People
         bool               $adult,
         array              $alsoKnownAs,
         ?string            $biography,
-        DateTimeInterface  $birthday,
+        ?DateTimeInterface $birthday,
         ?DateTimeInterface $deathday,
         int                $gender,
         ?string            $homepage,
@@ -141,7 +141,7 @@ class People
         return $this->birthday;
     }
 
-    public function setBirthday(DateTimeInterface $birthday): static
+    public function setBirthday(?DateTimeInterface $birthday): static
     {
         $this->birthday = $birthday;
 

@@ -8,6 +8,7 @@ use App\Repository\PeopleLocalizedBiographyRepository;
 use App\Repository\PeopleUserPreferredNameRepository;
 use App\Repository\PeopleUserRatingRepository;
 use App\Repository\SeriesRepository;
+use App\Repository\UserFollowedPeopleRepository;
 use App\Service\DateService;
 use App\Service\ImageConfiguration;
 use App\Service\PeopleService;
@@ -40,6 +41,7 @@ readonly class ApiPeopleCard
         private PeopleService                      $peopleService,
         private PeopleUserRatingRepository         $peopleUserRatingRepository,
         private SeriesRepository                   $seriesRepository,
+        private UserFollowedPeopleRepository       $userFollowedPeopleRepository,
         private MovieRepository                    $movieRepository,
         private TMDBService                        $tmdbService,
         private TranslatorInterface                $translator,
@@ -83,6 +85,8 @@ readonly class ApiPeopleCard
         $peopleUserRating = $this->peopleUserRatingRepository->getPeopleUserRating($user->getId(), $id);
         $people['userRating'] = $peopleUserRating['rating'] ?? 0;
         $people['avgRating'] = $peopleUserRating['avg_rating'] ?? 0;
+
+        $people['isFollowed'] = $this->userFollowedPeopleRepository->findOneByUserAndTmdbId($user, $id) !== null;
 
         $people['preferredName'] = $this->peopleUserPreferredNameRepository->findOneBy(['user' => $user, 'tmdbId' => $id]);
         $people['localizedBiography'] = $this->peopleLocalizedBiographyRepository->findOneBy(['tmdbId' => $id, 'locale' => $request->getLocale()]);
@@ -210,6 +214,7 @@ readonly class ApiPeopleCard
 
         $seriesGetOverviewUrl = substr(($this->generateUrl)('app_series_get_overview', ['_locale' => $request->getLocale(), 'id' => 0]), 0, -1);
         $ratingUrl = ($this->generateUrl)('app_people_rating', ['_locale' => $request->getLocale()]);
+        $followUrl = ($this->generateUrl)('app_people_follow', ['_locale' => $request->getLocale()]);
         $peoplePreferredNameUrl = ($this->generateUrl)('api_people_preferred_name_save', ['_locale' => $request->getLocale()]);
         $imgUrl = $this->imageConfiguration->getUrl('profile_sizes', 2);
 
@@ -219,11 +224,14 @@ readonly class ApiPeopleCard
             'globs' => [
                 'app_series_get_overview' => $seriesGetOverviewUrl,
                 "app_people_rating" => $ratingUrl,
+                "app_people_follow" => $followUrl,
                 "app_people_preferred_name" => $peoplePreferredNameUrl,
                 'imgUrl' => $imgUrl,
                 "translations" => [
                     "Add" => $this->translator->trans('Add', [], 'messages'),
                     "Edit" => $this->translator->trans('Edit', [], 'messages'),
+                    "Follow" => $this->translator->trans('Follow', [], 'messages'),
+                    "Following" => $this->translator->trans('Following', [], 'messages'),
                     "biography error" => $this->translator->trans('Biography must be at least 20 characters long.', [], 'messages'),
                 ]
             ]

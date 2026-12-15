@@ -12,6 +12,7 @@ export class PeopleShow {
 
         this.app_series_get_overview = this.globs.app_series_get_overview;
         this.app_people_rating = this.globs.app_people_rating;
+        this.app_people_follow = this.globs.app_people_follow;
         this.app_people_preferred_name = this.globs.app_people_preferred_name;
         this.imgUrl = this.globs.imgUrl;
         this.translations = this.globs.translations;
@@ -60,11 +61,37 @@ export class PeopleShow {
 
         this.initPreferredName();
 
+        const followButton = personDiv.querySelector(".follow-button");
+        if (followButton) {
+            followButton.addEventListener("click", this.toggleFollow);
+        }
+
         /******************************************************************************
          * Menu to add a localized name or an overview and additional overview        *
          ******************************************************************************/
         /*const id = document.querySelector(".person").getAttribute("data-id");
         new TranslationsForms(id, 'people', this.toolTips,this.translations);*/
+    }
+
+    toggleFollow(evt) {
+        const button = evt.currentTarget;
+        if (button.disabled) return;
+        button.disabled = true;
+        const id = button.closest(".person").getAttribute("data-id");
+        fetch(self.app_people_follow, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({id: id})
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (!data.ok) return;
+                button.classList.toggle("followed", data.followed);
+                button.setAttribute("aria-pressed", data.followed ? "true" : "false");
+                button.querySelector(".label").textContent = self.translations[data.followed ? "Following" : "Follow"];
+            })
+            .catch(err => console.error(err))
+            .finally(() => button.disabled = false);
     }
 
     initInfos() {

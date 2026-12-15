@@ -333,6 +333,65 @@
             }
         }
 
+        .follow {
+            display: flex;
+            justify-content: center;
+            padding: 1rem 1rem 0;
+            width: 100%;
+
+            .follow-button {
+                align-items: center;
+                background-color: transparent;
+                border: 2px solid var(--orange);
+                border-radius: 2rem;
+                color: var(--orange);
+                cursor: pointer;
+                display: flex;
+                font-size: 1rem;
+                font-weight: 600;
+                gap: .5rem;
+                justify-content: center;
+                padding: .5rem 1.25rem;
+                transition: background-color .2s, color .2s;
+                width: 100%;
+
+                .icon {
+                    display: flex;
+
+                    svg {
+                        height: 1.25rem;
+                        width: 1.25rem;
+                    }
+                }
+
+                .followed-icon {
+                    display: none;
+                }
+
+                &:hover {
+                    background-color: color-mix(in srgb, var(--orange) 15%, transparent);
+                }
+
+                &.followed {
+                    background-color: var(--orange);
+                    color: var(--background);
+
+                    .follow-icon {
+                        display: none;
+                    }
+
+                    .followed-icon {
+                        display: flex;
+                    }
+                }
+
+                &:disabled {
+                    cursor: wait;
+                    opacity: .6;
+                }
+            }
+        }
+
         .rating-infos {
             align-items: flex-start;
             display: flex;

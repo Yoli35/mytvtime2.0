@@ -1,0 +1,7 @@
+<div class="follow">
+    <button type="button" class="follow-button{% if isFollowed %} followed{% endif %}" aria-pressed="{{ isFollowed ? 'true' : 'false' }}">
+        <span class="icon follow-icon">{{ ux_icon('mdi:account-plus-outline') }}</span>
+        <span class="icon followed-icon">{{ ux_icon('mdi:account-check') }}</span>
+        <span class="label">{{ (isFollowed ? 'Following' : 'Follow')|trans }}</span>
+    </button>
+</div>

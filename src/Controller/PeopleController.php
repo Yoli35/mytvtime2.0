@@ -5,12 +5,14 @@ namespace App\Controller;
 use App\Entity\People;
 use App\Entity\PeopleUserRating;
 use App\Entity\User;
+use App\Entity\UserFollowedPeople;
 use App\Repository\MovieRepository;
 use App\Repository\PeopleLocalizedBiographyRepository;
 use App\Repository\PeopleRepository;
 use App\Repository\PeopleUserPreferredNameRepository;
 use App\Repository\PeopleUserRatingRepository;
 use App\Repository\SeriesRepository;
+use App\Repository\UserFollowedPeopleRepository;
 use App\Service\DateService;
 use App\Service\ImageConfiguration;
 use App\Service\ImageService;
@@ -45,6 +47,7 @@ class PeopleController extends AbstractController
         private readonly SeriesRepository                   $seriesRepository,
         private readonly TmdbService                        $tmdbService,
         private readonly TranslatorInterface                $translator,
+        private readonly UserFollowedPeopleRepository       $userFollowedPeopleRepository,
     )
     {
     }
@@ -178,6 +181,8 @@ class PeopleController extends AbstractController
         $peopleUserRating = $this->peopleUserRatingRepository->getPeopleUserRating($user->getId(), $id);
         $people['userRating'] = $peopleUserRating['rating'] ?? 0;
         $people['avgRating'] = $peopleUserRating['avg_rating'] ?? 0;
+
+        $people['isFollowed'] = $this->userFollowedPeopleRepository->findOneByUserAndTmdbId($user, $id) !== null;
 
         $people['preferredName'] = $this->peopleUserPreferredNameRepository->findOneBy(['user' => $user, 'tmdbId' => $id]);
         $people['localizedBiography'] = $this->peopleLocalizedBiographyRepository->findOneBy(['tmdbId' => $id, 'locale' => $request->getLocale()]);
@@ -356,13 +361,44 @@ class PeopleController extends AbstractController
         ]);
     }
 
+    #[Route('/follow', name: 'follow', methods: ['POST'])]
+    public function follow(Request $request): Response
+    {
+        /** @var User $user */
+        $user = $this->getUser();
+
+        $data = json_decode($request->getContent(), true);
+        $id = (int)($data['id'] ?? 0);
+        if ($id <= 0) {
+            return $this->json(['ok' => false], Response::HTTP_BAD_REQUEST);
+        }
+
+        $followed = $this->userFollowedPeopleRepository->findOneByUserAndTmdbId($user, $id);
+        if ($followed) {
+            $this->userFollowedPeopleRepository->remove($followed, true);
+            return $this->json(['ok' => true, 'followed' => false]);
+        }
+
+        $dbPeople = $this->peopleRepository->findOneBy(['tmdbId' => $id]);
+        if (!$dbPeople) {
+            $people = json_decode($this->tmdbService->getPerson($id, 'en-US'), true);
+            if (!isset($people['id'])) {
+                return $this->json(['ok' => false], Response::HTTP_NOT_FOUND);
+            }
+            $dbPeople = $this->savePeople($people);
+        }
+        $this->userFollowedPeopleRepository->save(new UserFollowedPeople($user, $dbPeople), true);
+
+        return $this->json(['ok' => true, 'followed' => true]);
+    }
+
     public function savePeople(array $people): People
     {
         $dbPeople = new People(
             $people['adult'],
             $people['also_known_as'],
             $people['biography'],
-            $this->dateService->newDate($people['birthday'], "Europe/Paris"),
+            !empty($people['birthday']) ? $this->dateService->newDate($people['birthday'], "Europe/Paris") : null,
             key_exists('deathday', $people) && $people['deathday'] ? $this->dateService->newDate($people['deathday'], "Europe/Paris") : null,
             $people['gender'],
             $people['homepage'],

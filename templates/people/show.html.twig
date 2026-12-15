@@ -19,6 +19,7 @@
                             <img src="{{ imageConfig.url ~ imageConfig.profile_sizes.2 ~ people.profile_path }}" alt="{{ people.name }}" loading="lazy">
                         </div>
                     {% endif %}
+                    {{ include('_blocks/people/_follow.html.twig', {isFollowed: people.isFollowed}) }}
                     {{ include('_blocks/people/_rating.html.twig', {rating: people.userRating, avgRating: people.avgRating}) }}
                     <div class="infos">
                         <h4>{{ 'Personal Informations'|trans }}</h4>
@@ -321,10 +322,13 @@
         {
             "app_series_get_overview": "{{ path('app_series_get_overview', {id: 0})|slice(0, -1) }}",
             "app_people_rating": "{{ path('app_people_rating') }}",
+            "app_people_follow": "{{ path('app_people_follow') }}",
             "app_people_preferred_name": "{{ path('api_people_preferred_name_save') }}",
             "imgUrl": "{{ imageConfig.url ~ imageConfig.profile_sizes.2 }}",
             "translations": {
                 "Add": "{{ 'Add'|trans }}",
+                "Follow": "{{ 'Follow'|trans }}",
+                "Following": "{{ 'Following'|trans }}",
                 "Edit": "{{ 'Edit'|trans }}",
                 "biography error": "{{ 'Biography must be at least 20 characters long.'|trans }}"
             }

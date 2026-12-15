@@ -697,6 +697,7 @@ star: étoile
 stars: étoiles
 tv-time.air-date: Date de diffusion
 tv-time.coming.actors: Acteurs
+tv-time.coming.actors-empty: 'Suis des actrices et des acteurs (bouton « Suivre » sur leur fiche) pour voir ici leurs films et séries à venir.'
 tv-time.coming.my-list: Ma liste
 tv-time.coming: À venir
 tv-time.ended: Terminées
@@ -1339,3 +1340,13 @@ logo: logo
 'Keep my version': 'Garder ma version'
 'Use the TMDB version': 'Prendre la version TMDB'
 'Decide later': 'Décider plus tard'
+'Follow': 'Suivre'
+'Following': 'Suivi'
+'Followed people credits': 'Filmographie des personnes suivies'
+'Sync followed people credits with TMDB': 'Synchroniser la filmographie des personnes suivies avec TMDB'
+'Same as the app:people:credits command: one TMDB request per person, plus one per recent ongoing series. With "Dry run", nothing is modified.': 'Équivalent de la commande app:people:credits : une requête TMDB par personne, plus une par série récente en cours. Avec « Simulation », rien n''est modifié.'
+'People TMDB ID': 'ID TMDB de la personne'
+'Only never synced people': 'Uniquement les personnes jamais synchronisées'
+'Show upcoming credits': 'Afficher les crédits à venir'
+'Dry run': 'Simulation'
+'Sync': 'Synchroniser'

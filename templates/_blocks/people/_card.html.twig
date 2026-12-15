@@ -7,6 +7,7 @@
                     <img src="{{ imageConfig.url ~ imageConfig.profile_sizes.2 ~ people.profile_path }}" alt="{{ people.name }}" loading="lazy">
                 </div>
             {% endif %}
+            {{ include('_blocks/people/_follow.html.twig', {isFollowed: people.isFollowed}) }}
             {{ include('_blocks/people/_rating.html.twig', {rating: people.userRating, avgRating: people.avgRating}) }}
             <div class="infos">
                 <h4>{{ 'Personal Informations'|trans }}</h4>

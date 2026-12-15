@@ -694,6 +694,7 @@ star: star
 stars: stars
 tv-time.air-date: 'Air date'
 tv-time.coming.actors: Actors
+tv-time.coming.actors-empty: 'Follow actors ("Follow" button on their page) to see their upcoming movies and series here.'
 tv-time.coming.my-list: 'My list'
 tv-time.coming: 'Coming soon'
 tv-time.last-episodes-seen: 'Last episodes watched'
@@ -1318,3 +1319,13 @@ logo: logo
 'Keep my version': 'Keep my version'
 'Use the TMDB version': 'Use the TMDB version'
 'Decide later': 'Decide later'
+'Follow': 'Follow'
+'Following': 'Following'
+'Followed people credits': 'Followed people credits'
+'Sync followed people credits with TMDB': 'Sync followed people credits with TMDB'
+'Same as the app:people:credits command: one TMDB request per person, plus one per recent ongoing series. With "Dry run", nothing is modified.': 'Same as the app:people:credits command: one TMDB request per person, plus one per recent ongoing series. With "Dry run", nothing is modified.'
+'People TMDB ID': 'People TMDB ID'
+'Only never synced people': 'Only never synced people'
+'Show upcoming credits': 'Show upcoming credits'
+'Dry run': 'Dry run'
+'Sync': 'Sync'

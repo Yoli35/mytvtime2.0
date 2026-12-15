@@ -696,6 +696,7 @@ star: 별
 stars: 별
 tv-time.air-date: '방송 날짜'
 tv-time.coming.actors: 배우
+tv-time.coming.actors-empty: '배우를 팔로우하면(인물 페이지의 "팔로우" 버튼) 예정된 영화와 시리즈가 여기에 표시됩니다.'
 tv-time.coming.my-list: '내 목록'
 tv-time.coming: 곧
 tv-time.last-episodes-seen: '최근 본 에피소드'
@@ -1324,3 +1325,13 @@ logo: 로고
 'Keep my version': '내 버전 유지'
 'Use the TMDB version': 'TMDB 버전 사용'
 'Decide later': '나중에 결정'
+'Follow': '팔로우'
+'Following': '팔로잉'
+'Followed people credits': '팔로우한 인물의 필모그래피'
+'Sync followed people credits with TMDB': '팔로우한 인물의 필모그래피를 TMDB와 동기화'
+'Same as the app:people:credits command: one TMDB request per person, plus one per recent ongoing series. With "Dry run", nothing is modified.': 'app:people:credits 명령과 동일: 인물당 TMDB 요청 1회, 최근 방영 중인 시리즈당 1회 추가. "시뮬레이션"을 선택하면 아무것도 변경되지 않습니다.'
+'People TMDB ID': '인물 TMDB ID'
+'Only never synced people': '동기화된 적 없는 인물만'
+'Show upcoming credits': '예정된 작품 표시'
+'Dry run': '시뮬레이션'
+'Sync': '동기화'
