@@ -13,14 +13,15 @@ class PeopleService
     ) {
     }
 
-    public function age(DateTimeImmutable $now, mixed $birthday, mixed $deathday): int
+    public function age(DateTimeImmutable $now, mixed $birthday, mixed $deathday): ?int
     {
+        if (!$birthday) return null;
         if (is_string($birthday)) {
             $birthday = $this->dateService->newDate($birthday, "Europe/Paris", true);
         }
         $interval = $now->diff($birthday);
         if ($deathday) {
-            if (is_string($birthday)) {
+            if (is_string($deathday)) {
                 $deathday = $this->dateService->newDate($deathday, "Europe/Paris", true);
             }
             $interval = $deathday->diff($birthday);

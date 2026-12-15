@@ -61,10 +61,12 @@
                                             </a>
                                         </div>
                                     {% endif %}
-                                    <div class="info">
-                                        {{ ux_icon('mdi:birthday-cake-outline') }}
-                                        {{ p.birthday|format_date('medium') }} ({{ p.age }} {{ 'old'|trans }})
-                                    </div>
+                                    {% if p.birthday %}
+                                        <div class="info">
+                                            {{ ux_icon('mdi:birthday-cake-outline') }}
+                                            {{ p.birthday|format_date('medium') }} ({{ p.age }} {{ 'old'|trans }})
+                                        </div>
+                                    {% endif %}
                                     {% if p.place_of_birth %}
                                         <div class="info">
                                             {{ ux_icon('mdi:earth') }}
