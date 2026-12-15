@@ -33,6 +33,9 @@ use App\Service\ProviderService;
 use App\Service\SeriesService;
 use App\Service\TMDBService;
 use App\Service\UserEpisodeCheckService;
+use DateMalformedStringException;
+use Doctrine\DBAL\Exception;
+use InvalidArgumentException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -163,6 +166,9 @@ class AdminController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/message/{id}', name: 'message_detail', requirements: ['id' => Requirement::DIGITS])]
     public function message(ContactMessage $message): Response
     {
@@ -295,6 +301,9 @@ class AdminController extends AbstractController
         return $startDay;
     }
 
+    /**
+     * @throws DateMalformedStringException
+     */
     #[Route('/tools/check/posters/adjust', name: 'tools_check_posters_adjust', methods: ['POST'])]
     public function toolsCheckPostersAdjust(Request $request): Response
     {
@@ -563,6 +572,9 @@ class AdminController extends AbstractController
         );
     }
 
+    /**
+     * @throws DateMalformedStringException
+     */
     #[Route('/series/{id}', name: 'series_edit')]
     public function adminSeriesEdit(Request $request, int $id): Response
     {
@@ -783,7 +795,7 @@ class AdminController extends AbstractController
         try {
             $total = $this->userEpisodeCheckService->countUserSeries($filters);
             $list = $this->userEpisodeCheckService->getUserSeriesList($filters, $offset, $limit);
-        } catch (\InvalidArgumentException $e) {
+        } catch (InvalidArgumentException $e) {
             return $this->json(['status' => 'error', 'message' => $e->getMessage()], Response::HTTP_BAD_REQUEST);
         }
 
@@ -823,7 +835,7 @@ class AdminController extends AbstractController
     }
 
     /**
-     * Personnes suivies à synchroniser (filtrées par personne TMDB / utilisateur / jamais synchronisées).
+     * Personnes suivies à synchroniser (filtrées par personne TMDB / utilisateur / jamais synchronisée).
      */
     #[Route('/people/credits/list', name: 'people_credits_list', methods: ['POST'])]
     public function adminPeopleCreditsList(Request $request): JsonResponse
@@ -944,6 +956,9 @@ class AdminController extends AbstractController
         );
     }
 
+    /**
+     * @throws DateMalformedStringException
+     */
     #[Route('/movie/{id}', name: 'movie_edit')]
     public function adminMovieEdit(Request $request, int $id): Response
     {
@@ -1091,6 +1106,9 @@ class AdminController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/filming/locations', name: 'filming_locations')]
     public function adminFilmingLocations(Request $request): Response
     {
@@ -1129,6 +1147,9 @@ class AdminController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/filming/location/{id}', name: 'filming_location_edit')]
     public function adminFilmingLocationEdit(Request $request, int $id): Response
     {
@@ -1171,7 +1192,7 @@ class AdminController extends AbstractController
     }
 
     #[Route('/points-of-interest', name: 'points_of_interest')]
-    public function adminPointOfInterests(Request $request): Response
+    public function adminPointOfInterests(#[CurrentUser] User $user, Request $request): Response
     {
         list($sort, $order, $page, $limit) = $this->getParameters($request);
 
@@ -1245,7 +1266,7 @@ class AdminController extends AbstractController
         ];
         $addLocationForm = $this->renderView('_blocks/forms/_add_location_form.html.twig', $data);
         $editLocationImagesForm = $this->renderView('_blocks/forms/_edit_location_images_form.html.twig', $data);
-        $emptyPoi = $this->seriesService->newPoi();
+        $emptyPoi = $this->seriesService->newPoi($user);
 
         return $this->render('admin/index.html.twig', [
             'pois' => [
@@ -1305,7 +1326,7 @@ class AdminController extends AbstractController
     }
 
     #[Route('/point-of-interest/add', name: 'point_of_interest_add', methods: ['POST'])]
-    public function adminPointOfInterestAdd(Request $request): JsonResponse
+    public function adminPointOfInterestAdd(#[CurrentUser] User $user, Request $request): JsonResponse
     {
         $inputBag = $request->getPayload()->all();
         $files = $request->files->all();
@@ -1369,7 +1390,7 @@ class AdminController extends AbstractController
 // Fin du code à vérifier
 
         if (!$poi) {
-            $poi = new PointOfInterest($name, $address, $city, $originCountry, $description, $latitude, $longitude, $now);
+            $poi = new PointOfInterest($user, $name, $address, $city, $originCountry, $description, $latitude, $longitude, $now);
         } else {
             $poi->update($name, $address, $city, $originCountry, $description, $latitude, $longitude, $now);
         }

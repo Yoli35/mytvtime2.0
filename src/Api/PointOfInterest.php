@@ -4,6 +4,7 @@ namespace App\Api;
 
 use App\Repository\PointOfInterestImageRepository;
 use App\Repository\PointOfInterestRepository;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 //use Symfony\Component\HttpFoundation\Request;
@@ -19,6 +20,9 @@ class PointOfInterest extends AbstractController
     {
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/get', name: 'get', methods: ['GET'])]
     public function list(/*Request $request*/): JsonResponse
     {
@@ -29,6 +33,9 @@ class PointOfInterest extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     private function getALlPointsOfInterest(): array
     {
         $pointsOfInterest = $this->pointOfInterestRepository->allPointsOfInterest();

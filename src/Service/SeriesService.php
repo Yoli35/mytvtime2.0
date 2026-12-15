@@ -1828,11 +1828,11 @@ readonly class SeriesService
         ];
     }
 
-    public function getFilmingLocations(Series $series, ?SeriesLocalizedName $sln, ?int $seasonNumber = null, ?int $episodeNumber = null): array
+    public function getFilmingLocations(User $user, Series $series, ?SeriesLocalizedName $sln, ?int $seasonNumber = null, ?int $episodeNumber = null): array
     {
         $tmdbId = $series->getTmdbId();
         $filmingLocations = $this->filmingLocationRepository->locations($tmdbId, $seasonNumber, $episodeNumber);
-        $emptyLocation = $this->newLocation($series, $sln);
+        $emptyLocation = $this->newLocation($user, $series, $sln);
         if (count($filmingLocations) == 0) {
             return [
                 'filmingLocations' => [],
@@ -1868,21 +1868,21 @@ readonly class SeriesService
         ];
     }
 
-    private function newLocation(Series $series, ?SeriesLocalizedName $sln): array
+    private function newLocation(User $user, Series $series, ?SeriesLocalizedName $sln): array
     {
         $uuid = Uuid::v4()->toString();
         $now = $this->now();
         $tmdbId = $series->getTmdbId();
         $title = $sln ? $sln->getName() : $series->getName();
-        $emptyLocation = new FilmingLocation($uuid, $tmdbId, $title, "", "", 0, 0, null, 0, 0, "", "", $now, true);
+        $emptyLocation = new FilmingLocation($user, $uuid, $tmdbId, $title, "", "", 0, 0, null, 0, 0, "", "", $now, true);
         $emptyLocation->setOriginCountry($series->getOriginCountry());
         return $emptyLocation->toArray();
     }
 
-    public function newPoi(): array
+    public function newPoi(User $user): array
     {
         $now = $this->now();
-        $emptyPoi = new PointOfInterest('New point of interest', '', '', '', '', 0, 0, $now);
+        $emptyPoi = new PointOfInterest($user, 'New point of interest', '', '', '', '', 0, 0, $now);
         return $emptyPoi->toArray();
     }
 

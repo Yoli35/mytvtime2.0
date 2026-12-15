@@ -151,6 +151,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\ManyToMany(targetEntity: Device::class)]
     private Collection $preferredDevices;
 
+    /**
+     * @var Collection<int, FilmingLocation>
+     */
+    #[ORM\OneToMany(targetEntity: FilmingLocation::class, mappedBy: 'addedByUser')]
+    private Collection $filmingLocations;
+
+    /**
+     * @var Collection<int, PointOfInterest>
+     */
+    #[ORM\OneToMany(targetEntity: PointOfInterest::class, mappedBy: 'addedByUser')]
+    private Collection $pointOfInterests;
+
     public function __construct()
     {
         $this->history = new ArrayCollection();
@@ -171,6 +183,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->episodeComments = new ArrayCollection();
         $this->preferredDevices = new ArrayCollection();
         $this->createdAt = new DateTimeImmutable();
+        $this->filmingLocations = new ArrayCollection();
+        $this->pointOfInterests = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -870,6 +884,66 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function removePreferredDevice(Device $preferredDevice): static
     {
         $this->preferredDevices->removeElement($preferredDevice);
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, FilmingLocation>
+     */
+    public function getFilmingLocations(): Collection
+    {
+        return $this->filmingLocations;
+    }
+
+    public function addFilmingLocation(FilmingLocation $filmingLocation): static
+    {
+        if (!$this->filmingLocations->contains($filmingLocation)) {
+            $this->filmingLocations->add($filmingLocation);
+            $filmingLocation->setAddedByUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removeFilmingLocation(FilmingLocation $filmingLocation): static
+    {
+        if ($this->filmingLocations->removeElement($filmingLocation)) {
+            // set the owning side to null (unless already changed)
+            if ($filmingLocation->getAddedByUser() === $this) {
+                $filmingLocation->setAddedByUser(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, PointOfInterest>
+     */
+    public function getPointOfInterests(): Collection
+    {
+        return $this->pointOfInterests;
+    }
+
+    public function addPointOfInterest(PointOfInterest $pointOfInterest): static
+    {
+        if (!$this->pointOfInterests->contains($pointOfInterest)) {
+            $this->pointOfInterests->add($pointOfInterest);
+            $pointOfInterest->setAddyByUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removePointOfInterest(PointOfInterest $pointOfInterest): static
+    {
+        if ($this->pointOfInterests->removeElement($pointOfInterest)) {
+            // set the owning side to null (unless already changed)
+            if ($pointOfInterest->getAddyByUser() === $this) {
+                $pointOfInterest->setAddyByUser(null);
+            }
+        }
 
         return $this;
     }

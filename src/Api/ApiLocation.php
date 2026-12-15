@@ -5,6 +5,7 @@ namespace App\Api;
 use App\Entity\FilmingLocation;
 use App\Entity\FilmingLocationImage;
 use App\Entity\Series;
+use App\Entity\User;
 use App\Repository\FilmingLocationImageRepository;
 use App\Repository\FilmingLocationRepository;
 use App\Service\DateService;
@@ -18,6 +19,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Requirement\Requirement;
+use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Component\Uid\Uuid;
 
 #[Route('/api/location', name: 'api_location_')]
@@ -39,7 +41,7 @@ readonly class ApiLocation
     }
 
     #[Route('/add/{id}', name: 'add', requirements: ['id' => Requirement::DIGITS], methods: ['POST'])]
-    public function add(Request $request, Series $series): Response
+    public function add(#[CurrentUser] User $user, Request $request, Series $series): Response
     {
         $messages = [];
 
@@ -108,7 +110,7 @@ readonly class ApiLocation
         if (!$filmingLocation) {
             $uuid = $data['uuid'] = Uuid::v4()->toString();
             $tmdbId = $data['tmdb-id'];
-            $filmingLocation = new FilmingLocation($uuid, $tmdbId, $title, $location, $description, $latitude, $longitude, $radius, $seasonNumber, $episodeNumber, $sourceName, $sourceUrl, $now, true);
+            $filmingLocation = new FilmingLocation($user, $uuid, $tmdbId, $title, $location, $description, $latitude, $longitude, $radius, $seasonNumber, $episodeNumber, $sourceName, $sourceUrl, $now, true);
             $filmingLocation->setOriginCountry($series->getOriginCountry());
         } else {
             $filmingLocation->update($title, $location, $description, $latitude, $longitude, $radius, $seasonNumber, $episodeNumber, $sourceName, $sourceUrl, $now);

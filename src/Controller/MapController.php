@@ -10,6 +10,7 @@ use App\Repository\PointOfInterestImageRepository;
 use App\Repository\PointOfInterestRepository;
 use App\Repository\SettingsRepository;
 use App\Service\MapService;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -30,6 +31,9 @@ class MapController extends AbstractController
     {
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/index', name: 'index')]
     public function index(Request $request): Response
     {
@@ -109,6 +113,9 @@ class MapController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/last', name: 'last')]
     public function last(Request $request): Response
     {
@@ -144,6 +151,9 @@ class MapController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getALlPointsOfInterest(): array
     {
         $pointsOfInterest = $this->pointOfInterestRepository->allPointsOfInterest();

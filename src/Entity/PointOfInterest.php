@@ -59,8 +59,12 @@ class PointOfInterest
     #[ORM\ManyToMany(targetEntity: PointOfInterestCategory::class, inversedBy: 'pointOfInterests')]
     private Collection $category;
 
-    public function __construct(string $name, string $address, ?string $city, string $originCountry, ?string $description, float $latitude, float $longitude, DateTimeImmutable $now)
+    #[ORM\ManyToOne(inversedBy: 'pointOfInterests')]
+    private ?User $addedByUser = null;
+
+    public function __construct(User $user, string $name, string $address, ?string $city, string $originCountry, ?string $description, float $latitude, float $longitude, DateTimeImmutable $now)
     {
+        $this->addedByUser = $user;
         $this->address = $address;
         $this->city = $city;
         $this->createdAt = $now;
@@ -98,6 +102,11 @@ class PointOfInterest
             'description' => $this->description,
             'latitude' => $this->latitude,
             'longitude' => $this->longitude,
+            'user' => [
+                'id' => $this->addedByUser->getId(),
+                'username' => $this->addedByUser->getUsername(),
+                'avatar' => $this->addedByUser->getAvatar(),
+            ],
         ];
     }
 
@@ -276,6 +285,18 @@ class PointOfInterest
     public function removeCategory(PointOfInterestCategory $category): static
     {
         $this->category->removeElement($category);
+
+        return $this;
+    }
+
+    public function getAddByUser(): ?User
+    {
+        return $this->addedByUser;
+    }
+
+    public function setAddyByUser(?User $addedByUser): static
+    {
+        $this->addedByUser = $addedByUser;
 
         return $this;
     }

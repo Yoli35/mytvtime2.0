@@ -10,6 +10,7 @@ use App\Service\SeriesService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\CurrentUser;
 
 /** @method User|null getUser() */
 #[Route('/api/series', name: 'api_series_')]
@@ -25,7 +26,7 @@ class SeriesFilmingLocations extends AbstractController
     }
 
     #[Route('/get/filming/locations/{locale}/{id}', name: 'get_filming_locations', requirements: ['id' => '\d+'], methods: ['GET'])]
-    public function getLocations(string $locale, int $id): JsonResponse
+    public function getLocations(#[CurrentUser] User $user, string $locale, int $id): JsonResponse
     {
         if (!$id) {
             return new JsonResponse(['error' => 'No series ID provided'], 400);
@@ -35,7 +36,7 @@ class SeriesFilmingLocations extends AbstractController
             return new JsonResponse(['error' => 'Series not found'], 404);
         }
         $sln = $this->seriesLocalizedNameRepository->findOneBy(['series' => $series, 'locale' => $locale]);
-        $filmingLocationsWithBounds = $this->seriesService->getFilmingLocations($series, $sln);
+        $filmingLocationsWithBounds = $this->seriesService->getFilmingLocations($user, $series, $sln);
         $mapSettings = $this->settingsRepository->findOneBy(['name' => 'mapbox']);
         $mapSettingsData = $mapSettings ? $mapSettings->getData() : ['styles' => []];
         $block = $this->render('_blocks/map/_map_container.html.twig', ['type' => 'series', 'styleSettings' => $mapSettingsData['styles']]);

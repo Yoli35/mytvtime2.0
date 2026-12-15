@@ -6,6 +6,7 @@ use App\Entity\User;
 use App\Repository\FilmingLocationImageRepository;
 use App\Repository\FilmingLocationRepository;
 use App\Repository\UserListRepository;
+use Doctrine\DBAL\Exception;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 readonly class MapService
@@ -17,6 +18,9 @@ readonly class MapService
     {
     }
 
+    /**
+     * @throws Exception
+     */
     public function get(string $order, int $page = 1, int $limit = 50): array
     {
         $filmingLocations = $this->filmingLocationRepository->allLocations($order, $page, $limit);
@@ -24,6 +28,9 @@ readonly class MapService
         return $this->locationsWithImages($filmingLocations);
     }
 
+    /**
+     * @throws Exception
+     */
     public function lastest(int $id): array
     {
         $filmingLocations = $this->filmingLocationRepository->findLatestLocations($id);
@@ -31,11 +38,17 @@ readonly class MapService
         return $this->locationsWithImages($filmingLocations);
     }
 
+    /**
+     * @throws Exception
+     */
     public function lastId(): int
     {
         return $this->filmingLocationRepository->lastId();
     }
 
+    /**
+     * @throws Exception
+     */
     public function seriesCount(): int{
         return $this->filmingLocationRepository->seriesCount();
     }

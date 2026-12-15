@@ -14,6 +14,8 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class PointOfInterestRepository extends ServiceEntityRepository
 {
+    use DbalErrorLoggerTrait;
+
     public function __construct(ManagerRegistry $registry, private readonly EntityManagerInterface $em)
     {
         parent::__construct($registry, PointOfInterest::class);
@@ -27,6 +29,9 @@ class PointOfInterestRepository extends ServiceEntityRepository
         }
     }
 
+    /**
+     * @throws Exception
+     */
     public function allPointsOfInterest(): array
     {
         $sql = <<<SQL
@@ -52,6 +57,9 @@ class PointOfInterestRepository extends ServiceEntityRepository
         return $this->getAll($sql, $p, $t);
     }
 
+    /**
+     * @throws Exception
+     */
     public function adminPointOfInterest(int $id): array|false
     {
         $p = ['id' => $id];
@@ -67,6 +75,9 @@ class PointOfInterestRepository extends ServiceEntityRepository
         return $this->getOne($sql, $p, $t);
     }
 
+    /**
+     * @throws Exception
+     */
     public function adminPointOfInterestImages(int $id): array
     {
         $p = ['id' => $id];
@@ -80,21 +91,19 @@ class PointOfInterestRepository extends ServiceEntityRepository
         return $this->getAll($sql, $p, $t);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getAll(string $sql, array $params = [], array $types = []): array
     {
-        try {
-            return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
-        } catch (Exception) {
-            return [];
-        }
+        return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getOne(string $sql, array $params = [], array $types = []): array|false
     {
-        try {
-            return $this->em->getConnection()->fetchAssociative($sql, $params, $types);
-        } catch (Exception) {
-            return [];
-        }
+        return $this->em->getConnection()->fetchAssociative($sql, $params, $types);
     }
 }

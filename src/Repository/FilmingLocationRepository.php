@@ -8,6 +8,7 @@ use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
+use InvalidArgumentException;
 
 /**
  * @extends ServiceEntityRepository<FilmingLocation>
@@ -41,11 +42,20 @@ class FilmingLocationRepository extends ServiceEntityRepository
         $this->em->flush();
     }
 
+    /**
+     * @throws Exception
+     */
     public function allLocations(string $order = 'title', int $page = 1, int $limit = 50): array
     {
-        $sql = "SELECT fl.*, fli.path as still_path
+        $sql = "SELECT
+                    fl.*,
+                    fli.path as still_path,
+                    u.username as added_by_user,
+                    u.id as added_by_user_id, 
+                    u.avatar as added_by_user_avatar
                 FROM filming_location fl
                     LEFT JOIN filming_location_image fli ON fl.`still_id` = fli.`id`
+                    LEFT JOIN user u ON fl.added_by_user_id = u.id
                 WHERE fl.is_series = 1";
 
         match ($order) {
@@ -57,6 +67,9 @@ class FilmingLocationRepository extends ServiceEntityRepository
         return $this->getAll($sql);
     }
 
+    /**
+     * @throws Exception
+     */
     public function locations(?int $tmdbId, ?int $seasonNumber = null, ?int $episodeNumber = null): array
     {
         $andWhere = "";
@@ -65,27 +78,45 @@ class FilmingLocationRepository extends ServiceEntityRepository
         } elseif ($seasonNumber && !$episodeNumber) {
             $andWhere = " AND fl.season_number = $seasonNumber";
         } elseif ($seasonNumber === null && $episodeNumber) { // Devrait lever une exception
-            throw new \InvalidArgumentException('Episode number cannot be provided without season number');
+            throw new InvalidArgumentException('Episode number cannot be provided without season number');
         }
-        $sql = "SELECT fl.*, fli.path as still_path
+        $sql = "SELECT
+                    fl.*,
+                    fli.path as still_path,
+                    u.username as added_by_user,
+                    u.id as added_by_user_id, 
+                    u.avatar as added_by_user_avatar
                 FROM filming_location fl
                     LEFT JOIN filming_location_image fli ON fl.`still_id` = fli.`id`
+                    LEFT JOIN user u ON fl.added_by_user_id = u.id
                 WHERE tmdb_id = $tmdbId $andWhere
                 ORDER BY fl.season_number, fl.episode_number";
 
         return $this->getAll($sql);
     }
 
+    /**
+     * @throws Exception
+     */
     public function location(?int $tmdbId): array|false
     {
-        $sql = "SELECT fl.*, fli.path as still_path
+        $sql = "SELECT
+                    fl.*,
+                    fli.path as still_path,
+                    u.username as added_by_user,
+                    u.id as added_by_user_id, 
+                    u.avatar as added_by_user_avatar
                 FROM filming_location fl
                     LEFT JOIN filming_location_image fli ON fl.`still_id` = fli.`id`
+                    LEFT JOIN user u ON fl.added_by_user_id = u.id
                 WHERE tmdb_id = $tmdbId";
 
         return $this->getOne($sql);
     }
 
+    /**
+     * @throws Exception
+     */
     public function locationImages(array $filmingLocationIds): array
     {
         $filmingLocationIds = implode(',', $filmingLocationIds);
@@ -96,6 +127,9 @@ class FilmingLocationRepository extends ServiceEntityRepository
         return $this->getAll($sql);
     }
 
+    /**
+     * @throws Exception
+     */
     public function seriesCount(): int
     {
         $sql = "SELECT COUNT(*)
@@ -105,18 +139,36 @@ class FilmingLocationRepository extends ServiceEntityRepository
         return count($this->getAll($sql));
     }
 
+    /**
+     * @throws Exception
+     */
     public function adminLocations(int $page, string $sort, string $order, int $limit): array
     {
         $offset = ($page - 1) * $limit;
-        $sql = "SELECT fl.`id`, fl.`tmdb_id`, fl.`title`, fl.`location`, fl.`origin_country`, fl.`created_at`, fl.`updated_at`, fli.path as still_path
+        $sql = "SELECT
+                    fl.`id`,
+                    fl.`tmdb_id`,
+                    fl.`title`,
+                    fl.`location`,
+                    fl.`origin_country`,
+                    fl.`created_at`,
+                    fl.`updated_at`,
+                    fli.path as still_path,
+                    u.username as added_by_user,
+                    u.id as added_by_user_id, 
+                    u.avatar as added_by_user_avatar
                 FROM filming_location fl
                     LEFT JOIN filming_location_image fli ON fl.`still_id` = fli.`id`
+                    LEFT JOIN user u ON fl.added_by_user_id = u.id
                 WHERE fl.is_series = 1
                 ORDER BY $sort $order LIMIT $limit OFFSET $offset";
 
         return $this->getAll($sql);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getSourceList(): array
     {
         $sql = "SELECT DISTINCT source_name
@@ -126,12 +178,18 @@ class FilmingLocationRepository extends ServiceEntityRepository
         return $this->getAll($sql);
     }
 
+    /**
+     * @throws Exception
+     */
     public function lastId(): int
     {
         $sql = "SELECT MAX(id) as id FROM filming_location";
         return $this->getOne($sql)['id'];
     }
 
+    /**
+     * @throws Exception
+     */
     public function findLatestLocations(int $lastId): array
     {
         $params = [
@@ -141,31 +199,35 @@ class FilmingLocationRepository extends ServiceEntityRepository
             'lastId' => ParameterType::INTEGER,
         ];
         $sql = <<<SQL
-            SELECT fl.*, fli.path AS still_path
-                FROM filming_location fl
-                    LEFT JOIN filming_location_image fli ON fl.`still_id` = fli.`id`
-                WHERE fl.id > :lastId
-                ORDER BY fl.id DESC
+            SELECT 
+                fl.*,
+                fli.path AS still_path,
+                u.username as added_by_user,
+                u.id as added_by_user_id, 
+                u.avatar as added_by_user_avatar
+            FROM filming_location fl
+                LEFT JOIN filming_location_image fli ON fl.`still_id` = fli.`id`
+                LEFT JOIN user u ON fl.added_by_user_id = u.id
+            WHERE fl.id > :lastId
+            ORDER BY fl.id DESC
         SQL;
 
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getAll($sql, array $params = [], array $types = []): array
     {
-        try {
-            return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
-        } catch (Exception) {
-            return [];
-        }
+        return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getOne($sql): array|false
     {
-        try {
-            return $this->em->getConnection()->fetchAssociative($sql);
-        } catch (Exception) {
-            return [];
-        }
+        return $this->em->getConnection()->fetchAssociative($sql);
     }
 }

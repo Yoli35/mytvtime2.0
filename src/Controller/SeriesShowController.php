@@ -285,7 +285,7 @@ final class SeriesShowController extends AbstractController
             $tv['backdrop_path'] = substr($seriesArr['images']['backdrops'][0], strlen("/series/backdrops"));
         }
 
-        $filmingLocationsWithBounds = $this->seriesService->getFilmingLocations($series, $tv['localized_name']);
+        $filmingLocationsWithBounds = $this->seriesService->getFilmingLocations($user, $series, $tv['localized_name']);
 
         if ($seriesArr['seriesToWatchLater']) {
             $messages[] = [
@@ -501,7 +501,7 @@ final class SeriesShowController extends AbstractController
         $season['series_localized_name'] = $series->getLocalizedName($request->getLocale());
         $season['blurred_poster_path'] = $this->imageService->blurPoster($season['poster_path'], 'series', 8);
 
-        $filmingLocationsWithBounds = $this->seriesService->getFilmingLocations($series, $season['series_localized_name'], $seasonNumber, $episodeNumber);
+        $filmingLocationsWithBounds = $this->seriesService->getFilmingLocations($user, $series, $season['series_localized_name'], $seasonNumber, $episodeNumber);
 
         $nextEpisode = $episode['episode_type'] === 'finale' ? null : array_find($season['episodes'], fn($ep) => $ep['episode_number'] == $episodeNumber + 1);
         $episode['next_episode_is_available'] = $nextEpisode && $nextEpisode['air_date'] && $this->isNextEpisodeAvailable($user, $nextEpisode['air_date']);

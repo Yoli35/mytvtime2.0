@@ -74,8 +74,12 @@ class FilmingLocation
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $sourceUrl;
 
-    public function __construct(string $uuid, int $tmdbId, string $title, string $location, string $description, float $latitude, float $longitude, ?float $radius, int $seasonNumber, int $episodeNumber, ?string $sourceName, ?string $sourceUrl, DateTimeImmutable $now, bool $isSeries = false)
+    #[ORM\ManyToOne(inversedBy: 'filmingLocations')]
+    private ?User $addedByUser = null;
+
+    public function __construct(User $user, string $uuid, int $tmdbId, string $title, string $location, string $description, float $latitude, float $longitude, ?float $radius, int $seasonNumber, int $episodeNumber, ?string $sourceName, ?string $sourceUrl, DateTimeImmutable $now, bool $isSeries = false)
     {
+        $this->addedByUser = $user;
         $this->createdAt = $now;
         $this->description = $description;
         $this->episodeNumber = $episodeNumber;
@@ -127,6 +131,11 @@ class FilmingLocation
             'tmdb_id' => $this->getTmdbId(),
             'updated_at' => $this->getUpdatedAt()?->format('Y-m-d H:i:s'),
             'uuid' => $this->getUuid(),
+            'user' => [
+                'id' => $this->addedByUser->getId(),
+                'username' => $this->addedByUser->getUsername(),
+                'avatar' => $this->addedByUser->getAvatar(),
+            ],
         ];
     }
 
@@ -363,6 +372,18 @@ class FilmingLocation
     public function setSourceUrl(?string $sourceUrl): static
     {
         $this->sourceUrl = $sourceUrl;
+
+        return $this;
+    }
+
+    public function getAddedByUser(): ?User
+    {
+        return $this->addedByUser;
+    }
+
+    public function setAddedByUser(?User $addedByUser): static
+    {
+        $this->addedByUser = $addedByUser;
 
         return $this;
     }
