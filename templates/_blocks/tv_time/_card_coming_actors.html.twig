@@ -1,0 +1,40 @@
+{# Onglet « À venir › Acteurs » : un film / une série (ou son prochain épisode) avec les personnes suivies qui y figurent #}
+{% set isTv = item.media_type == 'tv' %}
+{% set link = isTv ? path('app_tv_tmdb', {id: item.media_tmdb_id, slug: item.title|slug|lower}) : path('app_movie_tmdb', {id: item.media_tmdb_id}) %}
+<div class="coming-actor-card{% if item.d < 'now'|date('Y-m-d') %} past{% elseif item.d == 'now'|date('Y-m-d') %} today{% endif %}" data-cursor="{{ item.cursor }}" data-date="{{ item.d }}">
+    <a class="poster" href="{{ link }}">
+        {% if item.poster_path %}
+            <img src="https://image.tmdb.org/t/p/w342{{ item.poster_path }}" alt="{{ item.title }}" loading="lazy">
+        {% else %}
+            <div class="no-poster">{{ ux_icon(isTv ? 'mdi:television-classic' : 'mdi:filmstrip-box') }}</div>
+        {% endif %}
+        <span class="media-type">{{ ux_icon(isTv ? 'mdi:tv' : 'mdi:filmstrip') }}</span>
+    </a>
+    <div class="infos">
+        <div class="date">
+            {{ item.d|format_date('full')|capitalize }}
+            {% if item.is_next %}
+                <span class="episode">{{ 'S%02dE%02d'|format(item.season_number, item.episode_number) }}</span>
+            {% endif %}
+        </div>
+        <a class="title" href="{{ link }}">{{ item.title }}</a>
+        {% if item.original_title and item.original_title != item.title %}
+            <div class="original-title">{{ item.original_title }}</div>
+        {% endif %}
+        <ul class="people">
+            {% for person in item.people %}
+                <li>
+                    <a href="{{ path('app_people_show', {id: person.id, slug: person.name|slug|lower}) }}">
+                        {% if person.profile %}
+                            <img src="https://image.tmdb.org/t/p/w185{{ person.profile }}" alt="{{ person.name }}" loading="lazy">
+                        {% else %}
+                            <span class="no-profile">{{ ux_icon('mdi:account') }}</span>
+                        {% endif %}
+                        <span class="name">{{ person.name }}</span>
+                    </a>
+                    {% if person.role %}<span class="role">{{ person.role }}</span>{% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>

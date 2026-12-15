@@ -8,6 +8,7 @@ use App\Repository\PeopleUserPreferredNameRepository;
 use App\Repository\SeriesRepository;
 use App\Service\ImageConfiguration;
 use App\Service\ImageService;
+use App\Service\PeopleCreditService;
 use App\Service\TvTimeService;
 use Closure;
 use Symfony\Bundle\FrameworkBundle\Controller\ControllerHelper;
@@ -27,6 +28,7 @@ readonly class ApiTvTime
         private ImageConfiguration                $imageConfiguration,
         private ImageService                      $imageService,
         private MovieRepository                   $movieRepository,
+        private PeopleCreditService               $peopleCreditService,
         private PeopleUserPreferredNameRepository $peopleUserPreferredNameRepository,
         private SeriesRepository                  $seriesRepository,
         private TvTimeService                     $tvTimeService,
@@ -90,6 +92,8 @@ readonly class ApiTvTime
                 'tab' => $data['tab'],
                 'list' => $data['list'],
                 'comingKind' => $data['coming-kind'],
+                'comingMedia' => $data['coming']['media'],
+                'comingActors' => $data['coming']['actors'],
                 'loadCount' => $data['loadCount'],
             ]);
         }
@@ -98,6 +102,31 @@ readonly class ApiTvTime
             'view' => $view,
             'noVoteView' => $noVoteView,
             'data' => $data,
+        ]);
+    }
+
+    /**
+     * Onglet « À venir › Acteurs » : page suivante (direction "after") ou précédente ("before") à partir d'un curseur.
+     */
+    #[Route('/coming/actors', name: 'coming_actors', methods: ['GET'])]
+    public function comingActors(#[CurrentUser] User $user, Request $request): JsonResponse
+    {
+        $direction = $request->query->get('direction') === 'before' ? 'before' : 'after';
+        $cursor = PeopleCreditService::parseCursor($request->query->getString('cursor'));
+        if (!$cursor) {
+            return new JsonResponse(['status' => 'error', 'message' => 'Invalid cursor'], 400);
+        }
+        $locale = $user->getPreferredLanguage() ?? $request->getLocale();
+        $items = $this->peopleCreditService->comingActorsPage($user->getId(), $locale, $cursor, $direction);
+
+        $html = implode("\n", array_map(fn($item) => ($this->renderView)('_blocks/tv_time/_card_coming_actors.html.twig', ['item' => $item]), $items));
+
+        return new JsonResponse([
+            'status' => 'success',
+            'html' => $html,
+            'count' => count($items),
+            'cursor' => $items ? ($direction === 'after' ? end($items)['cursor'] : $items[0]['cursor']) : null,
+            'end' => count($items) < PeopleCreditService::COMING_PAGE_SIZE,
         ]);
     }
 

@@ -1,5 +1,6 @@
 import JSConfetti from "js-confetti";
 import {PeopleCard} from "PeopleCard";
+import {TvTimeComingActors} from "TvTimeComingActors";
 
 let self;
 
@@ -82,6 +83,12 @@ export class TvTime {
         this.initCopyWatchLinks();
         this.initDividers();
         this.initShowMoreButtons();
+        this.initComingActors();
+    }
+
+    initComingActors() {
+        const container = document.querySelector('.series-tv-time .coming-tab .coming-actors:not([data-initialized])');
+        if (container) new TvTimeComingActors(container);
     }
 
     initScreenSaver(minuteCount) {
@@ -323,8 +330,9 @@ export class TvTime {
     }
 
     initKindSwitch() {
-        ["#series-kind-menu", "#movies-kind-menu"].forEach((selector, index) => {
+        ["#series-kind-menu", "#movies-kind-menu", "#coming-kind-menu"].forEach((selector, index) => {
             const kindMenu = document.querySelector(selector);
+            if (!kindMenu) return;
             const activeMenu = kindMenu.querySelector('.active-menu');
             const kindDivs = kindMenu.querySelectorAll('.kind-by');
             self.setActiveMenu(activeMenu, kindMenu.querySelector('li.active'));
@@ -500,6 +508,12 @@ export class TvTime {
         newTabHeaderDiv.classList.add('active');
         newTabNameDiv.classList.add('active');
         newContentTab.classList.add('active');
+        /* Les menus d'un en-tête masqué ont été mesurés à 0 : on replace leur indicateur */
+        newTabHeaderDiv.querySelectorAll('menu.tab-menu').forEach(menu => {
+            const activeMenu = menu.querySelector('.active-menu');
+            const activeItem = menu.querySelector('li.active');
+            if (activeMenu && activeItem) self.setActiveMenu(activeMenu, activeItem);
+        });
         // Loader jusqu'à ce que getEpisodes() ait remplacé le contenu de l'onglet
         if (save) newContentTab.classList.add('loading');
 

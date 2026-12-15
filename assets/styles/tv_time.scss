@@ -1434,6 +1434,232 @@ body.screen-saver {
     }
 }
 
+/* Onglet « À venir › Acteurs » : frise des films / séries des personnes suivies, centrée sur aujourd'hui */
+.series-tv-time .coming-tab {
+    .coming-actors-empty {
+        margin: 3rem auto;
+        max-width: 40rem;
+        opacity: .8;
+        text-align: center;
+    }
+
+    .wrapper .content:has(.coming-actors) {
+        display: block;
+        overflow: visible;
+        width: 100%;
+    }
+
+    /* Zone de défilement propre, jusqu'au bas de la fenêtre : l'en-tête de la page reste visible (--coming-actors-top calculé en JS) */
+    .coming-actors {
+        height: calc(100dvh - var(--coming-actors-top, 16rem) - 1rem);
+        margin-inline: auto;
+        max-width: 60rem;
+        min-height: 20rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding-inline: .25rem;
+        scrollbar-width: thin;
+        width: 100%;
+
+        .coming-actors-sentinel {
+            height: 1px;
+
+            &.ended {
+                display: none;
+            }
+        }
+
+        &.loading-before .coming-actors-sentinel.before,
+        &.loading-after .coming-actors-sentinel.after {
+            height: 3rem;
+            position: relative;
+
+            &::after {
+                animation: tv-time-loader-spin .8s linear infinite;
+                aspect-ratio: 1;
+                border: 3px solid hsl(from var(--orange-80) h s l / .25);
+                border-radius: 50%;
+                border-top-color: var(--orange-80);
+                content: '';
+                left: 50%;
+                position: absolute;
+                top: .5rem;
+                translate: -50% 0;
+                width: 2rem;
+            }
+        }
+    }
+
+    .coming-actors-list {
+        display: flex;
+        flex-direction: column;
+        gap: .75rem;
+        /* La compensation à l'ajout en haut est faite en JS : pas d'ancrage automatique du navigateur en plus */
+        overflow-anchor: none;
+    }
+
+    .coming-actors-today {
+        background-color: var(--orange);
+        border-radius: 5rem;
+        color: var(--orange-10);
+        font-weight: bold;
+        margin-block: .5rem;
+        padding: .25rem 1rem;
+        text-align: center;
+    }
+
+    .coming-actor-card {
+        background-color: hsl(from var(--orange-30) h s l / .5);
+        border: 2px solid hsl(from var(--orange-50) h s l / .5);
+        border-radius: .75rem;
+        display: flex;
+        gap: 1rem;
+        overflow: hidden;
+
+        &.past {
+            opacity: .65;
+        }
+
+        &.today {
+            border-color: var(--orange);
+            box-shadow: 0 0 1rem hsl(from var(--orange) h s l / .5);
+        }
+
+        .poster {
+            flex-shrink: 0;
+            position: relative;
+            width: 7rem;
+
+            img, .no-poster {
+                aspect-ratio: 2 / 3;
+                display: block;
+                height: 100%;
+                object-fit: cover;
+                width: 100%;
+            }
+
+            .no-poster {
+                align-items: center;
+                background-color: var(--orange-20);
+                display: flex;
+                justify-content: center;
+
+                svg {
+                    height: 2.5rem;
+                    opacity: .5;
+                    width: 2.5rem;
+                }
+            }
+
+            .media-type {
+                background-color: hsl(from var(--orange-10) h s l / .75);
+                border-radius: .375rem;
+                display: flex;
+                left: .25rem;
+                padding: .125rem;
+                position: absolute;
+                top: .25rem;
+
+                svg {
+                    height: 1rem;
+                    width: 1rem;
+                }
+            }
+        }
+
+        .infos {
+            display: flex;
+            flex-direction: column;
+            gap: .25rem;
+            min-width: 0;
+            padding-block: .5rem;
+            padding-inline-end: 1rem;
+
+            .date {
+                align-items: center;
+                display: flex;
+                font-size: .875rem;
+                gap: .5rem;
+                opacity: .85;
+
+                .episode {
+                    background-color: var(--orange-50);
+                    border-radius: 5rem;
+                    font-variant-numeric: tabular-nums;
+                    font-weight: bold;
+                    padding: 0 .5rem;
+                }
+            }
+
+            .title {
+                color: inherit;
+                font-size: 1.125rem;
+                font-weight: bold;
+                text-decoration: none;
+            }
+
+            .original-title {
+                font-size: .875rem;
+                opacity: .7;
+            }
+
+            .people {
+                display: flex;
+                flex-wrap: wrap;
+                gap: .5rem 1rem;
+                list-style: none;
+                margin: .25rem 0 0;
+                padding: 0;
+
+                li {
+                    display: flex;
+                    flex-direction: column;
+
+                    a {
+                        align-items: center;
+                        color: inherit;
+                        display: flex;
+                        gap: .5rem;
+                        text-decoration: none;
+                    }
+
+                    img, .no-profile {
+                        aspect-ratio: 1;
+                        border-radius: 50%;
+                        height: 2rem;
+                        object-fit: cover;
+                        width: 2rem;
+                    }
+
+                    .no-profile {
+                        align-items: center;
+                        background-color: var(--orange-20);
+                        display: flex;
+                        justify-content: center;
+                    }
+
+                    .name {
+                        font-weight: bold;
+                    }
+
+                    .role {
+                        font-size: .8125rem;
+                        font-style: italic;
+                        opacity: .75;
+                        padding-inline-start: 2.5rem;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (width < 480px) {
+    .series-tv-time .coming-tab .coming-actor-card .poster {
+        width: 5rem;
+    }
+}
+
 @keyframes tv-time-loader-spin {
     to {
         rotate: 1turn;

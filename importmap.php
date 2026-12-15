@@ -80,6 +80,7 @@ return [
     'OverviewConflict' => ['path' => './assets/js/translations/OverviewConflict.js'],
     'TranslationsForms' => ['path' => './assets/js/translations/TranslationsForms.js'],
     'TvTime' => ['path' => './assets/js/series/TvTime.js'],
+    'TvTimeComingActors' => ['path' => './assets/js/series/TvTimeComingActors.js'],
     'UserList' => ['path' => './assets/js/list/UserList.js'],
     'YTVideo' => ['path' => './assets/js/youtube/YTVideo.js'],
     'YTVideoList' => ['path' => './assets/js/youtube/YTVideoList.js'],

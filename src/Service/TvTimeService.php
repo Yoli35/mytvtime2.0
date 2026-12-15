@@ -26,6 +26,7 @@ readonly class TvTimeService
         private UserSeriesRepository $userSeriesRepository,
         private ImageConfiguration   $imageConfiguration,
         private ImageService         $imageService,
+        private PeopleCreditService  $peopleCreditService,
         private ProviderService      $providerService,
         private SettingsRepository   $settingsRepository,
         private TMDBService          $tmdbService
@@ -299,7 +300,7 @@ readonly class TvTimeService
                 $actors = [];
             } else {
                 $media = [];
-                $actors = ['actors'];
+                $actors = $this->peopleCreditService->comingActorsWindow($userId, $locale);
             }
             $coming = [
                 'media' => $media,
