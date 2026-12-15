@@ -140,7 +140,9 @@ class UserMovieRepository extends ServiceEntityRepository
                 SELECT um.id                                     AS userMovieId,
                        m.id                                      AS id,
                        IFNULL(mln.name, m.title)                 AS title,
-                       IFNULL(mlo.overview, m.overview)          AS overview,
+                       IFNULL((SELECT mlo.overview FROM movie_localized_overview mlo
+                               WHERE mlo.movie_id=m.id AND mlo.iso_639_1=LEFT(:locale, 2)
+                               ORDER BY mlo.updated_at DESC LIMIT 1), m.overview) AS overview,
                        m.poster_path                             AS posterPath,
                        CONCAT('/',:locale,'/movie/show/', um.id) AS link,
                        m.release_date                            AS releaseDate,
@@ -149,7 +151,6 @@ class UserMovieRepository extends ServiceEntityRepository
                 FROM user_movie um
                     LEFT JOIN movie m ON um.movie_id=m.id
                     LEFT JOIN movie_localized_name mln ON mln.movie_id=m.id AND mln.locale=:locale
-                    LEFT JOIN movie_localized_overview mlo ON mlo.movie_id=m.id AND mlo.locale=:locale
                 WHERE um.user_id=:userId
                     AND m.release_date <= CURDATE()
                     AND um.last_viewed_at IS NULL
@@ -182,7 +183,9 @@ class UserMovieRepository extends ServiceEntityRepository
                 SELECT um.id                                     AS userMovieId,
                        m.id                                      AS id,
                        IFNULL(mln.name, m.title)                 AS title,
-                       IFNULL(mlo.overview, m.overview)          AS overview,
+                       IFNULL((SELECT mlo.overview FROM movie_localized_overview mlo
+                               WHERE mlo.movie_id=m.id AND mlo.iso_639_1=LEFT(:locale, 2)
+                               ORDER BY mlo.updated_at DESC LIMIT 1), m.overview) AS overview,
                        m.poster_path                             AS posterPath,
                        CONCAT('/',:locale,'/movie/show/', um.id) AS link,
                        m.release_date                            AS releaseDate,
@@ -191,7 +194,6 @@ class UserMovieRepository extends ServiceEntityRepository
                 FROM user_movie um
                     LEFT JOIN movie m ON um.movie_id=m.id
                     LEFT JOIN movie_localized_name mln ON mln.movie_id=m.id AND mln.locale=:locale
-                    LEFT JOIN movie_localized_overview mlo ON mlo.movie_id=m.id AND mlo.locale=:locale
                 WHERE um.user_id=:userId
                     AND m.release_date <= CURDATE()
                     AND um.last_viewed_at IS NOT NULL
