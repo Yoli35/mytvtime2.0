@@ -1228,7 +1228,8 @@
             }
         }
 
-        &.admin__episodes__check {
+        /* Outils en boucle AJAX : vérification des épisodes, filmographie des personnes suivies */
+        &.admin__episodes__check, &.admin__people__credits {
             .episodes-check-help {
                 margin-block: 1rem;
                 opacity: .8;
@@ -1372,6 +1373,10 @@
 
                         li.level-info {
                             opacity: .7;
+                        }
+
+                        li.level-upcoming {
+                            font-variant-numeric: tabular-nums;
                         }
                     }
                 }

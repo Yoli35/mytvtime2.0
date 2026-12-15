@@ -71,6 +71,12 @@
                             {{ 'Episode check'|trans }}
                         </div>
                     </a>
+                    <a href="{{ path('admin_people_credits') }}"{% if route starts with 'admin_people_credits' %} class="active"{% endif %}>
+                        <div>{{ ux_icon('mdi:account-star', {height: "18px", width: "18px"}) }}</div>
+                        <div class="large">
+                            {{ 'Followed people credits'|trans }}
+                        </div>
+                    </a>
                     {% if movieLink is defined %}
                         <a href="{{ movieLink|raw }}"{% if route starts with 'admin_movie' %} class="active"{% endif %}>
                             <div>{{ ux_icon('mdi:filmstrip-box', {height: "18px", width: "18px"}) }}</div>
@@ -211,6 +217,9 @@
                 {% endif %}
                 {% if route == 'admin_episodes_check' %}
                     {% include('_blocks/admin/_episodes_check.html.twig') %}
+                {% endif %}
+                {% if route == 'admin_people_credits' %}
+                    {% include('_blocks/admin/_people_credits.html.twig') %}
                 {% endif %}
                 {% if route == 'admin_movies' %}
                     {% include('_blocks/admin/_movies.html.twig') %}

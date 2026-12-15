@@ -32,6 +32,7 @@ return [
     'AdminPointsOfInterest' => ['path' => './assets/js/admin/AdminPointsOfInterest.js'],
     'AdminSeriesUpdates' => ['path' => './assets/js/admin/AdminSeriesUpdates.js'],
     'AdminEpisodesCheck' => ['path' => './assets/js/admin/AdminEpisodesCheck.js'],
+    'AdminPeopleCredits' => ['path' => './assets/js/admin/AdminPeopleCredits.js'],
     'AdminTools' => ['path' => './assets/js/admin/AdminTools.js'],
     'AlbumShow' => ['path' => './assets/js/album/AlbumShow.js'],
     'Application' => ['path' => './assets/js/Application.js'],

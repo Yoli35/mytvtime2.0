@@ -1,0 +1,53 @@
+<div class="admin__tools admin__people__credits">
+    <div class="tools">
+        <h1>{{ ux_icon('mdi:account-star') }} {{ 'Followed people credits'|trans }}</h1>
+
+        <div class="tool">
+            <h2>{{ ux_icon('mdi:sync') }} {{ 'Sync followed people credits with TMDB'|trans }}</h2>
+            <p class="episodes-check-help">
+                {{ 'Same as the app:people:credits command: one TMDB request per person, plus one per recent ongoing series. With "Dry run", nothing is modified.'|trans }}
+            </p>
+            <form id="people-credits" class="form" data-list-url="{{ path('admin_people_credits_list') }}" data-run-url="{{ path('admin_people_credits_run') }}">
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="people-credits-tmdb-id">{{ 'People TMDB ID'|trans }}
+                            <input type="number" min="1" id="people-credits-tmdb-id" name="tmdbId">
+                        </label>
+                    </div>
+                    <div class="form-field">
+                        <label for="people-credits-user-id">{{ 'User ID'|trans }}
+                            <input type="number" min="1" id="people-credits-user-id" name="userId" placeholder="{{ 'All'|trans }}">
+                        </label>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <label class="admin__label">
+                        <input type="checkbox" switch name="neverSyncedOnly">
+                        <span>{{ 'Only never synced people'|trans }}</span>
+                    </label>
+                    <label class="admin__label">
+                        <input type="checkbox" switch name="showUpcoming" checked>
+                        <span>{{ 'Show upcoming credits'|trans }}</span>
+                    </label>
+                    <label class="admin__label apply">
+                        <input type="checkbox" switch name="dryRun">
+                        <span>{{ 'Dry run'|trans }}</span>
+                    </label>
+                </div>
+                <div class="form-row">
+                    <button type="submit" class="admin__button" value="check">{{ 'Sync'|trans }}</button>
+                    <button type="button" class="admin__button" value="stop" disabled>{{ 'Stop'|trans }}</button>
+                </div>
+                <div class="form-row">
+                    <div class="episodes-check-progress"></div>
+                </div>
+                <div class="form-row">
+                    <div class="episodes-check-progress-bar">
+                        <div class="episodes-check-progress-bar-fill"></div>
+                    </div>
+                </div>
+                <div class="form-results episodes-check-results"></div>
+            </form>
+        </div>
+    </div>
+</div>

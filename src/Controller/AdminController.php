@@ -11,6 +11,8 @@ use App\Repository\ContactMessageRepository;
 use App\Repository\FilmingLocationRepository;
 use App\Repository\KeywordRepository;
 use App\Repository\MovieRepository;
+use App\Repository\PeopleCreditRepository;
+use App\Repository\PeopleRepository;
 use App\Repository\PointOfInterestCategoryRepository;
 use App\Repository\PointOfInterestImageRepository;
 use App\Repository\PointOfInterestRepository;
@@ -26,6 +28,7 @@ use App\Service\DateService;
 use App\Service\ImageConfiguration;
 use App\Service\ImageService;
 use App\Service\KeywordService;
+use App\Service\PeopleCreditService;
 use App\Service\ProviderService;
 use App\Service\SeriesService;
 use App\Service\TMDBService;
@@ -59,6 +62,9 @@ class AdminController extends AbstractController
         private readonly KeywordRepository                 $keywordRepository,
         private readonly KeywordService                    $keywordService,
         private readonly MovieRepository                   $movieRepository,
+        private readonly PeopleCreditRepository            $peopleCreditRepository,
+        private readonly PeopleCreditService               $peopleCreditService,
+        private readonly PeopleRepository                  $peopleRepository,
         private readonly PointOfInterestCategoryRepository $pointOfInterestCategoryRepository,
         private readonly PointOfInterestImageRepository $pointOfInterestImageRepository,
         private readonly PointOfInterestRepository      $pointOfInterestRepository,
@@ -805,6 +811,52 @@ class AdminController extends AbstractController
         return $this->json([
             'status' => 'success',
             'result' => $result,
+        ]);
+    }
+
+    #[Route('/people/credits', name: 'people_credits')]
+    public function adminPeopleCredits(#[CurrentUser] User $user): Response
+    {
+        return $this->render('admin/index.html.twig', [
+            'currentUserId' => $user->getId(),
+        ]);
+    }
+
+    /**
+     * Personnes suivies à synchroniser (filtrées par personne TMDB / utilisateur / jamais synchronisées).
+     */
+    #[Route('/people/credits/list', name: 'people_credits_list', methods: ['POST'])]
+    public function adminPeopleCreditsList(Request $request): JsonResponse
+    {
+        $data = $request->getPayload();
+        $list = $this->peopleCreditRepository->adminFollowedPeopleList(
+            $data->getInt('tmdbId') ?: null,
+            $data->getInt('userId') ?: null,
+            $data->getBoolean('neverSyncedOnly'),
+        );
+
+        return $this->json([
+            'status' => 'success',
+            'total' => count($list),
+            'list' => $list,
+        ]);
+    }
+
+    /**
+     * Synchronise la filmographie d'une personne : appelé en boucle par le JS, une personne par requête.
+     */
+    #[Route('/people/credits/run', name: 'people_credits_run', methods: ['POST'])]
+    public function adminPeopleCreditsRun(Request $request): JsonResponse
+    {
+        $data = $request->getPayload();
+        $people = $this->peopleRepository->find($data->getInt('id'));
+        if (!$people) {
+            return $this->json(['status' => 'error', 'message' => 'People not found'], Response::HTTP_NOT_FOUND);
+        }
+
+        return $this->json([
+            'status' => 'success',
+            'result' => $this->peopleCreditService->syncPerson($people, $data->getBoolean('dryRun'), $request->getLocale()),
         ]);
     }
 

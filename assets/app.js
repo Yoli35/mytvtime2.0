@@ -5,6 +5,7 @@ import {AdminEpisodesCheck} from "AdminEpisodesCheck";
 import {AdminKeyword} from "AdminKeyword";
 import {AdminMessages} from "AdminMessages";
 import {AdminMovieEdit} from "AdminMovieEdit";
+import {AdminPeopleCredits} from "AdminPeopleCredits";
 import {AdminPointsOfInterest} from "AdminPointsOfInterest";
 import {AdminSeriesUpdates} from "AdminSeriesUpdates";
 import {AdminTools} from "AdminTools";
@@ -62,6 +63,10 @@ window.addEventListener("DOMContentLoaded", () => {
     if (admin) {
         if (admin.querySelector(".admin__episodes__check")) {
             new AdminEpisodesCheck();
+            return;
+        }
+        if (admin.querySelector(".admin__people__credits")) {
+            new AdminPeopleCredits();
             return;
         }
         if (admin.querySelector(".admin__tools")) {
