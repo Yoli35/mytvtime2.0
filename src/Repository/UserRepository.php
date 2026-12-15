@@ -25,6 +25,8 @@ use Throwable;
  */
 class UserRepository extends ServiceEntityRepository implements PasswordUpgraderInterface
 {
+    use DbalErrorLoggerTrait;
+
     public function __construct(ManagerRegistry $registry, private readonly EntityManagerInterface $em)
     {
         parent::__construct($registry, User::class);
@@ -287,7 +289,8 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
     {
         try {
             return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
-        } catch (Exception) {
+        } catch (Exception $e) {
+            $this->logDbalError($e);
             return [];
         }
     }

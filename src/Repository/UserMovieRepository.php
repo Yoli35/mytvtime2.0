@@ -6,7 +6,6 @@ use App\Entity\User;
 use App\Entity\UserMovie;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\DBAL\ArrayParameterType;
-use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
@@ -240,7 +239,7 @@ class UserMovieRepository extends ServiceEntityRepository
 
         $prev = $this->getAssociative($sqlPrevious, ['userId' => $userId, 'id' => $id], ['userId' => ParameterType::INTEGER, 'id' => ParameterType::INTEGER]);
         if ($prev === false)
-            return $this->getAssociative($sqlLast, ['userId' => $userId, 'id' => $id], ['userId' => ParameterType::INTEGER, 'id' => ParameterType::INTEGER]);
+            return $this->getAssociative($sqlLast, ['userId' => $userId, 'id' => $id], ['userId' => ParameterType::INTEGER, 'id' => ParameterType::INTEGER]) ?: [];
 
         return $prev;
     }
@@ -266,36 +265,27 @@ class UserMovieRepository extends ServiceEntityRepository
 
         $next = $this->getAssociative($sqlNext, ['userId' => $userId, 'id' => $id], ['userId' => ParameterType::INTEGER, 'id' => ParameterType::INTEGER]);
         if ($next === false)
-            return $this->getAssociative($sqlFirst, ['userId' => $userId, 'id' => $id], ['userId' => ParameterType::INTEGER, 'id' => ParameterType::INTEGER]);
+            return $this->getAssociative($sqlFirst, ['userId' => $userId, 'id' => $id], ['userId' => ParameterType::INTEGER, 'id' => ParameterType::INTEGER]) ?: [];
 
         return $next;
     }
 
+    /*
+     * Pas de try/catch : une requête invalide est un bug, l'exception doit remonter
+     * (page d'erreur + profiler en dev, log "critical" de Monolog en prod).
+     */
     public function getAll($sql, array $params = [], array $types = []): array
     {
-        try {
-            return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
-        } catch (Exception) {
-            return [];
-        }
+        return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
     }
 
     public function getAssociative($sql, array $params = [], array $types = []): array|false
     {
-        try {
-            return $this->em->getConnection()->fetchAssociative($sql, $params, $types);
-        } catch (Exception) {
-            return false;
-        }
+        return $this->em->getConnection()->fetchAssociative($sql, $params, $types);
     }
 
     public function getOne(string $sql, array $params = [], array $types = []): mixed
     {
-        try {
-            return $this->em->getConnection()->fetchOne($sql, $params, $types);
-        } catch (Exception) {
-            /*$this->logger->error('Error: ' . $e->getMessage());*/
-            return null;
-        }
+        return $this->em->getConnection()->fetchOne($sql, $params, $types);
     }
 }

@@ -14,6 +14,8 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class EpisodeNotificationRepository extends ServiceEntityRepository
 {
+    use DbalErrorLoggerTrait;
+
     public function __construct(ManagerRegistry $registry, private readonly EntityManagerInterface $em)
     {
         parent::__construct($registry, EpisodeNotification::class);
@@ -68,7 +70,8 @@ class EpisodeNotificationRepository extends ServiceEntityRepository
             return $this->em->getConnection()
                 ->executeQuery($sql, ['user_id' => $user->getId()])
                 ->fetchAllAssociative();
-        } catch (Exception) {
+        } catch (Exception $e) {
+            $this->logDbalError($e);
             return [];
         }
     }

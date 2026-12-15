@@ -42,6 +42,9 @@ class ContactMessageRepository extends ServiceEntityRepository
         $this->entityManager->flush();
     }
 
+    /**
+     * @throws Exception
+     */
     public function getPreviousMessage(?int $getId): array|false
     {
         $params = ['getId' => $getId];
@@ -53,14 +56,12 @@ class ContactMessageRepository extends ServiceEntityRepository
                     ORDER BY id DESC
                     LIMIT 1
                 SQL;
-        try {
-            $result = $this->entityManager->getConnection()->fetchAssociative($sql, $params, $types);
-        } catch (Exception) {
-            $result = false;
-        }
-        return $result;
+        return $this->entityManager->getConnection()->fetchAssociative($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getNextMessage(?int $getId): array|false
     {
         $params = ['getId' => $getId];
@@ -72,11 +73,6 @@ class ContactMessageRepository extends ServiceEntityRepository
                     ORDER BY id
                     LIMIT 1
                 SQL;
-        try {
-            $result = $this->entityManager->getConnection()->fetchAssociative($sql, $params, $types);
-        } catch (Exception) {
-            $result = false;
-        }
-        return $result;
+        return $this->entityManager->getConnection()->fetchAssociative($sql, $params, $types);
     }
 }

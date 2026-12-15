@@ -33,6 +33,9 @@ class AlbumRepository extends ServiceEntityRepository
         $this->em->flush();
     }
 
+    /**
+     * @throws Exception
+     */
     public function getNextAlbumId(Album $album): array|false
     {
         $params = [
@@ -55,6 +58,9 @@ class AlbumRepository extends ServiceEntityRepository
         return $this->getOne($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getPreviousAlbumId(Album $album): array|false
     {
         $params = [
@@ -77,12 +83,11 @@ class AlbumRepository extends ServiceEntityRepository
         return $this->getOne($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getOne(string $sql, array $params, array $types): array|false
     {
-        try {
-            return $this->em->getConnection()->fetchAssociative($sql, $params, $types);
-        } catch (Exception) {
-            return [];
-        }
+        return $this->em->getConnection()->fetchAssociative($sql, $params, $types);
     }
 }

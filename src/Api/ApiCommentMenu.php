@@ -5,6 +5,7 @@ namespace App\Api;
 use App\Entity\User;
 use App\Repository\EpisodeCommentRepository;
 use Closure;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\ControllerHelper;
 use Symfony\Component\DependencyInjection\Attribute\AutowireMethodOf;
 use Symfony\Component\HttpFoundation\Request;
@@ -27,6 +28,9 @@ readonly class ApiCommentMenu
     {
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/update', name: 'update', methods: ['POST'])]
     public function update(Request $request): Response
     {

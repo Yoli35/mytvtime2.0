@@ -14,6 +14,8 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class PeopleRepository extends ServiceEntityRepository
 {
+    use DbalErrorLoggerTrait;
+
     public function __construct(ManagerRegistry $registry, private readonly EntityManagerInterface $em)
     {
         parent::__construct($registry, People::class);
@@ -59,7 +61,8 @@ class PeopleRepository extends ServiceEntityRepository
     {
         try {
             return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
-        } catch (Exception) {
+        } catch (Exception $e) {
+            $this->logDbalError($e);
             return [];
         }
     }
@@ -68,7 +71,8 @@ class PeopleRepository extends ServiceEntityRepository
     {
         try {
             return $this->em->getConnection()->fetchOne($sql);
-        } catch (Exception) {
+        } catch (Exception $e) {
+            $this->logDbalError($e);
             return [];
         }
     }

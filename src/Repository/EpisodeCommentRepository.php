@@ -13,6 +13,8 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class EpisodeCommentRepository extends ServiceEntityRepository
 {
+    use DbalErrorLoggerTrait;
+
     public function __construct(ManagerRegistry $registry, private readonly EntityManagerInterface $em)
     {
         parent::__construct($registry, EpisodeComment::class);
@@ -36,6 +38,9 @@ class EpisodeCommentRepository extends ServiceEntityRepository
         }
     }
 
+    /**
+     * @throws Exception
+     */
     public function commentCountBySeries(): array
     {
         $sql = <<<SQL
@@ -55,33 +60,17 @@ class EpisodeCommentRepository extends ServiceEntityRepository
                     ORDER BY last_comment DESC
                 SQL;
 
-        return $this->getAll($sql);
+        return $this->em->getConnection()->fetchAllAssociative($sql);
     }
 
+    /**
+     * @throws Exception
+     */
     public function lastCommentId(): int
     {
         $sql = <<<SQL
                     SELECT c.`id` FROM `episode_comment` c  ORDER BY c.`id` DESC LIMIT 1
                 SQL;
-
-        return $this->getOne($sql);
-    }
-
-    public function getAll($sql): array
-    {
-        try {
-            return $this->em->getConnection()->fetchAllAssociative($sql);
-        } catch (Exception) {
-            return [];
-        }
-    }
-
-    public function getOne($sql): int
-    {
-        try {
-            return $this->em->getConnection()->fetchOne($sql);
-        } catch (Exception) {
-            return 0;
-        }
+        return $this->em->getConnection()->fetchOne($sql);
     }
 }

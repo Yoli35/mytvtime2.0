@@ -30,7 +30,7 @@ class EpisodeLocalizedOverviewRepository extends ServiceEntityRepository
         }
     }
 
-    public function remove(EpisodeLocalizedOverview $elo, bool $flush = false)
+    public function remove(EpisodeLocalizedOverview $elo, bool $flush = false): void
     {
         $this->em->remove($elo);
         if ($flush) {

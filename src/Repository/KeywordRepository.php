@@ -18,6 +18,8 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class KeywordRepository extends ServiceEntityRepository
 {
+    use DbalErrorLoggerTrait;
+
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Keyword::class);
@@ -51,7 +53,8 @@ class KeywordRepository extends ServiceEntityRepository
         SQL;
         try {
             return $this->getEntityManager()->getConnection()->fetchAllAssociative($sql, $params, $types);
-        } catch (Exception) {
+        } catch (Exception $e) {
+            $this->logDbalError($e);
             return [];
         }
     }
@@ -65,7 +68,8 @@ class KeywordRepository extends ServiceEntityRepository
         SQL;
         try {
             return $this->getEntityManager()->getConnection()->fetchAllAssociative($sql);
-        } catch (Exception) {
+        } catch (Exception $e) {
+            $this->logDbalError($e);
             return [];
         }
     }

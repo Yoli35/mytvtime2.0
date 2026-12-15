@@ -15,6 +15,8 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class MovieRepository extends ServiceEntityRepository
 {
+    use DbalErrorLoggerTrait;
+
     public function __construct(ManagerRegistry $registry, private readonly EntityManagerInterface $em)
     {
         parent::__construct($registry, Movie::class);
@@ -353,7 +355,8 @@ class MovieRepository extends ServiceEntityRepository
 
         try {
             return (int)$this->em->getConnection()->fetchOne($sql, ['userId' => $userId, 'type' => $type], ['userId' => ParameterType::INTEGER, 'type' => ParameterType::STRING]);
-        } catch (Exception) {
+        } catch (Exception $e) {
+            $this->logDbalError($e);
             return 0;
         }
     }
@@ -410,7 +413,8 @@ class MovieRepository extends ServiceEntityRepository
     {
         try {
             return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
-        } catch (Exception) {
+        } catch (Exception $e) {
+            $this->logDbalError($e);
             return [];
         }
     }
@@ -419,7 +423,8 @@ class MovieRepository extends ServiceEntityRepository
     {
         try {
             return $this->em->getConnection()->fetchOne($sql, $params, $types);
-        } catch (Exception) {
+        } catch (Exception $e) {
+            $this->logDbalError($e);
             return [];
         }
     }
@@ -428,7 +433,8 @@ class MovieRepository extends ServiceEntityRepository
     {
         try {
             return $this->em->getConnection()->fetchAssociative($sql, $params, $types);
-        } catch (Exception) {
+        } catch (Exception $e) {
+            $this->logDbalError($e);
             return [];
         }
     }

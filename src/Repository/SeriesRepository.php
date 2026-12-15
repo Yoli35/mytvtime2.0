@@ -24,6 +24,8 @@ use RuntimeException;
  */
 class SeriesRepository extends ServiceEntityRepository
 {
+    use DbalErrorLoggerTrait;
+
     public function __construct(
         ManagerRegistry $registry,
         private readonly EntityManagerInterface $em,
@@ -283,7 +285,8 @@ class SeriesRepository extends ServiceEntityRepository
 
         try {
             return (int)$this->em->getConnection()->fetchOne($sql, ['userId' => $userId, 'type' => $type], ['userId' => ParameterType::INTEGER, 'type' => ParameterType::STRING]);
-        } catch (Exception) {
+        } catch (Exception $e) {
+            $this->logDbalError($e);
             return 0;
         }
     }
@@ -545,7 +548,8 @@ class SeriesRepository extends ServiceEntityRepository
     {
         try {
             return $this->em->getConnection()->fetchOne($sql, $params, $types);
-        } catch (Exception) {
+        } catch (Exception $e) {
+            $this->logDbalError($e);
             return [];
         }
     }*/
