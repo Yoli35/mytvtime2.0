@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\ContactMessage;
 use App\Entity\PointOfInterest;
 use App\Entity\PointOfInterestImage;
+use App\Entity\Season;
 use App\Entity\Settings;
 use App\Entity\User;
 use App\Repository\ContactMessageRepository;
@@ -16,6 +17,7 @@ use App\Repository\PeopleRepository;
 use App\Repository\PointOfInterestCategoryRepository;
 use App\Repository\PointOfInterestImageRepository;
 use App\Repository\PointOfInterestRepository;
+use App\Repository\SeasonRepository;
 use App\Repository\SeriesRepository;
 use App\Repository\SettingsRepository;
 use App\Repository\UserRepository;
@@ -30,10 +32,12 @@ use App\Service\ImageService;
 use App\Service\KeywordService;
 use App\Service\PeopleCreditService;
 use App\Service\ProviderService;
+use App\Service\SeasonService;
 use App\Service\SeriesService;
 use App\Service\TMDBService;
 use App\Service\UserEpisodeCheckService;
 use DateMalformedStringException;
+use DateTimeImmutable;
 use Doctrine\DBAL\Exception;
 use InvalidArgumentException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -73,6 +77,8 @@ class AdminController extends AbstractController
         private readonly PointOfInterestRepository      $pointOfInterestRepository,
         private readonly ProviderService                $providerService,
         private readonly SeriesRepository               $seriesRepository,
+        private readonly SeasonRepository               $seasonRepository,
+        private readonly SeasonService                  $seasonService,
         private readonly SeriesService                  $seriesService,
         private readonly SettingsRepository             $settingsRepository,
         private readonly TMDBService                    $tmdbService,
@@ -323,9 +329,13 @@ class AdminController extends AbstractController
     {
         $data = $request->toArray();
         $series = $data['series'];
+        $optionDry = $data['optionDry'];
 
         $posterUrl = $this->imageConfiguration->getUrl('poster_sizes', 5);
-        $updated = false;
+        $tmdbCalls = 0;
+        $updatedSeries = false;
+        $updatedSeason = false;
+        $createdSeasons = 0;
 
         $tv = $this->seriesService->getTvMini($series['tmdb_id']);
         if (!$tv) {
@@ -333,21 +343,71 @@ class AdminController extends AbstractController
                 'error' => 'TV not found',
             ]);
         }
-        if ($tv['poster_path'] != $series['poster_path']) {
-            $this->imageService->saveImage("posters", $tv['poster_path'], $posterUrl);
+        $dbSeries = $this->seriesRepository->find($series['id']);
 
-            $dbSeries = $this->seriesRepository->find($series['id']);
-            if ($dbSeries) {
+        if ($dbSeries && $tv['poster_path'] != $series['poster_path']) {
+            if (!$optionDry) {
+                $this->imageService->saveImage("posters", $tv['poster_path'], $posterUrl);
+
                 $dbSeries->setPosterPath($tv['poster_path']);
                 $this->seriesRepository->save($dbSeries);
-                $updated = true;
             }
+            $updatedSeries = true;
+        }
+        if (!$optionDry && $updatedSeries) {
+            $this->seriesRepository->flush();
+        }
+
+        $seasons = $tv['seasons'];
+        $seasonUpdates = [];
+        foreach ($seasons as $season) {
+            $dbSeason = $this->seasonRepository->findOneBy(['tmdbId' => $season['id']]);
+            if (!$dbSeason) {
+                if (!$optionDry) {
+                    $tmdbSeason = json_decode($this->tmdbService->getTvSeason($series['tmdb_id'], $season['season_number'], 'fr-FR'), true);
+                    $tmdbCalls++;
+                    if (key_exists('error', $tmdbSeason))
+                        continue;
+                    $now = new DateTimeImmutable();
+                    $dbSeason = new Season($dbSeries, $tmdbSeason['id'], 'fr', $now);
+                    $dbSeason->update($tmdbSeason, $now);
+                    $this->seasonRepository->save($dbSeason, true);
+                }
+                $seasonUpdates[] = [
+                    'status' => $optionDry ? 'Must be created' : 'Created',
+                    'season_id' => $season['id'],
+                    'season_number' => $season['season_number'],
+                    'poster_path' => $season['poster_path'] ? $posterUrl . $season['poster_path'] : null,
+                ];
+                $createdSeasons++;
+            }
+            if ($dbSeason && $dbSeason->getPosterPath() && $dbSeason->getPosterPath() != $season['poster_path']) {
+                if (!$optionDry) {
+                    $dbSeason->setPosterPath($season['poster_path']);
+                    $this->seasonRepository->save($dbSeason);
+                    $updatedSeason = true;
+                }
+                $seasonUpdates[] = [
+                    'status' => 'Updated',
+                    'season_id' => $season['id'],
+                    'season_number' => $season['season_number'],
+                    'poster_path' => $season['poster_path'] ? $posterUrl . $season['poster_path'] : null,
+                ];
+            }
+        }
+        if (!$optionDry) $this->seasonService->posters($seasons,  $dbSeries->getId(), $tv['id'], $posterUrl);
+
+        if ($updatedSeason) {
+            $this->seasonRepository->flush();
         }
 
         return $this->json([
             'status' => 'success',
-            'update' => $updated,
+            'update' => $updatedSeries,
             'poster_path' => $posterUrl . $tv['poster_path'],
+            'seasons' => $seasonUpdates,
+            'tmdb_calls' => $tmdbCalls,
+            'created_seasons' => $createdSeasons,
         ]);
     }
 

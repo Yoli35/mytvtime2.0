@@ -8,6 +8,13 @@ export class AdminTools {
 
         self.seriesArr = [];
         self.updateCount = 0;
+        self.tmdbCalls = 0;
+        self.createdSeasons = 0;
+
+
+        self.checkPostersForm = document.getElementById("check-posters");
+        self.adjustButton = self.checkPostersForm.querySelector("button[value='adjust']");
+        self.checkButton = self.checkPostersForm.querySelector("button[value='check']");
 
         self.init();
     }
@@ -67,27 +74,24 @@ export class AdminTools {
 
     initCheckPosters() {
         console.log("initCheckPosters");
-        const checkPostersForm = document.getElementById("check-posters");
-        if (!checkPostersForm) {
+        if (!self.checkPostersForm) {
             return;
         }
-        const startInput = checkPostersForm.querySelector("input[name='start']");
+        const startInput = self.checkPostersForm.querySelector("input[name='start']");
 
         self.fetchSeries(parseInt(startInput.value) || 0);
 
-        checkPostersForm.addEventListener("submit", (e) => {
+        self.checkPostersForm.addEventListener("submit", (e) => {
             e.preventDefault();
 
-            const adjustButton = checkPostersForm.querySelector("button[value='adjust']");
-            const checkButton = checkPostersForm.querySelector("button[value='check']");
-
-            adjustButton.addEventListener("click", (e) => {
+            self.adjustButton.addEventListener("click", (e) => {
                 e.preventDefault();
                 self.fetchSeries(parseInt(e.target.value) || 0);
             });
 
-            checkButton.addEventListener("click", (e) => {
+            self.checkButton.addEventListener("click", (e) => {
                 e.preventDefault();
+                self.checkButton.disabled = true;
                 self.checkSeriesPosters(0);
             })
         });
@@ -99,13 +103,17 @@ export class AdminTools {
             console.log("All series checked");
             const newItem = document.createElement('div');
             const count = self.updateCount;
+            const calls = self.tmdbCalls;
+            const created = self.createdSeasons;
             newItem.classList.add('item');
             newItem.innerHTML = `
-                <span>All series checked, ${count} series updated.</span>
+                <span>All series checked, ${count} series updated, ${calls} TMDB calls, ${created} seasons created.</span>
                 <span class="${count ? 'updated' : 'no-change'}"></span>
             `;
             posterUpdateDiv.appendChild(newItem);
             newItem.scrollIntoView({behavior: 'smooth', inline: 'end'});
+
+            self.checkButton.disabled = false;
             return;
         }
         if (!posterUpdateDiv) {
@@ -113,8 +121,13 @@ export class AdminTools {
             return;
         }
 
-        if (index === 0) self.updateCount = 0;
+        if (index === 0) {
+            self.updateCount = 0;
+            self.tmdbCalls = 0;
+            self.createdSeasons = 0;
+        }
 
+        const optionDry = document.getElementById('option-dry').checked;
         const series = self.seriesArr[index];
         fetch('/' + self.lang + '/admin/tools/check/posters/check', {
             method: 'POST',
@@ -123,12 +136,15 @@ export class AdminTools {
             },
             body: JSON.stringify({
                 series: series,
+                optionDry: optionDry,
             }),
         })
             .then(response => response.json())
             .then(data => {
                 console.log(data);
                 self.updateCount += data.update ? 1 : 0;
+                self.tmdbCalls += data.tmdb_calls;
+                self.createdSeasons += data.created_seasons;
                 const newItem = document.createElement('div');
                 newItem.classList.add('item');
                 newItem.innerHTML = `
@@ -139,6 +155,25 @@ export class AdminTools {
                 <span class="${data.update ? 'updated' : 'no-change'}"></span>
             `;
                 posterUpdateDiv.appendChild(newItem);
+                const seasons = data.seasons;
+                seasons.forEach(season => {
+                    const newItem = document.createElement('div');
+                    newItem.classList.add('item', 'season');
+                    newItem.innerHTML = season.poster_path ? `
+                <div id="season-${season['id']}" data-title="Season #${season['season_number']}">
+                    <img src="${season.poster_path}" alt="Season #${season['season_number']} Poster">
+                </div>
+                <span>Season #${season['season_number']} - Status: ${season.status}</span>
+                <span class="updated"></span>
+            ` : `
+                <div class="no-poster" id="season-${season['id']}" data-title="Season #${season['season_number']}">
+                    No poster
+                </div>
+                <span>Season #${season['season_number']} - Status: ${season.status}</span>
+                <span class="updated"></span>
+            `;
+                    posterUpdateDiv.appendChild(newItem);
+                });
                 self.toolTips.initElement(posterUpdateDiv.querySelector('#series-' + series['tmdb_id']));
                 newItem.scrollIntoView({behavior: 'smooth', inline: 'end'});
                 self.checkSeriesPosters(index + 1);

@@ -1117,6 +1117,22 @@
                 &:hover {
                     border-color: var(--orange-50);
                 }
+
+                form {
+                    input[type="number"] {
+                        width: 8ch;
+                    }
+
+                    label:has(input[type="checkbox"]) {
+                        align-items: center;
+                        display: flex;
+                        gap: .5rem;
+                    }
+
+                    button:disabled {
+                        opacity: .5;
+                    }
+                }
             }
 
             .form-results {
@@ -1199,11 +1215,22 @@
                         gap: 1rem;
                         padding: .5rem;
 
-                        img {
+                        &.season {
+                            margin-inline-start: 5rem;
+                        }
+
+                        .no-poster, img {
                             aspect-ratio: 2 / 3;
                             border-radius: .5rem;
                             height: 10rem;
                             width: auto;
+                        }
+
+                        .no-poster {
+                            align-items: center;
+                            background-color: var(--green-70);
+                            display: flex;
+                            justify-content: center;
                         }
 
                         .updated {
