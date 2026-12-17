@@ -11,7 +11,7 @@
     "ext-gd": "*",
     "ext-iconv": "*",
     "ext-intl": "*",
-    "deepl/deepl-php": "1.*",
+    "deepl/deepl-php": "*",
     "doctrine/dbal": "4.*",
     "doctrine/doctrine-bundle": "3.*",
     "doctrine/doctrine-migrations-bundle": "4.*",
