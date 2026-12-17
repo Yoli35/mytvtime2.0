@@ -456,7 +456,6 @@ export class Map {
             .then(res => res.json())
             .then(data => {
                 mapboxgl.accessToken = data.token;
-                mapboxgl.setRTLTextPlugin('https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-rtl-text/v0.2.3/mapbox-gl-rtl-text.js');
                 initializeMap();
 
                 const mapLastPage = document.querySelector('#map-last');
