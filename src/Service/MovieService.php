@@ -432,10 +432,22 @@ class MovieService
         //      ...
         //    ]
         //  ]
-        $regionReleaseDate = array_find($release_dates['results'], fn($i) => $i['iso_3166_1'] === $region);
+        // Release	            Type
+        // Premiere	               1
+        // Theatrical (limited)	   2
+        // Theatrical	           3
+        // Digital	               4
+        // Physical	               5
+        // TV	                   6
+        $regionReleaseDates = array_find($release_dates['results'], fn($i) => $i['iso_3166_1'] === $region);
+        $releaseDates = $regionReleaseDates['release_dates'] ?? null;
 
-        if ($regionReleaseDate) {
-            return substr($regionReleaseDate['release_dates'][0]['release_date'], 0, 10);
+        if ($releaseDates) {
+            $releaseDate = array_find($releaseDates, fn($r) => $r['type'] > 2);
+            if (!$releaseDate) {
+                return null;
+            }
+            return substr($releaseDate['release_date'], 0, 10);
         }
         return null;
     }

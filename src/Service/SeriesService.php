@@ -808,15 +808,15 @@ readonly class SeriesService
         return $seasons;
     }*/
 
-    public function cacheSeasonPoster(string $seasonPosterPath, Series $series): ?string
+    public function cacheSeasonPoster(?string $seasonPosterPath, Series $series): ?string
     {
+        if (!$seasonPosterPath) {
+            return $series->getPosterPath();
+        }
         $seriesImages = $series->getSeriesImages()->toArray();
-        if ($seasonPosterPath) {
-            if (!$this->inImages($seasonPosterPath, $seriesImages)) {
-                $this->addSeriesImage($series, $seasonPosterPath, 'poster', $this->imageConfiguration->getUrl('poster_sizes', 5));
-            }
-        } else {
-            $seasonPosterPath = $series->getPosterPath();
+
+        if (!$this->inImages($seasonPosterPath, $seriesImages)) {
+            $this->addSeriesImage($series, $seasonPosterPath, 'poster', $this->imageConfiguration->getUrl('poster_sizes', 5));
         }
 
         return $seasonPosterPath;
