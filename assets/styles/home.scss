@@ -279,8 +279,12 @@
             transition: none;
         }
 
+        .carousel-3d .carousel-card img {
+            width: calc(100% - .5rem);
+        }
+
         .carousel-3d .carousel-card.active img {
-            outline: .25rem solid var(--orange);
+            border: .25rem solid var(--orange);
         }
 
         /* Nombre de sélections chargées depuis l'ouverture de la page */

@@ -83,7 +83,7 @@ export class Carousel {
         // Positionner chaque cellule dans l'espace 3D
         this.cells.forEach((cell, i) => {
             cell.style.transform = `rotateY(${this.theta * i}deg) translateZ(${radius}px)`;
-            cell.querySelector('img').style.height = imgHeight3D + 'px';
+            cell.style.height = (imgHeight3D + 16) + 'px';
             cell.style.marginBlockStart = ((imgHeight3D + 16) / -2) + 'px';
             cell.style.marginInlineStart = (imgWidth3D / -2) + 'px';
         });
