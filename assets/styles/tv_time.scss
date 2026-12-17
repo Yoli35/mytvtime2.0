@@ -1525,48 +1525,6 @@ body.screen-saver {
             box-shadow: 0 0 1rem hsl(from var(--orange) h s l / .5);
         }
 
-        .poster {
-            flex-shrink: 0;
-            position: relative;
-            width: 7rem;
-
-            img, .no-poster {
-                aspect-ratio: 2 / 3;
-                display: block;
-                height: 100%;
-                object-fit: cover;
-                width: 100%;
-            }
-
-            .no-poster {
-                align-items: center;
-                background-color: var(--orange-20);
-                display: flex;
-                justify-content: center;
-
-                svg {
-                    height: 2.5rem;
-                    opacity: .5;
-                    width: 2.5rem;
-                }
-            }
-
-            .media-type {
-                background-color: hsl(from var(--orange-10) h s l / .75);
-                border-radius: .375rem;
-                display: flex;
-                left: .25rem;
-                padding: .125rem;
-                position: absolute;
-                top: .25rem;
-
-                svg {
-                    height: 1rem;
-                    width: 1rem;
-                }
-            }
-        }
-
         .infos {
             display: flex;
             flex-direction: column;
@@ -1648,6 +1606,135 @@ body.screen-saver {
                         opacity: .75;
                         padding-inline-start: 2.5rem;
                     }
+                }
+            }
+        }
+    }
+
+    .coming-actor-card, .coming-tv-card, .coming-movie-card {
+        .poster {
+            flex-shrink: 0;
+            position: relative;
+            width: 6rem;
+
+            img, .no-poster {
+                aspect-ratio: 2 / 3;
+                display: block;
+                height: 100%;
+                object-fit: cover;
+                width: 100%;
+            }
+
+            .no-poster {
+                align-items: center;
+                background-color: var(--orange-20);
+                display: flex;
+                justify-content: center;
+
+                svg {
+                    height: 2.5rem;
+                    opacity: .5;
+                    width: 2.5rem;
+                }
+            }
+
+            .media-type {
+                background-color: hsl(from var(--orange-10) h s l / .75);
+                border-radius: .375rem;
+                display: flex;
+                left: .25rem;
+                padding: .125rem;
+                position: absolute;
+                top: .25rem;
+
+                svg {
+                    height: 1rem;
+                    width: 1rem;
+                }
+            }
+        }
+    }
+
+    .wrapper .content {
+        flex-direction: column;
+    }
+
+    .date-group {
+        display: flex;
+        flex-direction: column;
+        gap: .25rem;
+        margin-inline: auto;
+        padding-block-end: 1rem;
+        width: min(64rem, 95vw);
+
+        .date {
+            background-color: var(--yellow);
+            border-radius: 5rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            padding-block: .5rem;
+            padding-inline: 1rem;
+            width: 100%;
+        }
+
+        .coming-tv-card, .coming-movie-card {
+            background-color: hsl(from var(--orange-30) h s l / .5);
+            border: 2px solid hsl(from var(--orange-50) h s l / .5);
+            border-radius: .75rem;
+            display: flex;
+            gap: 1rem;
+            height: 9.25rem;
+            overflow: hidden;
+
+            .infos {
+                display: flex;
+                flex-direction: column;
+                flex-grow: 1;
+                gap: .25rem;
+                height: 100%;
+                padding-block: .5rem;
+                padding-inline-end: 1rem;
+
+                .series-name, .episode-name, .movie-name {
+                    color: inherit;
+                    font-size: 1.125rem;
+                    font-weight: bold;
+                    text-decoration: none;
+                }
+
+                .episode-infos {
+                    align-items: center;
+                    display: flex;
+                    gap: 1.5rem;
+
+                    .episode-number {
+                        background-color: var(--green);
+                        border-radius: .25rem;
+                        font-size: 1rem;
+                        font-weight: bold;
+                        padding: .125rem .5rem;
+                    }
+
+                    .episode-time {
+                        background-color: var(--orange-80);
+                        border-radius: 0.25rem;
+                        color: var(--orange-30);
+                        font-size: 1rem;
+                        font-weight: bold;
+                        padding: 0.125rem 0.5rem;
+                    }
+
+                    .episode-runtime {
+                        font-size: .875rem;
+                    }
+                }
+
+                .overview {
+                    font-size: 1rem;
+                    max-height: calc(100% - 2.75rem);
+                    line-height: 1.5;
+                    overflow-y: auto;
+                    padding-block-end: 1rem;
                 }
             }
         }

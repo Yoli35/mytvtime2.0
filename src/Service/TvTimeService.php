@@ -296,7 +296,7 @@ readonly class TvTimeService
         }
         if ($settings['tab'] === 2) {// coming
             if ($settings['coming-kind'] == 0) {
-                $media = ['in my list'];
+                $media = $this->upComingSeriesAndMovies($userId, $locale);
                 $actors = [];
             } else {
                 $media = [];
@@ -367,5 +367,20 @@ readonly class TvTimeService
     {
         $credits = json_decode($this->tmdbService->getTvEpisodeCredits($tmdbId, $seasonNumber, $episodeNumber, 'en-US'), true);
         return array_merge($credits['cast'], $credits['guest_stars']);
+    }
+
+    private function upComingSeriesAndMovies(int $userId, $locale): array
+    {
+        $upComingArr = array_merge(
+            $this->userSeriesRepository->tvTmeUpComingSeries($userId, $locale),
+            $this->userMovieRepository->tvTmeUpComingMovies($userId, $locale));
+        usort($upComingArr, fn($a, $b) => $a['date'] <=> $b['date']);
+
+        $upComingArrByDate = [];
+        foreach ($upComingArr as $item) {
+            $upComingArrByDate[$item['date']][] = $item;
+        }
+
+        return $upComingArrByDate;
     }
 }

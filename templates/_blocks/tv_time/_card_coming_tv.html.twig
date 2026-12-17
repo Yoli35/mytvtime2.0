@@ -1,0 +1,24 @@
+{# Onglet « À venir › Série » #}
+{% set slink = path('app_tv_series', {id: item.id, slug: item.name|slug|lower}) %}
+{% set elink = path('app_tv_episode', {id: item.id, slug: item.name|slug|lower, seasonNumber: item.seasonNumber, episodeNumber: item.episodeNumber}) %}
+<div class="coming-tv-card" data-date="{{ item.date }}" data-title="{{ item.name }}">
+    <a class="poster" href="{{ slink }}" target="_blank">
+        {% if item.seasonPosterPath %}
+            <img src="https://image.tmdb.org/t/p/w342{{ item.seasonPosterPath }}" alt="{{ item.name }}" loading="lazy">
+        {% elseif item.seriesPosterPath %}
+            <img src="https://image.tmdb.org/t/p/w342{{ item.seriesPosterPath }}" alt="{{ item.name }}" loading="lazy">
+        {% else %}
+            <div class="no-poster">{{ ux_icon(isTv ? 'mdi:television-classic' : 'mdi:filmstrip-box') }}</div>
+        {% endif %}
+        <span class="media-type">{{ ux_icon('mdi:tv') }}</span>
+    </a>
+    <a class="infos" href="{{ elink }}" target="_blank">
+        <div class="series-name">{{ item.name }}</div>
+        <div class="episode-infos">
+            <div class="episode-number">{{ item.number }}</div>
+            {% if item.airAt %}<div class="episode-time">{{ item.airAt|date('H:i') }}</div>{% endif %}
+            {% if item.episodeRuntime %}<div class="episode-runtime">{{ item.episodeRuntime }} {{ 'minutes'|trans }}</div>{% endif %}
+        </div>
+        <div class="episode-name">{{ item.episodeName }}{% if item.esnName %} - {{ item.esnName }}{% endif %}</div>
+    </a>
+</div>

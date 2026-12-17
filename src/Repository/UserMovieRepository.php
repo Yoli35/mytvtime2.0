@@ -288,4 +288,26 @@ class UserMovieRepository extends ServiceEntityRepository
     {
         return $this->em->getConnection()->fetchOne($sql, $params, $types);
     }
+
+    public function tvTmeUpComingMovies(int $userId, mixed $locale): array
+    {
+        $sql = <<<SQL
+            SELECT 
+                'movie'                          AS type,
+                um.id                            AS id, 
+                IFNULL(mln.name, m.title)        AS name,
+                m.release_date                   AS date,
+                m.poster_path                    AS posterPath,
+                IFNULL(mlo.overview, m.overview) AS overview
+            FROM user_movie um
+                INNER JOIN movie m ON um.movie_id=m.id
+                LEFT JOIN movie_localized_name mln ON m.id=mln.movie_id AND mln.locale=:locale
+                LEFT JOIN movie_localized_overview mlo ON m.id=mlo.movie_id AND mlo.iso_639_1=:locale
+            WHERE um.user_id=:userId
+              AND m.`release_date`>=NOW() -- OR m.`release_date` IS NULL
+            ORDER BY m.release_date
+            SQL;
+
+        return $this->getAll($sql, ['userId' => $userId, 'locale' => $locale], ['userId' => ParameterType::INTEGER, 'locale' => ParameterType::STRING]);
+    }
 }

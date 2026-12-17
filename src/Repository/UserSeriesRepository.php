@@ -1188,6 +1188,55 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, ['id' => $userId, 'sort'=> $sort, 'locale' => $locale], ['id' => Types::INTEGER, 'sort' => Types::STRING, 'locale' => Types::STRING]);
     }
 
+    public function tvTmeUpComingSeries(int $userId, string  $locale): array
+    {
+        // Les quatre sous-requêtes corrélées d'origine ne servaient qu'à lire quatre colonnes de la même
+        // ligne : une seule sous-requête ramène l'id, le reste est lu par accès à la clé primaire.
+        // 'series_broadcast_date` (plusieurs parts de saison par épisode) et
+        // `series_localized_name` (lignes en doublon) sont réduits à une ligne par sous-requête,
+        // ce qui rend le résultat déterministe et supprime le besoin de DISTINCT.
+        $sql = <<<SQL
+                -- Derniers épisodes à jours comme sur TV Time
+                SELECT
+                    'tv'                                           AS type,
+                    s.`id`                                         AS id,
+                    IFNULL(sln.`name`, s.`name`)                   AS name,
+                    IFNULL(DATE(sbd.date), ue.air_date)            AS date,
+                    sea.`poster_path`                              AS seasonPosterPath,
+                    s.`poster_path`                                AS seriesPosterPath,
+                    CONCAT('S', LPAD(ue.`season_number`, 2, '0'), 'E', LPAD(ue.`episode_number`, 2, '0'))
+                                                                   AS `number`,
+                    ue.`season_number`                             AS seasonNumber,
+                    ue.`episode_number`                            AS episodeNumber,
+                    e.`name`                                       AS episodeName,
+                    esn.`name`                                     AS esnName,
+                    IFNULL(elo.`overview`, e.`overview`)           AS episodeOverview,
+                    e.`runtime`                                    AS episodeRuntime,
+                    DATEDIFF(IFNULL(sbd.date, ue.air_date), NOW()) AS remainingDays,
+                    sbs.air_at                                     AS airAt
+                FROM `user_series` us
+                    INNER JOIN `series` s ON s.`id`=us.`series_id`
+                    INNER JOIN `user_episode` ue ON ue.`id`=us.`next_user_episode_id`
+                    LEFT JOIN `user_season` usa ON usa.`user_series_id`=us.`id` AND usa.`season_number`=ue.`season_number`
+                    LEFT JOIN `user_season_series_broadcast_schedule` usa_sbs ON usa_sbs.`user_season_id`=usa.`id`
+                    LEFT JOIN `series_broadcast_schedule` sbs ON sbs.id=usa_sbs.`series_broadcast_schedule_id`
+                    LEFT JOIN `series_broadcast_date` sbd ON sbd.`episode_id`=ue.`episode_id`
+                    LEFT JOIN `series_localized_name` sln ON sln.`series_id`=s.`id` AND sln.`locale`=:locale
+                    LEFT JOIN `episode_substitute_name` esn ON esn.`episode_id`=ue.`episode_id`
+                    LEFT JOIN `episode_localized_overview` elo ON elo.`episode_id`=ue.`episode_id` AND elo.`locale`=:locale
+                    LEFT JOIN `episode` e ON e.`tmdb_id`=ue.`episode_id`
+                    LEFT JOIN `season` sea ON sea.`id`=e.`season_id`
+                WHERE us.`user_id`=:id
+                    AND (us.`progress`>0 OR IFNULL(DATE(sbs.`first_air_date`), s.`first_air_date`)>=CURDATE())
+                    AND (us.`last_watched_at` >= SUBDATE(CURDATE(), INTERVAL 3 WEEK) OR ue.episode_number=1) -- Nouvelle saison
+                    AND ue.`season_number`>0
+                    AND CONCAT(IFNULL(DATE(sbd.`date`), ue.`air_date`), IF(sbs.`air_at`, CONCAT(' ', sbs.`air_at`), '')) > NOW()
+                ORDER BY IFNULL(DATE(sbd.`date`), ue.`air_date`)
+            SQL;
+
+        return $this->getAll($sql, ['id' => $userId, 'locale' => $locale], ['id' => Types::INTEGER, 'locale' => Types::STRING]);
+    }
+
     public function findUpToDateEndedSeries(int $userId, int $sort, string  $locale, string $path="/series/posters"): array
     {
         $sql = <<<SQL

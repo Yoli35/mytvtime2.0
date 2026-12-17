@@ -4,6 +4,26 @@
             {% if app.environment == 'dev' %}
                 <div class="count">{{ loadCount }}</div>
             {% endif %}
+
+            {% if comingKind == 0 %}
+                {% if comingMedia is empty %}
+                    <div class="coming-actors-empty">{{ 'tv-time.coming.actors-empty'|trans }}</div>
+                {% else %}
+                    {% for date, dateGroup in comingMedia %}
+                        <div class="date-group">
+                            <div class="date">{{ date|format_date('relative_long')|capitalize }}</div>
+                            {% for item in dateGroup %}
+                                {% if item.type == 'tv' %}
+                                    {{ include('_blocks/tv_time/_card_coming_tv.html.twig') }}
+                                {% elseif item.type == 'movie' %}
+                                    {{ include('_blocks/tv_time/_card_coming_movie.html.twig') }}
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endif %}
+
             {% if comingKind == 1 %}
                 {% set past = comingActors.past ?? [] %}
                 {% set future = comingActors.future ?? [] %}
