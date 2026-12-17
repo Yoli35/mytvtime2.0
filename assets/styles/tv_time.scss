@@ -1668,7 +1668,7 @@ body.screen-saver {
         width: min(64rem, 95vw);
 
         .date {
-            background-color: var(--yellow);
+            background-color: hsl(from var(--yellow) h 100% l / .75);
             border-radius: 5rem;
             font-size: 1.25rem;
             font-weight: 600;
