@@ -192,7 +192,6 @@ readonly class ApiSeriesEpisode
             }
         }
         if ($userEpisode->getUserSeason() == null) {
-//            dump($userEpisode);
             $userEpisode->setUserSeason($userSeason);
         }
         $this->userEpisodeRepository->save($userEpisode, true);

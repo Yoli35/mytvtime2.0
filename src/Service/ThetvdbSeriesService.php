@@ -19,7 +19,6 @@ readonly class ThetvdbSeriesService
             if (!$result) {
                 return [];
             }
-            /*dump($result);*/
             if (isset($result['data']['artworks'])) {
                 $backdrop = array_find($result['data']['artworks'], fn($artwork) => $artwork['type'] == 3);
             } else {
@@ -28,28 +27,27 @@ readonly class ThetvdbSeriesService
             foreach ($result['data']['seasons'] as $tvdbSeason) {
                 if ($tvdbSeason['number'] != $seasonNumber || $tvdbSeason['type']['type'] !== 'official') continue;
                 $seasonExtendedResult = json_decode($this->thetvdbService->seasonExtended($tvdbSeason['id']), true);
-                /*dump($seasonExtendedResult);*/
-                /*$seasonTranslationsResult = json_decode($this->thetvdbService->seasonTranslations($tvdbSeason['id'], 'en'), true);*/
-                /*dump($seasonTranslationsResult);*/
-                /*dump($seasonExtendedResult);*/
+
+//                $seasonTranslationsResult = json_decode($this->thetvdbService->seasonTranslations($tvdbSeason['id'], 'en'), true);
+
                 foreach ($seasonExtendedResult['data']['episodes'] as $episode) {
-                    /*$tvdbEpisode = json_decode($this->thetvdbService->episode($episode['id']), true);
+                    $tvdbEpisode = json_decode($this->thetvdbService->episode($episode['id']), true);
                     $tvdbEpisodeExtended = json_decode($this->thetvdbService->episodeExtended($episode['id']), true);
-                    dump([
-                        'ep' =>$tvdbEpisode,
-                        'ep ext' =>$tvdbEpisodeExtended
-                    ]);*/
+
                     $tvdbEpisodeArr[] = [
                         'episode' => sprintf('S%02dE%02d - %s', $episode['seasonNumber'], $episode['number'], $episode['name']),
                         'aired' => $episode['aired'],
                         'episodeId' => $episode['id'],
                         'episodeOverview' => $episode['overview'],
                         'image' => $episode['image'] ?: $backdrop['image'] ?? $result['data']['image'] ?? null,
+                        'tvdb' => [
+                            'episode' => $tvdbEpisode,
+                            'extended' => $tvdbEpisodeExtended,
+                        ]
                     ];
                 }
             }
         }
-        /*dump(['tvdbEpisodeArr' => $tvdbEpisodeArr]);*/
         return $tvdbEpisodeArr;
     }
 

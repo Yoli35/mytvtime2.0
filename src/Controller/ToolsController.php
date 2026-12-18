@@ -78,7 +78,6 @@ final class ToolsController extends AbstractController
         $count = 30;
         $arr = $this->seriesService->getRandomSeries($user, $locale, $count);
 
-        dump($arr);
         return $this->render('tools/carousel_3d.html.twig', [
             'arr' => $arr,
             'background' => $this->backgroundService->getRandomBackgroundImage(),

@@ -208,7 +208,7 @@ final class SeriesShowController extends AbstractController
             if ($tv['code'] == 404) {
                 $this->addFlash('warning', 'Error on TMDB: ' . $tv['message']);
                 $response = json_decode($tv['response'], true);
-                /*dump($response);*/
+
                 $this->addFlash('warning', 'Error on TMDB: ' . $response['status_message'] . ' (' . $response['status_code'] . ')');
                 return $this->redirectToRoute('app_error_tmdb', [
                     'series' => ['id' => $series->getId(), 'name' => $series->getName()],
@@ -1105,11 +1105,7 @@ final class SeriesShowController extends AbstractController
             $seasonNumber = $schedule->getSeasonNumber();
             $userSeason = $this->userSeasonRepository->findOneBy(['userSeries' => $userSeries, 'seasonNumber' => $seasonNumber]);
             $isScheduleActive = $this->userSeasonRepository->isScheduleActive($userSeason, $schedule);
-//            dump([
-//                'user season id' => $userSeason->getId(),
-//                'schedule id' => $schedule->getId(),
-//                'is schedule active' => $isScheduleActive,
-//            ]);
+
             if ($schedule->isMultiPart()) {
                 $multiPart = true;
                 $firstEpisode = $schedule->getSeasonPartFirstEpisode();
@@ -1625,7 +1621,6 @@ final class SeriesShowController extends AbstractController
             // de la saison qui ont une date de diffusion.
             // Sinon, on se fie au nombre d'épisodes de la saison fourni par l'API
             if (!$tv['next_episode_to_air']) {
-                /*dump($season);*/
                 $s = json_decode($this->tmdbService->getTvSeason($tv['id'], $season['season_number'], 'fr-FR'), true);
                 $episodeCount = 0;
                 foreach ($s['episodes'] as $episode) {
@@ -1672,7 +1667,6 @@ final class SeriesShowController extends AbstractController
 
     private function trimSeasons(int $tvId, string $locale, array $seasons): array
     {
-        /*dump($seasons);*/
         return array_map(function ($season) use ($tvId, $locale) {
             if (key_exists('skip_trim', $season)) {
                 return $season;
