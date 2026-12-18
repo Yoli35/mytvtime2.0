@@ -254,7 +254,7 @@ body.screen-saver {
                 left: calc(33% * var(--active-tab));
                 position: absolute;
                 top: 0;
-                transition: left .2s ease-in-out;
+                /*transition: left .2s ease-in-out;*/
                 width: 33%;
                 z-index: -1;
             }

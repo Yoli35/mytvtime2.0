@@ -271,6 +271,7 @@ export class TvTime {
     }
 
     initTab() {
+        this.setFirstTab(this.tab);
         this.changeTab(this.tab, false);
 
         const seriesTabNameDiv = document.querySelector('.series-tv-time header .series-tab-name');
@@ -484,6 +485,14 @@ export class TvTime {
             .catch((error) => {
                 console.error('Error:', error);
             });
+    }
+
+    setFirstTab(index) {
+        const seriesTvTimeDiv = document.querySelector('.series-tv-time');
+        const activeTabNameDiv = seriesTvTimeDiv.querySelector('header .tab-names .active-tab-name');
+
+        seriesTvTimeDiv.style.setProperty('--active-tab', index);
+        setTimeout(() => activeTabNameDiv.style.transition = 'left .2s ease-in-out', 200);
     }
 
     changeTab(index, save = true) {
