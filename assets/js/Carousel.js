@@ -1,12 +1,12 @@
 /**
  * Carrousel 3D : les cartes sont réparties sur un cylindre qui tourne en continu.
  *
- * - La rotation automatique est une animation Web Animations sur "transform" : pause() et play()
- *   la figent ou la relancent instantanément, à l'angle exact où elle se trouve.
- * - Le sens et la durée se changent en recalant les keyframes sur l'angle courant (rebase()) : pas de saut.
- * - Les flèches avancent l'animation d'une carte (currentTime + secondsPerCard), progressivement : en pause
- *   comme en rotation. (Une transition CSS sur "rotate" se combinait mal avec l'animation en pause dans
- *   Chrome : l'angle de l'animation était ignoré pendant la transition.)
+ * - La rotation est pilotée par une boucle requestAnimationFrame qui écrit "transform" à chaque image.
+ *   (Une animation Web Animations sur le transform du conteneur en preserve-3d est exécutée sur le GPU par
+ *   Safari stable, qui aplatit alors la scène : cartes mal disposées. La version Outils, en style inline, est correcte.)
+ * - Pause / survol : la boucle n'avance plus l'angle et s'arrête ; reprise exactement au même angle.
+ * - Les flèches ajoutent une carte (theta degrés) progressivement, en pause comme en rotation,
+ *   et fixent le sens de la rotation automatique.
  *
  * refresh() recalcule tout après un remplacement des cartes (nouvelle sélection de séries).
  */
@@ -17,12 +17,14 @@ export class Carousel {
         this.cells = [];
         this.theta = 0;
         this.secondsPerCard = 2;
-        this.way = -1;          // -1 : sens par défaut, 1 : sens inverse (flèche gauche)
+        this.way = -1;           // -1 : sens par défaut (angles croissants), 1 : sens inverse (flèche gauche)
         this.stepDuration = 600; // Durée du pas d'une flèche (ms)
-        this.stepToken = 0;     // Invalide les pas en cours lors d'un changement de sens
-        this.baseAngle = 0;     // Angle de départ des keyframes courantes
-        this.animation = null;
-        this.paused = false;    // Pause demandée par le bouton
+        this.stepToken = 0;      // Invalide les pas en cours lors d'un changement de sens
+        this.angle = 0;          // Angle courant du cylindre (deg)
+        this.pendingSteps = 0;   // Pas de flèche en cours : la boucle doit continuer même en pause
+        this.frameId = null;
+        this.lastTime = null;
+        this.paused = false;     // Pause demandée par le bouton
         this.hovered = false;
     }
 
@@ -30,8 +32,6 @@ export class Carousel {
         this.scene = document.querySelector('.carousel-scene');
         if (!this.scene) return;
         this.carousel = this.scene.querySelector('.carousel-3d');
-
-        this.animation = this.carousel.animate(this.keyframes(), {duration: 1000, iterations: Infinity});
 
         this.scene.querySelector('.button.left').addEventListener('click', () => this.step(1));
         this.scene.querySelector('.button.right').addEventListener('click', () => this.step(-1));
@@ -41,7 +41,7 @@ export class Carousel {
         // Si la largeur de la fenêtre change, on recalcule le rayon
         window.addEventListener('resize', () => this.position());
 
-        // Interruption sur la souris (un onglet caché n'est pas rendu : rien à faire pour visibilitychange)
+        // Interruption sur la souris (un onglet caché ne reçoit pas de requestAnimationFrame : rien à faire pour visibilitychange)
         this.carousel.addEventListener('mouseenter', () => {
             this.hovered = true;
             this.update();
@@ -59,10 +59,9 @@ export class Carousel {
         this.cells = [...this.carousel.querySelectorAll('.carousel-card')];
         this.theta = this.cells.length ? 360 / this.cells.length : 0;
         this.stepToken++;
-        this.rebase();
-        // Même vitesse qu'avant : une carte toutes les "secondsPerCard" secondes
-        this.animation.effect.updateTiming({duration: Math.max(1, this.cells.length) * this.secondsPerCard * 1000});
+        this.pendingSteps = 0;
         this.position();
+        this.render();
         this.update();
     }
 
@@ -83,52 +82,71 @@ export class Carousel {
         // Positionner chaque cellule dans l'espace 3D
         this.cells.forEach((cell, i) => {
             cell.style.transform = `rotateY(${this.theta * i}deg) translateZ(${radius}px)`;
+            // Largeur explicite : sans elle, la carte (position absolue) prend la largeur de son contenu,
+            // que Safari stable résout avec la taille réelle du poster (cartes trop larges et décentrées)
+            cell.style.width = imgWidth3D + 'px';
             cell.style.height = (imgHeight3D + 16) + 'px';
             cell.style.marginBlockStart = ((imgHeight3D + 16) / -2) + 'px';
             cell.style.marginInlineStart = (imgWidth3D / -2) + 'px';
         });
     }
 
-    // Un tour complet depuis "baseAngle", dans le sens courant (way = -1 → angles croissants)
-    keyframes() {
-        return [
-            {transform: `rotateY(${this.baseAngle}deg)`},
-            {transform: `rotateY(${this.baseAngle - 360 * this.way}deg)`},
-        ];
+    get playing() {
+        return !this.paused && !this.hovered && this.cells.length > 0;
     }
 
-    // Les keyframes repartent de l'angle atteint : changer ensuite le sens ou la durée ne provoque pas de saut
-    rebase() {
-        const duration = this.animation.effect.getTiming().duration;
-        const progress = ((this.animation.currentTime ?? 0) % duration) / duration;
-        this.baseAngle = (this.baseAngle - 360 * this.way * progress) % 360;
-        this.animation.effect.setKeyframes(this.keyframes());
-        this.animation.currentTime = 0;
+    // Vitesse de rotation automatique : une carte toutes les "secondsPerCard" secondes
+    get degreesPerMs() {
+        return this.theta / (this.secondsPerCard * 1000);
+    }
+
+    render() {
+        this.carousel.style.transform = `rotateY(${this.angle}deg)`;
+    }
+
+    // Démarre la boucle si elle ne tourne pas déjà
+    run() {
+        if (this.frameId !== null) return;
+        this.lastTime = null;
+        this.frameId = requestAnimationFrame(now => this.tick(now));
+    }
+
+    tick(now) {
+        // Écart borné : après un onglet caché ou une saccade, pas de bond du cylindre
+        const elapsed = this.lastTime === null ? 0 : Math.min(100, now - this.lastTime);
+        this.lastTime = now;
+        if (this.playing) {
+            this.angle = (this.angle - this.way * this.degreesPerMs * elapsed) % 360;
+        }
+        this.render();
+        // Ni rotation, ni pas en cours : on arrête la boucle (relancée par update() ou step())
+        this.frameId = (this.playing || this.pendingSteps > 0) ? requestAnimationFrame(t => this.tick(t)) : null;
     }
 
     // Flèche : une carte dans le sens demandé, qui devient aussi le sens de la rotation automatique.
-    // Dans le sens courant, avancer d'une carte = avancer l'animation de "secondsPerCard" : le temps ne recule jamais.
     step(way) {
         if (way !== this.way) {
-            this.stepToken++;       // Un pas en cours dans l'ancien sens partirait dans le mauvais sens
-            this.rebase();          // Angle atteint, calculé avec l'ancien sens…
+            this.stepToken++;    // Un pas en cours dans l'ancien sens partirait dans le mauvais sens
+            this.pendingSteps = 0;
             this.way = way;
-            this.animation.effect.setKeyframes(this.keyframes()); // …puis un tour dans le nouveau sens
         }
         const token = this.stepToken;
-        const shift = this.secondsPerCard * 1000;
+        const shift = -way * this.theta;
         const easeOut = t => 1 - (1 - t) ** 3;
         const start = performance.now();
         let done = 0;
+        this.pendingSteps++;
         const frame = now => {
             if (token !== this.stepToken) return;
             const target = easeOut(Math.min(1, (now - start) / this.stepDuration));
-            // Incrément (et non valeur absolue) : se cumule avec la lecture et avec d'autres clics
-            this.animation.currentTime += (target - done) * shift;
+            // Incrément (et non valeur absolue) : se cumule avec la rotation et avec d'autres clics
+            this.angle += (target - done) * shift;
             done = target;
             if (done < 1) requestAnimationFrame(frame);
+            else this.pendingSteps--;
         };
         requestAnimationFrame(frame);
+        this.run();
     }
 
     togglePause() {
@@ -142,7 +160,6 @@ export class Carousel {
 
     // En pause (bouton) ou survolé : figé ; les flèches restent actives
     update() {
-        if (this.paused || this.hovered || !this.cells.length) this.animation.pause();
-        else this.animation.play();
+        if (this.playing) this.run();
     }
 }

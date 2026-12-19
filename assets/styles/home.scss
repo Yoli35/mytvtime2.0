@@ -279,8 +279,18 @@
             transition: none;
         }
 
-        .carousel-3d .carousel-card img {
-            width: calc(100% - .5rem);
+        /* Carte dimensionnée en JS (largeur et hauteur) : le poster la remplit, moins la ligne de points (1rem) */
+        .carousel-3d .carousel-card {
+            a {
+                display: block;
+                height: 100%;
+            }
+
+            img {
+                height: calc(100% - 1rem);
+                margin-inline: auto;
+                width: calc(100% - .5rem);
+            }
         }
 
         .carousel-3d .carousel-card.active img {
