@@ -66,6 +66,10 @@
                             {% endif %}
                             {{ include('_blocks/translations/_tools.html.twig', {type: 'movie', hidden: 0}) }}
                         </div>
+                        <div class="added-at">
+                            {{ 'Release date'|trans }} {{ movie.release_date|format_date('relative_long') }}.
+                            {{ 'Movie added at'|trans }} {{ userMovie.createdAt|format_datetime('relative_long', 'short') }}
+                        </div>
                         {{ include('_blocks/forms/_delete_overview.html.twig') }}
                         {{ include('_blocks/forms/_localized_name.html.twig', {localized_name: movie.localized_name}) }}
                         {{ include('_blocks/forms/_overview.html.twig', {sources: movie.sources}) }}
