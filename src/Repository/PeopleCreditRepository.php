@@ -70,63 +70,85 @@ class PeopleCreditRepository extends ServiceEntityRepository
      * Date effective = prochain épisode (séries en cours) sinon date de sortie / première diffusion.
      * Pagination par curseur (date, media_type, media_tmdb_id), strictement après ("after") ou avant ("before").
      * Les apparitions « dans son propre rôle » (making-of, avant-premières, talk-shows) sont exclues.
+     *
+     * SQL portable MySQL / MariaDB (la prod est en MariaDB) : pas de ANY_VALUE, JSON_ARRAYAGG ni JSON_OVERLAPS.
+     * 1re requête : la page de groupes (date, média) ; 2e requête : les personnes de ces groupes.
      */
     public function comingActorsPage(int $userId, string $locale, array $cursor, string $direction, int $limit): array
     {
         $after = $direction === 'after';
-        $sql = "SELECT c.d, c.media_type, c.media_tmdb_id,
-                       ANY_VALUE(c.title) AS title, ANY_VALUE(c.original_title) AS original_title,
-                       ANY_VALUE(c.poster_path) AS poster_path,
-                       MAX(c.is_next) AS is_next, MAX(c.next_season_number) AS season_number, MAX(c.next_episode_number) AS episode_number,
-                       JSON_ARRAYAGG(JSON_OBJECT('id', c.people_tmdb_id, 'name', c.people_name, 'profile', c.profile_path,
-                                                 'role', COALESCE(c.character_name, c.job), 'type', c.credit_type)) AS people
-                FROM (
-                    SELECT COALESCE(pc.next_episode_date, pc.date) AS d,
-                           pc.media_type, pc.media_tmdb_id, pc.title, pc.original_title, pc.poster_path,
-                           pc.next_episode_date IS NOT NULL AS is_next, pc.next_season_number, pc.next_episode_number,
-                           pc.character_name, pc.job, pc.credit_type,
-                           p.tmdb_id AS people_tmdb_id, p.name AS people_name, p.profile_path
-                    FROM people_credit pc
-                    JOIN people p ON p.id = pc.people_id
-                    JOIN user_followed_people ufp ON ufp.people_id = pc.people_id AND ufp.user_id = :userId
-                    WHERE COALESCE(pc.next_episode_date, pc.date) IS NOT NULL
-                      AND (pc.character_name IS NULL OR pc.character_name NOT REGEXP '^(self|himself|herself|themselves)\\\\b')
-                      AND NOT JSON_OVERLAPS(COALESCE(pc.genre_ids, '[]'), '[10763, 10764, 10767]')
-                ) c
-                WHERE (c.d, c.media_type, c.media_tmdb_id) " . ($after ? '>' : '<') . " (:d, :type, :id)
-                GROUP BY c.d, c.media_type, c.media_tmdb_id
-                ORDER BY c.d " . ($after ? 'ASC' : 'DESC') . ", c.media_type " . ($after ? 'ASC' : 'DESC') . ", c.media_tmdb_id " . ($after ? 'ASC' : 'DESC') . "
-                LIMIT " . max(1, $limit);
+        $order = $after ? 'ASC' : 'DESC';
+        $conn = $this->getEntityManager()->getConnection();
 
-        $rows = $this->getEntityManager()->getConnection()->fetchAllAssociative($sql, [
-            'userId' => $userId,
-            'd' => $cursor[0],
-            'type' => $cursor[1],
-            'id' => $cursor[2],
-        ]);
-        if (!$after) $rows = array_reverse($rows);
+        $groups = $conn->fetchAllAssociative(
+            "SELECT c.d, c.media_type, c.media_tmdb_id,
+                    MAX(c.title) AS title, MAX(c.original_title) AS original_title, MAX(c.poster_path) AS poster_path,
+                    MAX(c.is_next) AS is_next, MAX(c.next_season_number) AS season_number, MAX(c.next_episode_number) AS episode_number
+             FROM (" . self::COMING_ACTORS_CREDITS . ") c
+             WHERE (c.d, c.media_type, c.media_tmdb_id) " . ($after ? '>' : '<') . " (:d, :type, :id)
+             GROUP BY c.d, c.media_type, c.media_tmdb_id
+             ORDER BY c.d $order, c.media_type $order, c.media_tmdb_id $order
+             LIMIT " . max(1, $limit),
+            ['userId' => $userId, 'd' => $cursor[0], 'type' => $cursor[1], 'id' => $cursor[2]]
+        );
+        if (!$groups) return [];
+        if (!$after) $groups = array_reverse($groups);
+
+        /* Personnes des groupes de la page : intervalle de dates + ids des médias, puis tri exact en PHP */
+        $credits = $conn->fetchAllAssociative(
+            "SELECT c.d, c.media_type, c.media_tmdb_id, c.people_tmdb_id, c.people_name, c.profile_path,
+                    COALESCE(c.character_name, c.job) AS role, c.credit_type
+             FROM (" . self::COMING_ACTORS_CREDITS . ") c
+             WHERE c.d BETWEEN :first AND :last AND c.media_tmdb_id IN (:ids)
+             ORDER BY c.people_name",
+            ['userId' => $userId, 'first' => $groups[0]['d'], 'last' => end($groups)['d'], 'ids' => array_values(array_unique(array_column($groups, 'media_tmdb_id')))],
+            ['ids' => ArrayParameterType::INTEGER]
+        );
+        $peopleByGroup = [];
+        foreach ($credits as $credit) {
+            $key = $credit['d'] . '|' . $credit['media_type'] . '|' . $credit['media_tmdb_id'];
+            /* Une même personne peut figurer en cast et en crew : on garde une ligne, le rôle d'acteur en priorité */
+            $existing = $peopleByGroup[$key][$credit['people_tmdb_id']] ?? null;
+            if (!$existing || ($existing['type'] !== 'cast' && $credit['credit_type'] === 'cast')) {
+                $peopleByGroup[$key][$credit['people_tmdb_id']] = [
+                    'id' => (int)$credit['people_tmdb_id'],
+                    'name' => $credit['people_name'],
+                    'profile' => $credit['profile_path'],
+                    'role' => $credit['role'],
+                    'type' => $credit['credit_type'],
+                ];
+            }
+        }
 
         $titles = $this->localizedTitles(
             $locale,
-            array_column(array_filter($rows, fn($r) => $r['media_type'] === 'tv'), 'media_tmdb_id'),
-            array_column(array_filter($rows, fn($r) => $r['media_type'] === 'movie'), 'media_tmdb_id'),
+            array_column(array_filter($groups, fn($r) => $r['media_type'] === 'tv'), 'media_tmdb_id'),
+            array_column(array_filter($groups, fn($r) => $r['media_type'] === 'movie'), 'media_tmdb_id'),
         );
 
-        return array_map(function ($row) use ($titles) {
-            $row['title'] = $titles[$row['media_type'] . '-' . $row['media_tmdb_id']] ?? $row['title'];
-            /* Une même personne peut figurer en cast et en crew : on garde une ligne, le rôle d'acteur en priorité */
-            $people = [];
-            foreach (json_decode($row['people'], true) as $person) {
-                $existing = $people[$person['id']] ?? null;
-                if (!$existing || ($existing['type'] !== 'cast' && $person['type'] === 'cast')) {
-                    $people[$person['id']] = $person;
-                }
-            }
-            $row['people'] = array_values($people);
+        return array_map(function ($row) use ($titles, $peopleByGroup) {
             $row['cursor'] = $row['d'] . '|' . $row['media_type'] . '|' . $row['media_tmdb_id'];
+            $row['title'] = $titles[$row['media_type'] . '-' . $row['media_tmdb_id']] ?? $row['title'];
+            $row['people'] = array_values($peopleByGroup[$row['cursor']] ?? []);
             return $row;
-        }, $rows);
+        }, $groups);
     }
+
+    /** Crédits datés et pertinents des personnes suivies par :userId (sous-requête commune aux deux requêtes ci-dessus) */
+    private const string COMING_ACTORS_CREDITS = "
+        SELECT COALESCE(pc.next_episode_date, pc.date) AS d,
+               pc.media_type, pc.media_tmdb_id, pc.title, pc.original_title, pc.poster_path,
+               pc.next_episode_date IS NOT NULL AS is_next, pc.next_season_number, pc.next_episode_number,
+               pc.character_name, pc.job, pc.credit_type,
+               p.tmdb_id AS people_tmdb_id, p.name AS people_name, p.profile_path
+        FROM people_credit pc
+        JOIN people p ON p.id = pc.people_id
+        JOIN user_followed_people ufp ON ufp.people_id = pc.people_id AND ufp.user_id = :userId
+        WHERE COALESCE(pc.next_episode_date, pc.date) IS NOT NULL
+          AND (pc.character_name IS NULL OR LOWER(pc.character_name) NOT REGEXP '^(self|himself|herself|themselves)([^a-z]|$)')
+          AND NOT (COALESCE(JSON_CONTAINS(pc.genre_ids, '10763'), 0)
+                   OR COALESCE(JSON_CONTAINS(pc.genre_ids, '10764'), 0)
+                   OR COALESCE(JSON_CONTAINS(pc.genre_ids, '10767'), 0))";
 
     /**
      * Personnes suivies avec leur nombre d'abonnés, de crédits en cache et la date de dernière synchro.
@@ -152,7 +174,7 @@ class PeopleCreditRepository extends ServiceEntityRepository
                 LEFT JOIN people_credit pc ON pc.people_id = p.id
                 WHERE EXISTS (SELECT 1 FROM user_followed_people f WHERE f.people_id = p.id)'
             . ($where ? ' AND ' . implode(' AND ', $where) : '') . '
-                GROUP BY p.id ' . $having . '
+                GROUP BY p.id, p.tmdb_id, p.name ' . $having . '
                 ORDER BY p.name';
 
         return $this->getEntityManager()->getConnection()->fetchAllAssociative($sql, $params);
