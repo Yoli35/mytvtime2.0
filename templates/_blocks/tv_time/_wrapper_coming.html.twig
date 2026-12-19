@@ -1,17 +1,17 @@
 <div class="wrapper{% if list %} list{% endif %}">
-    <div class="content">
-        {% if tab == 2 %}
-            {% if app.environment == 'dev' %}
-                <div class="count">{{ loadCount }}</div>
-            {% endif %}
+    {% if tab == 2 %}
+        {% if app.environment == 'dev' %}
+            <div class="count">{{ loadCount }}</div>
+        {% endif %}
 
-            {% if comingKind == 0 %}
-                {% if comingMedia is empty %}
-                    <div class="coming-actors-empty">{{ 'tv-time.coming.actors-empty'|trans }}</div>
-                {% else %}
-                    {% for date, dateGroup in comingMedia %}
-                        <div class="block date-group">
-                            <div class="divider"><span>{{ date|format_date('relative_long')|capitalize }}</span></div>
+        {% if comingKind == 0 %}
+            {% if comingMedia is empty %}
+                <div class="coming-actors-empty">{{ 'tv-time.coming.actors-empty'|trans }}</div>
+            {% else %}
+                {% for date, dateGroup in comingMedia %}
+                    <div class="block date-group">
+                        <div class="divider"><span>{{ date|format_date('relative_long')|capitalize }}</span></div>
+                        <div class="content">
                             {% for item in dateGroup %}
                                 {% if item.type == 'tv' %}
                                     {{ include('_blocks/tv_time/_card_coming_tv.html.twig') }}
@@ -20,11 +20,13 @@
                                 {% endif %}
                             {% endfor %}
                         </div>
-                    {% endfor %}
-                {% endif %}
+                    </div>
+                {% endfor %}
             {% endif %}
+        {% endif %}
 
-            {% if comingKind == 1 %}
+        {% if comingKind == 1 %}
+            <div class="content">
                 {% set past = comingActors.past ?? [] %}
                 {% set future = comingActors.future ?? [] %}
                 {% if past is empty and future is empty %}
@@ -44,7 +46,7 @@
                         <div class="coming-actors-sentinel after"></div>
                     </div>
                 {% endif %}
-            {% endif %}
+            </div>
         {% endif %}
-    </div>
+    {% endif %}
 </div>
