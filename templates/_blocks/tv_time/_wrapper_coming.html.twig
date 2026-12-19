@@ -10,8 +10,8 @@
                     <div class="coming-actors-empty">{{ 'tv-time.coming.actors-empty'|trans }}</div>
                 {% else %}
                     {% for date, dateGroup in comingMedia %}
-                        <div class="date-group">
-                            <div class="date">{{ date|format_date('relative_long')|capitalize }}</div>
+                        <div class="block date-group">
+                            <div class="divider"><span>{{ date|format_date('relative_long')|capitalize }}</span></div>
                             {% for item in dateGroup %}
                                 {% if item.type == 'tv' %}
                                     {{ include('_blocks/tv_time/_card_coming_tv.html.twig') }}

@@ -754,7 +754,7 @@ body.screen-saver {
                                     }
                                 }
 
-                                .watch-links {
+                                .watch-links, .series-sticker {
                                     display: none;
                                 }
 
@@ -890,7 +890,7 @@ body.screen-saver {
                                         }
                                     }
 
-                                    .watch-links {
+                                    .watch-links, .series-sticker {
                                         display: flex;
                                         gap: 1rem;
                                         margin-inline-end: 1rem;
@@ -1019,7 +1019,7 @@ body.screen-saver {
     }
 }
 
-.series-tv-time:has(.wrapper.list) {
+.series-tv-time:has(.series-tv-time main article.content-tab.active .wrapper.list) {
     header {
         .tab-headers {
             .display-list {
@@ -1033,7 +1033,7 @@ body.screen-saver {
     }
 }
 
-.series-tv-time:not(:has(.wrapper.list)) {
+.series-tv-time:not(:has(.series-tv-time main article.content-tab.active .wrapper.list)) {
     header {
         .tab-headers {
             .display-list {
@@ -1688,53 +1688,74 @@ body.screen-saver {
 
             .infos {
                 display: flex;
-                flex-direction: column;
                 flex-grow: 1;
                 gap: .25rem;
                 height: 100%;
                 padding-block: .5rem;
                 padding-inline-end: 1rem;
 
-                .series-name, .episode-name, .movie-name {
-                    color: inherit;
-                    font-size: 1.125rem;
-                    font-weight: bold;
-                    text-decoration: none;
-                }
+                .details {
+                    flex-grow: 1;
 
-                .episode-infos {
-                    align-items: center;
-                    display: flex;
-                    gap: 1.5rem;
-
-                    .episode-number {
-                        background-color: var(--green);
-                        border-radius: .25rem;
-                        font-size: 1rem;
+                    .series-name, .episode-name, .movie-name {
+                        color: inherit;
+                        font-size: 1.125rem;
                         font-weight: bold;
-                        padding: .125rem .5rem;
+                        text-decoration: none;
                     }
 
-                    .episode-time {
+                    .episode-infos {
+                        align-items: center;
+                        display: flex;
+                        gap: 1.5rem;
+
+                        .episode-number {
+                            background-color: var(--green);
+                            border-radius: .25rem;
+                            font-size: 1rem;
+                            font-weight: bold;
+                            padding: .125rem .5rem;
+                        }
+
+                        .episode-time {
+                            background-color: var(--orange-80);
+                            border-radius: 0.25rem;
+                            color: var(--orange-30);
+                            font-size: 1rem;
+                            font-weight: bold;
+                            padding: 0.125rem 0.5rem;
+                        }
+
+                        .episode-runtime {
+                            font-size: .875rem;
+                        }
+                    }
+
+                    .overview {
+                        font-size: 1rem;
+                        max-height: calc(100% - 2.75rem);
+                        line-height: 1.5;
+                        overflow-y: auto;
+                        padding-block-end: 1rem;
+                    }
+                }
+
+                .series-sticker {
+                    align-items: center;
+                    display: flex;
+                    height: 100%;
+                    justify-content: center;
+                    width: fit-content;
+
+                    .sticker {
                         background-color: var(--orange-80);
                         border-radius: 0.25rem;
                         color: var(--orange-30);
                         font-size: 1rem;
                         font-weight: bold;
                         padding: 0.125rem 0.5rem;
+                        rotate: random(5deg);
                     }
-
-                    .episode-runtime {
-                        font-size: .875rem;
-                    }
-                }
-
-                .overview {
-                    font-size: 1rem;
-                    max-height: calc(100% - 2.75rem);
-                    line-height: 1.5;
-                    overflow-y: auto;
-                    padding-block-end: 1rem;
                 }
             }
         }

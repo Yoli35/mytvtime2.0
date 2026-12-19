@@ -13,12 +13,29 @@
         <span class="media-type">{{ ux_icon('mdi:tv') }}</span>
     </a>
     <a class="infos" href="{{ elink }}" target="_blank">
-        <div class="series-name">{{ item.name }}</div>
-        <div class="episode-infos">
-            <div class="episode-number">{{ item.number }}</div>
-            {% if item.airAt %}<div class="episode-time">{{ item.airAt|date('H:i') }}</div>{% endif %}
-            {% if item.episodeRuntime %}<div class="episode-runtime">{{ item.episodeRuntime }} {{ 'minutes'|trans }}</div>{% endif %}
+        <div class="details">
+            <div class="series-name">{{ item.name }}</div>
+            <div class="episode-infos">
+                <div class="episode-number">{{ item.number }}</div>
+                {% if item.airAt %}
+                    <div class="episode-time">{{ item.airAt|date('H:i') }}</div>
+                {% endif %}
+                {% if item.episodeRuntime %}
+                    <div class="episode-runtime">{{ item.episodeRuntime }} {{ 'minutes'|trans }}</div>
+                {% endif %}
+            </div>
+            <div class="episode-name">{{ item.episodeName }}{% if item.esnName %} - {{ item.esnName }}{% endif %}</div>
         </div>
-        <div class="episode-name">{{ item.episodeName }}{% if item.esnName %} - {{ item.esnName }}{% endif %}</div>
+        <div class="series-sticker">
+            {% if item.seasonNumber == 1 %}
+                {% if item.episodeNumber == 1 %}
+                    <span class="sticker">Première</span>
+                {% endif %}
+            {% else %}
+                {% if item.episodeNumber == 1 %}
+                    <span class="sticker">{{ 'New season'|trans }}</span>
+                {% endif %}
+            {% endif %}
+        </div>
     </a>
 </div>
