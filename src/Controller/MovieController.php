@@ -338,7 +338,7 @@ class MovieController extends AbstractController
         $locale = $user->getPreferredLanguage() ?? $request->getLocale();
         $language = $locale === 'fr' ? 'fr-FR' : 'en-US';
         $country = $user->getCountry() ?? 'FR';
-        $movie = json_decode($this->tmdbService->getMovie($id, $language, ['videos,images,keywords,credits,recommendations,watch/providers,release_dates']), true);
+        $movie = json_decode($this->tmdbService->getMovie($id, 'en-US', ['translations', 'videos', 'images', 'keywords', 'credits', 'recommendations', 'watch/providers', 'release_dates']), true);
 
         $this->imageService->saveImage("posters", $movie['poster_path'], $this->imageConfiguration->getUrl('poster_sizes', 5), '/movies/');
         $this->imageService->saveImage("backdrops", $movie['backdrop_path'], $this->imageConfiguration->getUrl('backdrop_sizes', 3), '/movies/');
@@ -352,11 +352,26 @@ class MovieController extends AbstractController
         $this->getReleaseDates($movie);
         $this->getRecommandations($movie);
 
+        $translations = $movie['translations']['translations'];
+        $spokenLanguageTranslations = null;
+        $localizedTranslations = null;
+        $usTranslations = null;
+        $spokenLanguage = $movie['spoken_languages'][0]['iso_639_1'] ?? null;
+        if ($spokenLanguage) {
+            $spokenLanguageTranslations = array_find($translations, fn($translation) => $translation['iso_639_1'] === $spokenLanguage);
+        }
+        if ($spokenLanguage != $locale) {
+            $localizedTranslations = array_find($translations, fn($translation) => $translation['iso_639_1'] === $locale);
+        }
+        if ($locale != 'en') {
+            $usTranslations = array_find($translations, fn($translation) => $translation['iso_639_1'] === 'en');
+        }
+
         return $this->render('movie/tmdb.html.twig', [
             'movie' => $movie,
             'providers' => [],
             'blurredPosterPath' => $blurredPosterPath,
-            'translations' => [],
+            'translations' => [$localizedTranslations, $spokenLanguageTranslations, $usTranslations],
         ]);
     }
 

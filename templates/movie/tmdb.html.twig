@@ -56,12 +56,19 @@
                     {% endif %}
                 </div>
                 <div class="infos">
-                    <div class="title">
-                        <h1>
-                            {{ movie.title }} ({{ movie.release_date|date("Y") }})
-                        </h1>
+                    <div class="infos-content">
+                        <div class="title">
+                            <h1>
+                                {{ movie.title }} ({{ movie.release_date|date("Y") }})
+                            </h1>
+                        </div>
+                        <div class="movie-overview">{{ movie.overview }}</div>
                     </div>
-                    <div class="movie-overview">{{ movie.overview }}</div>
+                </div>
+                <div class="translations">
+                    {% for t in translations %}
+                        {% include '_blocks/movie/_translations.html.twig' %}
+                    {% endfor %}
                 </div>
             </header>
             <main>

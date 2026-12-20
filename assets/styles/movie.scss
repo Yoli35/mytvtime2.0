@@ -265,6 +265,7 @@ body {
     header {
         align-items: stretch;
         display: flex;
+        flex-direction: column;
         gap: .5rem;
         transition: height 0.3s ease-in-out;
         width: 100%;
@@ -346,24 +347,11 @@ body {
             gap: 1rem;
             height: fit-content;
             justify-content: center;
-            margin-block: auto 5rem;
+            margin-block: auto 2rem;
             margin-inline: auto;
             padding: 2rem;
             position: relative;
             width: 100%;
-
-            &:hover {
-                backdrop-filter: blur(4rem);
-                background: linear-gradient(to bottom, hsla(from var(--ardoise-90) h s l / .25) 0%, hsla(from var(--ardoise-90) h s l / .5) 100%);
-                box-shadow: inset 0 0 5rem 1rem hsl(0 0 0 /.5), 0 0 .5rem hsl(0 0 0 /.5);
-
-                .infos-content {
-                    .added-at, .movie-overview, .overviews {
-                        height: fit-content;
-                        opacity: 1;
-                    }
-                }
-            }
 
             .infos-content {
                 align-items: flex-start;
@@ -571,6 +559,84 @@ body {
                             gap: .125rem;
                         }
                     }
+                }
+            }
+        }
+
+        &:hover {
+            .infos {
+                backdrop-filter: blur(4rem);
+                background: linear-gradient(to bottom, hsla(from var(--ardoise-90) h s l / .25) 0%, hsla(from var(--ardoise-90) h s l / .5) 100%);
+                box-shadow: inset 0 0 5rem 1rem hsl(0 0 0 /.5), 0 0 .5rem hsl(0 0 0 /.5);
+
+                .infos-content {
+                    .added-at, .movie-overview, .overviews {
+                        height: fit-content;
+                        opacity: 1;
+                    }
+                }
+            }
+
+            .translations {
+                height: fit-content;
+                opacity: 1;
+
+                .translation-card {
+                    backdrop-filter: blur(1rem);
+                }
+            }
+        }
+
+        .translations {
+            display: flex;
+            gap: 1rem;
+            height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: height .25s ease-in-out, opacity .25s ease-in-out;
+
+            .translation-card {
+                background-color: hsla(from var(--ardoise-90) h s l / .5);
+                border-radius: 1rem;
+                display: flex;
+                flex-direction: column;
+                gap: .5rem;
+                flex: 1;
+                padding: 1rem;
+
+                > div {
+                    align-items: center;
+                    display: flex;
+                    font-size: 1rem;
+                    font-weight: 300;
+                    gap: 1rem;
+                }
+
+                .language {
+                    .flag {
+                        font-size: 2rem;
+                    }
+
+                    .name {
+                        font-size: .75rem;
+                    }
+                }
+
+                .title {
+                        font-size: 1.25rem;
+                        font-weight: 400;
+                }
+
+                .tagline span {
+                    text-transform: italic;
+                }
+
+                .overview {
+                        font-weight: 300;
+                }
+
+                .home-page {
+                    font-weight: 500;
                 }
             }
         }
