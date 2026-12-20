@@ -51,3 +51,4 @@ deploy.txt
 
 deploy-local.sh
 deploy-server.sh
+/start-servers.sh
