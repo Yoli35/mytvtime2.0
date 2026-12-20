@@ -597,11 +597,19 @@ body {
             height: 0;
             opacity: 0;
             overflow: hidden;
+            padding-block: 1rem;
             transition: height .25s ease-in-out, opacity .25s ease-in-out;
 
             .translation-card {
-                background-color: hsla(from var(--ardoise-90) h s l / .5);
+                background:
+                        hsla(from var(--ardoise-90) h s l / .5)
+                        linear-gradient(180deg, hsl(from var(--ardoise-10) h s l /.1) 0%, hsl(from var(--ardoise-90) h s l /.1) 100%);
                 border-radius: 1rem;
+                border-bottom: 2px solid hsl(from var(--ardoise-10) h s l /.125);
+                border-left: 0 solid hsl(from var(--ardoise-10) h s l /.125);
+                border-right: 0 solid hsl(from var(--ardoise-10) h s l /.125);
+                border-top: 2px solid hsl(from var(--ardoise-10) h s l /.125);
+                box-shadow: 0 0 1rem hsl(from var(--ardoise-90) h s l /.5);
                 display: flex;
                 flex-direction: column;
                 gap: .5rem;
