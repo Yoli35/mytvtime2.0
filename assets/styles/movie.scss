@@ -269,6 +269,7 @@ body {
         gap: .5rem;
         transition: height 0.3s ease-in-out;
         width: 100%;
+        z-index: 1;
 
         @media (aspect-ratio <= 2 / 3) {
             aspect-ratio: 2 / 3;
@@ -603,7 +604,7 @@ body {
             .translation-card {
                 background:
                         hsla(from var(--ardoise-90) h s l / .5)
-                        linear-gradient(180deg, hsl(from var(--ardoise-10) h s l /.1) 0%, hsl(from var(--ardoise-90) h s l /.1) 100%);
+                        linear-gradient(180deg, hsl(from var(--ardoise-90) h s l /.25) 0%, hsl(from var(--ardoise-10) h s l /.25) 100%);
                 border-radius: 1rem;
                 border-bottom: 2px solid hsl(from var(--ardoise-10) h s l /.125);
                 border-left: 0 solid hsl(from var(--ardoise-10) h s l /.125);
