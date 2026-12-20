@@ -98,7 +98,7 @@
                         </h5>
                         <div class="series-overview copy-text"><div class="content">{{ tv.overview }}</div></div>
                         <div class="localized overviews">
-                            <h4 class="localized-h4">{{ 'Localized overviews'|trans }}</h4>
+{#                            <h4 class="localized-h4">{{ 'Localized overviews'|trans }}</h4>#}
                             {% if tv.localized_overviews|length %}
                                 {% for overview in tv.localized_overviews %}
                                     <div class="localized overview" data-id="{{ overview.id }}">

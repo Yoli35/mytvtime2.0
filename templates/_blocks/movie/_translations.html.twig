@@ -1,3 +1,4 @@
+{% if t %}
 <div class="translation-card">
     <div class="language">
         <div class="flag">{{ getEmojiFlag(t.iso_3166_1) }}</div>
@@ -19,3 +20,4 @@
         <div class="homepage">{{ t.data.homepage }}</div>
     {% endif %}
 </div>
+{% endif %}

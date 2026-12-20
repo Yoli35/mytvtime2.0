@@ -257,7 +257,7 @@ class MovieController extends AbstractController
                 $this->imageService->saveImage("posters", $movie['belongs_to_collection']['poster_path'], $this->imageConfiguration->getUrl('poster_sizes', 5), '/movies/');
                 $this->imageService->saveImage("backdrops", $movie['belongs_to_collection']['backdrop_path'], $this->imageConfiguration->getUrl('backdrop_sizes', 3), '/movies/');
             }
-            $movie['translations'] = $this->movieService->getTranslations($movie['translations']['translations'], $userMovie, $overviewConflict);
+          //  $movie['translations'] = $this->movieService->getTranslations($movie['translations']['translations'], $userMovie, $overviewConflict);
             $updated = $this->movieService->checkMovieImage('', $movie, $dbMovie, 'backdrop');
             $updated = $this->movieService->checkMovieImage('', $movie, $dbMovie, 'poster') || $updated;
 
@@ -307,6 +307,7 @@ class MovieController extends AbstractController
             'Send your comment' => $this->translator->trans('Send your comment'),
         ];
         $providers = $this->watchLinkApi->getWatchProviders($user->getCountry() ?? 'FR');
+
         return $this->render('movie/show.html.twig', [
             'userMovie' => $userMovie,
             'movie' => $movie,
@@ -315,6 +316,7 @@ class MovieController extends AbstractController
             'images' => $this->getImages($movie['id'], $locale),
             'blurredPosterPath' => $blurredPosterPath,
             'providers' => $providers,
+            'movieTranslations' => $this->movieService->translationsV2($movie['translations']['translations'], $movie['spoken_languages'][0]['iso_639_1'] ?? null, $locale),
             'translations' => $translations,
             'timezone' => null,//$user->getTimezone() ?? 'Europe/Paris',
             'previousUserMovie' => $previousUserMovie,
@@ -353,25 +355,13 @@ class MovieController extends AbstractController
         $this->getRecommandations($movie);
 
         $translations = $movie['translations']['translations'];
-        $spokenLanguageTranslations = null;
-        $localizedTranslations = null;
-        $usTranslations = null;
         $spokenLanguage = $movie['spoken_languages'][0]['iso_639_1'] ?? null;
-        if ($spokenLanguage) {
-            $spokenLanguageTranslations = array_find($translations, fn($translation) => $translation['iso_639_1'] === $spokenLanguage);
-        }
-        if ($spokenLanguage != $locale) {
-            $localizedTranslations = array_find($translations, fn($translation) => $translation['iso_639_1'] === $locale);
-        }
-        if ($locale != 'en') {
-            $usTranslations = array_find($translations, fn($translation) => $translation['iso_639_1'] === 'en');
-        }
 
         return $this->render('movie/tmdb.html.twig', [
             'movie' => $movie,
             'providers' => [],
             'blurredPosterPath' => $blurredPosterPath,
-            'translations' => [$localizedTranslations, $spokenLanguageTranslations, $usTranslations],
+            'translations' => $this->movieService->translationsV2($translations, $spokenLanguage, $locale),
         ]);
     }
 

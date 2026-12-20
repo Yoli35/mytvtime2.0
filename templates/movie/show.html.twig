@@ -53,8 +53,8 @@
                             <h1>
                                 {% if movie.localized_name|length %}
                                     <span class="localization-span copy-text">{{ movie.localized_name.name }}</span><br>
-                                {% elseif movie.translations and movie.original_language != app.locale and movie.title == movie.original_title and movie.translations.data.title %}
-                                    <span class="localization-span copy-text">{{ movie.translations.data.title }}</span><br>
+                                {#{% elseif movie.translations and movie.original_language != app.locale and movie.title == movie.original_title and movie.translations.data.title %}
+                                    <span class="localization-span copy-text">{{ movie.translations.data.title }}</span><br>#}
                                 {% endif %}
                                 <span class="name-span copy-text">{{ movie.title }}</span>
                                 {% if movie.release_date %}
@@ -77,11 +77,7 @@
                         {% if movie.overview|length %}
                             <div class="movie-overview copy-text">{{ movie.overview|nl2br }}</div>
                         {% endif %}
-{#                        {% if movie.original_language != app.locale and movie.translations.data.overview ?? 0 %}#}
-{#                            <div class="movie-overview">{{ movie.translations.data.overview|nl2br }}</div>#}
-{#                        {% endif %}#}
                         <div class="localized overviews">
-                            <h4 class="localized-h4">{{ 'Localized overviews'|trans }}</h4>
                             {% if movie.localized_overviews|length %}
                                 {% for overview in movie.localized_overviews %}
                                     <div class="localized overview" data-id="{{ overview.id }}">
@@ -102,6 +98,11 @@
                             {% endif %}
                         </div>
                     </div>
+                </div>
+                <div class="translations">
+                    {% for t in movieTranslations %}
+                        {% include '_blocks/movie/_translations.html.twig' %}
+                    {% endfor %}
                 </div>
             </header>
             <main>

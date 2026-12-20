@@ -104,6 +104,24 @@ class MovieService
         return $translation;
     }
 
+    public function translationsV2(array $translations, ?string $spokenLanguage, string $locale): array{
+        $spokenLanguageTranslations = null;
+        $localizedTranslations = null;
+        $usTranslations = null;
+
+        if ($spokenLanguage) {
+            $spokenLanguageTranslations = array_find($translations, fn($translation) => $translation['iso_639_1'] === $spokenLanguage);
+        }
+        if ($spokenLanguage != $locale) {
+            $localizedTranslations = array_find($translations, fn($translation) => $translation['iso_639_1'] === $locale);
+        }
+        if ($spokenLanguage != 'en') {
+            $usTranslations = array_find($translations, fn($translation) => $translation['iso_639_1'] === 'en');
+        }
+
+        return [$localizedTranslations, $spokenLanguageTranslations, $usTranslations];
+    }
+
     /**
      * Retourne les deux versions en cas de conflit (résumé corrigé à la main et nouvelle version TMDB), sinon null.
      */
