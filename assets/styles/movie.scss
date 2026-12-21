@@ -465,9 +465,9 @@ body {
                     .overview {
                         align-items: center;
                         display: flex;
-                        font-size: clamp(1rem, 1vw, 2rem);
+                        font-size: clamp(1rem, 1.5vw, 2rem);
                         gap: .5rem;
-                        line-height: clamp(1rem, 1.1vw, 2rem);
+                        line-height: clamp(1.25rem, 1.875vw, 2.5rem);
                         justify-content: flex-start;
                         width: min(60ch, 100%);
 
@@ -480,15 +480,9 @@ body {
 
                             .content {
                                 border-radius: .5rem;
-                                font-size: clamp(1.25rem, 1.25vw, 3rem);
                                 font-weight: 300;
-                                line-height: 1.1em;
                                 margin-block-end: unset;
                                 padding: .5rem;
-
-                                &:hover {
-                                    background-color: var(--overview-bg-hover);
-                                }
                             }
 
                             &:hover {
@@ -508,7 +502,6 @@ body {
                                 .source, .locale, .edit, .delete {
                                     align-items: center;
                                     border-radius: .25rem;
-                                    /*color: var(--orange-90);*/
                                     display: flex;
                                     font-size: 1rem;
                                     font-weight: 300;
@@ -602,14 +595,12 @@ body {
             transition: height .25s ease-in-out, opacity .25s ease-in-out;
 
             .translation-card {
-                background:
-                        hsla(from var(--ardoise-90) h s l / .5)
-                        linear-gradient(180deg, hsl(from var(--ardoise-90) h s l /.25) 0%, hsl(from var(--ardoise-10) h s l /.25) 100%);
+                background: linear-gradient(180deg, hsl(from var(--ardoise-90) h s l /.25) 0%, hsl(from var(--ardoise-10) h s l /.25) 100%) border-box hsla(from var(--ardoise-90) h s l / .25) border-box;
                 border-radius: 1rem;
-                border-bottom: 2px solid hsl(from var(--ardoise-10) h s l /.125);
-                border-left: 0 solid hsl(from var(--ardoise-10) h s l /.125);
-                border-right: 0 solid hsl(from var(--ardoise-10) h s l /.125);
-                border-top: 2px solid hsl(from var(--ardoise-10) h s l /.125);
+                border-bottom: 2px solid hsl(from var(--ardoise-10) h s 100% /.25);
+                border-left: 0 solid transparent;
+                border-right: 0 solid transparent;
+                border-top: 2px solid hsl(from var(--ardoise-10) h s 100% /.25);
                 box-shadow: 0 0 1rem hsl(from var(--ardoise-90) h s l /.5);
                 display: flex;
                 flex-direction: column;
@@ -637,8 +628,8 @@ body {
                 }
 
                 .title {
-                        font-size: 1.25rem;
-                        font-weight: 400;
+                    font-size: 1.25rem;
+                    font-weight: 400;
                 }
 
                 .tagline span {
@@ -646,11 +637,22 @@ body {
                 }
 
                 .overview {
-                        font-weight: 300;
+                    font-weight: 300;
                 }
 
-                .home-page {
+                .homepage {
+                    background-color: hsla(from var(--orange-50) h s l / .25);
+                    border-bottom: 2px solid hsl(from var(--ardoise-10) h s 100% /.25);
+                    border-radius: 1rem;
+                    border-top: 2px solid hsl(from var(--ardoise-10) h s 100% /.25);
+                    color: var(--ardoise-10);
                     font-weight: 500;
+                    margin-block-start: auto;
+                    margin-inline-start: auto;
+                    padding-block: .25rem;
+                    padding-inline: 1rem;
+                    text-decoration: none;
+                    width: fit-content;
                 }
             }
         }

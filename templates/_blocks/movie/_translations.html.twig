@@ -5,19 +5,19 @@
         <div class="title">{{ t.name }}</div>
     </div>
     {% if t.data.title %}
-        <div class="title">{{ t.data.title }}</div>
+        <div class="title copy-text">{{ t.data.title }}</div>
     {% endif %}
     {% if t.data.tagline %}
-        <div class="tatline">{{ t.data.tagline }}</div>
+        <div class="tatline copy-text">{{ t.data.tagline }}</div>
     {% endif %}
     {% if t.data.overview %}
-        <div class="overview">{{ t.data.overview }}</div>
+        <div class="overview copy-text">{{ t.data.overview }}</div>
     {% endif %}
     {% if t.data.runtime %}
         <div class="runtime">{{ t.data.runtime }} {{ 'minutes'|trans }}</div>
     {% endif %}
     {% if t.data.homepage %}
-        <div class="homepage">{{ t.data.homepage }}</div>
+        <a class="homepage" href="{{ t.data.homepage }}">{{ 'Homepage'|trans }}</a>
     {% endif %}
 </div>
 {% endif %}

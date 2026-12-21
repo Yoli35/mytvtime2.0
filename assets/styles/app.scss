@@ -291,6 +291,7 @@ svg {
         left: 0;
         opacity: 0;
         padding: .5rem 1rem;
+        pointer-events: none;
         position: absolute;
         top: 0;
         z-index: 100;
