@@ -27,5 +27,15 @@
         </div>
         <div class="series-location-location">{{ loc.location }}</div>
         <div class="series-location-description">{{ loc.description }}</div>
+        <div class="series-location-user" data-title="{{ 'Added by'|trans }} {{ loc.added_by_user }} — {{ loc.created_at|format_datetime('relative_long', 'short') }}">
+            <div class="avatar">
+                {% if loc.added_by_user_avatar %}
+                    <img src="/images/users/avatars/{{ loc.added_by_user_avatar }}" alt="User avatar">
+                {% else %}
+                    {{ loc.added_by_user|first|upper }}
+                {% endif %}
+            </div>
+            <div class="username">{{ loc.added_by_user }}</div>
+        </div>
     </div>
 </div>

@@ -37,6 +37,7 @@ use App\Repository\UserSeriesRepository;
 use Closure;
 use DateMalformedStringException;
 use DateTimeImmutable;
+use Doctrine\DBAL\Exception;
 use Psr\Log\LoggerInterface as MonologLogger;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\ControllerHelper;
@@ -1826,6 +1827,9 @@ readonly class SeriesService
         ];
     }
 
+    /**
+     * @throws Exception
+     */
     public function getFilmingLocations(User $user, Series $series, ?SeriesLocalizedName $sln, ?int $seasonNumber = null, ?int $episodeNumber = null): array
     {
         $tmdbId = $series->getTmdbId();

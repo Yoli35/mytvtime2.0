@@ -82,10 +82,10 @@ class FilmingLocationRepository extends ServiceEntityRepository
         }
         $sql = "SELECT
                     fl.*,
-                    fli.path as still_path,
-                    u.username as added_by_user,
-                    u.id as added_by_user_id, 
-                    u.avatar as added_by_user_avatar
+                    fli.path   AS still_path,
+                    u.username AS added_by_user,
+                    u.id       AS added_by_user_id, 
+                    u.avatar   AS added_by_user_avatar
                 FROM filming_location fl
                     LEFT JOIN filming_location_image fli ON fl.`still_id` = fli.`id`
                     LEFT JOIN user u ON fl.added_by_user_id = u.id

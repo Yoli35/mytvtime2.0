@@ -7,6 +7,7 @@ use App\Repository\SeriesLocalizedNameRepository;
 use App\Repository\SeriesRepository;
 use App\Repository\SettingsRepository;
 use App\Service\SeriesService;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Attribute\Route;
@@ -25,6 +26,9 @@ class SeriesFilmingLocations extends AbstractController
     {
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/get/filming/locations/{locale}/{id}', name: 'get_filming_locations', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function getLocations(#[CurrentUser] User $user, string $locale, int $id): JsonResponse
     {

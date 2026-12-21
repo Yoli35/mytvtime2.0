@@ -42,6 +42,7 @@ use App\Twig\JobExtension;
 use DateMalformedStringException;
 use DateTimeImmutable;
 use DateTimeInterface;
+use Doctrine\DBAL\Exception;
 use Psr\Log\LoggerInterface as MonologLogger;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -162,6 +163,9 @@ final class SeriesShowController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[IsGranted('ROLE_USER')]
     #[Route('/series/{id}-{slug}', name: 'series', requirements: ['id' => Requirement::DIGITS])]
     public function series(#[CurrentUser] User $user, Request $request, Series $series, string $slug): Response
@@ -445,6 +449,9 @@ final class SeriesShowController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[IsGranted('ROLE_USER')]
     #[Route('/episode/{id}-{slug}/{seasonNumber}/{episodeNumber}', name: 'episode', requirements: ['id' => Requirement::DIGITS, 'seasonNumber' => Requirement::DIGITS, 'episodeNumber' => Requirement::DIGITS])]
     public function episode(#[CurrentUser] User $user, Request $request, Series $series, int $seasonNumber, int $episodeNumber, string $slug): Response
