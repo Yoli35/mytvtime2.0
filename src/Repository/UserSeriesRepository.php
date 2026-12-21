@@ -11,7 +11,6 @@ use Doctrine\DBAL\ParameterType;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
-use Psr\Log\LoggerInterface as MonologLogger;
 
 /**
  * @extends ServiceEntityRepository<UserSeries>
@@ -26,7 +25,6 @@ class UserSeriesRepository extends ServiceEntityRepository
     public function __construct(
         ManagerRegistry $registry,
         private readonly EntityManagerInterface $em,
-        private readonly MonologLogger          $logger,
     )
     {
         parent::__construct($registry, UserSeries::class);
@@ -46,6 +44,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         $this->em->flush();
     }
 
+    /**
+     * @throws Exception
+     */
     public function userSeriesTMDBIds(User $user): array
     {
         $userId = $user->getId();
@@ -59,6 +60,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, ["userId" => $userId], ['userId' => ParameterType::INTEGER]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function userSeriesByTMDBIds(User $user, array $ids): array
     {
         $userId = $user->getId();
@@ -73,6 +77,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, ["userId" => $userId, "ids" => $ids], ['userId' => ParameterType::INTEGER, "ids" => ArrayParameterType::INTEGER]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getUserSeries(User $user, string $locale, int $page = 1, int $limit = 20): array
     {
         $params = [
@@ -117,6 +124,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getUserSeriesStatus(User $user): array
     {
         $sql = <<<SQL
@@ -130,6 +140,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, ["userId" => $user->getId()], ['userId' => ParameterType::INTEGER]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getUserEpisodeByProvider(User $user, ?string $startDate = null, ?string $endDate = null): array
     {
         if (!$startDate && !$endDate) {
@@ -168,6 +181,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, ["userId" => $user->getId(), "startDate" => $startDate, "endDate" => $endDate], ['userId' => ParameterType::INTEGER, 'startDate' => ParameterType::STRING, 'endDate' => ParameterType::STRING]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getUserAllEpisodeByProvider(User $user, ?string $rankingEndString = null): array
     {
         if ($rankingEndString === null) {
@@ -203,6 +219,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         }
     }
 
+    /**
+     * @throws Exception
+     */
     public function getFirstDate(User $user): ?string
     {
         $sql = <<<SQL
@@ -214,6 +233,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getOne($sql, ['userId' => $user->getId()], ['userId' => ParameterType::INTEGER]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function seriesToStart(User $user, string $locale, string $sort, string $order): array
     {
         $userId = $user->getId();
@@ -258,6 +280,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function upComingSeries(User $user, string $locale, string $sort): array
     {
         $userId = $user->getId();
@@ -290,6 +315,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function rankingByVote(User $user, string $locale): array
     {
         $params = ['userId' => $user->getId(), 'locale' => $locale];
@@ -327,6 +355,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function favoriteSeries(User $user, string $locale): array
     {
         $params = ['userId' => $user->getId(), 'locale' => $locale];
@@ -357,6 +388,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function seriesNotSeenInAWhile(User $user, string $locale, string $date): array
     {
         $params = ['userId' => $user->getId(), 'locale' => $locale, 'date' => $date];
@@ -389,6 +423,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getAllSeries(
         User  $user,
         array $localisation,
@@ -489,6 +526,9 @@ class UserSeriesRepository extends ServiceEntityRepository
     }
 
 
+    /**
+     * @throws Exception
+     */
     public function countAllSeries(
         User  $user,
         array $filters,
@@ -525,6 +565,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $count ?: 0;
     }
 
+    /**
+     * @throws Exception
+     */
     public function searchSeries(User $user, mixed $query, string $locale): array
     {
         $params = [
@@ -555,6 +598,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function seriesByCountry(User $user, string $country, string $locale): array
     {
         $userId = $user->getId();
@@ -617,6 +663,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getUserSeriesCountries(User $user): array
     {
         $userId = $user->getId();
@@ -633,6 +682,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, ['userId' => $userId], ['userId' => ParameterType::INTEGER]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getUserSeriesAround(int $userId, int $userSeriesId, string $locale): array
     {
         $params = [
@@ -676,6 +728,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getFirstUserSeries(int $userId, string $locale): array
     {
         $params = [
@@ -704,6 +759,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getLastUserSeries(int $userId, string $locale): array
     {
         $params = [
@@ -732,6 +790,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function userSeriesWithoutProvider(User $user, string $locale, int $page, int $limit): array
     {
         $params = [
@@ -767,6 +828,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function userSeriesWithoutProviderCount(User $user): array
     {
         $params = [
@@ -787,6 +851,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function userSeriesWithProvider(User $user, string $locale, int $page, int $limit): array
     {
         $params = [
@@ -822,6 +889,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function userSeriesWithProviderCount(User $user, string $locale): int
     {
         $params = [
@@ -844,6 +914,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getOne($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function userSeriesByProvider(User $user, int $provider, string $locale, int $page, int $limit): array
     {
         $params = [
@@ -881,6 +954,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function userSeriesByProviderCount(User $user, int $provider, string $locale): int
     {
         $params = [
@@ -906,6 +982,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getOne($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function userSeriesProviders(User $user): array
     {
         $params = [
@@ -925,6 +1004,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function lastAdditions(User $user, string $date, string $locale): array
     {
         $params = [
@@ -955,7 +1037,10 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
-    public function findAvailableSeries(int $userId, string  $locale): array
+    /**
+     * @throws Exception
+     */
+    public function findAvailableSeries(int $userId, string $locale): array
     {
         $sql = <<<SQL
                 -- Derniers épisodes disponibles comme sur TV Time
@@ -1022,6 +1107,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, ['id' => $userId, 'locale' => $locale], ['id' => Types::INTEGER, 'locale' => Types::STRING]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function findUsersInAvailableSeries(int $userId, array $idList):array
     {
         $sql = <<<SQL
@@ -1035,7 +1123,10 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, ['userId' => $userId, 'list' => $idList], ['userId' => ParameterType::INTEGER, 'list' => ArrayParameterType::INTEGER]);
     }
 
-    public function findSpecialEpisodes(int $userId, int $week, string $label, string  $locale): array
+    /**
+     * @throws Exception
+     */
+    public function findSpecialEpisodes(int $userId, int $week, string $label, string $locale): array
     {
         $sql = <<<SQL
                 -- Épisodes spéciaux disponibles comme sur TV Time
@@ -1095,6 +1186,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, ['id' => $userId, 'week' => $week, 'label' => $label, 'locale' => $locale], ['id' => Types::INTEGER, 'week' => Types::INTEGER, 'label' => Types::STRING, 'locale' => Types::STRING]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function availableSeriesWatchLinks(array $ids): array
     {
         if (empty($ids)) {
@@ -1117,7 +1211,10 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, ['ids' => $ids], ['ids' => ArrayParameterType::INTEGER]);
     }
 
-    public function findUpToDateSeries(int $userId, int $sort, string  $locale): array
+    /**
+     * @throws Exception
+     */
+    public function findUpToDateSeries(int $userId, int $sort, string $locale): array
     {
         // Les quatre sous-requêtes corrélées d'origine ne servaient qu'à lire quatre colonnes de la même
         // ligne : une seule sous-requête ramène l'id, le reste est lu par accès à la clé primaire.
@@ -1188,7 +1285,10 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, ['id' => $userId, 'sort'=> $sort, 'locale' => $locale], ['id' => Types::INTEGER, 'sort' => Types::STRING, 'locale' => Types::STRING]);
     }
 
-    public function tvTimeUpComingSeries(int $userId, string  $locale): array
+    /**
+     * @throws Exception
+     */
+    public function tvTimeUpComingSeries(int $userId, string $locale): array
     {
         // Les quatre sous-requêtes corrélées d'origine ne servaient qu'à lire quatre colonnes de la même
         // ligne : une seule sous-requête ramène l'id, le reste est lu par accès à la clé primaire.
@@ -1237,7 +1337,10 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, ['id' => $userId, 'locale' => $locale], ['id' => Types::INTEGER, 'locale' => Types::STRING]);
     }
 
-    public function findUpToDateEndedSeries(int $userId, int $sort, string  $locale, string $path="/series/posters"): array
+    /**
+     * @throws Exception
+     */
+    public function findUpToDateEndedSeries(int $userId, int $sort, string $locale, string $path="/series/posters"): array
     {
         $sql = <<<SQL
                 -- Séries en cours de visionnage dont la diffusion est terminée
@@ -1285,7 +1388,10 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, ['id' => $userId, 'sort'=> $sort, 'locale' => $locale, 'path' => $path], ['id' => Types::INTEGER, 'sort' => Types::STRING, 'locale' => Types::STRING, 'path' => Types::STRING]);
     }
 
-    public function findUpToDateSeriesInAWhile(int $userId, int $sort, string  $locale, int $offset = 0, int $limit = 20): array
+    /**
+     * @throws Exception
+     */
+    public function findUpToDateSeriesInAWhile(int $userId, int $sort, string $locale, int $offset = 0, int $limit = 20): array
     {
         $sql = <<<SQL
                 -- Derniers épisodes à jours pas vu depuis un moment (3 semaines)
@@ -1349,6 +1455,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         );
     }
 
+    /**
+     * @throws Exception
+     */
     public function countUpToDateSeriesInAWhile(int $userId): int
     {
         $sql = <<<SQL
@@ -1365,7 +1474,10 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getOne($sql, ['id' => $userId], ['id' => Types::INTEGER]);
     }
 
-    public function findUpToDateSeriesWithNoVote(int $userId, array $ids, string  $locale): array
+    /**
+     * @throws Exception
+     */
+    public function findUpToDateSeriesWithNoVote(int $userId, array $ids, string $locale): array
     {
         $sql = <<<SQL
                 -- Épisodes pas notés
@@ -1428,7 +1540,10 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, ['userId' => $userId, 'ids' => $ids, 'locale' => $locale], ['userId' => ParameterType::INTEGER, 'ids' => ArrayParameterType::INTEGER, 'locale' => ParameterType::STRING]);
     }
 
-    public function seriesEnded(int $userId, string  $locale, int $offset = 0, int $limit = 20): array
+    /**
+     * @throws Exception
+     */
+    public function seriesEnded(int $userId, string $locale, int $offset = 0, int $limit = 20): array
     {
         $sql = <<<SQL
               -- Séries terminées
@@ -1462,6 +1577,9 @@ class UserSeriesRepository extends ServiceEntityRepository
             ['userId' => ParameterType::INTEGER, 'locale' => ParameterType::STRING, 'offset' => ParameterType::INTEGER, 'limit' => ParameterType::INTEGER]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function countSeriesEnded(int $userId): int
     {
         $sql = <<<SQL
@@ -1475,6 +1593,9 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getOne($sql, ['userId' => $userId], ['userId' => Types::INTEGER]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getRandomSeries(?int $userId, string $locale, int $limit): array
     {
         $params = ['userId' => $userId, 'locale' => $locale, 'limit' => $limit];
@@ -1494,24 +1615,20 @@ class UserSeriesRepository extends ServiceEntityRepository
 
     }
 
+    /**
+     * @throws Exception
+     */
     public function getAll(string $sql, array $params = [], array $types = []): array
     {
-        try {
-            return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logger->error('Error: ' . $e->getMessage());
-            return [];
-        }
+        return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getOne(string $sql, array $params = [], array $types = []): mixed
     {
-        try {
-            return $this->em->getConnection()->fetchOne($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logger->error('Error: ' . $e->getMessage());
-            return null;
-        }
+        return $this->em->getConnection()->fetchOne($sql, $params, $types);
     }
 
     public function remove(?UserSeries $userSeries): void

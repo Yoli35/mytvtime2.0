@@ -134,6 +134,9 @@ readonly class ApiTvTime
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/show-more', name: 'show_more', methods: ['POST'])]
     public function showMore(#[CurrentUser] User $user, Request $request): JsonResponse
     {

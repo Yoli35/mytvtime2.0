@@ -3,6 +3,7 @@
 namespace App\Api;
 
 use App\Repository\WatchProviderRepository;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -17,6 +18,9 @@ class Providers extends AbstractController
         // Inject dependencies if needed
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/list', name: 'list', methods: ['GET'])]
     public function list(): Response
     {

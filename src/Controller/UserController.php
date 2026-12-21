@@ -148,6 +148,9 @@ class UserController extends AbstractController
         return $this->redirectToRoute('app_home_index');
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/providers', name: 'providers')]
     public function providers(): Response
     {
@@ -288,6 +291,9 @@ class UserController extends AbstractController
         }
     }
 
+    /**
+     * @throws Exception
+     */
     public function getProviders($user): array
 
     {

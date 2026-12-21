@@ -8,6 +8,7 @@ use App\Service\ImageConfiguration;
 use App\Service\TMDBService;
 use App\Service\WhatNextSettingsService;
 use Closure;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\ControllerHelper;
 use Symfony\Component\DependencyInjection\Attribute\AutowireMethodOf;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -34,6 +35,9 @@ readonly class ApiSeriesWhatNext
     {
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/what/next', name: 'what_next', methods: ['GET'])]
     public function next(Request $request): JsonResponse
     {

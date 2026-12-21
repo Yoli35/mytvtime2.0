@@ -139,6 +139,9 @@ class SeriesController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/to/start', name: 'to_start')]
     public function start(#[CurrentUser] User $user, Request $request): Response
     {
@@ -196,6 +199,9 @@ class SeriesController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/not/seen/in/a/while', name: 'not_seen_in_a_while')]
     public function continue(#[CurrentUser] User $user, Request $request): Response
     {
@@ -215,6 +221,9 @@ class SeriesController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/up/coming', name: 'up_coming')]
     public function upComingSeries(#[CurrentUser] User $user, Request $request): Response
     {
@@ -233,6 +242,9 @@ class SeriesController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/ranking/vote', name: 'ranking_by_vote')]
     public function rankingByVote(#[CurrentUser] User $user, Request $request): Response
     {
@@ -258,6 +270,9 @@ class SeriesController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/user/favorites', name: 'user_favorites')]
     public function favorite(#[CurrentUser] User $user, Request $request): Response
     {
@@ -278,6 +293,9 @@ class SeriesController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[IsGranted('ROLE_USER')]
     #[Route('/by/country/{country}', name: 'by_country', requirements: ['country' => '[A-Z]{2}'])]
     public function seriesByCountry(#[CurrentUser] User $user, Request $request, string $country): Response
@@ -338,6 +356,9 @@ class SeriesController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[IsGranted('ROLE_USER')]
     #[Route('/by/privider/{provider}', name: 'by_provider', requirements: ['provider' => Requirement::DIGITS])]
     public function seriesByProvider(#[CurrentUser] User $user, Request $request, int $provider): Response
@@ -450,6 +471,9 @@ class SeriesController extends AbstractController
         return json_decode($this->tmdbService->searchTv($searchString), true);
     }
 
+    /**
+     * @throws Exception
+     */
     #[IsGranted('ROLE_USER')]
     #[Route('/in-progress', name: 'in_progress', methods: ['GET', 'POST'])]
     public function all(#[CurrentUser] User $user, Request $request): Response
@@ -657,6 +681,9 @@ class SeriesController extends AbstractController
         }, $this->seriesRepository->search($user, $query, $firstAirDateYear, $page));
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/advanced/search', name: 'advanced_search')]
     public function advancedSearch(#[CurrentUser] User $user, Request $request): Response
     {
@@ -729,6 +756,9 @@ class SeriesController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[IsGranted('ROLE_USER')]
     #[Route('/list/{id}/{seriesId}', name: 'list', requirements: ['id' => Requirement::DIGITS, 'showId' => Requirement::DIGITS])]
     public function list(#[CurrentUser] User $user, Request $request, int $id, int $seriesId): Response

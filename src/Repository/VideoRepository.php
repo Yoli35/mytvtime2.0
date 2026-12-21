@@ -9,7 +9,6 @@ use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
-use Psr\Log\LoggerInterface;
 
 /**
  * @extends ServiceEntityRepository<Video>
@@ -19,7 +18,6 @@ class VideoRepository extends ServiceEntityRepository
     public function __construct(
         ManagerRegistry                         $registry,
         private readonly EntityManagerInterface $em,
-        private readonly LoggerInterface        $logger,
     )
     {
         parent::__construct($registry, Video::class);
@@ -34,6 +32,9 @@ class VideoRepository extends ServiceEntityRepository
         }
     }
 
+    /**
+     * @throws Exception
+     */
     public function getPreviousVideo(Video $video, User $user): array|false
     {
         $params = [
@@ -55,9 +56,12 @@ class VideoRepository extends ServiceEntityRepository
                 ORDER BY v.published_at DESC
                 LIMIT 1
              SQL;
-        return $this->getOne($sql, $params, $types);
+        return $this->getAssociative($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getNextVideo(Video $video, User $user): array|false
     {
         $params = [
@@ -80,9 +84,12 @@ class VideoRepository extends ServiceEntityRepository
                 LIMIT 1
              SQL;
 
-        return $this->getOne($sql, $params, $types);
+        return $this->getAssociative($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function adminVideos(int $page, string $sort, string $order, int $limit): array
     {
         $params = [
@@ -116,23 +123,19 @@ class VideoRepository extends ServiceEntityRepository
 //        return $this->getOne($sql, ['id' => $id], ['id' => ParameterType::INTEGER]);
 //    }
 
+    /**
+     * @throws Exception
+     */
     public function getAll(string $sql, array $params = [], array $types = []): array
     {
-        try {
-            return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
-        } catch (Exception) {
-            $this->logger->error('Failed to execute SQL query: ' . $sql, ['params' => $params, 'types' => $types]);
-            return [];
-        }
+        return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
     }
 
-    public function getOne($sql, array $params = [], array $types = []): array|false
+    /**
+     * @throws Exception
+     */
+    public function getAssociative($sql, array $params = [], array $types = []): array|false
     {
-        try {
-            return $this->em->getConnection()->fetchAssociative($sql, $params, $types);
-        } catch (Exception) {
-            $this->logger->error('Failed to execute SQL query: ' . $sql, ['params' => $params, 'types' => $types]);
-            return false;
-        }
+        return $this->em->getConnection()->fetchAssociative($sql, $params, $types);
     }
 }

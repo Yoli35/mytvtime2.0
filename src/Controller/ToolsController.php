@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\User;
 use App\Service\BackgroundService;
 use App\Service\SeriesService;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -69,6 +70,9 @@ final class ToolsController extends AbstractController
             ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/carousel/3d', name: 'carousel_3d')]
     public function carousel3D(#[CurrentUser] User $user, Request $request): Response
     {

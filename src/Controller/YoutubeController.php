@@ -62,6 +62,9 @@ final class YoutubeController extends AbstractController
         $this->service_YouTube = new Google_Service_YouTube($client);
     }
 
+    /**
+     * @throws \Doctrine\DBAL\Exception
+     */
     #[IsGranted('ROLE_USER')]
     #[Route('/list', name: 'index')]
     public function index(#[CurrentUser] User $user, Request $request): Response
@@ -129,6 +132,9 @@ final class YoutubeController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws \Doctrine\DBAL\Exception
+     */
     #[IsGranted('ROLE_USER')]
     #[Route('/show/{id}', name: 'show')]
     public function show(#[CurrentUser] User $user, Request $request, UserVideo $userVideo): Response

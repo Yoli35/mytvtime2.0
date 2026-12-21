@@ -11,6 +11,7 @@ use App\Repository\SeriesRepository;
 use App\Repository\SeriesWatchLinkRepository;
 use App\Repository\WatchProviderRepository;
 use App\Service\ImageConfiguration;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -172,6 +173,9 @@ class ApiWatchLink extends AbstractController
         ];
     }
 
+    /**
+     * @throws Exception
+     */
     public function getWatchProviders($watchRegion): array
     {
         // May be unavailable - when Youtube was added for example

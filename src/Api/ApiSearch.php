@@ -145,6 +145,9 @@ readonly class ApiSearch
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/db/tv', name: 'db_tv', methods: ['POST'])]
     public function dbtv(Request $request): Response
     {

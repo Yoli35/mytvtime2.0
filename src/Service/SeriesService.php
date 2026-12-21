@@ -917,6 +917,9 @@ readonly class SeriesService
         return $translation;
     }
 
+    /**
+     * @throws Exception
+     */
     public function getUserSeriesAround(int $userId, int $userSeriesId, string $locale): array
     {
         $seriesAround = $this->userSeriesRepository->getUserSeriesAround($userId, $userSeriesId, $locale);
@@ -1993,6 +1996,9 @@ readonly class SeriesService
         ];
     }
 
+    /**
+     * @throws Exception
+     */
     public function getRandomSeries(User $user, string $locale, int $limit): array
     {
         return $this->userSeriesRepository->getRandomSeries($user->getId(), $locale, $limit);

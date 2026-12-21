@@ -7,8 +7,10 @@ use App\Repository\UserSeriesRepository;
 use App\Service\ImageConfiguration;
 use App\Service\ProviderService;
 use Closure;
+use DateMalformedStringException;
 use DateTime;
 use DateTimeImmutable;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\ControllerHelper;
 use Symfony\Component\DependencyInjection\Attribute\AutowireMethodOf;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -30,6 +32,10 @@ readonly class ApiProviderRanking
     {
     }
 
+    /**
+     * @throws DateMalformedStringException
+     * @throws Exception
+     */
     #[Route('/get', name: 'get', methods: 'POST')]
     public function get(#[CurrentUser] User $user, Request $request): JsonResponse
     {

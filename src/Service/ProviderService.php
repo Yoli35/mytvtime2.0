@@ -6,6 +6,7 @@ use App\Entity\User;
 use App\Entity\WatchProvider;
 use App\Repository\UserSeriesRepository;
 use App\Repository\WatchProviderRepository;
+use Doctrine\DBAL\Exception;
 
 readonly class ProviderService
 {
@@ -17,6 +18,9 @@ readonly class ProviderService
     {
     }
 
+    /**
+     * @throws Exception
+     */
     public function get(User $user): array
     {
         return [
@@ -49,6 +53,9 @@ readonly class ProviderService
         ];
     }
 
+    /**
+     * @throws Exception
+     */
     public function seriesWithoutProviders(User $user, string $locale, int $page, int $limit): array
     {
         $count = count($this->userSeriesRepository->userSeriesWithoutProviderCount($user));
@@ -60,6 +67,9 @@ readonly class ProviderService
         ];
     }
 
+    /**
+     * @throws Exception
+     */
     public function seriesByProvider(User $user, int $provider, string $locale, int $page, int $limit): array
     {
         if ($provider <= 0) {

@@ -8,7 +8,6 @@ use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
-use Psr\Log\LoggerInterface as MonologLogger;
 
 /**
  * @extends ServiceEntityRepository<WatchProvider>
@@ -23,7 +22,6 @@ class WatchProviderRepository extends ServiceEntityRepository
     public function __construct(
         readonly ManagerRegistry        $registry,
         private readonly EntityManagerInterface $em,
-        private readonly MonologLogger          $logger,
     )
     {
         parent::__construct($registry, WatchProvider::class);
@@ -43,6 +41,9 @@ class WatchProviderRepository extends ServiceEntityRepository
         $this->getEntityManager()->flush();
     }
 
+    /**
+     * @throws Exception
+     */
     public function getAllProviders(): array
     {
         $sql = <<<SQL
@@ -52,6 +53,9 @@ class WatchProviderRepository extends ServiceEntityRepository
         return $this->getAll($sql);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getLocalProviderList(string $country): array
     {
         $sql = <<<SQL
@@ -64,6 +68,9 @@ class WatchProviderRepository extends ServiceEntityRepository
         return $this->getAll($sql, ['country' => '%' . $country . '%'], ['country' => ParameterType::STRING]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getWatchProviderList(string $country): array
     {
         $sql = <<<SQL
@@ -76,6 +83,9 @@ class WatchProviderRepository extends ServiceEntityRepository
         return $this->getAll($sql, ['country' => '%' . $country . '%'], ['country' => ParameterType::STRING]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getNameAndLogo(int $id): array
     {
         $sql = <<<SQL
@@ -87,6 +97,9 @@ class WatchProviderRepository extends ServiceEntityRepository
         return $this->getAssociative($sql, ['id' => $id], ['id' => ParameterType::INTEGER]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function adminProviders(int $page, string $sort, string $order, int $limit = 20): array
     {
         $offset = ($page - 1) * $limit;
@@ -104,6 +117,9 @@ class WatchProviderRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, ['limit' => ParameterType::INTEGER, 'offset' => ParameterType::INTEGER]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function adminProviderById(int $id): ?array
     {
         $sql = <<<SQL
@@ -115,6 +131,9 @@ class WatchProviderRepository extends ServiceEntityRepository
         return $this->getAssociative($sql, ['id' => $id], ['id' => ParameterType::INTEGER]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function providerIds(): array
     {
         $sql = <<<SQL
@@ -125,33 +144,27 @@ class WatchProviderRepository extends ServiceEntityRepository
         return $this->getAll($sql);
     }
 
+    /**
+     * @throws Exception
+     */
     private function getAll(string $sql, array $params = [], array $types = []): array
     {
-        try {
-            return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logger->error('Error: ' . $e->getMessage());
-            return [];
-        }
+        return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getAssociative($sql, array $params = [], array $types = []): array
     {
-        try {
-            return $this->em->getConnection()->fetchAssociative($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logger->error('Error: ' . $e->getMessage());
-            return [];
-        }
+        return $this->em->getConnection()->fetchAssociative($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getOne($sql, array $params = [], array $types = []): mixed
     {
-        try {
-            return $this->em->getConnection()->fetchOne($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logger->error('Error: ' . $e->getMessage());
-            return [];
-        }
+        return $this->em->getConnection()->fetchOne($sql, $params, $types);
     }
 }

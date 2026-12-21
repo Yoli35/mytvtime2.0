@@ -17,6 +17,7 @@ use App\Service\TMDBService;
 use Closure;
 use DateTime;
 use DateTimeImmutable;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\ControllerHelper;
 use Symfony\Component\DependencyInjection\Attribute\AutowireMethodOf;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -43,6 +44,9 @@ readonly class ApiEpisodeList
     {
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/get', name: 'get', methods: ['POST'])]
     public function get(#[CurrentUser] User $user, Request $request): JsonResponse
     {
@@ -209,6 +213,9 @@ readonly class ApiEpisodeList
         $this->userSeriesRepository->save($userSeries, true);
     }
 
+    /**
+     * @throws Exception
+     */
     private function getProviders(string $country, int $year): array
     {
         $settingsArr = $this->settingsRepository->findBy(['name' => 'local providers']);

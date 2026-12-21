@@ -15,8 +15,6 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class UserVideoRepository extends ServiceEntityRepository
 {
-    use DbalErrorLoggerTrait;
-
     public function __construct(ManagerRegistry $registry, private readonly EntityManagerInterface $em)
     {
         parent::__construct($registry, UserVideo::class);
@@ -31,6 +29,9 @@ class UserVideoRepository extends ServiceEntityRepository
         }
     }
 
+    /**
+     * @throws Exception
+     */
     public function getUserVideosWithVideos(int $userId, int $categoryId, int $page, int $limit): array
     {
         $params = [
@@ -74,6 +75,9 @@ class UserVideoRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function countVideoByCategory(int $userId, int $categoryId): int
     {
         $params = [
@@ -95,6 +99,9 @@ class UserVideoRepository extends ServiceEntityRepository
         return (int)$this->getOne($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getVideoCategories(array $ids): array
     {
         $params = [
@@ -114,6 +121,9 @@ class UserVideoRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getUserVideosTotalDuration(int $userId): int
     {
         $sql = <<<SQL
@@ -126,23 +136,19 @@ class UserVideoRepository extends ServiceEntityRepository
         return (int)$this->getOne($sql, ['userId' => $userId], ['userId' => ParameterType::INTEGER]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getAll(string $sql, array $params = [], array $types = []): array
     {
-        try {
-            return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logDbalError($e);
-            return [];
-        }
+        return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getOne($sql, array $params = [], array $types = []): mixed
     {
-        try {
-            return $this->em->getConnection()->fetchOne($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logDbalError($e);
-            return [];
-        }
+        return $this->em->getConnection()->fetchOne($sql, $params, $types);
     }
 }

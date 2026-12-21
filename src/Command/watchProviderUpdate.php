@@ -6,6 +6,7 @@ use App\Entity\WatchProvider;
 use App\Repository\WatchProviderRepository;
 use App\Service\DateService;
 use App\Service\TMDBService;
+use Doctrine\DBAL\Exception;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Style\SymfonyStyle;
@@ -27,6 +28,10 @@ class watchProviderUpdate
     {
     }
 
+    /**
+     * @throws \DateMalformedStringException
+     * @throws Exception
+     */
     public function __invoke(SymfonyStyle $io): int
     {
         $this->io = $io;

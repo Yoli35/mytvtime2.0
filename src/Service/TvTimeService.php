@@ -329,6 +329,9 @@ readonly class TvTimeService
         ];
     }
 
+    /**
+     * @throws Exception
+     */
     public function seriesNotSeenInAWhile(User $user, string $locale, int $offset = 0): array
     {
         $userId = $user->getId();
@@ -343,6 +346,9 @@ readonly class TvTimeService
         ];
     }
 
+    /**
+     * @throws Exception
+     */
     public function seriesEnded(User $user, string $locale, int $offset = 0): array
     {
         $series = $this->userSeriesRepository->seriesEnded($user->getId(), $locale, $offset);

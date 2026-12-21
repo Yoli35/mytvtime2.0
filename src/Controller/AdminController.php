@@ -1117,6 +1117,9 @@ class AdminController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/providers', name: 'providers')]
     public function adminProviders(Request $request): Response
     {
@@ -1150,6 +1153,9 @@ class AdminController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/provider/{id}', name: 'provider_edit')]
     public function adminProviderEdit(Request $request, int $id): Response
     {
@@ -1544,6 +1550,9 @@ class AdminController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/videos/youtube', name: 'videos_youtube')]
     public function videos(Request $request): Response
     {
