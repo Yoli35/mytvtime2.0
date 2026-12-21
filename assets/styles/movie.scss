@@ -564,7 +564,11 @@ body {
             .infos {
                 backdrop-filter: blur(4rem);
                 background: linear-gradient(to bottom, hsla(from var(--ardoise-90) h s l / .25) 0%, hsla(from var(--ardoise-90) h s l / .5) 100%);
-                box-shadow: inset 0 0 5rem 1rem hsl(0 0 0 /.5), 0 0 .5rem hsl(0 0 0 /.5);
+                border-bottom: 2px solid hsl(from var(--ardoise-10) h s 100% /.25);
+                border-left: 0 solid transparent;
+                border-right: 0 solid transparent;
+                border-top: 2px solid hsl(from var(--ardoise-10) h s 100% /.25);
+                box-shadow: 0 0 1rem hsl(from var(--ardoise-90) h s l /.5);
 
                 .infos-content {
                     .added-at, .movie-overview, .overviews {
@@ -591,7 +595,7 @@ body {
             height: 0;
             opacity: 0;
             overflow: hidden;
-            padding-block: 1rem;
+            padding-block-end: 1rem;
             transition: height .25s ease-in-out, opacity .25s ease-in-out;
 
             .translation-card {
