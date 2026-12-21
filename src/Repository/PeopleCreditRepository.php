@@ -6,6 +6,7 @@ use App\Entity\People;
 use App\Entity\PeopleCredit;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\DBAL\Exception;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -40,6 +41,7 @@ class PeopleCreditRepository extends ServiceEntityRepository
      * Noms localisés connus en base (series_localized_name / movie_localized_name).
      *
      * @return array<string, string> indexé par "tv-{tmdbId}" ou "movie-{tmdbId}"
+     * @throws Exception
      */
     public function localizedTitles(string $locale, array $tvTmdbIds, array $movieTmdbIds): array
     {
@@ -73,6 +75,7 @@ class PeopleCreditRepository extends ServiceEntityRepository
      *
      * SQL portable MySQL / MariaDB (la prod est en MariaDB) : pas de ANY_VALUE, JSON_ARRAYAGG ni JSON_OVERLAPS.
      * 1re requête : la page de groupes (date, média) ; 2e requête : les personnes de ces groupes.
+     * @throws Exception
      */
     public function comingActorsPage(int $userId, string $locale, array $cursor, string $direction, int $limit): array
     {
@@ -107,7 +110,7 @@ class PeopleCreditRepository extends ServiceEntityRepository
         $peopleByGroup = [];
         foreach ($credits as $credit) {
             $key = $credit['d'] . '|' . $credit['media_type'] . '|' . $credit['media_tmdb_id'];
-            /* Une même personne peut figurer en cast et en crew : on garde une ligne, le rôle d'acteur en priorité */
+            /* Une même personne peut figurer en cast et en crew : on garde une ligne, le rôle d'acteur en priorité. */
             $existing = $peopleByGroup[$key][$credit['people_tmdb_id']] ?? null;
             if (!$existing || ($existing['type'] !== 'cast' && $credit['credit_type'] === 'cast')) {
                 $peopleByGroup[$key][$credit['people_tmdb_id']] = [
@@ -152,6 +155,7 @@ class PeopleCreditRepository extends ServiceEntityRepository
 
     /**
      * Personnes suivies avec leur nombre d'abonnés, de crédits en cache et la date de dernière synchro.
+     * @throws Exception
      */
     public function adminFollowedPeopleList(?int $tmdbId = null, ?int $userId = null, bool $neverSyncedOnly = false): array
     {

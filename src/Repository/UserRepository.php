@@ -57,6 +57,9 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
             ->getOneOrNullResult();
     }
 
+    /**
+     * @throws Exception
+     */
     public function adminUsers(int $page, int $limit, string $sort, string $order): array
     {
         $offset = ($page - 1) * $limit;
@@ -100,6 +103,9 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function adminUserStats(int $userId): array
     {
         $sql = <<<SQL
@@ -120,6 +126,9 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         return $this->getAll($sql, ['userId' => $userId], ['userId' => ParameterType::INTEGER])[0] ?? [];
     }
 
+    /**
+     * @throws Exception
+     */
     public function adminUserLastSeries(int $userId, int $limit = 10): array
     {
         $sql = <<<SQL
@@ -140,6 +149,9 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         return $this->getAll($sql, ['userId' => $userId, 'limit' => $limit], ['userId' => ParameterType::INTEGER, 'limit' => ParameterType::INTEGER]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function adminUserLastMovies(int $userId, int $limit = 10): array
     {
         $sql = <<<SQL
@@ -158,19 +170,28 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         return $this->getAll($sql, ['userId' => $userId, 'limit' => $limit], ['userId' => ParameterType::INTEGER, 'limit' => ParameterType::INTEGER]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getPreviousUserId(int $userId): ?int
     {
         $result = $this->getAll('SELECT MAX(id) AS id FROM user WHERE id < :userId', ['userId' => $userId], ['userId' => ParameterType::INTEGER]);
         return isset($result[0]['id']) ? (int)$result[0]['id'] : null;
     }
 
+    /**
+     * @throws Exception
+     */
     public function getNextUserId(int $userId): ?int
     {
         $result = $this->getAll('SELECT MIN(id) AS id FROM user WHERE id > :userId', ['userId' => $userId], ['userId' => ParameterType::INTEGER]);
         return isset($result[0]['id']) ? (int)$result[0]['id'] : null;
     }
 
-    public function getUserNetworkIds($userId): array
+    /**
+     * @throws Exception
+     */
+    public function getUserNetworkIds(int $userId): array
     {
         $sql = <<<SQL
                 SELECT n.network_id
@@ -181,7 +202,10 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         return $this->getAll($sql, ['user_id' => $userId], ['userId' => ParameterType::INTEGER]);
     }
 
-    public function getUserProviderIds($userId): array
+    /**
+     * @throws Exception
+     */
+    public function getUserProviderIds(int $userId): array
     {
         $sql = <<<SQL
                 SELECT wp.provider_id
@@ -192,6 +216,9 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         return $this->getAll($sql, ['user_id' => $userId], ['userId' => ParameterType::INTEGER]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getSeriesLanguages(): array
     {
         $sql = <<<SQL
@@ -203,6 +230,9 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         return $this->getAll($sql);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getMoviesLanguages(): array
     {
         $sql = <<<SQL
@@ -285,13 +315,11 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         ];
     }
 
+    /**
+     * @throws Exception
+     */
     public function getAll(string $sql, array $params = [], array $types = []): array
     {
-        try {
-            return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logDbalError($e);
-            return [];
-        }
+        return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
     }
 }

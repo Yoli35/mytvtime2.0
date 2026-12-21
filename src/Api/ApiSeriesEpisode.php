@@ -23,6 +23,7 @@ use App\Service\ProviderService;
 use App\Service\TMDBService;
 use Closure;
 use DateTimeImmutable;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\ControllerHelper;
 use Symfony\Component\DependencyInjection\Attribute\AutowireMethodOf;
 use Symfony\Component\HttpFoundation\File\Exception\FileException;
@@ -70,6 +71,9 @@ readonly class ApiSeriesEpisode
     {
     }
 
+    /**
+     * @throws Exception
+     */
     #[IsGranted('ROLE_USER')]
     #[Route('/add/{id}', name: 'add', requirements: ['id' => Requirement::DIGITS], methods: ['POST'])]
     public function add(#[CurrentUser] User $user, Request $request, int $id): Response
@@ -267,6 +271,9 @@ readonly class ApiSeriesEpisode
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[IsGranted('ROLE_USER')]
     #[Route('/touch/{id}', name: 'touch_episode', requirements: ['id' => Requirement::DIGITS], methods: ['POST'])]
     public function touch(#[CurrentUser] User $user, Request $request, UserEpisode $userEpisode): Response
@@ -318,6 +325,9 @@ readonly class ApiSeriesEpisode
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[IsGranted('ROLE_USER')]
     #[Route('/remove', name: 'remove', methods: ['POST'])]
     public function remove(#[CurrentUser] User $user, Request $request): Response
@@ -666,6 +676,9 @@ readonly class ApiSeriesEpisode
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     private function airDateBlock(UserEpisode $userEpisode, string $locale): array
     {
         $user = $userEpisode->getUser();
@@ -711,6 +724,9 @@ readonly class ApiSeriesEpisode
         ];
     }
 
+    /**
+     * @throws Exception
+     */
     private function isBinge(UserSeries $userSeries, int $seasonNumber, int $numberOfEpisode): bool
     {
         $isBinge = false;

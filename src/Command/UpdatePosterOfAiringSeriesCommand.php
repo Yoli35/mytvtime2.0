@@ -8,6 +8,7 @@ use App\Service\DateService;
 use App\Service\ImageConfiguration;
 use App\Service\ImageService;
 use App\Service\SeriesService;
+use Doctrine\DBAL\Exception;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 //use Symfony\Component\Console\Input\InputArgument;
@@ -42,6 +43,10 @@ class UpdatePosterOfAiringSeriesCommand extends Command
 //        ;
     }
 
+    /**
+     * @throws \DateMalformedStringException
+     * @throws Exception
+     */
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $io = new SymfonyStyle($input, $output);

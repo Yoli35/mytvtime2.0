@@ -15,8 +15,6 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class UserPinnedSeriesRepository extends ServiceEntityRepository
 {
-    use DbalErrorLoggerTrait;
-
     public function __construct(ManagerRegistry $registry, private readonly EntityManagerInterface $em)
     {
         parent::__construct($registry, UserPinnedSeries::class);
@@ -40,6 +38,9 @@ class UserPinnedSeriesRepository extends ServiceEntityRepository
         }
     }
 
+    /**
+     * @throws Exception
+     */
     public function getPinnedSeriesByUser(User $user, string $locale): array
     {
 
@@ -72,13 +73,11 @@ class UserPinnedSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getAll(string $sql, array $params = [], array $types = []): array
     {
-        try {
-            return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logDbalError($e);
-            return [];
-        }
+        return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
     }
 }

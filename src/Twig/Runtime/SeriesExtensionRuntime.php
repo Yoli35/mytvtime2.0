@@ -10,6 +10,7 @@ use App\Repository\SettingsRepository;
 use App\Repository\UserEpisodeRepository;
 use App\Service\DateService;
 use App\Service\ImageConfiguration;
+use Doctrine\DBAL\Exception;
 use Twig\Extension\RuntimeExtensionInterface;
 
 readonly class SeriesExtensionRuntime implements RuntimeExtensionInterface
@@ -26,6 +27,9 @@ readonly class SeriesExtensionRuntime implements RuntimeExtensionInterface
         // Inject dependencies if needed
     }
 
+    /**
+     * @throws Exception
+     */
     public function seriesHistory(User $user): array
     {
         $settings = $this->settingsRepository->findOneBy(['user' => $user, 'name' => 'seriesHistory']);
@@ -86,6 +90,9 @@ readonly class SeriesExtensionRuntime implements RuntimeExtensionInterface
         ];
     }
 
+    /**
+     * @throws Exception
+     */
     public function hasSeriesStartedAiring(int $seriesId): bool
     {
         $date = $this->dateService->newDateImmutable('now', 'UTC')->format('Y-m-d');
@@ -114,6 +121,9 @@ readonly class SeriesExtensionRuntime implements RuntimeExtensionInterface
         return $provider;
     }
 
+    /**
+     * @throws Exception
+     */
     public function commentCountBySeries(): array
     {
         return $this->episodeCommentRepository->commentCountBySeries();

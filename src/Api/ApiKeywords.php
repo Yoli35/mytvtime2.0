@@ -5,6 +5,7 @@ namespace App\Api;
 use App\Repository\KeywordRepository;
 use App\Service\KeywordService;
 use App\Service\TMDBService;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -79,6 +80,9 @@ class ApiKeywords extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/check', name: 'check', methods: ['POST'])]
     public function check(Request $request): Response
     {

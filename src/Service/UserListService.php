@@ -4,6 +4,7 @@ namespace App\Service;
 
 use App\Entity\User;
 use App\Repository\UserListRepository;
+use Doctrine\DBAL\Exception;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 readonly class UserListService
@@ -15,6 +16,9 @@ readonly class UserListService
     {
     }
 
+    /**
+     * @throws Exception
+     */
     public function getUserList(User $user, int $id, string $locale): array
     {
         $listContent = array_map(function ($s) use ($locale) {

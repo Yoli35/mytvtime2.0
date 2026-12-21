@@ -8,6 +8,7 @@ use App\Service\ImageConfiguration;
 use App\Service\ProviderService;
 use Closure;
 use DateTime;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\ControllerHelper;
 use Symfony\Component\DependencyInjection\Attribute\AutowireMethodOf;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -28,6 +29,9 @@ readonly class ApiEpisodeOfTheDay
     {
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/today', name: 'today', methods: ['POST'])]
     public function get(#[CurrentUser] User $user, Request $request): JsonResponse
     {

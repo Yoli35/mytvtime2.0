@@ -12,6 +12,7 @@ use App\Service\ImageConfiguration;
 use App\Service\ProviderService;
 use App\Service\SeriesSchedule;
 use Closure;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\ControllerHelper;
 use Symfony\Component\DependencyInjection\Attribute\AutowireMethodOf;
 use Symfony\Component\HttpFoundation\Request;
@@ -45,6 +46,9 @@ readonly class ApiMainMenu
     {
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/update', name: 'update', methods: ['POST'])]
     public function update(#[CurrentUser] User $user, Request $request): Response
     {
@@ -134,6 +138,9 @@ readonly class ApiMainMenu
         ];
     }
 
+    /**
+     * @throws Exception
+     */
     public function inProgressSeries(User $user, string $locale = 'fr'): array
     {
         $arr = $this->userEpisodeRepository->inProgressSeriesForTwig($user, $locale);
@@ -160,6 +167,9 @@ readonly class ApiMainMenu
         ];
     }
 
+    /**
+     * @throws Exception
+     */
     public function pinnedSeries(User $user, string $locale): array
     {
         $posterUrl = $this->imageConfiguration->getUrl('poster_sizes', 5);
@@ -183,6 +193,9 @@ readonly class ApiMainMenu
         return $pinnedSeriesArr;
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/suggestions', name: 'suggestions', methods: ['GET'])]
     public function suggestions(Request $request): Response
     {

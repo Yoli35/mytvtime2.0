@@ -496,6 +496,9 @@ class HomeController extends AbstractController
         return '/images/providers' . substr($path, 1);
     }
 
+    /**
+     * @throws Exception
+     */
     private function getKeywordSeries(?User $user, string $locale): array
     {
         if (!$user) return ['name' => null, 'results' => []];

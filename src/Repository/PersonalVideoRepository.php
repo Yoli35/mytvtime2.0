@@ -10,7 +10,6 @@ use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
-use Psr\Log\LoggerInterface as MonologLogger;
 
 /**
  * @extends ServiceEntityRepository<PersonalVideo>
@@ -20,7 +19,6 @@ class PersonalVideoRepository extends ServiceEntityRepository
     public function __construct(
         ManagerRegistry $registry,
         private readonly EntityManagerInterface $em,
-        private readonly MonologLogger          $logger,
     )
     {
         parent::__construct($registry, PersonalVideo::class);
@@ -44,6 +42,9 @@ class PersonalVideoRepository extends ServiceEntityRepository
         }
     }
 
+    /**
+     * @throws Exception
+     */
     public function findByUser(User $user): array
     {
         $sql = <<<SQL
@@ -74,6 +75,9 @@ class PersonalVideoRepository extends ServiceEntityRepository
         return $this->getAll($sql, ['user' => $user->getId()], ['user'=>ParameterType::INTEGER]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function findPreviousByUser(User $user, int $id): array|false
     {
         $ready = PersonalVideo::STATUS_READY;
@@ -89,6 +93,9 @@ class PersonalVideoRepository extends ServiceEntityRepository
         return $this->getAssociative($sql, ['user' => $user->getId(), 'id' => $id, 'ready' => $ready], ['user'=>ParameterType::INTEGER, 'ready'=>ParameterType::STRING, 'id'=>ParameterType::INTEGER]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function findPNextByUser(User $user, int $id): array|false
     {
         $ready = PersonalVideo::STATUS_READY;
@@ -121,23 +128,19 @@ class PersonalVideoRepository extends ServiceEntityRepository
             ->getResult();
     }
 
+    /**
+     * @throws Exception
+     */
     public function getAll($sql, array $params = [], array $types = []): array
     {
-        try {
-            return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logger->error('Error: ' . $e->getMessage());
-            return [];
-        }
+        return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getAssociative($sql, array $params = [], array $types = []): array|false
     {
-        try {
-            return $this->em->getConnection()->fetchAssociative($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logger->error('Error: ' . $e->getMessage());
-            return [];
-        }
+        return $this->em->getConnection()->fetchAssociative($sql, $params, $types);
     }
 }

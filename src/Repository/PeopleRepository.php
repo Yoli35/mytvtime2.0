@@ -43,6 +43,9 @@ class PeopleRepository extends ServiceEntityRepository
         $this->em->flush();
     }
 
+    /**
+     * @throws Exception
+     */
     public function getPeopleByTMDBId(array $ids): array
     {
         $params = ['ids' => $ids];
@@ -57,23 +60,11 @@ class PeopleRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getAll(string $sql, array $params, array $types): array
     {
-        try {
-            return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logDbalError($e);
-            return [];
-        }
-    }
-
-    public function getOne($sql): mixed
-    {
-        try {
-            return $this->em->getConnection()->fetchOne($sql);
-        } catch (Exception $e) {
-            $this->logDbalError($e);
-            return [];
-        }
+        return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
     }
 }

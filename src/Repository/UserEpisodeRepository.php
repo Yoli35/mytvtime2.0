@@ -53,6 +53,9 @@ class UserEpisodeRepository extends ServiceEntityRepository
         $this->em->flush();
     }
 
+    /**
+     * @throws Exception
+     */
     public function getUserEpisodeViews(int $userId, int $episodeId): array
     {
         $params = [
@@ -75,6 +78,9 @@ class UserEpisodeRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function lastViewedEpisodeId(User $user): int
     {
         $params = [
@@ -93,26 +99,9 @@ class UserEpisodeRepository extends ServiceEntityRepository
         return $this->getOne($sql, $params, $types);
     }
 
-    /*public function isFullyReleased(UserSeries $userSeries): int
-    {
-        $params = [
-            'userId' => $userSeries->getUser()->getId(),
-            'userSeriesId' => $userSeries->getId(),
-        ];
-        $types = [
-            'userId' => ParameterType::INTEGER,
-            'userSeriesId' => ParameterType::INTEGER,
-        ];
-        $sql = <<<SQL
-            SELECT ue.`air_date` <= NOW()
-            FROM `user_episode` ue
-            WHERE ue.`user_id` = :userId AND ue.`user_series_id` = :userSeriesId
-            ORDER BY ue.`air_date` DESC LIMIT 1
-        SQL;
-
-        return $this->getOne($sql, $params, $types) ?? 0;
-    }*/
-
+    /**
+     * @throws Exception
+     */
     public function lastAddedSeries(User $user, string $locale, int $page, int $limit): array
     {
         $params = [
@@ -158,6 +147,9 @@ class UserEpisodeRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function historySeries(User $user, string $locale, int $page, int $limit): array
     {
         $params = [
@@ -220,6 +212,9 @@ class UserEpisodeRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function seriesHistoryForTwig(User $user, string $locale, string $list, int $page, int $limit): array
     {
         $params = [
@@ -294,6 +289,9 @@ class UserEpisodeRepository extends ServiceEntityRepository
         return $sql ? $this->getAll($sql, $params, $types) : [];
     }
 
+    /**
+     * @throws Exception
+     */
     public function getLastWatchedEpisode(User $user): int
     {
         $params = [
@@ -313,6 +311,9 @@ class UserEpisodeRepository extends ServiceEntityRepository
         return $this->getOne($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getLastWatchedSeriesEpisode(User $user, UserSeries $us): int
     {
         $params = [
@@ -337,6 +338,9 @@ class UserEpisodeRepository extends ServiceEntityRepository
         return $this->getOne($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getScheduleNextEpisode(int $id, int $userSeriesId): array
     {
         $params = [
@@ -364,6 +368,9 @@ class UserEpisodeRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getScheduleNextEpisodes(int $id, int $usId, string $airDate): array
     {
         $params = [
@@ -393,6 +400,9 @@ class UserEpisodeRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getScheduleLastEpisode(int $id, int $userSeriesId): array
     {
         $params = [
@@ -421,6 +431,9 @@ class UserEpisodeRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function episodesOfTheDay(User $user, string $locale = 'fr', bool $next7Days = true): array
     {
         $params = [
@@ -497,6 +510,9 @@ class UserEpisodeRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function episodesOfTheDayV2(int $userId, string $locale = 'fr'): array
     {
         $today = new DateTime('today');
@@ -545,6 +561,9 @@ class UserEpisodeRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function episodesOneOfTheDay(User $user, bool $next7Days = true, ?string $startDate = null, ?string $endDate = null): array
     {
         $params = ['userId' => $user->getId()];
@@ -587,60 +606,9 @@ class UserEpisodeRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
-    public function episodesToWatch(User $user, string $locale = 'fr', int $page = 1, int $limit = 20): array
-    {
-        $params = [
-            'userId' => $user->getId(),
-            'locale' => $locale,
-            'offset' => ($page - 1) * $limit,
-            'limit' => $limit,
-        ];
-        $types = [
-            'userId' => ParameterType::INTEGER,
-            'locale' => ParameterType::STRING,
-            'offset' => ParameterType::INTEGER,
-            'limit' => ParameterType::INTEGER,
-        ];
-        $sql = <<<SQL
-            SELECT s.id                                 AS id,
-                   s.tmdb_id                            AS tmdbId,
-                   s.`name`                             AS name,
-                   s.`slug`                             AS slug,
-                   sln.`name`                           AS localizedName,
-                   sln.`slug`                           AS localizedSlug,
-                   s.`poster_path`                      AS posterPath,
-                   us.`favorite`                        AS favorite,
-                   us.`progress`                        AS progress,
-                   ue.season_number                     AS seasonNumber,
-                   ue.episode_number                    AS episodeNumber,
-                   (SELECT COUNT(*)
-                          FROM `user_list_series` uls
-                              INNER JOIN `user_list` ul ON ul.`user_id`=:userId AND uls.`user_list_id`=ul.`id`
-                          WHERE uls.`series_id`=s.`id`) AS is_series_in_list 
-            FROM `user_series` us
-                     INNER JOIN user_episode ue ON ue.`user_series_id` = us.`id`
-                     LEFT JOIN `series` s ON s.`id` = us.`series_id`
-                     LEFT JOIN `series_localized_name` sln ON sln.`series_id` = s.`id` AND sln.`locale` = :locale
-                     LEFT JOIN series_broadcast_schedule sbs ON s.id = sbs.series_id AND sbs.season_number = ue.season_number AND IF(sbs.multi_part, ue.episode_number BETWEEN sbs.season_part_first_episode AND (sbs.season_part_first_episode + sbs.season_part_episode_count - 1), 1)
-                     LEFT JOIN series_broadcast_date sbd ON sbd.series_broadcast_schedule_id = sbs.id AND sbd.episode_id = ue.episode_id
-            WHERE us.`user_id` = :userId
-              AND us.progress < 100
-              AND ue.id=(SELECT ue2.id
-                         FROM user_episode ue2
-                         WHERE ue2.user_series_id = us.id
-                           AND ue2.`watched_at` IS NULL
-                           AND ue2.season_number > 0
-                           AND IF(sbd.id IS NULL, ue2.`air_date` <= NOW(), DATE(sbd.date) <= NOW())
-                         ORDER BY ue2.season_number, ue2.episode_number
-                         LIMIT 1)
-              AND us.progress > 0
-            ORDER BY us.`last_watched_at` DESC
-            LIMIT :limit OFFSET :offset
-        SQL;
-
-        return $this->getAll($sql, $params, $types);
-    }
-
+    /**
+     * @throws Exception
+     */
     public function episodesOfTheIntervalForTwig(User $user, string $startDate, string $endDate, string $locale = 'fr'): array
     {
         $params = [
@@ -711,6 +679,9 @@ class UserEpisodeRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function historyEpisode(User $user, int $dayCount, string $locale): array
     {
         $params = [
@@ -774,6 +745,9 @@ class UserEpisodeRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getEpisodeListBetweenDates(int $userId, string $startDate, string $endDate): array
     {
         $params = [
@@ -796,6 +770,9 @@ class UserEpisodeRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getUserEpisodesDB(int $userSeriesId, int $seasonNumber, string $locale, bool $all = false): array
     {
         $params = [
@@ -845,6 +822,9 @@ class UserEpisodeRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getUserEpisodeDB(int $userEpisodeId, string $locale): array
     {
         $params = [
@@ -885,11 +865,16 @@ class UserEpisodeRepository extends ServiceEntityRepository
                      LEFT JOIN watch_provider wp ON ue.provider_id = wp.provider_id
                      LEFT JOIN device d ON ue.device_id = d.id
             WHERE ue.id = :userEpisodeId
+            LIMIT 1
         SQL;
 
-        return array_first($this->getAll($sql, $params, $types));
+//        return array_first($this->getAll($sql, $params, $types));
+        return $this->getAssociative($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function inProgressSeriesForTwig(User $user, string $locale): array
     {
         $params = [
@@ -932,6 +917,9 @@ class UserEpisodeRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function seasonProgress(UserSeries $userSeries, int $seasonNumber): array
     {
         $params = [
@@ -970,6 +958,9 @@ class UserEpisodeRepository extends ServiceEntityRepository
         return ['value' => 0, 'episodeCount' => 0, 'episodeWatchedCount' => 0];
     }
 
+    /**
+     * @throws Exception
+     */
     public function getSeasonEpisodeIds(int $userSeriesId, int $seasonNumber): array
     {
         $params = [
@@ -1039,36 +1030,6 @@ class UserEpisodeRepository extends ServiceEntityRepository
         return $candidate;
     }
 
-    public function getAll($sql, array $params = [], array $types = []): array
-    {
-        try {
-            return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logger->error('Error: ' . $e->getMessage());
-            return [];
-        }
-    }
-
-    public function getAssociative($sql, array $params = [], array $types = []): array
-    {
-        try {
-            return $this->em->getConnection()->fetchAssociative($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logger->error('Error: ' . $e->getMessage());
-            return [];
-        }
-    }
-
-    public function getOne($sql, array $params = [], array $types = []): mixed
-    {
-        try {
-            return $this->em->getConnection()->fetchOne($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logger->error('Error: ' . $e->getMessage());
-            return [];
-        }
-    }
-
     /**
      * Épisode de l'utilisateur remplacé par TMDB : même saison, même numéro, mais son id
      * n'existe plus dans la saison TMDB (cas typique : saison annoncée longtemps à l'avance,
@@ -1079,15 +1040,10 @@ class UserEpisodeRepository extends ServiceEntityRepository
      */
     public function findReplacedUserEpisode(iterable $userEpisodes, int $seasonNumber, int $episodeNumber, array $tmdbEpisodeIds): ?UserEpisode
     {
-        foreach ($userEpisodes as $ue) {
-            if ($ue->getPreviousOccurrence() === null
-                && $ue->getSeasonNumber() == $seasonNumber
-                && $ue->getEpisodeNumber() == $episodeNumber
-                && !in_array($ue->getEpisodeId(), $tmdbEpisodeIds)) {
-                return $ue;
-            }
-        }
-        return null;
+        return array_find($userEpisodes, fn($ue) => $ue->getPreviousOccurrence() === null
+            && $ue->getSeasonNumber() == $seasonNumber
+            && $ue->getEpisodeNumber() == $episodeNumber
+            && !in_array($ue->getEpisodeId(), $tmdbEpisodeIds));
     }
 
     /**
@@ -1169,5 +1125,29 @@ class UserEpisodeRepository extends ServiceEntityRepository
             return false;
         }
         return true;
+    }
+
+    /**
+     * @throws Exception
+     */
+    public function getAll($sql, array $params = [], array $types = []): array
+    {
+        return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
+    }
+
+    /**
+     * @throws Exception
+     */
+    public function getAssociative($sql, array $params = [], array $types = []): array
+    {
+        return $this->em->getConnection()->fetchAssociative($sql, $params, $types);
+    }
+
+    /**
+     * @throws Exception
+     */
+    public function getOne($sql, array $params = [], array $types = []): mixed
+    {
+        return $this->em->getConnection()->fetchOne($sql, $params, $types);
     }
 }

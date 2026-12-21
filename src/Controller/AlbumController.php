@@ -12,6 +12,7 @@ use App\Repository\PhotoRepository;
 use App\Repository\SettingsRepository;
 use App\Service\DateService;
 use App\Service\ImageService;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
@@ -94,6 +95,9 @@ final class AlbumController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/show/{id}', name: 'show', requirements: ['id' => '\d+'])]
     public function show(Album $album): Response
     {
@@ -257,6 +261,9 @@ final class AlbumController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/add/{id}', name: 'add_photos', requirements: ['id' => Requirement::DIGITS], methods: ['POST'])]
     public function add(Request $request, Album $album): Response
     {

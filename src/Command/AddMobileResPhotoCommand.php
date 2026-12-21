@@ -6,6 +6,7 @@ use App\Entity\Photo;
 use App\Repository\PhotoRepository;
 use App\Service\DateService;
 use App\Service\ImageService;
+use Doctrine\DBAL\Exception;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Style\SymfonyStyle;
@@ -27,6 +28,9 @@ class AddMobileResPhotoCommand
     {
     }
 
+    /**
+     * @throws Exception
+     */
     public function __invoke(SymfonyStyle $io): int
     {
         $this->io = $io;

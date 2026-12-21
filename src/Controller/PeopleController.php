@@ -82,6 +82,9 @@ class PeopleController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/star', name: 'star')]
     public function star(Request $request): Response
     {
@@ -324,6 +327,9 @@ class PeopleController extends AbstractController
         return 0;
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/rating', name: 'rating', methods: ['POST'])]
     public function rating(Request $request): Response
     {

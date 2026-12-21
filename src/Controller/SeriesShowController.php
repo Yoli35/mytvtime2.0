@@ -334,6 +334,9 @@ final class SeriesShowController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[IsGranted('ROLE_USER')]
     #[Route('/season/{id}-{slug}/{seasonNumber}', name: 'season', requirements: ['id' => Requirement::DIGITS, 'seasonNumber' => Requirement::DIGITS])]
     public function season(#[CurrentUser] User $user, Request $request, Series $series, int $seasonNumber, string $slug): Response
@@ -678,6 +681,9 @@ final class SeriesShowController extends AbstractController
         return $userEpisodes;
     }
 
+    /**
+     * @throws Exception
+     */
     private function adjustSeasonAirDate(User $user, array $season, string $type, ?int $seriesId = null): ?string
     {
         if ($type == 'string') {
@@ -704,6 +710,9 @@ final class SeriesShowController extends AbstractController
         return $firstEpisode['air_date'] ?? null;
     }
 
+    /**
+     * @throws Exception
+     */
     private function seasonEpisodes(array $season, UserSeries $userSeries, int $finaleEpisodeNumber, string $country): array
     {
         $user = $userSeries->getUser();
@@ -793,6 +802,9 @@ final class SeriesShowController extends AbstractController
         return $results['changes'];
     }
 
+    /**
+     * @throws Exception
+     */
     private function getPreferredNames(User $user): array
     {
         $arr = $this->peopleUserPreferredNameRepository->getUserPreferredNames($user->getId());
@@ -803,6 +815,9 @@ final class SeriesShowController extends AbstractController
         return $peopleUserPreferredNames;
     }
 
+    /**
+     * @throws Exception
+     */
     private function seasonEpisode(array $episode, UserSeries $userSeries, array $userEpisodes, int $seasonNumber, int $finaleEpisodeNumber, string $language, ?array $stills = null): array
     {
         $user = $userSeries->getUser();
@@ -1100,6 +1115,9 @@ final class SeriesShowController extends AbstractController
         return ['items' => $quickLinks, 'count' => $count, 'itemPerLine' => $itemPerLine, 'lineCount' => $lineCount];
     }
 
+    /**
+     * @throws Exception
+     */
     private function seriesSchedulesV2(UserSeries $userSeries, ?array $tv): array
     {
         $schedules = [];
@@ -1452,6 +1470,9 @@ final class SeriesShowController extends AbstractController
         ];
     }
 
+    /**
+     * @throws Exception
+     */
     private function castAndCrew(?array $tv, ?Series $series, string $key = 'credits'): array
     {
         if (!$tv) {
@@ -1468,7 +1489,7 @@ final class SeriesShowController extends AbstractController
                 $sc['credit_id'] = '';
                 $sc['order'] = -1;
                 return $sc;
-            }, $this->seriesCastRepository->getSeriesCatsBySeriesId($series->getId()));
+            }, $this->seriesCastRepository->getSeriesCastBySeriesId($series->getId()));
             $tv[$key]['cast'] = array_merge($tv[$key]['cast'] ?? [], $seriesCastArr);
         }
         $peopleIds = array_column($tv[$key]['cast'], 'id');

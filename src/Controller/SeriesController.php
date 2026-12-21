@@ -38,6 +38,7 @@ use DateMalformedStringException;
 use DateTime;
 use DateTimeImmutable;
 use DateTimeZone;
+use Doctrine\DBAL\Exception;
 use Psr\Log\LoggerInterface as MonologLogger;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -80,6 +81,9 @@ class SeriesController extends AbstractController
     {
     }
 
+    /**
+     * @throws Exception
+     */
     #[IsGranted('ROLE_USER')]
     #[Route('/', name: 'index')]
     public function index(#[CurrentUser] User $user): Response
@@ -550,6 +554,9 @@ class SeriesController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[IsGranted('ROLE_USER')]
     #[Route('/db/search', name: 'search_db')]
     public function searchDB(#[CurrentUser] User $user, Request $request): Response
@@ -591,6 +598,9 @@ class SeriesController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[IsGranted('ROLE_USER')]
     #[Route('/db/advanced/search', name: 'advanced_search_db')]
     public function advancedDbSearch(#[CurrentUser] User $user, Request $request): Response
@@ -803,6 +813,9 @@ class SeriesController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[IsGranted('ROLE_USER')]
     #[Route('/schedules/save', name: 'schedule_save', methods: ['POST'])]
     public function schedulesSave(Request $request): JsonResponse
@@ -1144,6 +1157,9 @@ class SeriesController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getEpisodeHistory(User $user, int $dayCount, string $locale): array
     {
         $arr = $this->userEpisodeRepository->historyEpisode($user, $dayCount, $locale);
@@ -1162,6 +1178,9 @@ class SeriesController extends AbstractController
         }, $arr);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getAlternatePosterPath(int $id): ?string
     {
         $posters = $this->seriesRepository->seriesPosters($id);
@@ -1288,6 +1307,9 @@ class SeriesController extends AbstractController
         }, $searchResult['results'] ?? []);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getAdvancedSearchCountries(User $user, string $locale): array
     {
         $codes = $this->seriesRepository->advancedSearchCountries($user); // ex: ['FR','TH',...]

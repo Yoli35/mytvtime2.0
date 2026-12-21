@@ -35,6 +35,9 @@ class PersonalVideoProcessCommand
     {
     }
 
+    /**
+     * @throws \DateMalformedStringException
+     */
     public function __invoke(SymfonyStyle $io): int
     {
         $this->io = $io;

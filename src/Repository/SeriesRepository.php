@@ -49,6 +49,9 @@ class SeriesRepository extends ServiceEntityRepository
         $this->em->flush();
     }
 
+    /**
+     * @throws Exception
+     */
     public function search(User $user, string $query, ?int $date, int $page = 1, int $limit = 20): array
     {
         $userId = $user->getId();
@@ -89,6 +92,9 @@ class SeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function searchCount(User $user, string $query, ?int $firstAirDateYear): array
     {
         $userId = $user->getId();
@@ -105,6 +111,9 @@ class SeriesRepository extends ServiceEntityRepository
         return $this->getOne($sql);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getLocalizedNames(array $seriesIds, string $locale): array
     {
         $params = [
@@ -124,6 +133,9 @@ class SeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getSeriesAround(int $id, string $locale): array
     {
         $params = [
@@ -161,6 +173,9 @@ class SeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getFirstSeries(string $locale): array
     {
         $params = [
@@ -184,6 +199,9 @@ class SeriesRepository extends ServiceEntityRepository
         return $this->getOne($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getLastSeries(string $locale): array
     {
         $params = [
@@ -225,6 +243,9 @@ class SeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, ['userId' => $userId], ['userId' => ParameterType::INTEGER]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getAiringSeries(string $date): array
     {
         $sql = <<<SQL
@@ -239,6 +260,9 @@ class SeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, ['date' => $date], ['date' => ParameterType::STRING]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function seriesPosters(int $seriesId): array
     {
         $sql = <<<SQL
@@ -250,6 +274,9 @@ class SeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, ['seriesId' => $seriesId], ['seriesId' => ParameterType::INTEGER]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getSeriesImages(?int $userId, string $type, int $limit, string $locale): array
     {
         $sql = <<<SQL
@@ -274,6 +301,9 @@ class SeriesRepository extends ServiceEntityRepository
         );
     }
 
+    /**
+     * @throws Exception
+     */
     public function countSeriesImages(int $userId, string $type): int
     {
         $sql = <<<SQL
@@ -283,14 +313,12 @@ class SeriesRepository extends ServiceEntityRepository
             WHERE us.user_id = :userId AND si.type = :type
         SQL;
 
-        try {
-            return (int)$this->em->getConnection()->fetchOne($sql, ['userId' => $userId, 'type' => $type], ['userId' => ParameterType::INTEGER, 'type' => ParameterType::STRING]);
-        } catch (Exception $e) {
-            $this->logDbalError($e);
-            return 0;
-        }
+        return (int)$this->em->getConnection()->fetchOne($sql, ['userId' => $userId, 'type' => $type], ['userId' => ParameterType::INTEGER, 'type' => ParameterType::STRING]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function hasSeriesStartedAiring(int $seriesId, string $date): bool
     {
         $params = [
@@ -311,6 +339,9 @@ class SeriesRepository extends ServiceEntityRepository
         return count($result) > 0;
     }
 
+    /**
+     * @throws Exception
+     */
     public function adminSeries(string $locale, int $page, string $sort, string $order, int $limit = 20): array
     {
         $offset = ($page - 1) * $limit;
@@ -370,6 +401,9 @@ class SeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getSeriesIdsForUpdates(): array
     {
         $sql = <<<SQL
@@ -380,6 +414,9 @@ class SeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql);
     }
 
+    /**
+     * @throws Exception
+     */
     public function adminSeriesTmdbId(): array
     {
         $sql = <<<SQL
@@ -390,6 +427,9 @@ class SeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql);
     }
 
+    /**
+     * @throws Exception
+     */
     public function adminSeriesById(int $id): array
     {
         $sql = <<<SQL
@@ -401,6 +441,9 @@ class SeriesRepository extends ServiceEntityRepository
         return $this->getOne($sql, ['id' => $id], ['id' => ParameterType::INTEGER]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function adminSeriesByTmdbId(int $id): array
     {
         $sql = <<<SQL
@@ -414,6 +457,10 @@ class SeriesRepository extends ServiceEntityRepository
 
 
     // 'series_additional_overview'
+
+    /**
+     * @throws Exception
+     */
     public function seriesAdditionalOverviews(int $seriesId): array
     {
         $sql = <<<SQL
@@ -426,6 +473,10 @@ class SeriesRepository extends ServiceEntityRepository
     }
 
     // 'series_broadcast_date'
+
+    /**
+     * @throws Exception
+     */
     public function seriesBroadcastDates(int $id): array
     {
         $sql = <<<SQL
@@ -438,6 +489,10 @@ class SeriesRepository extends ServiceEntityRepository
     }
 
     // 'series_broadcast_schedule'
+
+    /**
+     * @throws Exception
+     */
     public function seriesBroadcastSchedules(int $seriesId): array
     {
         $sql = <<<SQL
@@ -453,6 +508,10 @@ class SeriesRepository extends ServiceEntityRepository
     }
 
     // 'series_image'
+
+    /**
+     * @throws Exception
+     */
     public function seriesImagesById(int $seriesId): array
     {
         $sql = <<<SQL
@@ -465,6 +524,10 @@ class SeriesRepository extends ServiceEntityRepository
     }
 
     // 'series_localized_name'
+
+    /**
+     * @throws Exception
+     */
     public function seriesLocalizedNames(int $seriesId): array
     {
         $sql = <<<SQL
@@ -477,6 +540,10 @@ class SeriesRepository extends ServiceEntityRepository
     }
 
     // 'series_localized_overview'
+
+    /**
+     * @throws Exception
+     */
     public function seriesLocalizedOverviews(int $seriesId): array
     {
         $sql = <<<SQL
@@ -489,6 +556,10 @@ class SeriesRepository extends ServiceEntityRepository
     }
 
     // 'series_network'
+
+    /**
+     * @throws Exception
+     */
     public function seriesNetworks(int $seriesId): array
     {
         $sql = <<<SQL
@@ -502,6 +573,10 @@ class SeriesRepository extends ServiceEntityRepository
     }
 
     // 'series_watch_link'
+
+    /**
+     * @throws Exception
+     */
     public function seriesWatchLinks(int $seriesId): array
     {
         $sql = <<<SQL
@@ -516,6 +591,9 @@ class SeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, ['seriesId' => $seriesId], ['seriesId' => ParameterType::INTEGER]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function advancedSearchCountries(User $user): array
     {
         $userId = $user->getId();
@@ -532,36 +610,6 @@ class SeriesRepository extends ServiceEntityRepository
         $rows = $this->getAll($sql, ['userId' => $userId], ['userId' => ParameterType::INTEGER]);
 
         return array_values(array_map(static fn(array $r) => $r['code'], $rows));
-    }
-
-    public function getAll(string $sql, array $params = [], array $types = []): array
-    {
-        try {
-            return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
-        } catch (Exception) {
-            $this->logger->error('Failed to execute SQL query: ' . $sql, ['params' => $params, 'types' => $types]);
-            return [];
-        }
-    }
-
-    /*public function getOneAsInt($sql, array $params = [], array $types = []): mixed
-    {
-        try {
-            return $this->em->getConnection()->fetchOne($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logDbalError($e);
-            return [];
-        }
-    }*/
-
-    public function getOne($sql, array $params = [], array $types = []): array|int|null
-    {
-        try {
-            return $this->em->getConnection()->fetchAssociative($sql, $params, $types);
-        } catch (Exception) {
-            $this->logger->error('Failed to execute SQL query: ' . $sql, ['params' => $params, 'types' => $types]);
-            return [];
-        }
     }
 
     private function parseKeywordTmdbIds(?string $withKeywords, string $separator): array
@@ -737,16 +785,38 @@ class SeriesRepository extends ServiceEntityRepository
         return [$countSql, $params, $types];
     }
 
+    /**
+     * @throws Exception
+     */
     public function advancedDbSearch(User $user, SeriesAdvancedDbSearchDTO $seriesSearch): array
     {
         [$sql, $params, $types] = $this->advancedDbSearchSQL($user, $seriesSearch);
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function advancedDbSearchCount(User $user, SeriesAdvancedDbSearchDTO $seriesSearch): int
     {
         [$sql, $params, $types] = $this->advancedDbSearchSQL($user, $seriesSearch, false);
         $row = $this->getOne($sql, $params, $types);
         return (int)($row['n'] ?? 0);
+    }
+
+    /**
+     * @throws Exception
+     */
+    public function getAll(string $sql, array $params = [], array $types = []): array
+    {
+        return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
+    }
+
+    /**
+     * @throws Exception
+     */
+    public function getOne($sql, array $params = [], array $types = []): array|int|null
+    {
+        return $this->em->getConnection()->fetchAssociative($sql, $params, $types);
     }
 }

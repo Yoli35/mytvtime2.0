@@ -15,8 +15,6 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class UserListRepository extends ServiceEntityRepository
 {
-    use DbalErrorLoggerTrait;
-
     public function __construct(ManagerRegistry $registry, private readonly EntityManagerInterface $em)
     {
         parent::__construct($registry, UserList::class);
@@ -32,6 +30,9 @@ class UserListRepository extends ServiceEntityRepository
         }
     }
 
+    /**
+     * @throws Exception
+     */
     public function getUserLists(User $user): array
     {
         $params = [
@@ -50,6 +51,9 @@ class UserListRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getListContent(User $user, int $id, string $locale): array
     {
         $params = [
@@ -81,13 +85,11 @@ class UserListRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getAll($sql, array $params = [], array $types = []): array
     {
-        try {
-            return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logDbalError($e);
-            return [];
-        }
+        return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
     }
 }

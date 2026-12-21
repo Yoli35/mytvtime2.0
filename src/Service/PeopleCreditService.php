@@ -7,6 +7,7 @@ use App\Entity\PeopleCredit;
 use App\Repository\PeopleCreditRepository;
 use DateMalformedStringException;
 use DateTimeImmutable;
+use Doctrine\DBAL\Exception;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Exception\ORMException;
 
@@ -44,6 +45,7 @@ class PeopleCreditService
     /**
      * @return array{status: string, message?: string, credits: int, new: int, deleted: int, upcoming: array, tmdbCalls: int}
      * @throws DateMalformedStringException|ORMException
+     * @throws Exception
      */
     public function syncPerson(People $person, bool $dryRun = false, string $locale = 'fr'): array
     {
@@ -239,6 +241,7 @@ class PeopleCreditService
 
     /**
      * Remplace le titre TMDB par le nom localisé connu en base, s'il existe.
+     * @throws Exception
      */
     private function localize(array $upcoming, string $locale): array
     {

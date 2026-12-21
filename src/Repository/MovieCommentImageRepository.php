@@ -5,10 +5,9 @@ namespace App\Repository;
 use App\Entity\MovieCommentImage;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\DBAL\ArrayParameterType;
+use Doctrine\DBAL\Exception;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
-use Exception;
-use Psr\Log\LoggerInterface as MonologLogger;
 
 /**
  * @extends ServiceEntityRepository<MovieCommentImage>
@@ -18,7 +17,6 @@ class MovieCommentImageRepository extends ServiceEntityRepository
     public function __construct(
         ManagerRegistry $registry,
         private readonly EntityManagerInterface $em,
-        private readonly MonologLogger          $logger,
     )
     {
         parent::__construct($registry, MovieCommentImage::class);
@@ -33,6 +31,9 @@ class MovieCommentImageRepository extends ServiceEntityRepository
         }
     }
 
+    /**
+     * @throws Exception
+     */
     public function findByMovieCommentIds(array $ids): array
     {
         if (!count($ids)) {
@@ -53,13 +54,11 @@ class MovieCommentImageRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getAll($sql, array $params = [], array $types = []): array
     {
-        try {
-            return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logger->error('Error: ' . $e->getMessage());
-            return [];
-        }
+        return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
     }
 }

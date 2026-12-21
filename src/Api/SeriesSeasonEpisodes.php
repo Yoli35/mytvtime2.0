@@ -16,6 +16,7 @@ use App\Service\ImageConfiguration;
 use App\Service\ImageService;
 //use App\Service\SeriesService;
 use App\Service\TMDBService;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -59,6 +60,9 @@ class SeriesSeasonEpisodes extends AbstractController
     {
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/season/episode/stills/{id}/{tmdbId}/{seasonNumber}/{slug}', name: 'seasons_episodes', requirements: ['id' => '\d+', 'tmdbId' => '\d+', 'season_number' => '\d+', 'slug' => '.+'], methods: ['POST'])]
     public function next(Request $request, int $id, int $tmdbId, int $seasonNumber, string $slug): JsonResponse
     {

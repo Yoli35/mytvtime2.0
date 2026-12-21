@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\User;
 use App\Repository\UserListRepository;
 use App\Service\UserListService;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -23,6 +24,9 @@ final class UserListController extends AbstractController
     {
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/index', name: 'index')]
     public function index(#[CurrentUser] User $user, Request $request): Response
     {

@@ -12,6 +12,7 @@ use App\Service\DateService;
 use App\Service\ImageService;
 use Closure;
 use DateTimeImmutable;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\ControllerHelper;
 use Symfony\Component\DependencyInjection\Attribute\AutowireMethodOf;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -34,6 +35,9 @@ readonly class ApiMovieComments
     {
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/comments/{id}', name: 'comments', requirements: ['id' => Requirement::DIGITS], methods: ['GET'])]
     public function get(#[CurrentUser] User $user, Request $request, Movie $movie): JsonResponse
     {

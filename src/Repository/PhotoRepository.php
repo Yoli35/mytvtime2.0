@@ -30,6 +30,9 @@ class PhotoRepository extends ServiceEntityRepository
         }
     }
 
+    /**
+     * @throws Exception
+     */
     public function photoByFilename(int $userId, string $filename): array
     {
         $p = [
@@ -51,6 +54,9 @@ class PhotoRepository extends ServiceEntityRepository
         return $this->getAll($sql, $p, $t);
     }
 
+    /**
+     * @throws Exception
+     */
     public function photoAll(): array
     {
         $sql = <<<SQL
@@ -62,23 +68,19 @@ class PhotoRepository extends ServiceEntityRepository
         return $this->getAll($sql);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getAll(string $sql, array $p=[], array $t=[]): array
     {
-        try {
-            return $this->em->getConnection()->fetchAllAssociative($sql, $p, $t);
-        } catch (Exception $e) {
-            $this->logDbalError($e);
-            return [];
-        }
+        return $this->em->getConnection()->fetchAllAssociative($sql, $p, $t);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getOne($sql, array $p=[], array $t=[]): array|false
     {
-        try {
-            return $this->em->getConnection()->fetchAssociative($sql, $p, $t);
-        } catch (Exception $e) {
-            $this->logDbalError($e);
-            return [];
-        }
+        return $this->em->getConnection()->fetchAssociative($sql, $p, $t);
     }
 }

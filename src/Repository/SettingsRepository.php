@@ -6,8 +6,8 @@ use App\Entity\Settings;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\ParameterType;
+use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
-use Psr\Log\LoggerInterface as MonologLogger;
 
 /**
  * @extends ServiceEntityRepository<Settings>
@@ -16,7 +16,7 @@ class SettingsRepository extends ServiceEntityRepository
 {
     public function __construct(
         ManagerRegistry $registry,
-        private readonly MonologLogger          $logger,
+        private readonly EntityManagerInterface $em
     )
     {
         parent::__construct($registry, Settings::class);
@@ -31,6 +31,9 @@ class SettingsRepository extends ServiceEntityRepository
         }
     }
 
+    /**
+     * @throws Exception
+     */
     public function getSettingsByName(int $userId, $like): array
     {
         $sql = <<<SQL
@@ -43,19 +46,15 @@ class SettingsRepository extends ServiceEntityRepository
             'userId' => ParameterType::INTEGER,
             'like' => ParameterType::STRING,
         ];
-        try {
-            $result = $this->getEntityManager()->getConnection()->executeQuery($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logger->error('Error getting settings by name', ['exception' => $e]);
-            return [];
-        }
-        try {
-            $arr = $result->fetchAllAssociative();
-        } catch (Exception $e) {
-            $this->logger->error('Error fetching settings by name', ['exception' => $e]);
-            return [];
-        }
 
-        return $arr;
+        return $this->getAll($sql, $params, $types);
+    }
+
+    /**
+     * @throws Exception
+     */
+    public function getAll(string $sql, array $params = [], array $types = []): array
+    {
+        return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
     }
 }

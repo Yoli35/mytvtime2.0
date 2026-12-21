@@ -4,6 +4,7 @@ namespace App\Api;
 
 use App\Repository\SettingsRepository;
 use App\Repository\UserRepository;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -20,6 +21,9 @@ class ApiUserSettings extends AbstractController
     {
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/network/list', name: 'networks', methods: ['GET'])]
     public function networks(Request $request): Response
     {
@@ -33,6 +37,9 @@ class ApiUserSettings extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/provider/list', name: 'providers', methods: ['GET'])]
     public function providers(Request $request): Response
     {

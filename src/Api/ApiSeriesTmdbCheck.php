@@ -10,6 +10,7 @@ use App\Service\SeriesService;
 use App\Service\TMDBService;
 use Closure;
 use DateTimeImmutable;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\ControllerHelper;
 use Symfony\Component\DependencyInjection\Attribute\AutowireMethodOf;
 use Symfony\Component\HttpFoundation\Request;
@@ -33,6 +34,9 @@ readonly class ApiSeriesTmdbCheck
     {
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/tmdb/check', name: 'tmdb_check', methods: ['POST'])]
     public function tmdbCheck(Request $request): Response
     {

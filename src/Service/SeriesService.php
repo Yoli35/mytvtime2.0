@@ -344,6 +344,7 @@ readonly class SeriesService
      * Méthode silencieuse sauf pour admins.
      *
      * @return array Logs (visibles seulement pour admins)
+     * @throws Exception
      */
     public function syncSeasonsFromEpisodesOne(User $user, bool $next7Days = true, ?string $startDate = null, ?string $endDate = null): array
     {
@@ -597,6 +598,9 @@ readonly class SeriesService
         }
     }
 
+    /**
+     * @throws Exception
+     */
     public function addSeasonToUser(User $user, UserSeries $userSeries, int $seasonNumber, array $userEpisodes, array $season): array
     {
         $reloadUserEpisodes = false;
@@ -936,6 +940,9 @@ readonly class SeriesService
         ];
     }
 
+    /**
+     * @throws Exception
+     */
     public function getSeriesAround(int $id, string $locale): array
     {
         $seriesAround = $this->seriesRepository->getSeriesAround($id, $locale);
@@ -1291,7 +1298,9 @@ readonly class SeriesService
 
     public function alternateSchedules(array $tvSeasons, Series $series, array $userEpisodes): array
     {
-        $alternateSchedules = array_map(function ($s) use ($tvSeasons, $userEpisodes) {
+        $alternateSchedules = array_map(/**
+         * @throws Exception
+         */ function ($s) use ($tvSeasons, $userEpisodes) {
             // Ajouter la "user" séries pour les épisodes vus
             return $this->getAlternateSchedule($s, $tvSeasons, array_filter($userEpisodes, function ($ue) use ($s) {
                 return $ue->getSeasonNumber() == $s->getSeasonNumber();
@@ -1310,6 +1319,9 @@ readonly class SeriesService
         return $alternateSchedules;
     }
 
+    /**
+     * @throws Exception
+     */
     public function getAlternateSchedule(SeriesBroadcastSchedule $schedule, array $tvSeasons, array $userEpisodes): array
     {
         $seasonNumber = $schedule->getSeasonNumber();

@@ -264,6 +264,9 @@ readonly class ApiAppSettings
         ]);
     }
 
+    /**
+     * @throws \Doctrine\DBAL\Exception
+     */
     #[Route('/discover/tv/read', name: 'discover_tv_settings_read', methods: ['GET'])]
     public function discoverTvRead(Request $request): Response
     {

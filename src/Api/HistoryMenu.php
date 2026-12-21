@@ -7,6 +7,7 @@ use App\Repository\SettingsRepository;
 use App\Repository\UserEpisodeRepository;
 use App\Service\DateService;
 use App\Service\ImageConfiguration;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -25,6 +26,9 @@ class HistoryMenu extends AbstractController
         // Inject dependencies if needed
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/menu', name: 'menu', methods: ['POST'])]
     public function load(Request $request): Response
     {
@@ -98,6 +102,9 @@ class HistoryMenu extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/menu/last', name: 'menu_last', methods: ['GET'])]
     public function last(): Response
     {

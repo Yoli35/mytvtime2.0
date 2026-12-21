@@ -14,8 +14,6 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class PointOfInterestImageRepository extends ServiceEntityRepository
 {
-    use DbalErrorLoggerTrait;
-
     public function __construct(ManagerRegistry $registry, private readonly EntityManagerInterface $em)
     {
         parent::__construct($registry, PointOfInterestImage::class);
@@ -29,6 +27,9 @@ class PointOfInterestImageRepository extends ServiceEntityRepository
         }
     }
 
+    /**
+     * @throws Exception
+     */
     public function poiImages(array $pointOfInterestIds): array
     {
         $p = ['ids' => $pointOfInterestIds];
@@ -41,13 +42,11 @@ class PointOfInterestImageRepository extends ServiceEntityRepository
         return $this->getAll($sql, $p, $t);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getAll(string $sql, array $params, array $types): array
     {
-        try {
-            return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logDbalError($e);
-            return [];
-        }
+        return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
     }
 }

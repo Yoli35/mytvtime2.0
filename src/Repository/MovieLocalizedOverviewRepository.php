@@ -25,7 +25,7 @@ class MovieLocalizedOverviewRepository extends ServiceEntityRepository
         }
     }
 
-    public function remove(?MovieLocalizedOverview $overview)
+    public function remove(?MovieLocalizedOverview $overview): void
     {
         if ($overview) {
             $this->em->remove($overview);

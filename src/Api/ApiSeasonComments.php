@@ -12,6 +12,7 @@ use App\Service\DateService;
 use App\Service\ImageService;
 use Closure;
 use DateTimeImmutable;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\ControllerHelper;
 use Symfony\Component\DependencyInjection\Attribute\AutowireMethodOf;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -34,6 +35,9 @@ readonly class ApiSeasonComments
     {
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/comments/{id}', name: 'comments', requirements: ['id' => Requirement::DIGITS], methods: ['POST'])]
     public function get(#[CurrentUser] User $user, Request $request, Series $series): JsonResponse
     {
@@ -83,7 +87,8 @@ readonly class ApiSeasonComments
         foreach ($comments as $comment) {
             $episodeArr[$comment['episodeNumber'] - 1]['commentCount']++;
         }
-        // Si on récupère les commentaires d'un épisode ($episodeNumber !== null) et que le numéro d'épisode est supérieur à 1, il faut insérer $episodNumber-1 éléments au début du tableau $episodeArr
+        // Si on récupère les commentaires d'un épisode ($episodeNumber !== null) et que le numéro d'épisode est supérieur à 1,
+        // il faut insérer $episodeNumber-1 éléments au début du tableau $episodeArr
         if ($episodeNumber) {
             for ($i = 0; $i < $episodeNumber - 1; $i++) {
                 $episodeArr = array_merge([$i => ["tmdb" => "",

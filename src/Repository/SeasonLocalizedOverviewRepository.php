@@ -14,8 +14,6 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class SeasonLocalizedOverviewRepository extends ServiceEntityRepository
 {
-    use DbalErrorLoggerTrait;
-
     public function __construct(ManagerRegistry $registry, private readonly EntityManagerInterface $em)
     {
         parent::__construct($registry, SeasonLocalizedOverview::class);
@@ -35,6 +33,9 @@ class SeasonLocalizedOverviewRepository extends ServiceEntityRepository
         $this->em->flush();
     }
 
+    /**
+     * @throws Exception
+     */
     public function getSeasonLocalizedOverview(int $seriesId, int $seasonNumber, string $locale): array|bool
     {
         $params = [
@@ -56,23 +57,11 @@ class SeasonLocalizedOverviewRepository extends ServiceEntityRepository
         return $this->getOne($sql, $params, $types);
     }
 
-    public function getAll(string $sql, array $params = [], array $types = []): array
-    {
-        try {
-            return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logDbalError($e);
-            return [];
-        }
-    }
-
+    /**
+     * @throws Exception
+     */
     public function getOne(string $sql, array $params = [], array $types = []): array|bool
     {
-        try {
-            return $this->em->getConnection()->fetchAssociative($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logDbalError($e);
-            return [];
-        }
+        return $this->em->getConnection()->fetchAssociative($sql, $params, $types);
     }
 }

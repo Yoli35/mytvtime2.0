@@ -14,8 +14,6 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class PointOfInterestRepository extends ServiceEntityRepository
 {
-    use DbalErrorLoggerTrait;
-
     public function __construct(ManagerRegistry $registry, private readonly EntityManagerInterface $em)
     {
         parent::__construct($registry, PointOfInterest::class);
@@ -43,6 +41,9 @@ class PointOfInterestRepository extends ServiceEntityRepository
         return $this->getAll($sql);
     }
 
+    /**
+     * @throws Exception
+     */
     public function adminPointsOfInterest(int $page, string $sort, string $order, int $limit):array
     {
         $p = ['offset' => ($page - 1) * $limit, 'sort' => $sort, 'limit' => $limit];

@@ -100,6 +100,9 @@ class AdminController extends AbstractController
         return $this->redirectToRoute('admin_users');
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/users', name: 'users')]
     public function adminUsers(Request $request): Response
     {
@@ -121,6 +124,9 @@ class AdminController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/user/{id}', name: 'user_detail', requirements: ['id' => Requirement::DIGITS])]
     public function user(User $user): Response
     {
@@ -137,6 +143,9 @@ class AdminController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/keywords', name: 'keywords')]
     public function keywords(Request $request): Response
     {
@@ -309,6 +318,7 @@ class AdminController extends AbstractController
 
     /**
      * @throws DateMalformedStringException
+     * @throws Exception
      */
     #[Route('/tools/check/posters/adjust', name: 'tools_check_posters_adjust', methods: ['POST'])]
     public function toolsCheckPostersAdjust(Request $request): Response
@@ -527,6 +537,9 @@ class AdminController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/series', name: 'series')]
     public function adminSeries(Request $request): Response
     {
@@ -634,6 +647,7 @@ class AdminController extends AbstractController
 
     /**
      * @throws DateMalformedStringException
+     * @throws Exception
      */
     #[Route('/series/{id}', name: 'series_edit')]
     public function adminSeriesEdit(Request $request, int $id): Response
@@ -716,6 +730,9 @@ class AdminController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/series/search/id', name: 'series_search_by_id')]
     public function adminSeriesSearchById(Request $request): Response
     {
@@ -783,6 +800,9 @@ class AdminController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/series/check/updates', name: 'series_check_updates')]
     public function adminSeriesCheckUpdates(Request $request): Response
     {
@@ -896,6 +916,7 @@ class AdminController extends AbstractController
 
     /**
      * Personnes suivies à synchroniser (filtrées par personne TMDB / utilisateur / jamais synchronisée).
+     * @throws Exception
      */
     #[Route('/people/credits/list', name: 'people_credits_list', methods: ['POST'])]
     public function adminPeopleCreditsList(Request $request): JsonResponse
@@ -1255,6 +1276,9 @@ class AdminController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/points-of-interest', name: 'points_of_interest')]
     public function adminPointOfInterests(#[CurrentUser] User $user, Request $request): Response
     {

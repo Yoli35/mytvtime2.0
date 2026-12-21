@@ -7,12 +7,11 @@ use App\Entity\User;
 use App\Form\UserType;
 use App\Repository\NetworkRepository;
 use App\Repository\SettingsRepository;
-use App\Repository\UserEpisodeNotificationRepository;
 use App\Repository\UserRepository;
 use App\Repository\WatchProviderRepository;
-use App\Service\DateService;
 use App\Service\ImageConfiguration;
 use App\Service\ImageService;
+use Doctrine\DBAL\Exception;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -32,7 +31,6 @@ use Twig\Extra\Intl\IntlExtension;
 class UserController extends AbstractController
 {
     public function __construct(
-        private readonly DateService                       $dateService,
         private readonly EntityManagerInterface            $entityManager,
         private readonly ImageConfiguration                $imageConfiguration,
         private readonly ImageService                      $imageService,
@@ -40,13 +38,15 @@ class UserController extends AbstractController
         private readonly Security                          $security,
         private readonly SettingsRepository                $settingsRepository,
         private readonly TranslatorInterface               $translator,
-        private readonly UserEpisodeNotificationRepository $userEpisodeNotificationRepository,
         private readonly UserRepository                    $userRepository,
         private readonly WatchProviderRepository           $watchProviderRepository,
     )
     {
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/profile', name: 'profile')]
     public function profile(Request $request): Response
     {
@@ -240,20 +240,6 @@ class UserController extends AbstractController
         ]);
     }
 
-    #[Route('/notifications/mark-as-read', name: 'notifications-mark-as-read', methods: ['GET'])]
-    public function markNotificationsAsRead(): Response
-    {
-        /** @var User $user */
-        $user = $this->getUser();
-        $notifications = $this->userEpisodeNotificationRepository->findBy(['user' => $user, 'validatedAt' => null]);
-        $now = $this->dateService->getNowImmutable($user->getTimeZone() ?? 'UTC');
-        foreach ($notifications as $notification) {
-            $notification->setValidatedAt($now);
-        }
-        $this->entityManager->flush();
-        return $this->json(['ok' => true]);
-    }
-
     #[Route('/language-settings', name: 'language_settings', methods: ['POST'])]
     public function languageSettings(Request $request): JsonResponse
     { // https://localhost:8000/fr/user/language-settings/
@@ -346,6 +332,9 @@ class UserController extends AbstractController
         return '/images/providers' . substr($path, 1);
     }
 
+    /**
+     * @throws Exception
+     */
     private function createHTMLLanguageSelect(string $locale): string
     {
         $languages = (new IntlExtension)->getLanguageNames($locale);

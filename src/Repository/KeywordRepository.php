@@ -34,6 +34,9 @@ class KeywordRepository extends ServiceEntityRepository
         $this->getEntityManager()->flush();
     }
 
+    /**
+     * @throws Exception
+     */
     public function get(string $letter): array
     {
         // $letter == 'other' means keyword begins with non-latin character
@@ -51,14 +54,13 @@ class KeywordRepository extends ServiceEntityRepository
             WHERE k.`name` REGEXP :letter
             ORDER BY k.`name`
         SQL;
-        try {
-            return $this->getEntityManager()->getConnection()->fetchAllAssociative($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logDbalError($e);
-            return [];
-        }
+
+        return $this->getEntityManager()->getConnection()->fetchAllAssociative($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getAll(): array
     {
         $sql = <<<SQL
@@ -66,11 +68,7 @@ class KeywordRepository extends ServiceEntityRepository
             FROM `keyword` k
             ORDER BY k.`name`
         SQL;
-        try {
-            return $this->getEntityManager()->getConnection()->fetchAllAssociative($sql);
-        } catch (Exception $e) {
-            $this->logDbalError($e);
-            return [];
-        }
+
+        return $this->getEntityManager()->getConnection()->fetchAllAssociative($sql);
     }
 }

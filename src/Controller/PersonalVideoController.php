@@ -8,6 +8,7 @@ use App\Repository\PersonalVideoRepository;
 use App\Service\DateService;
 use App\Service\ImageService;
 use App\Service\PersonalVideoService;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -34,6 +35,9 @@ final class PersonalVideoController extends AbstractController
     {
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/', name: 'index')]
     public function index(): Response
     {
@@ -172,6 +176,9 @@ final class PersonalVideoController extends AbstractController
         }
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/show/{id}', name: 'show', requirements: ['id' => Requirement::DIGITS])]
     public function show(PersonalVideo $video): Response
     {

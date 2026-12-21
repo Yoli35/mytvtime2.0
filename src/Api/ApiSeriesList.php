@@ -10,6 +10,7 @@ use App\Repository\UserListRepository;
 use App\Service\UserListService;
 use Closure;
 use DateTimeImmutable;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\ControllerHelper;
 use Symfony\Component\DependencyInjection\Attribute\AutowireMethodOf;
 use Symfony\Component\HttpFoundation\Request;
@@ -80,6 +81,9 @@ readonly class ApiSeriesList
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/get/list', name: 'get_list', methods: ['POST'])]
     public function get(Request $request): Response
     {

@@ -15,8 +15,6 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class PeopleUserPreferredNameRepository extends ServiceEntityRepository
 {
-    use DbalErrorLoggerTrait;
-
     public function __construct(ManagerRegistry $registry, private readonly EntityManagerInterface $em)
     {
         parent::__construct($registry, PeopleUserPreferredName::class);
@@ -45,6 +43,9 @@ class PeopleUserPreferredNameRepository extends ServiceEntityRepository
         $this->em->flush();
     }
 
+    /**
+     * @throws Exception
+     */
     public function getUserPreferredNames(int $userId): array
     {
         $params = ['userId' => $userId];
@@ -56,6 +57,9 @@ class PeopleUserPreferredNameRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getPreferredNames(array $tmdbIds): array
     {
         $params = ['tmdbIds' => $tmdbIds];
@@ -67,13 +71,11 @@ class PeopleUserPreferredNameRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getAll(string $sql, array $params = [], array $types = []): array
     {
-        try {
-            return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logDbalError($e);
-            return [];
-        }
+        return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
     }
 }

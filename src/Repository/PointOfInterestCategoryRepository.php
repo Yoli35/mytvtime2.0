@@ -14,13 +14,14 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class PointOfInterestCategoryRepository extends ServiceEntityRepository
 {
-    use DbalErrorLoggerTrait;
-
     public function __construct(ManagerRegistry $registry, private readonly EntityManagerInterface $em)
     {
         parent::__construct($registry, PointOfInterestCategory::class);
     }
 
+    /**
+     * @throws Exception
+     */
     public function poiCategories(array $ids): array
     {
         if (empty($ids)) {
@@ -41,13 +42,11 @@ class PointOfInterestCategoryRepository extends ServiceEntityRepository
         return $this->getAll($sql, $p, $t);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getAll(string $sql, array $params, array $types): array
     {
-        try {
-            return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logDbalError($e);
-            return [];
-        }
+        return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
     }
 }

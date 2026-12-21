@@ -7,7 +7,6 @@ use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 use Doctrine\DBAL\Exception;
-use Psr\Log\LoggerInterface as MonologLogger;
 
 /**
  * @extends ServiceEntityRepository<TimezoneBookmark>
@@ -17,7 +16,6 @@ class TimezoneBookmarkRepository extends ServiceEntityRepository
     public function __construct(
         ManagerRegistry                         $registry,
         private readonly EntityManagerInterface $em,
-        private readonly MonologLogger          $logger,
     )
     {
         parent::__construct($registry, TimezoneBookmark::class);
@@ -35,35 +33,31 @@ class TimezoneBookmarkRepository extends ServiceEntityRepository
         if ($flush) $this->em->flush();
     }
 
+    /**
+     * @throws Exception
+     */
     public function listAll(string $locale = 'fr'): array
     {
-        switch ($locale) {
-            case 'fr':
-                $sql = <<<SQL
+        $sql = match ($locale) {
+            'fr' => <<<SQL
                     SELECT code, name_fr AS name FROM timezone_bookmark ORDER BY name_fr
-                SQL;
-                break;
-            case 'ko':
-                $sql = <<<SQL
+                SQL,
+            'ko' => <<<SQL
                     SELECT code, name_ko AS name FROM timezone_bookmark ORDER BY name_ko
-                SQL;
-                break;
-            default:
-                $sql = <<<SQL
+                SQL,
+            default => <<<SQL
                     SELECT code, name_en AS name FROM timezone_bookmark ORDER BY name_en
-                SQL;
-        }
+                SQL,
+        };
 
         return $this->getAll($sql, [], ['name' => 'string']);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getAll($sql, array $params = [], array $types = []): array
     {
-        try {
-            return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logger->error('Error: ' . $e->getMessage());
-            return [];
-        }
+        return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
     }
 }

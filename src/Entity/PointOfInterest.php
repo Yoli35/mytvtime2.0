@@ -289,12 +289,12 @@ class PointOfInterest
         return $this;
     }
 
-    public function getAddByUser(): ?User
+    public function getAddedByUser(): ?User
     {
         return $this->addedByUser;
     }
 
-    public function setAddyByUser(?User $addedByUser): static
+    public function setAddedByUser(?User $addedByUser): static
     {
         $this->addedByUser = $addedByUser;
 

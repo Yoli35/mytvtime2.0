@@ -9,8 +9,6 @@ use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
-use Psr\Log\LoggerInterface as MonologLogger;
-
 /**
  * @extends ServiceEntityRepository<UserSeason>
  */
@@ -19,7 +17,6 @@ class UserSeasonRepository extends ServiceEntityRepository
     public function __construct(
         ManagerRegistry                         $registry,
         private readonly EntityManagerInterface $em,
-        private readonly MonologLogger          $logger,
     )
     {
         parent::__construct($registry, UserSeason::class);
@@ -48,6 +45,9 @@ class UserSeasonRepository extends ServiceEntityRepository
         $this->getEntityManager()->flush();
     }
 
+    /**
+     * @throws Exception
+     */
     public function isScheduleActive(UserSeason $userSeason, SeriesBroadcastSchedule $schedule)
     {
         $params = [
@@ -71,13 +71,11 @@ class UserSeasonRepository extends ServiceEntityRepository
         return $this->getOne($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getOne($sql, array $params = [], array $types = []): mixed
     {
-        try {
-            return $this->em->getConnection()->fetchOne($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logger->error('Error: ' . $e->getMessage());
-            return [];
-        }
+        return $this->em->getConnection()->fetchOne($sql, $params, $types);
     }
 }

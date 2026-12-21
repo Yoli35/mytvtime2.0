@@ -199,6 +199,9 @@ readonly class ApiTvTime
         return new JsonResponse(['layout' => $layout]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/cast', name: 'cast', methods: ['POST'])]
     public function cast(Request $request): JsonResponse
     {

@@ -44,15 +44,15 @@ class EpisodeCommentRepository extends ServiceEntityRepository
     public function commentCountBySeries(): array
     {
         $sql = <<<SQL
-                    SELECT s.`id`                                        AS id,
-                        count(ec.`series_id`)                            AS count,
-                        if(sln.`name` IS NOT NULL, sln.`name`, s.`name`) AS name,
-                        ec.`season_number`                               AS sn,
+                    SELECT s.`id`                    AS id,
+                        COUNT(ec.`series_id`)        AS count,
+                        IFNULL(sln.`name`, s.`name`) AS name,
+                        ec.`season_number`           AS sn,
                         (SELECT c.`created_at`
                          FROM `episode_comment` c
                          WHERE c.`series_id`=s.`id` AND c.`season_number`=ec.`season_number`
                          ORDER BY c.`created_at` DESC
-                         LIMIT 1) AS last_comment
+                         LIMIT 1)                    AS last_comment
                     FROM `episode_comment` ec
                         LEFT JOIN `series` s ON s.`id`=ec.`series_id`
                         LEFT JOIN `series_localized_name` sln ON sln.`series_id`=s.`id`

@@ -14,8 +14,6 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class SeriesCastRepository extends ServiceEntityRepository
 {
-    use DbalErrorLoggerTrait;
-
     public function __construct(ManagerRegistry $registry, private readonly EntityManagerInterface $em)
     {
         parent::__construct($registry, SeriesCast::class);
@@ -30,7 +28,10 @@ class SeriesCastRepository extends ServiceEntityRepository
         }
     }
 
-    public function getSeriesCatsBySeriesId(int $seriesId): array
+    /**
+     * @throws Exception
+     */
+    public function getSeriesCastBySeriesId(int $seriesId): array
     {
         $params = [
             'seriesId' => $seriesId,
@@ -53,13 +54,11 @@ class SeriesCastRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     private function getAll(string $sql, array $params = [], array $types = []): array
     {
-        try {
-            return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logDbalError($e);
-            return [];
-        }
+        return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
     }
 }

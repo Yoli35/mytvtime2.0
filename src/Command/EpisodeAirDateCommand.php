@@ -2,17 +2,12 @@
 
 namespace App\Command;
 
-use App\Entity\EpisodeNotification;
 use App\Entity\SeriesLocalizedName;
 use App\Entity\User;
 use App\Entity\UserEpisode;
-use App\Entity\UserEpisodeNotification;
 use App\Entity\UserSeason;
 use App\Entity\UserSeries;
-use App\Repository\EpisodeNotificationRepository;
-
 use App\Repository\SeriesRepository;
-use App\Repository\UserEpisodeNotificationRepository;
 use App\Repository\UserEpisodeRepository;
 use App\Repository\UserSeasonRepository;
 use App\Repository\UserSeriesRepository;
@@ -42,10 +37,8 @@ class EpisodeAirDateCommand
 
     public function __construct(
         private readonly DateService                       $dateService,
-        private readonly EpisodeNotificationRepository     $episodeNotificationRepository,
         private readonly KeywordService                    $keywordService,
         private readonly SeriesRepository                  $seriesRepository,
-        private readonly UserEpisodeNotificationRepository $userEpisodeNotificationRepository,
         private readonly UserEpisodeRepository             $userEpisodeRepository,
         private readonly UserSeasonRepository              $userSeasonRepository,
         private readonly UserSeriesRepository              $userSeriesRepository,
@@ -126,7 +119,6 @@ class EpisodeAirDateCommand
                         $series->setFirstAirDate($airDate);
                         $this->seriesRepository->save($series, true);
                     }
-                    $notifications[] = $this->newNotification(self::SERIES_DATE, $userSeries, null, $localizedName, $airDate);
                     $newSeriesDateCount++;
                 }
             }
@@ -134,7 +126,6 @@ class EpisodeAirDateCommand
             if ($tv['status'] != $series->getStatus()) {
                 $series->setStatus($tv['status']);
                 $this->seriesRepository->save($series, true);
-                $notifications[] = $this->newNotification(self::SERIES_STATUS, $userSeries, null, $localizedName, null);
                 $newSeriesDateCount++;
             }
 
@@ -211,15 +202,12 @@ class EpisodeAirDateCommand
                         $this->userEpisodeRepository->save($userEpisode);
                         $seriesNewEpisodeCount++;
                         $seasonNewEpisodeCount++;
-
-                        $notifications[] = $this->newNotification(self::EPISODE_NEW, $userSeries, $userEpisode, $localizedName, $airDate);
                     }
                     if ($userEpisode->getAirDate() != $airDate) {
                         if (!$this->list) {
                             $userEpisode->setAirDate($airDate);
                             $this->userEpisodeRepository->save($userEpisode);
                         }
-                        $notifications[] = $this->newNotification(self::EPISODE_DATE, $userSeries, $userEpisode, $localizedName, $airDate);
                         $episodeUpdates++;
                     }
                     $episodeCount++;
@@ -245,8 +233,6 @@ class EpisodeAirDateCommand
                 $this->io->newLine();
             }
             if ($episodeUpdates) {
-                $this->episodeNotificationRepository->flush();
-                $this->userEpisodeNotificationRepository->flush();
                 $this->io->writeln(' 🟠 ' . $episodeUpdates . ' episodes updated');
                 $writeln = true;
             }
@@ -285,39 +271,6 @@ class EpisodeAirDateCommand
         $this->commandEnd();
 
         return Command::SUCCESS;
-    }
-
-    public function newNotification(string $type, UserSeries $userSeries, ?UserEpisode $userEpisode, ?SeriesLocalizedName $localizedName, ?DateTimeImmutable $airDate): string
-    {
-        $seasonNumber = $userEpisode?->getSeasonNumber();
-        $episodeNumber = $userEpisode?->getEpisodeNumber();
-        $episodeId = $userEpisode ? $userEpisode->getEpisodeId() : 0;
-
-        $series = $userSeries->getSeries();
-        $user = $userSeries->getUser();
-
-        $notification = sprintf('New %s: %s', $type, $series->getName());
-        if ($localizedName) {
-            $notification .= ' - ' . $localizedName->getName();
-        }
-        if ($seasonNumber !== null && $episodeNumber !== null) {
-            $notification .= sprintf(' - S%02dE%02d', $seasonNumber, $episodeNumber);
-        }
-        $notification .= ' - ' . ($airDate ? $airDate->format('d/m/Y') : 'Unknown');
-
-        if (!$this->list) {
-            $newRecord = new EpisodeNotification($episodeId, $notification);
-            $this->episodeNotificationRepository->save($newRecord, true);
-            $this->addUserNotification($user, $newRecord);
-        }
-
-        return $notification;
-    }
-
-    public function addUserNotification(User $user, EpisodeNotification $notification): void
-    {
-        $userEpisodeNotification = new UserEpisodeNotification($user, $notification);
-        $this->userEpisodeNotificationRepository->save($userEpisodeNotification, true);
     }
 
     public function getUserEpisodeById($userEpisodes, $episodeId): mixed
