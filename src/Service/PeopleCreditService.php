@@ -5,8 +5,10 @@ namespace App\Service;
 use App\Entity\People;
 use App\Entity\PeopleCredit;
 use App\Repository\PeopleCreditRepository;
+use DateMalformedStringException;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Exception\ORMException;
 
 /**
  * Synchronisation de la filmographie (combined_credits TMDB) d'une personne suivie dans PeopleCredit.
@@ -41,6 +43,7 @@ class PeopleCreditService
 
     /**
      * @return array{status: string, message?: string, credits: int, new: int, deleted: int, upcoming: array, tmdbCalls: int}
+     * @throws DateMalformedStringException|ORMException
      */
     public function syncPerson(People $person, bool $dryRun = false, string $locale = 'fr'): array
     {
@@ -113,6 +116,7 @@ class PeopleCreditService
      * complétée par le passé plus ancien quand le futur est trop maigre.
      *
      * @return array{past: array, future: array, before: string, after: string}
+     * @throws DateMalformedStringException
      */
     public function comingActorsWindow(int $userId, string $locale): array
     {
