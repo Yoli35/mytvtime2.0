@@ -7,6 +7,7 @@ use App\Repository\UserSeriesRepository;
 use App\Service\ImageConfiguration;
 use App\Service\TMDBService;
 use Closure;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\ControllerHelper;
 use Symfony\Component\DependencyInjection\Attribute\AutowireMethodOf;
 use Symfony\Component\HttpFoundation\Request;
@@ -33,6 +34,9 @@ readonly class ApiSearch
     {
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/multi', name: 'multi', methods: ['POST'])]
     public function multi(Request $request): Response
     {
@@ -82,6 +86,9 @@ readonly class ApiSearch
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/db/movie', name: 'fetch_search_movie', methods: ['POST'])]
     public function dbmovie(Request $request): Response
     {
@@ -99,6 +106,9 @@ readonly class ApiSearch
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/tmdb/movie', name: 'tmdb_movie', methods: ['POST'])]
     public function movie(Request $request): Response
     {

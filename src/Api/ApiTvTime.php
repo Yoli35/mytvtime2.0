@@ -11,6 +11,7 @@ use App\Service\ImageService;
 use App\Service\PeopleCreditService;
 use App\Service\TvTimeService;
 use Closure;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\ControllerHelper;
 use Symfony\Component\DependencyInjection\Attribute\AutowireMethodOf;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -36,6 +37,9 @@ readonly class ApiTvTime
     {
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/check', name: 'check', methods: ['POST'])]
     public function check(#[CurrentUser] User $user, Request $request): JsonResponse
     {
@@ -247,6 +251,9 @@ readonly class ApiTvTime
         return new JsonResponse(['tabIndex' => $tabIndex]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/posters', name: 'posters')]
     public function posters(#[CurrentUser] User $user, Request $request): JsonResponse
     {
@@ -276,7 +283,9 @@ readonly class ApiTvTime
         $total = $totals[$source];
         // Taille du lot selon le stock : un tiers des images disponibles, entre 10 et 50,
         // afin que le renouvellement (stock > 2 × lot) profite au plus grand nombre
-        $limit = min(50, max(10, intdiv($total, 3)));
+        $limit = intdiv($total, 3)
+                |> (fn($x) => max(10, $x))
+                |> (fn($x) => min(50, $x));
 
         if ($source === 'series') {
             $arr = $this->seriesRepository->getSeriesImages($userId, $type, $limit, $locale);

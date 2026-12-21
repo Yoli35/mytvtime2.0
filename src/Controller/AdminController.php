@@ -932,6 +932,9 @@ class AdminController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/movies', name: 'movies')]
     public function adminMovies(Request $request): Response
     {
@@ -1018,6 +1021,7 @@ class AdminController extends AbstractController
 
     /**
      * @throws DateMalformedStringException
+     * @throws Exception
      */
     #[Route('/movie/{id}', name: 'movie_edit')]
     public function adminMovieEdit(Request $request, int $id): Response

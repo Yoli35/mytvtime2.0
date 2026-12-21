@@ -31,6 +31,9 @@ class MovieRepository extends ServiceEntityRepository
         }
     }
 
+    /**
+     * @throws Exception
+     */
     public function movieInfos(User $user): array
     {
         $params = [
@@ -53,6 +56,9 @@ class MovieRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getMovieCards(User $user, array $filters): array
     {
         $userId = $user->getId();
@@ -120,6 +126,9 @@ class MovieRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function countMovieCards(User $user, array $filters): int
     {
         $title = $filters['title'] ?: '';
@@ -147,9 +156,12 @@ class MovieRepository extends ServiceEntityRepository
             SQL;
         }
 
-        return $this->getOneAsInt($sql, $params, $types);
+        return $this->getOne($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function moviesOfTheIntervalForTwig(User $user, string $start, string $end, string $locale = 'fr'): array
     {
         $userId = $user->getId();
@@ -190,6 +202,9 @@ class MovieRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function adminMovies(string $locale, int $page, string $sort, string $order, int $limit = 20): array
     {
         $offset = ($page - 1) * $limit;
@@ -228,6 +243,9 @@ class MovieRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function adminMovieById(int $id): array
     {
         $params['id'] = $id;
@@ -238,9 +256,12 @@ class MovieRepository extends ServiceEntityRepository
             WHERE m.id=:id
         SQL;
 
-        return $this->getOne($sql, $params, $types);
+        return $this->getAssociative($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function movieImagesById(int $id): array
     {
         $params['id'] = $id;
@@ -254,6 +275,9 @@ class MovieRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function movieLocalizedNames(int $id): array
     {
         $params['id'] = $id;
@@ -268,6 +292,10 @@ class MovieRepository extends ServiceEntityRepository
     }
 
     // 'series_localized_overview'
+
+    /**
+     * @throws Exception
+     */
     public function movieLocalizedOverviews(int $id): array
     {
         $params['id'] = $id;
@@ -281,6 +309,9 @@ class MovieRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function movieDirectLinks(int $id): array
     {
         $params['id'] = $id;
@@ -297,6 +328,9 @@ class MovieRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getFavoriteMovieCards(User $user): array
     {
         $userId = $user->getId();
@@ -320,6 +354,9 @@ class MovieRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getMoviesImages(int $userId, string $type, int $limit, string $locale): array
     {
         $sql = <<<SQL
@@ -344,6 +381,9 @@ class MovieRepository extends ServiceEntityRepository
         );
     }
 
+    /**
+     * @throws Exception
+     */
     public function countMoviesImages(int $userId, string $type): int
     {
         $sql = <<<SQL
@@ -353,89 +393,30 @@ class MovieRepository extends ServiceEntityRepository
             WHERE um.user_id = :userId AND mi.type = :type
         SQL;
 
-        try {
-            return (int)$this->em->getConnection()->fetchOne($sql, ['userId' => $userId, 'type' => $type], ['userId' => ParameterType::INTEGER, 'type' => ParameterType::STRING]);
-        } catch (Exception $e) {
-            $this->logDbalError($e);
-            return 0;
-        }
+        return $this->getOne($sql, ['userId' => $userId, 'type' => $type], ['userId' => ParameterType::INTEGER, 'type' => ParameterType::STRING]);
     }
 
-    public function getMoviesPosters(int $userId, int $limit, string $locale, string $root = '/movies/posters'): array
-    {
-        $sql = <<<SQL
-            --  Posters from movies added by user
-            SELECT IFNULL(mln.name, m.title) AS name,
-                CONCAT(:root, m.poster_path) AS poster_path,
-                YEAR(m.release_date) AS year
-            FROM movie m
-                INNER JOIN user_movie um ON um.movie_id = m.id
-                LEFT JOIN movie_localized_name mln ON m.id = mln.movie_id AND mln.locale = :locale
-            WHERE um.user_id = :userId
-                AND m.poster_path IS NOT NULL
-                AND m.release_date IS NOT NULL
-            ORDER BY RAND()    
-            LIMIT :limit
-        SQL;
-
-        return $this->getAll(
-            $sql,
-            ['userId' => $userId, 'root' => $root, 'limit' => $limit, 'locale' => $locale],
-            ['userId' => ParameterType::INTEGER, 'root' => ParameterType::STRING, 'limit' => ParameterType::INTEGER, 'locale' => ParameterType::STRING]
-        );
-    }
-
-    public function getMoviesBackdrops(int $userId, int $limit, string $locale, string $root = '/movies/backdrops'): array
-    {
-        $sql = <<<SQL
-            --  Backdrops from movies added by user
-            SELECT IFNULL(mln.name, m.title) AS name,
-                CONCAT(:root, m.backdrop_path) AS backdrop_path,
-                YEAR(m.release_date) AS year
-            FROM movie m
-                INNER JOIN user_movie um ON um.movie_id = m.id
-                LEFT JOIN movie_localized_name mln ON m.id = mln.movie_id AND mln.locale = :locale
-            WHERE um.user_id = :userId
-                AND m.backdrop_path IS NOT NULL
-                AND m.release_date IS NOT NULL
-            ORDER BY RAND()
-            LIMIT :limit
-        SQL;
-
-        return $this->getAll(
-            $sql,
-            ['userId' => $userId, 'root' => $root, 'locale' => $locale, 'limit' => $limit],
-            ['userId' => ParameterType::INTEGER, 'root' => ParameterType::STRING, 'locale' => ParameterType::STRING, 'limit' => ParameterType::INTEGER]
-        );
-    }
-
+    /**
+     * @throws Exception
+     */
     public function getAll($sql, array $params = [], array $types = []): array
     {
-        try {
-            return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logDbalError($e);
-            return [];
-        }
+        return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
     }
 
-    public function getOneAsInt($sql, array $params = [], array $types = []): mixed
+    /**
+     * @throws Exception
+     */
+    public function getOne($sql, array $params = [], array $types = []): mixed
     {
-        try {
-            return $this->em->getConnection()->fetchOne($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logDbalError($e);
-            return [];
-        }
+        return $this->em->getConnection()->fetchOne($sql, $params, $types);
     }
 
-    public function getOne($sql, array $params = [], array $types = []): array|false
+    /**
+     * @throws Exception
+     */
+    public function getAssociative($sql, array $params = [], array $types = []): array|false
     {
-        try {
-            return $this->em->getConnection()->fetchAssociative($sql, $params, $types);
-        } catch (Exception $e) {
-            $this->logDbalError($e);
-            return [];
-        }
+        return $this->em->getConnection()->fetchAssociative($sql, $params, $types);
     }
 }

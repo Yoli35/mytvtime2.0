@@ -9,6 +9,7 @@ use App\Repository\UserEpisodeRepository;
 use DateInvalidTimeZoneException;
 use DateMalformedStringException;
 use DateTimeZone;
+use Doctrine\DBAL\Exception;
 
 readonly class SeriesSchedule
 {
@@ -22,6 +23,9 @@ readonly class SeriesSchedule
         // Inject dependencies if needed
     }
 
+    /**
+     * @throws Exception
+     */
     public function getSchedule(User $user, string $start, string $end, string $locale = 'fr'): array
     {
         $intervalArr = ["start" => $start, "end" => $end];

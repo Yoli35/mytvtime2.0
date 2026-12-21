@@ -10,6 +10,7 @@ use App\Repository\SettingsRepository;
 use App\Repository\UserMovieRepository;
 use App\Repository\UserSeriesRepository;
 use Closure;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\ControllerHelper;
 use Symfony\Component\DependencyInjection\Attribute\AutowireMethodOf;
 
@@ -121,6 +122,9 @@ readonly class TvTimeService
         $this->settingsRepository->save($s, true);
     }
 
+    /**
+     * @throws Exception
+     */
     public function getTvTimeData(?User $user, string $locale, bool $checkPosters = false): array
     {
         $t0 = microtime(true);
@@ -369,11 +373,14 @@ readonly class TvTimeService
         return array_merge($credits['cast'], $credits['guest_stars']);
     }
 
+    /**
+     * @throws Exception
+     */
     private function upComingSeriesAndMovies(int $userId, $locale): array
     {
         $upComingArr = array_merge(
-            $this->userSeriesRepository->tvTmeUpComingSeries($userId, $locale),
-            $this->userMovieRepository->tvTmeUpComingMovies($userId, $locale));
+            $this->userSeriesRepository->tvTimeUpComingSeries($userId, $locale),
+            $this->userMovieRepository->tvTimeUpComingMovies($userId, $locale));
         usort($upComingArr, fn($a, $b) => $a['date'] <=> $b['date']);
 
         $upComingArrByDate = [];

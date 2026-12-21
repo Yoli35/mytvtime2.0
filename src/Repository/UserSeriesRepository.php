@@ -1188,7 +1188,7 @@ class UserSeriesRepository extends ServiceEntityRepository
         return $this->getAll($sql, ['id' => $userId, 'sort'=> $sort, 'locale' => $locale], ['id' => Types::INTEGER, 'sort' => Types::STRING, 'locale' => Types::STRING]);
     }
 
-    public function tvTmeUpComingSeries(int $userId, string  $locale): array
+    public function tvTimeUpComingSeries(int $userId, string  $locale): array
     {
         // Les quatre sous-requêtes corrélées d'origine ne servaient qu'à lire quatre colonnes de la même
         // ligne : une seule sous-requête ramène l'id, le reste est lu par accès à la clé primaire.

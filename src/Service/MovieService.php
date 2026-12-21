@@ -15,6 +15,7 @@ use App\Repository\MovieRepository;
 use App\Repository\SettingsRepository;
 use App\Repository\UserMovieRepository;
 use DateTimeImmutable;
+use Doctrine\DBAL\Exception;
 
 class MovieService
 {
@@ -353,6 +354,7 @@ class MovieService
 
     /**
      * Cartes des films de la page "Mes films" (cf. _blocks/movie/_watchlist.html.twig)
+     * @throws Exception
      */
     public function getWatchlistCards(User $user, array $filters): array
     {

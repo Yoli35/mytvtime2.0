@@ -19,6 +19,7 @@ use App\Service\ImageService;
 use App\Service\PeopleService;
 use App\Service\TMDBService;
 use DateTimeImmutable;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -147,6 +148,9 @@ class PeopleController extends AbstractController
     }
 
 
+    /**
+     * @throws Exception
+     */
     #[Route('/show/{id}-{slug}', name: 'show', requirements: ['id' => Requirement::DIGITS])]
     public function people(Request $request, int $id): Response
     {

@@ -15,6 +15,7 @@ use App\Service\ProviderService;
 use App\Service\SeriesService;
 use App\Service\TMDBService;
 use App\Service\WhatNextSettingsService;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -55,6 +56,9 @@ class HomeController extends AbstractController
         return $this->redirectToRoute('app_home_index', ['_locale' => $request->getLocale()]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/{_locale}/home/', name: 'index', requirements: ['_locale' => 'fr|en|ko'])]
     public function index(Request $request): Response
     {

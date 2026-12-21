@@ -6,6 +6,7 @@ use App\Entity\User;
 use App\Entity\UserMovie;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\DBAL\ArrayParameterType;
+use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
@@ -38,6 +39,9 @@ class UserMovieRepository extends ServiceEntityRepository
         }
     }
 
+    /**
+     * @throws Exception
+     */
     public function userMoviesByTMDBIds(User $user, array $ids): array
     {
         $userId = $user->getId();
@@ -52,6 +56,9 @@ class UserMovieRepository extends ServiceEntityRepository
         return $this->getAll($sql, ["userId" => $userId, "ids" => $ids], ['userId' => ParameterType::INTEGER, "ids" => ArrayParameterType::INTEGER]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function lastViewedMovies(int $userId, int $limit = 20): array
     {
         $params = ['userId' => $userId, 'limit' => $limit];
@@ -77,6 +84,9 @@ class UserMovieRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function searchMoviesByTitle(User $getUser, string $query): array
     {
         $params = [
@@ -103,6 +113,9 @@ class UserMovieRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function lastAdditions(User $user, string $date, string $locale): array
     {
         $params = [
@@ -132,6 +145,9 @@ class UserMovieRepository extends ServiceEntityRepository
         return $this->getAll($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
     public function moviesToSee(User $user, string $sort, string $locale, int $limit = 100, $offset = 0): array
     {
         $userId = $user->getId();
@@ -160,6 +176,9 @@ class UserMovieRepository extends ServiceEntityRepository
         return $this->getAll($sql, ['userId' => $userId, 'locale' => $locale, 'limit' => $limit, 'offset' => $offset], ['userId' => ParameterType::INTEGER, 'locale' => ParameterType::STRING, 'limit' => ParameterType::INTEGER, 'offset' => ParameterType::INTEGER]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function moviesToSeeCount(User $user): int
     {
         $userId = $user->getId();
@@ -175,6 +194,9 @@ class UserMovieRepository extends ServiceEntityRepository
         return $this->getOne($sql, ['userId' => $userId], ['userId' => ParameterType::INTEGER]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function moviesSeen(User $user, string $sort, string $locale, int $limit = 100, $offset = 0): array
     {
         $userId = $user->getId();
@@ -203,6 +225,9 @@ class UserMovieRepository extends ServiceEntityRepository
         return $this->getAll($sql, ['userId'=>$userId, 'locale'=>$locale, 'limit'=>$limit, 'offset'=>$offset], ['userId'=>ParameterType::INTEGER, 'locale'=>ParameterType::STRING, 'limit'=>ParameterType::INTEGER, 'offset'=>ParameterType::INTEGER]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function moviesSeenCount(User $user): int
     {
         $userId = $user->getId();
@@ -218,6 +243,9 @@ class UserMovieRepository extends ServiceEntityRepository
         return $this->getOne($sql, ['userId' => $userId], ['userId' => ParameterType::INTEGER]);
     }
 
+    /**
+     * @throws Exception
+     */
     public function findPreviousUserMovie(int $userId, int $id): array
     {
         $sqlPrevious = <<<SQL
@@ -244,6 +272,9 @@ class UserMovieRepository extends ServiceEntityRepository
         return $prev;
     }
 
+    /**
+     * @throws Exception
+     */
     public function findNextUserMovie(int $userId, int $id): array
     {
         $sqlNext = <<<SQL
@@ -270,26 +301,10 @@ class UserMovieRepository extends ServiceEntityRepository
         return $next;
     }
 
-    /*
-     * Pas de try/catch : une requête invalide est un bug, l'exception doit remonter
-     * (page d'erreur + profiler en dev, log "critical" de Monolog en prod).
+    /**
+     * @throws Exception
      */
-    public function getAll($sql, array $params = [], array $types = []): array
-    {
-        return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
-    }
-
-    public function getAssociative($sql, array $params = [], array $types = []): array|false
-    {
-        return $this->em->getConnection()->fetchAssociative($sql, $params, $types);
-    }
-
-    public function getOne(string $sql, array $params = [], array $types = []): mixed
-    {
-        return $this->em->getConnection()->fetchOne($sql, $params, $types);
-    }
-
-    public function tvTmeUpComingMovies(int $userId, mixed $locale): array
+    public function tvTimeUpComingMovies(int $userId, mixed $locale): array
     {
         $sql = <<<SQL
             SELECT 
@@ -309,5 +324,33 @@ class UserMovieRepository extends ServiceEntityRepository
             SQL;
 
         return $this->getAll($sql, ['userId' => $userId, 'locale' => $locale], ['userId' => ParameterType::INTEGER, 'locale' => ParameterType::STRING]);
+    }
+
+    /*
+     * Pas de try/catch : une requête invalide est un bug, l'exception doit remonter
+     * (page d'erreur + profiler en dev, log "critical" de Monolog en prod).
+     */
+    /**
+     * @throws Exception
+     */
+    public function getAll($sql, array $params = [], array $types = []): array
+    {
+        return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
+    }
+
+    /**
+     * @throws Exception
+     */
+    public function getAssociative($sql, array $params = [], array $types = []): array|false
+    {
+        return $this->em->getConnection()->fetchAssociative($sql, $params, $types);
+    }
+
+    /**
+     * @throws Exception
+     */
+    public function getOne(string $sql, array $params = [], array $types = []): mixed
+    {
+        return $this->em->getConnection()->fetchOne($sql, $params, $types);
     }
 }

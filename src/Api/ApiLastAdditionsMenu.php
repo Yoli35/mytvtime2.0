@@ -9,6 +9,7 @@ use App\Repository\UserSeriesRepository;
 use Closure;
 use DateInterval;
 use DateTime;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\ControllerHelper;
 use Symfony\Component\DependencyInjection\Attribute\AutowireMethodOf;
 use Symfony\Component\HttpFoundation\Request;
@@ -34,6 +35,10 @@ readonly class ApiLastAdditionsMenu
     {
     }
 
+    /**
+     * @throws \DateInvalidOperationException
+     * @throws Exception
+     */
     #[Route('/update', name: 'update', methods: ['POST'])]
     public function update(Request $request): Response
     {

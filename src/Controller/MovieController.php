@@ -23,6 +23,7 @@ use App\Service\ImageService;
 use App\Service\KeywordService;
 use App\Service\MovieService;
 use App\Service\TMDBService;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -59,6 +60,9 @@ class MovieController extends AbstractController
     {
     }
 
+    /**
+     * @throws Exception
+     */
     #[IsGranted('ROLE_USER')]
     #[Route('/index', name: 'index')]
     public function index(Request $request): Response
@@ -197,12 +201,12 @@ class MovieController extends AbstractController
         return json_decode($this->tmdbService->searchMovie($searchString), true);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/favorite', name: 'favorite_index')]
-    public function favoriteIndex(Request $request): Response
+    public function favoriteIndex(#[CurrentUser] User $user): Response
     {
-        /** @var User $user */
-        $user = $this->getUser();
-
         $userMovies = array_map(function ($movie) use ($user) {
             $this->imageService->saveImage("posters", $movie['posterPath'], $this->imageConfiguration->getUrl('poster_sizes', 5), '/movies/');
             // release_date: 2024-07-24 → 24 juillet 2024
@@ -224,6 +228,9 @@ class MovieController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[IsGranted('ROLE_USER')]
     #[Route('/show/{id}', name: 'show', requirements: ['id' => '\d+'])]
     public function show(#[CurrentUser] User $user, Request $request, UserMovie $userMovie): Response
@@ -382,7 +389,9 @@ class MovieController extends AbstractController
         $user = $this->getUser();
         $addedIds = [];
         if ($user && count($collection['parts'])) {
-            $addedIds = array_column($this->userMovieRepository->userMoviesByTMDBIds($user, array_column($collection['parts'], 'id')), 'id');
+            $addedIds = array_column($collection['parts'], 'id')
+                    |> (fn($x) => $this->userMovieRepository->userMoviesByTMDBIds($user, $x))
+                    |> (fn($x) => array_column($x, 'id'));
         }
         $collection['parts'] = array_map(function ($part) use ($addedIds) {
             $part['added'] = in_array($part['id'], $addedIds);
@@ -424,6 +433,9 @@ class MovieController extends AbstractController
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[IsGranted('ROLE_USER')]
     #[Route('/filter', name: 'filter', methods: ['POST'])]
     public function filter(Request $request): Response

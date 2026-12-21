@@ -7,6 +7,7 @@ use App\Repository\MovieRepository;
 use App\Service\MovieService;
 use App\Service\SeriesService;
 use Closure;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\ControllerHelper;
 use Symfony\Component\DependencyInjection\Attribute\AutowireMethodOf;
 use Symfony\Component\HttpFoundation\Request;
@@ -64,6 +65,9 @@ readonly class ApiWatchlistAdd
         ]);
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/movie/{id}', name: 'movie', requirements: ['id' => Requirement::DIGITS], methods: ['POST'])]
     public function movie(Request $request, int $id): Response
     {
@@ -89,6 +93,9 @@ readonly class ApiWatchlistAdd
         return ($this->json)($response);
     }
 
+    /**
+     * @throws Exception
+     */
     private function renderMovieWatchlist(User $user): array
     {
         $filters = $this->movieService->getWatchlistFilters($user);

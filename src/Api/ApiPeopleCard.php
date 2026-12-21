@@ -14,6 +14,7 @@ use App\Service\ImageConfiguration;
 use App\Service\PeopleService;
 use App\Service\TMDBService;
 use Closure;
+use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\ControllerHelper;
 use Symfony\Component\DependencyInjection\Attribute\AutowireMethodOf;
 use Symfony\Component\HttpFoundation\Request;
@@ -49,6 +50,9 @@ readonly class ApiPeopleCard
     {
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/show', name: 'show', methods: ['POST'])]
     public function show(#[CurrentUser] User $user, Request $request): Response
     {
