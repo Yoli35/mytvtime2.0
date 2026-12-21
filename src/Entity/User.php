@@ -71,12 +71,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private Collection $userEpisodes;
 
     /**
-     * @var Collection<int, UserEpisodeNotification>
-     */
-    #[ORM\OneToMany(targetEntity: UserEpisodeNotification::class, mappedBy: 'user', orphanRemoval: true)]
-    private Collection $userEpisodeNotifications;
-
-    /**
      * @var Collection<int, UserPinnedSeries>
      */
     #[ORM\OneToMany(targetEntity: UserPinnedSeries::class, mappedBy: 'user', orphanRemoval: true)]
@@ -170,7 +164,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->providers = new ArrayCollection();
         $this->series = new ArrayCollection();
         $this->settings = new ArrayCollection();
-        $this->userEpisodeNotifications = new ArrayCollection();
         $this->userEpisodes = new ArrayCollection();
         $this->userMovies = new ArrayCollection();
         $this->userPinnedSeries = new ArrayCollection();
@@ -406,7 +399,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setAvatarFile(?File $avatarFile): void
     {
         if (null !== $avatarFile) {
-            $this->updatedAt = new \DateTimeImmutable();
+            $this->updatedAt = new DateTimeImmutable();
         }
         $this->avatarFile = $avatarFile;
     }
@@ -419,7 +412,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setBannerFile(?File $bannerFile): void
     {
         if (null !== $bannerFile) {
-            $this->updatedAt = new \DateTimeImmutable();
+            $this->updatedAt = new DateTimeImmutable();
         }
         $this->bannerFile = $bannerFile;
     }
@@ -472,35 +465,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
             // set the owning side to null (unless already changed)
             if ($userEpisode->getUser() === $this) {
                 $userEpisode->setUser(null);
-            }
-        }
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, UserEpisodeNotification>
-     */
-    public function getUserEpisodeNotifications(): Collection
-    {
-        return $this->userEpisodeNotifications;
-    }
-
-    public function addUserEpisodeNotification(UserEpisodeNotification $userEpisodeNotification): static
-    {
-        if (!$this->userEpisodeNotifications->contains($userEpisodeNotification)) {
-            $this->userEpisodeNotifications->add($userEpisodeNotification);
-            $userEpisodeNotification->setUser($this);
-        }
-
-        return $this;
-    }
-
-    public function removeUserEpisodeNotification(UserEpisodeNotification $userEpisodeNotification): static
-    {
-        if ($this->userEpisodeNotifications->removeElement($userEpisodeNotification)) {
-            if ($userEpisodeNotification->getUser() === $this) {
-                $userEpisodeNotification->setUser(null);
             }
         }
 
@@ -930,7 +894,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         if (!$this->pointOfInterests->contains($pointOfInterest)) {
             $this->pointOfInterests->add($pointOfInterest);
-            $pointOfInterest->setAddyByUser($this);
+            $pointOfInterest->setAddedByUser($this);
         }
 
         return $this;
@@ -940,8 +904,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         if ($this->pointOfInterests->removeElement($pointOfInterest)) {
             // set the owning side to null (unless already changed)
-            if ($pointOfInterest->getAddyByUser() === $this) {
-                $pointOfInterest->setAddyByUser(null);
+            if ($pointOfInterest->getAddedByUser() === $this) {
+                $pointOfInterest->setAddedByUser(null);
             }
         }
 
