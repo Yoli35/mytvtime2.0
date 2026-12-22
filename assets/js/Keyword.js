@@ -52,6 +52,9 @@ export class Keyword {
         keywordFormsCancel.addEventListener('click', function () {
             self.hideForm(keywordFormContainer);
         });
+        keywordFormContainer.querySelector('.close')?.addEventListener('click', function () {
+            self.hideForm(keywordFormContainer);
+        });
         keywordFormsSubmit.addEventListener('click', function (event) {
             event.preventDefault();
 

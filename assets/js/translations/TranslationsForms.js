@@ -515,9 +515,9 @@ export class TranslationsForms {
                 formContainer.classList.add('active');
             }, 0);
         }
-        const textarea = formContainer.querySelector('textarea');
-        textarea.focus();
-        textarea.select();
+        const field = formContainer.querySelector('textarea, input[type="text"]');
+        field?.focus();
+        field?.select();
     }
 
     hideForm(form) {
