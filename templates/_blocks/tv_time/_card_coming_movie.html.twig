@@ -1,7 +1,7 @@
 {# Onglet « À venir › Film » #}
 {% set link = path('app_movie_show', {id: item.id}) %}
 <div class="coming-movie-card" data-date="{{ item.date }}" data-title="{{ item.name }}">
-    <a class="poster" href="{{ link }}">
+    <a class="poster" href="{{ link }}" target="_blank">
         {% if item.posterPath %}
             <img src="https://image.tmdb.org/t/p/w342{{ item.posterPath }}" alt="{{ item.name }}" loading="lazy">
         {% else %}

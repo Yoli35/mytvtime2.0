@@ -2,7 +2,7 @@
 {% set isTv = item.media_type == 'tv' %}
 {% set link = isTv ? path('app_tv_tmdb', {id: item.media_tmdb_id, slug: item.title|slug|lower}) : path('app_movie_tmdb', {id: item.media_tmdb_id}) %}
 <div class="coming-actor-card{% if item.d < 'now'|date('Y-m-d') %} past{% elseif item.d == 'now'|date('Y-m-d') %} today{% endif %}" data-cursor="{{ item.cursor }}" data-date="{{ item.d }}">
-    <a class="poster" href="{{ link }}">
+    <a class="poster" href="{{ link }}" target="_blank">
         {% if item.poster_path %}
             <img src="https://image.tmdb.org/t/p/w342{{ item.poster_path }}" alt="{{ item.title }}" loading="lazy">
         {% else %}
@@ -17,14 +17,14 @@
                 <span class="episode">{{ 'S%02dE%02d'|format(item.season_number, item.episode_number) }}</span>
             {% endif %}
         </div>
-        <a class="title" href="{{ link }}">{{ item.title }}</a>
+        <a class="title" href="{{ link }}" target="_blank">{{ item.title }}</a>
         {% if item.original_title and item.original_title != item.title %}
             <div class="original-title">{{ item.original_title }}</div>
         {% endif %}
         <ul class="people">
             {% for person in item.people %}
                 <li>
-                    <a href="{{ path('app_people_show', {id: person.id, slug: person.name|slug|lower}) }}">
+                    <a href="{{ path('app_people_show', {id: person.id, slug: person.name|slug|lower}) }}" target="_blank">
                         {% if person.profile %}
                             <img src="https://image.tmdb.org/t/p/w185{{ person.profile }}" alt="{{ person.name }}" loading="lazy">
                         {% else %}
