@@ -644,6 +644,7 @@
                 {% endif %}
             </div>
         </div>
+        {{ include('_blocks/forms/_keyword_translation.html.twig') }}
     </div>
     {{ include('_blocks/series/_map_stuff.html.twig', {locations: locations, mapSettings: mapSettings, addLocationFormData: addLocationFormData}) }}
     <div id="globs" style="display: none">{# |replace({'\'': '\\\'', '"': '\\"'}}) #}

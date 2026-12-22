@@ -13,6 +13,10 @@ export class Keyword {
     }
 
     init(type) {
+        const keywordsDiv = document.querySelector('.keywords');
+        if (!keywordsDiv) {
+            return;
+        }
         const keywordFormContainer = document.querySelector('.keyword-translation-form');
         const keywordForm = document.querySelector('#keyword-translation-form');
         if (!keywordForm) {
@@ -20,7 +24,6 @@ export class Keyword {
         }
         const keywordFormsCancel = keywordForm.querySelector('button[type="button"]');
         const keywordFormsSubmit = keywordForm.querySelector('button[type="submit"]');
-        const keywordsDiv = document.querySelector('.keywords');
         const keywords = keywordsDiv.querySelectorAll('.keyword');
         const missingKeywords = document.querySelectorAll('.keyword.missing');
         missingKeywords.forEach(keyword => {
