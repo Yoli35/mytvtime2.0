@@ -1,23 +1,23 @@
 {% if t %}
-<div class="translation-card">
-    <div class="language">
-        <div class="flag">{{ getEmojiFlag(t.iso_3166_1) }}</div>
-        <div class="title">{{ t.name }}</div>
+    <div class="translation-card">
+        <div class="language">
+            <div class="flag">{{ getEmojiFlag(t.iso_3166_1) }}</div>
+            <div class="title">{{ t.name }}</div>
+        </div>
+        {% if t.data.title %}
+            <div class="title copy-text">{{ t.data.title }}</div>
+        {% endif %}
+        {% if t.data.tagline %}
+            <div class="tatline copy-text">{{ t.data.tagline }}</div>
+        {% endif %}
+        {% if t.data.overview %}
+            <div class="overview copy-text">{{ t.data.overview }}</div>
+        {% endif %}
+        {% if t.data.runtime %}
+            <div class="runtime">{{ t.data.runtime }} {{ 'minutes'|trans }}</div>
+        {% endif %}
+        {% if t.data.homepage %}
+            <a class="homepage glass" href="{{ t.data.homepage }}" target="_blank">{{ 'Homepage'|trans }}</a>
+        {% endif %}
     </div>
-    {% if t.data.title %}
-        <div class="title copy-text">{{ t.data.title }}</div>
-    {% endif %}
-    {% if t.data.tagline %}
-        <div class="tatline copy-text">{{ t.data.tagline }}</div>
-    {% endif %}
-    {% if t.data.overview %}
-        <div class="overview copy-text">{{ t.data.overview }}</div>
-    {% endif %}
-    {% if t.data.runtime %}
-        <div class="runtime">{{ t.data.runtime }} {{ 'minutes'|trans }}</div>
-    {% endif %}
-    {% if t.data.homepage %}
-        <a class="homepage" href="{{ t.data.homepage }}">{{ 'Homepage'|trans }}</a>
-    {% endif %}
-</div>
 {% endif %}
