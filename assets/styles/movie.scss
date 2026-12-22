@@ -348,11 +348,12 @@ body {
             gap: 1rem;
             height: fit-content;
             justify-content: center;
-            margin-block: auto .5rem;
+            margin-block: auto 5rem;
             margin-inline: auto;
-            padding: 2rem;
+            padding-inline: 2rem;
             position: relative;
-            width: 100%;
+            transition: padding-block .2s ease-in-out, width .2s ease-in-out;
+            width: fit-content;
 
             .infos-content {
                 align-items: flex-start;
@@ -363,7 +364,7 @@ body {
                 gap: clamp(.5rem, 1vw, 2rem);
                 height: 100%;
                 justify-content: flex-start;
-                overflow-y: auto;
+                overflow-y: hidden;
                 padding: 1rem;
                 position: relative;
                 width: 100%;
@@ -410,6 +411,10 @@ body {
                             width: .75em;
                         }
                     }
+
+                    .localization-tools {
+                        display: none;
+                    }
                 }
 
                 .added-at {
@@ -422,6 +427,7 @@ body {
 
                 .movie-overview {
                     color: var(--ardoise-10);
+                    display: none;
                     font-size: clamp(1rem, 1.5vw, 2rem);
                     font-weight: 300;
                     gap: .5rem;
@@ -446,7 +452,7 @@ body {
                 .overviews {
                     --overview-bg-hover-lightness: #111;
 
-                    display: flex;
+                    display: none;
                     flex-direction: column;
                     gap: .5rem;
                     height: 0;
@@ -562,16 +568,19 @@ body {
             padding-block: 8rem 1rem;
 
             .infos {
-                backdrop-filter: blur(4rem);
-                background: linear-gradient(to bottom, hsla(from var(--ardoise-90) h s l / .25) 0%, hsla(from var(--ardoise-90) h s l / .5) 100%);
-                border-bottom: 2px solid hsl(from var(--ardoise-10) h s 100% /.25);
-                border-left: 0 solid transparent;
-                border-right: 0 solid transparent;
-                border-top: 2px solid hsl(from var(--ardoise-10) h s 100% /.25);
-                box-shadow: 0 0 1rem hsl(from var(--ardoise-90) h s l /.5);
+                margin-block-end: .5rem;
+                padding-block: 2rem;
+                width: 100%;
 
                 .infos-content {
+                    overflow-y: auto;
+
+                    .title .localization-tools {
+                        display: flex;
+                    }
+
                     .added-at, .movie-overview, .overviews {
+                        display: flex;
                         height: fit-content;
                         opacity: 1;
                     }
@@ -693,7 +702,6 @@ body {
         }
 
         .movie-details {
-            background-color: hsla(from var(--ardoise-90) h s l / .5);
             border-radius: 1rem;
             display: flex;
             /*flex-direction: column;*/
@@ -701,6 +709,10 @@ body {
             gap: 1rem;
             padding: 1rem;
             width: 100%;
+
+            &:not(:has(.glass)) {
+                background-color: hsla(from var(--ardoise-90) h s l / .5);
+            }
 
             .providers {
                 width: 100%;
@@ -750,9 +762,11 @@ body {
                     justify-content: flex-start;
 
                     .genre {
-                        background-color: var(--orange-40);
+                        background-color: hsl(from var(--green-50) h s l / .5);
+                        border-bottom: 2px solid hsl(from var(--green-50) h s 90% / .25);
                         border-radius: 5rem;
-                        color: var(--orange-90);
+                        border-top: 2px solid hsl(from var(--green-50) h s 90% / .25);
+                        color: var(--green-10);
                         font-size: 1rem;
                         padding: .125rem 1rem;
                     }
@@ -779,17 +793,19 @@ body {
                 gap: 1rem;
                 width: 100%;
 
+                .label {
+                    padding: .5rem 2rem;
+                    width: fit-content;
+                }
+
                 .wrapper {
                     display: flex;
-                    gap: .25rem;
+                    gap: 1rem;
                     overflow-x: auto;
                     padding-block: 1.25rem;
                     width: 100%;
 
                     .item {
-                        border: .25rem solid hsl(from var(--ardoise-20) h s l / .25);
-                        border-radius: .75rem;
-
                         .poster {
                             aspect-ratio: 2 / 3;
                             background-color: hsla(from var(--green-70) h s l / .5);
@@ -806,7 +822,7 @@ body {
                             }
 
                             img {
-                                border-radius: .5rem;
+                                border-radius: .75rem .75rem 0 0;
                                 height: 100%;
                                 object-fit: cover;
                                 width: 100%;
@@ -848,10 +864,12 @@ body {
                 flex-direction: column;
                 flex-grow: 1;
                 gap: 1rem;
+                justify-content: space-between;
 
                 > div {
                     align-items: flex-start;
                     display: flex;
+                    padding: 1rem;
 
                     .label {
                         font-size: 1rem;
@@ -888,28 +906,27 @@ body {
                             width: 100%;
 
                             .keywords {
-                                /*background-color: hsla(from var(--ardoise-90) h s l / .2);*/
-                                /*border-radius: .5rem;*/
                                 display: flex;
                                 flex-wrap: wrap;
                                 gap: .5rem;
-                                justify-content: flex-start;
-                                /*padding: 1rem;*/
+                                justify-content: center;
 
                                 .keyword {
-                                    background-color: var(--green-50);
+                                    background-color: hsl(from var(--green-50) h s l / .5);
+                                    border-bottom: 2px solid hsl(from var(--green-50) h s 90% / .25);
                                     border-radius: 5rem;
+                                    border-top: 2px solid hsl(from var(--green-50) h s 90% / .25);
                                     color: var(--ardoise-10);
                                     font-size: 1rem;
                                     font-weight: 300;
                                     padding: .125rem 1rem;
 
                                     &.missing {
-                                        background-color: var(--orange-50);
+                                        background-color: hsl(from var(--orange-50) h s l / .5);
                                         cursor: pointer;
 
                                         &:hover {
-                                            background-color: var(--orange-60);
+                                            background-color: var(--orange-50);
                                         }
                                     }
                                 }
@@ -918,6 +935,10 @@ body {
 
                         &:has(img) {
                             align-items: center;
+                        }
+
+                        &:has(.frame) {
+                            gap: 1rem
                         }
                     }
 
@@ -934,10 +955,20 @@ body {
                         width: 2rem;
                     }
                 }
-            }
 
-            .left {
-                width: 40%;
+                /*.release-dates {
+                    display: flex;
+                }*/
+
+                .flex {
+                    display: flex;
+                }
+
+                .column {
+                    flex-direction: column;
+                    gap: .5rem;
+                    padding: 1rem;
+                }
             }
 
             .right {
@@ -1257,13 +1288,14 @@ body {
         }
 
         .movie-collection {
-            background-color: hsla(from var(--ardoise-90) h s l / .2);
-            border-radius: 0;
             display: flex;
             flex-direction: column;
             flex-grow: 1;
             gap: 1rem;
-            padding: 1rem;
+            margin-inline: auto;
+            max-width: 100%;
+            padding: 2rem;
+            width: fit-content;
 
             label {
                 font-size: 1.25rem;
@@ -1348,6 +1380,11 @@ body {
         }
 
         .image-container {
+            .label {
+                padding: .5rem 2rem;
+                width: fit-content;
+            }
+
             .wrapper {
                 display: flex;
                 gap: 1rem;
@@ -1385,6 +1422,18 @@ body {
         .image-container:not(:has(.poster, .backdrop, .logo)) {
             display: none;
         }
+    }
+
+    .glass {
+        backdrop-filter: blur(4rem);
+        background: linear-gradient(to bottom, hsla(from var(--ardoise-90) h s l / .25) 0%, hsla(from var(--ardoise-90) h s l / .5) 100%);
+        border-bottom: 2px solid hsl(from var(--ardoise-10) h s 100% /.25);
+        border-left: 0 solid transparent;
+        border-radius: 1rem;
+        border-right: 0 solid transparent;
+        border-top: 2px solid hsl(from var(--ardoise-10) h s 100% /.25);
+        box-shadow: 0 0 1rem hsl(from var(--ardoise-90) h s l /.5);
+        overflow: clip;
     }
 }
 
@@ -1904,7 +1953,9 @@ body {
     display: flex;
     flex-direction: column;
     gap: .5rem;
+    margin-inline: auto;
     padding: 1rem;
+    width: min(40rem, 100%);
 
     .movie-comments-title {
         font-size: 1.375rem;
@@ -2095,7 +2146,12 @@ body {
     }
 }
 
-#commentImagesDialog {
+.comment-images-dialog {
+    border-radius: 2rem;
+    border: none;
+    margin-block: auto;
+    margin-inline: auto;
+    padding: 2rem;
     width: min(90vw, 40rem);
 
     .form-field:has(input[type="file"]) label {
@@ -2136,8 +2192,13 @@ body {
 
     .submit-row {
         display: flex;
-        gap: .5rem;
+        gap: 1rem;
         justify-content: flex-end;
+
+        button {
+            padding-block: .5rem;
+            padding-inline: 1.5rem;
+        }
     }
 }
 

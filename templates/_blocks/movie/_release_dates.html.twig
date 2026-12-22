@@ -1,5 +1,5 @@
 {% if movie.release_date or movie.release_dates|length %}
-    <div class="release-dates">
+    <div class="release-dates flex">
         <div class="label">{{ 'Release date'|trans }}</div>
         <div class="content">
             {% for rd in movie.release_dates %}

@@ -47,14 +47,14 @@
                         <div>{{ 'No poster'|trans }}</div>
                     {% endif %}
                 </div>
-                <div class="infos">
+                <div class="infos glass">
                     <div class="infos-content">
                         <div class="title">
                             <h1>
                                 {% if movie.localized_name|length %}
                                     <span class="localization-span copy-text">{{ movie.localized_name.name }}</span><br>
-                                {#{% elseif movie.translations and movie.original_language != app.locale and movie.title == movie.original_title and movie.translations.data.title %}
-                                    <span class="localization-span copy-text">{{ movie.translations.data.title }}</span><br>#}
+                                    {# {% elseif movie.translations and movie.original_language != app.locale and movie.title == movie.original_title and movie.translations.data.title %}
+                                    <span class="localization-span copy-text">{{ movie.translations.data.title }}</span><br> #}
                                 {% endif %}
                                 <span class="name-span copy-text">{{ movie.title }}</span>
                                 {% if movie.release_date %}
@@ -184,13 +184,15 @@
                             <a href="{{ path('app_movie_show', {'id': previousUserMovie.id}) }}" class="previous" data-title="{{ previousUserMovie.title }}">
                                 <div class="poster"><img src="/movies/posters{{ previousUserMovie.poster_path }}" alt="Previous movie"></div>
                                 {{ ux_icon('mdi:chevron-double-left') }}
-                                <div class="title">{{ previousUserMovie.title }}</div><div class="year">({{ previousUserMovie.year }})</div>
+                                <div class="title">{{ previousUserMovie.title }}</div>
+                                <div class="year">({{ previousUserMovie.year }})</div>
                             </a>
                         {% endif %}
                         <a href="{{ path('app_movie_index') }}" class="my-movies">{{ 'My movies'|trans }}</a>
                         {% if nextUserMovie %}
                             <a href="{{ path('app_movie_show', {'id': nextUserMovie.id}) }}" class="next" data-title="{{ nextUserMovie.title }}">
-                                <div class="title">{{ nextUserMovie.title }}</div><div class="year">({{ nextUserMovie.year }})</div>
+                                <div class="title">{{ nextUserMovie.title }}</div>
+                                <div class="year">({{ nextUserMovie.year }})</div>
                                 {{ ux_icon('mdi:chevron-double-right') }}
                                 <div class="poster"><img src="/movies/posters{{ nextUserMovie.poster_path }}" alt="Next movie"></div>
                             </a>
@@ -198,7 +200,7 @@
                     </div>
                 </section>
                 <section>
-                    <div class="movie-comments">
+                    <div class="movie-comments glass">
                         <div class="movie-comments-title">{{ 'Comments'|trans }}</div>
                         <div class="movie-comments-content"></div>
                         <div class="movie-comments-footer"></div>
@@ -211,7 +213,7 @@
                     <div class="movie-details">
                         {% if movie.credits.cast %}
                             <div class="cast">
-                                <div class="label">{{ 'Cast'|trans }}</div>
+                                <div class="label glass">{{ 'Cast'|trans }}</div>
                                 <div class="wrapper">
                                     {% for cast in movie.credits.cast %}
                                         {{ include('_blocks/movie/_cast.html.twig', {cast: cast, job: cast.character, isCrew: 0}) }}
@@ -221,7 +223,7 @@
                         {% endif %}
                         {% if movie.credits.crew %}
                             <div class="cast">
-                                <div class="label">{{ 'Crew'|trans }}</div>
+                                <div class="label glass">{{ 'Crew'|trans }}</div>
                                 <div class="wrapper">
                                     {% for crew in movie.credits.crew %}
                                         {{ include('_blocks/movie/_cast.html.twig', {cast: crew, job: crew.job, isCrew: 1}) }}
@@ -236,7 +238,7 @@
                         <div class="movie-details">
                             <div class="left">
                                 {% if movie.genres|length %}
-                                    <div class="genres">
+                                    <div class="genres glass">
                                         <div class="label">{{ 'Genres'|trans }}</div>
                                         <div class="content">
                                             {% for genre in movie.genres %}
@@ -245,12 +247,12 @@
                                         </div>
                                     </div>
                                 {% endif %}
-                                <div class="runtime">
+                                <div class="runtime glass">
                                     <div class="label">{{ 'Runtime'|trans }}</div>
                                     <div class="content">{{ movie.runtime|time }}</div>
                                 </div>
                                 {% if movie.vote_average and movie.vote_count %}
-                                    <div class="notes">
+                                    <div class="notes glass">
                                         <div class="label">{{ 'Note'|trans }}</div>
                                         <div class="content">
                                             <div class="note">{{ 'Average'|trans }} {{ movie.vote_average|round(1) }}</div>
@@ -258,26 +260,32 @@
                                         </div>
                                     </div>
                                 {% endif %}
-                                {{ include('_blocks/movie/_release_dates.html.twig') }}
-                                <div class="original-name">
-                                    <div class="label">{{ 'Original name'|trans }}</div>
-                                    <div class="content">{{ movie.original_title }}</div>
+
+                                <div class="glass column">
+                                    {{ include('_blocks/movie/_release_dates.html.twig') }}
                                 </div>
-                                <div class="original-language">
-                                    <div class="label">{{ 'Original language'|trans }}</div>
-                                    <div class="content">{{ movie.original_language|language_name }}</div>
-                                </div>
-                                <div class="original-countries">
-                                    <div class="label">{{ 'Original Country'|trans }}</div>
-                                    <div class="content">
-                                        {% for country in movie.origin_country %}
-                                            <div class="country">{{ getEmojiFlag(country) ~ ' ' ~ country|country_name }}</div>
-                                        {% endfor %}
+
+                                <div class="glass column">
+                                    <div class="original-name flex">
+                                        <div class="label">{{ 'Original name'|trans }}</div>
+                                        <div class="content">{{ movie.original_title }}</div>
                                     </div>
-                                </div>
-                                <div class="status">
-                                    <div class="label">{{ 'Status'|trans }}</div>
-                                    <div class="content">{{ movie.status|trans }}</div>
+                                    <div class="original-language flex">
+                                        <div class="label">{{ 'Original language'|trans }}</div>
+                                        <div class="content">{{ movie.original_language|language_name }}</div>
+                                    </div>
+                                    <div class="original-countries flex">
+                                        <div class="label">{{ 'Original Country'|trans }}</div>
+                                        <div class="content">
+                                            {% for country in movie.origin_country %}
+                                                <div class="country">{{ getEmojiFlag(country) ~ ' ' ~ country|country_name }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <div class="status flex">
+                                        <div class="label">{{ 'Status'|trans }}</div>
+                                        <div class="content">{{ movie.status|trans }}</div>
+                                    </div>
                                 </div>
                             </div>
                             <div class="right">
@@ -285,24 +293,25 @@
                                     {% set list = movie.providers.rent_buy_difference ? ['flatrate', 'buy', 'rent'] : ['flatrate', 'buy'] %}
                                     {% for type in list %}
                                         {% if movie.providers[type]|length %}
-                                            <h3>{{ ('Where to ' ~ type)|trans }}</h3>
-                                            <div class="providers">
-                                                <div class="wrapper">
-                                                    {% for provider in movie.providers[type] %}
-                                                        <div class="provider" data-title="{{ provider.provider_name }}">
-                                                            <div class="logo">
-                                                                <img src="{{ provider.logo_path }}" alt="{{ provider.provider_name }}">
+                                            <div class="glass flex column">
+                                                <h3>{{ ('Where to ' ~ type)|trans }}</h3>
+                                                <div class="providers">
+                                                    <div class="wrapper">
+                                                        {% for provider in movie.providers[type] %}
+                                                            <div class="provider" data-title="{{ provider.provider_name }}">
+                                                                <div class="logo">
+                                                                    <img src="{{ provider.logo_path }}" alt="{{ provider.provider_name }}">
+                                                                </div>
+                                                                {# <div class="name">{{ provider.provider_name }}</div> #}
                                                             </div>
-                                                            {#<div class="name">{{ provider.provider_name }}</div>#}
-                                                        </div>
-                                                    {% endfor %}
+                                                        {% endfor %}
+                                                    </div>
                                                 </div>
                                             </div>
                                         {% endif %}
                                     {% endfor %}
                                 {% endif %}
-                                {#                                    {% if movie.production_companies|length %} #}
-                                <div class="production-companies">
+                                <div class="production-companies glass">
                                     <div class="label">{{ 'Production companies'|trans }}</div>
                                     <div class="content">
                                         {% for pc in movie.production_companies %}
@@ -319,9 +328,8 @@
                                         {{ ux_icon('mdi:plus') }}
                                     </div>
                                 </div>
-                                {#                                    {% endif %} #}
                                 {% if movie.production_countries|length %}
-                                    <div class="production-countries">
+                                    <div class="production-countries glass">
                                         <div class="label">{{ 'Production countries'|trans }}</div>
                                         <div class="content">
                                             {% for pc in movie.production_countries %}
@@ -333,7 +341,7 @@
                                     </div>
                                 {% endif %}
                                 {% if movie.keywords.keywords|length %}
-                                    <div class="movie-keywords">
+                                    <div class="movie-keywords glass">
                                         <div class="content keyword-block">
                                             {{ include('_blocks/_keywords.html.twig', {id: movie.id, keywords: movie.keywords.keywords, missing: movie.missing_translations}) }}
                                         </div>
@@ -348,7 +356,7 @@
                         <div class="images-section">
                             <div class="select-languages">
                                 <label for="language-select">{{ 'Select a language'|trans }}
-                                    <select name="language-select" id="language-select">
+                                    <select name="language-select" id="language-select" class="glass">
                                         {# <option value="">{{ 'Select a language'|trans }}</option> #}
                                         {% for iso, language in images.select %}
                                             <option value="{{ iso }}"{% if iso == app.locale %} selected{% endif %}>{{ language }}</option>
@@ -358,7 +366,7 @@
                             </div>
                             {% set posters = images.posters|filter(i => i.iso_639_1 == app.locale or i.iso_639_1 is null) %}
                             <div class="image-container">
-                                <h3>{{ 'Posters'|trans }} (<span class="poster-count">{{ posters|length }}</span>)</h3>
+                                <div class="label glass">{{ 'Posters'|trans }} (<span class="poster-count">{{ posters|length }}</span>)</div>
                                 <div class="wrapper posters">
                                     {% for poster in posters %}
                                         <div class="poster" data-title="{{ 'Poster'|trans }}" data-iso_639_1="{{ poster.iso_639_1 }}">
@@ -370,7 +378,7 @@
                             </div>
                             {% set backdrops = images.backdrops|filter(i => i.iso_639_1 == app.locale or i.iso_639_1 is null) %}
                             <div class="image-container">
-                                <h3>{{ 'Backdrops'|trans }} (<span class="backdrop-count">{{ backdrops|length }}</span>)</h3>
+                                <div class="label glass">{{ 'Backdrops'|trans }} (<span class="backdrop-count">{{ backdrops|length }}</span>)</div>
                                 <div class="wrapper backdrops">
                                     {% for backdrop in backdrops %}
                                         <div class="backdrop" data-title="{{ 'Backdrop'|trans }}" data-iso_639_1="{{ backdrop.iso_639_1 }}">
@@ -382,7 +390,7 @@
                             </div>
                             {% set logos = images.logos|filter(i => i.iso_639_1 == app.locale or i.iso_639_1 is null) %}
                             <div class="image-container">
-                                <h3>{{ 'Logos'|trans }} (<span class="logo-count">{{ logos|length }}</span>)</h3>
+                                <div class="label glass">{{ 'Logos'|trans }} (<span class="logo-count">{{ logos|length }}</span>)</div>
                                 <div class="wrapper logos">
                                     {% for logo in logos %}
                                         <div class="logo" data-title="{{ 'Logo'|trans }}" data-iso_639_1="{{ logo.iso_639_1 }}">
@@ -399,7 +407,7 @@
                     <div class="movie-details">
                         {% if movie.recommendations|length %}
                             <div class="recommendations">
-                                <div class="label">{{ 'Recommendations'|trans }}</div>
+                                <div class="label glass">{{ 'Recommendations'|trans }}</div>
                                 <div class="wrapper">
                                     {% for recommendation in movie.recommendations %}
                                         {{ include('_blocks/movie/_recommandation.html.twig', {recommendation: recommendation}) }}
@@ -410,9 +418,9 @@
                     </div>
                 </section>
             </main>
+            {{ include('_blocks/series/_comment_image.html.twig', {class: 'glass'}) }}
         </div>
     </div>
-    {{ include('_blocks/series/_comment_image.html.twig') }}
     <div id="globs" style="display: none">
         {
             "user": {

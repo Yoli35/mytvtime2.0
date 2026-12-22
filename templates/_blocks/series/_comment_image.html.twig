@@ -1,4 +1,4 @@
-<dialog id="commentImagesDialog" class="comment-images-dialog">
+<dialog id="commentImagesDialog" class="comment-images-dialog{% if class is defined %} {{ class }}{% endif %}">
     <form method="dialog">
         <input type="hidden" name="comment-image-episode-id" id="comment-image-episode-id" value="">
         <div class="form-row">
@@ -12,8 +12,8 @@
             </div>
         </div>
         <div class="submit-row">
-            <button type="button">{{ 'Cancel'|trans }}</button>
-            <button type="submit">{{ 'Apply'|trans }}</button>
+            <button type="button"{% if class is defined %} class="{{ class }}"{% endif %}>{{ 'Cancel'|trans }}</button>
+            <button type="submit"{% if class is defined %} class="{{ class }}"{% endif %}>{{ 'Apply'|trans }}</button>
         </div>
     </form>
 </dialog>
