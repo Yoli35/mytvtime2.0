@@ -664,6 +664,9 @@ final class SeriesShowController extends AbstractController
         return $userSeries;
     }
 
+    /**
+     * @throws Exception
+     */
     private function checkSeasons(UserSeries $userSeries, array $userEpisodes, array $tv): array
     {
         $user = $userSeries->getUser();
@@ -854,7 +857,7 @@ final class SeriesShowController extends AbstractController
         if (!$episode['air_date'] && $userEpisode['watched_at']) {
             $episode['air_date'] = $userEpisode['watched_at'];
         }
-        if (!$userEpisode['air_date'] && $episode['air_date']) {
+        if ((!$userEpisode['air_date'] && $episode['air_date']) || $userEpisode['air_date'] != $episode['air_date']) {
             $ue = $this->userEpisodeRepository->findOneBy(['userSeries' => $userSeries, 'episodeId' => $episode['id']]);
             if ($ue) {
                 $airDate = $this->date($user, $episode['air_date']);
