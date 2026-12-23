@@ -277,7 +277,6 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
             'DELETE FROM user_episode WHERE user_id = :userId',
             'DELETE us FROM user_season us INNER JOIN user_series s ON s.id = us.user_series_id WHERE s.user_id = :userId',
             'DELETE FROM user_series WHERE user_id = :userId',
-            'DELETE FROM user_episode_notification WHERE user_id = :userId',
             'DELETE FROM user_movie WHERE user_id = :userId',
             'DELETE FROM user_video WHERE user_id = :userId',
             'DELETE FROM user_list WHERE user_id = :userId',
