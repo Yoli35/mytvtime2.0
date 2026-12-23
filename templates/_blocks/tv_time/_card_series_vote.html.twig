@@ -23,9 +23,11 @@
                     <div class="name">
                         {{ series.name }}
                         <span class="year">{{ series.year }}</span>
+                    </div>
+                    <div class="episode-number">
+                        {{ 'S%02dE%02d'|format(series.episode_season, series.episode_number) }}
                         {% if series.episode_runtime %}<span class="episode-runtime">{{ series.episode_runtime }} minutes</span>{% endif %}
                     </div>
-                    <div class="episode-number">{{ 'S%02dE%02d'|format(series.episode_season, series.episode_number) }}</div>
                     {% if series.isLastEpisode > 0 %}
                         <div class="last-episode">{{ 'Last episode!'|trans }}</div>
                     {% endif %}

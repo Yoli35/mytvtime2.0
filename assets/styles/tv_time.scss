@@ -480,6 +480,12 @@ body.screen-saver {
 
                 .block {
                     position: relative;
+
+                    &:not(:has(.tv-card)) {
+                        .divider, .content {
+                            display: none;
+                        }
+                    }
                 }
 
                 .divider {
@@ -527,10 +533,6 @@ body.screen-saver {
                         border-radius: 0 5rem 5rem 0;
                         padding-inline-start: .5rem;
                     }
-                }
-
-                .divider + .content:not(:has(.tv-card)) {
-                    /*display: none;*/
                 }
 
                 .content {
@@ -1224,8 +1226,7 @@ body.screen-saver {
                     text-overflow: ellipsis;
                     white-space: nowrap;
 
-                    span.year,
-                    span.episode-runtime {
+                    span.year {
                         color: hsl(from var(--green) h 0% l);
                         flex-shrink: 0;
                     }
@@ -1247,6 +1248,11 @@ body.screen-saver {
 
                 .episode-number {
                     color: var(--yellow);
+
+                    span.episode-runtime {
+                        color: hsl(from var(--green) h 0% l);
+                        flex-shrink: 0;
+                    }
                 }
 
                 .last-episode {
