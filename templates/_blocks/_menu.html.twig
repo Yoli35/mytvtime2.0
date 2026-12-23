@@ -254,6 +254,14 @@
                 {% set p = p ~ (loop.index0 ? '&':'?') ~ key ~ '=' ~ value %}
             {% endfor %}
         {% endif %}
+        {% if app.user %}
+            {% set unreadMessages = unreadMessageCount(app.user) %}
+            {% set messagesLabel = 'Messages'|trans ~ (unreadMessages ? ' (' ~ 'Unread'|trans ~ ' : ' ~ unreadMessages ~ ')') %}
+            <a href="{{ path('app_user_message_index') }}" class="user-messages-link" data-title="{{ messagesLabel }}" aria-label="{{ messagesLabel }}">
+                {{ ux_icon('mdi:email-outline') }}
+                {% if unreadMessages %}<span class="unread-count">{{ unreadMessages > 99 ? '99+' : unreadMessages }}</span>{% endif %}
+            </a>
+        {% endif %}
         <div class="navbar-item">
             <div class="avatar"{% if app.user and app.user.avatar is null %} data-title="{{ 'Change your avatar on your account page'|trans }}"{% endif %}>
                 {% if app.user %}

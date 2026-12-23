@@ -1,0 +1,16 @@
+{% extends 'user_message/_layout.html.twig' %}
+{% set box = 'new' %}
+
+{% block messages %}
+    {{ form_start(form, {'attr': {'class': 'form'}}) }}
+    {% for field in [form.recipient, form.subject, form.content] %}
+        {{ include('user_message/_field.html.twig', {'field': field}, with_context: false) }}
+    {% endfor %}
+    <div class="form-row">
+        <label>{{ form_widget(form.noReply) }} {{ form.noReply.vars.label|trans }}</label>
+    </div>
+    <div class="form-row">
+        <button type="submit">{{ 'Send'|trans }}</button>
+    </div>
+    {{ form_end(form) }}
+{% endblock %}

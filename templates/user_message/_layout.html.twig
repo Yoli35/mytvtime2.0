@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}my Tv Time → {{ 'Messages'|trans }}{% endblock %}
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/contact.scss') }}">
+    <link rel="stylesheet" href="{{ asset('styles/user_message.scss') }}">
+{% endblock %}
+
+{% block body %}
+    {% include '_blocks/_menu.html.twig' %}
+    <div class="container-fluid">
+        <div class="contact user-messages">
+            <h1>{{ 'Messages'|trans }}</h1>
+            <div class="user-messages__tabs">
+                <a href="{{ path('app_user_message_index') }}"{% if box|default == 'received' %} class="active"{% endif %}>{{ 'Received messages'|trans }}</a>
+                <a href="{{ path('app_user_message_sent') }}"{% if box|default == 'sent' %} class="active"{% endif %}>{{ 'Sent messages'|trans }}</a>
+                {% if is_granted('ROLE_ADMIN') %}
+                    <a href="{{ path('app_user_message_new') }}"{% if box|default == 'new' %} class="active"{% endif %}>{{ 'New message'|trans }}</a>
+                {% endif %}
+            </div>
+            {% block messages %}{% endblock %}
+        </div>
+    </div>
+    {% include '_blocks/_footer.html.twig' %}
+{% endblock %}

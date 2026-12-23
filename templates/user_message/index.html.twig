@@ -1,0 +1,15 @@
+{% extends 'user_message/_layout.html.twig' %}
+
+{% block messages %}
+    {% for message in messages %}
+        {% set unread = box == 'received' and message.readAt is null %}
+        <a href="{{ path('app_user_message_show', {'id': message.id}) }}" class="user-message{{ unread ? ' unread' }}">
+            {{ ux_icon(unread ? 'mdi:email-outline' : 'mdi:email-open-outline', {'aria-label': (unread ? 'Unread' : 'Read')|trans}) }}
+            <span class="user-message__who">{{ box == 'sent' ? message.recipient.username : message.sender.username|default('My TvTime') }}</span>
+            <span class="user-message__subject">{{ message.subject }}</span>
+            <span class="user-message__date">{{ message.createdAt|format_datetime('relative_medium', 'short', timezone: app.user.timezone ?: 'Europe/Paris')|capitalize }}</span>
+        </a>
+    {% else %}
+        <p>{{ 'No messages'|trans }}</p>
+    {% endfor %}
+{% endblock %}

@@ -558,6 +558,21 @@ label:has(input[type="text"]) {
         }
     }
 
+    .user-messages-link .unread-count {
+        background-color: var(--red-50);
+        border-radius: 5rem;
+        color: white;
+        font-size: .625rem;
+        font-weight: 700;
+        line-height: 1rem;
+        min-width: 1rem;
+        padding-inline: .25rem;
+        position: absolute;
+        right: 0;
+        text-align: center;
+        top: -.125rem;
+    }
+
     .navbar-items > a:first-child {
         border-radius: 5rem .25rem .25rem 5rem;
     }

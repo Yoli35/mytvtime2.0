@@ -20,6 +20,7 @@ class UserExtension extends AbstractExtension
     {
         return [
             new TwigFunction('getUsers', [UserRuntime::class, 'getUsers']),
+            new TwigFunction('unreadMessageCount', [UserRuntime::class, 'unreadMessageCount']),
         ];
     }
 }

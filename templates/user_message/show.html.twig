@@ -1,0 +1,24 @@
+{% extends 'user_message/_layout.html.twig' %}
+
+{% block messages %}
+    <h2>{{ conversation|first.subject }}</h2>
+    {% for message in conversation %}
+        <article class="user-message__full{{ message.sender is same as(app.user) ? ' mine' }}">
+            <header>
+                <span>{{ message.sender.username|default('My TvTime') }} → {{ message.recipient.username }}</span>
+                <span>{{ message.createdAt|format_datetime('relative_medium', 'short', timezone: app.user.timezone ?: 'Europe/Paris')|capitalize }}</span>
+            </header>
+            <p>{{ message.content|nl2br }}</p>
+        </article>
+    {% endfor %}
+    {% if form %}
+        {{ form_start(form, {'attr': {'class': 'form'}}) }}
+        {{ include('user_message/_field.html.twig', {'field': form.content}, with_context: false) }}
+        <div class="form-row">
+            <button type="submit">{{ 'Reply'|trans }}</button>
+        </div>
+        {{ form_end(form) }}
+    {% elseif conversation|last.noReply %}
+        <p class="user-messages__no-reply">{{ 'You cannot reply to this message.'|trans }}</p>
+    {% endif %}
+{% endblock %}

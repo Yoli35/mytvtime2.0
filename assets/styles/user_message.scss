@@ -1,0 +1,99 @@
+.user-messages {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    padding-block: 5rem 2rem;
+
+    .user-messages__tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+        margin-block-end: 1rem;
+
+        a {
+            background-color: var(--ardoise-70);
+            border-radius: 5rem;
+            color: var(--ardoise-10);
+            padding-block: .25rem;
+            padding-inline: 1rem;
+            text-decoration: none;
+
+            &:hover, &.active {
+                background-color: var(--orange-50);
+                color: var(--orange-90);
+            }
+        }
+    }
+
+    .user-message {
+        align-items: center;
+        background-color: var(--ardoise-80);
+        border-radius: .5rem;
+        color: var(--ardoise-10);
+        display: flex;
+        gap: 1rem;
+        padding: .75rem 1rem;
+        text-decoration: none;
+
+        &:hover {
+            background-color: var(--ardoise-70);
+        }
+
+        &.unread {
+            font-weight: 700;
+        }
+
+        svg {
+            flex-shrink: 0;
+            height: 1.5rem;
+            width: 1.5rem;
+        }
+
+        .user-message__subject {
+            flex-grow: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .user-message__date {
+            flex-shrink: 0;
+            font-size: .875rem;
+        }
+    }
+
+    .user-message__full {
+        background-color: var(--ardoise-80);
+        border-radius: 1rem;
+        color: var(--ardoise-10);
+        margin-inline-end: 2rem;
+        padding: 1rem;
+
+        &.mine {
+            background-color: var(--ardoise-70);
+            margin-inline: 2rem 0;
+        }
+
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            font-size: .875rem;
+            gap: 1rem;
+            justify-content: space-between;
+            margin-block-end: .5rem;
+        }
+
+        p {
+            overflow-wrap: anywhere;
+        }
+    }
+
+    .form {
+        margin-block: 1rem;
+    }
+
+    .user-messages__no-reply {
+        font-style: italic;
+    }
+}
