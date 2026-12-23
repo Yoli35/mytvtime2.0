@@ -47,10 +47,12 @@ final class ErrorController extends AbstractController
     #[Route('/error/tmdb', name: 'app_error_tmdb')]
     public function tmdb(Request $request): Response
     {
-        $parameters = $request->getPayload();
+        $p = $request->getPayload();
+        $query = $request->query->all();
 
-        $series = $parameters->get('series');
-        $tv = $parameters->get('tv');
+        $series = $query['series'];
+        $tv = $query['tv'];
+        $tv['response'] = json_decode($tv['response'], true);
 
         return $this->render('error/tmdb.html.twig', [
             'series' => $series,

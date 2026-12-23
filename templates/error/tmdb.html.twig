@@ -12,7 +12,6 @@
             <div class="exception">
                 <div class="exception__message">Message: {{ tv.message }}</div>
                 <div class="exception__code">Code: {{ tv.code }}</div>
-                //  "response" => "{"status_code":43,"status_message":"Couldn't connect to the backend server.","success":false}\n"
                 <div class="exception__code">Response status code: {{ tv.response.status_code }}</div>
                 <div class="exception__message">Response status message: {{ tv.response.status_message }}</div>
             </div>
