@@ -30,9 +30,11 @@
                         {% else %}
                             <span class="no-profile">{{ ux_icon('mdi:account') }}</span>
                         {% endif %}
-                        <span class="name">{{ person.name }}</span>
+                        <div class="name">
+                            {{ person.name }}
+                            {% if person.role %}<div class="role">{{ person.role }}</div>{% endif %}
+                        </div>
                     </a>
-                    {% if person.role %}<span class="role">{{ person.role }}</span>{% endif %}
                 </li>
             {% endfor %}
         </ul>

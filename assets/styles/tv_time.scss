@@ -1584,9 +1584,9 @@ body.screen-saver {
                     img, .no-profile {
                         aspect-ratio: 1;
                         border-radius: 50%;
-                        height: 2rem;
+                        height: 4rem;
                         object-fit: cover;
-                        width: 2rem;
+                        width: 4rem;
                     }
 
                     .no-profile {
@@ -1597,14 +1597,16 @@ body.screen-saver {
                     }
 
                     .name {
+                        align-items: flex-start;
+                        display: flex;
+                        flex-direction: column;
                         font-weight: bold;
-                    }
 
-                    .role {
-                        font-size: .8125rem;
-                        font-style: italic;
-                        opacity: .75;
-                        padding-inline-start: 2.5rem;
+                        .role {
+                            font-size: .8125rem;
+                            font-style: italic;
+                            opacity: .75;
+                        }
                     }
                 }
             }
