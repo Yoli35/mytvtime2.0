@@ -7,7 +7,9 @@ use App\Entity\Series;
 use App\Entity\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\DBAL\ArrayParameterType;
+use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception;
+use Doctrine\DBAL\Exception\ForeignKeyConstraintViolationException;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
@@ -47,6 +49,104 @@ class SeriesRepository extends ServiceEntityRepository
     public function flush(): void
     {
         $this->em->flush();
+    }
+
+    /**
+     * Utilisateurs qui perdent des données si la série est supprimée : ceux qui la suivent ou l'ont commentée.
+     *
+     * @throws Exception
+     */
+    public function usersAffectedByDeletion(int $id): array
+    {
+        $sql = <<<SQL
+            SELECT u.id,
+                   u.username,
+                   u.email,
+                   u.preferred_language,
+                   (SELECT COUNT(*)
+                    FROM user_episode ue
+                    INNER JOIN user_series us ON us.id = ue.user_series_id
+                    WHERE us.series_id = :id AND us.user_id = u.id AND ue.watched_at IS NOT NULL) AS watched_count,
+                   (SELECT COUNT(*)
+                    FROM episode_comment ec
+                    WHERE ec.series_id = :id AND ec.user_id = u.id) AS comment_count
+            FROM user u
+            WHERE u.id IN (SELECT us2.user_id FROM user_series us2 WHERE us2.series_id = :id)
+               OR u.id IN (SELECT ec2.user_id FROM episode_comment ec2 WHERE ec2.series_id = :id)
+            ORDER BY u.username
+        SQL;
+
+        return $this->getAll($sql, ['id' => $id], ['id' => ParameterType::INTEGER]);
+    }
+
+    /**
+     * Supprime une série et toutes ses données, y compris celles des utilisateurs qui la suivent.
+     * SQL direct, dans une seule transaction : tout est supprimé, ou rien.
+     * L'ordre respecte les clés étrangères (NO ACTION) ; season, episode, series_keyword, series_network,
+     * series_watch_provider, user_list_series et user_season_series_broadcast_schedule
+     * sont supprimées par ON DELETE CASCADE (et ne sont donc pas comptées).
+     *
+     * @return array{deleted: array<string, int>, commentImagePaths: string[]} Nombre de lignes supprimées par table,
+     *         et chemins des images de commentaires pour supprimer les fichiers ensuite
+     *
+     * @throws ForeignKeyConstraintViolationException
+     * @throws Exception
+     */
+    public function delete(int $id): array
+    {
+        $params = ['id' => $id];
+        $types = ['id' => ParameterType::INTEGER];
+
+        $userSeries = 'SELECT us.id FROM user_series us WHERE us.series_id = :id';
+        $schedules = 'SELECT sbs.id FROM series_broadcast_schedule sbs WHERE sbs.series_id = :id';
+        $comments = 'SELECT ec.id FROM episode_comment ec WHERE ec.series_id = :id';
+
+        /* Références croisées, à vider avant de supprimer les lignes */
+        $updates = [
+            'UPDATE user_series SET last_user_episode_id = NULL, next_user_episode_id = NULL WHERE series_id = :id',
+            "UPDATE user_episode SET previous_occurrence_id = NULL WHERE user_series_id IN ($userSeries)",
+            'UPDATE episode_comment SET reply_to_id = NULL WHERE series_id = :id',
+        ];
+        $deletes = [
+            'user_pinned_series' => "user_series_id IN ($userSeries)",
+            'user_episode' => "user_series_id IN ($userSeries)",
+            'user_season' => "user_series_id IN ($userSeries)",
+            'user_series' => 'series_id = :id',
+            'episode_comment_image' => "episode_comment_id IN ($comments)",
+            'episode_comment' => 'series_id = :id',
+            'series_broadcast_date' => "series_broadcast_schedule_id IN ($schedules)",
+            'series_broadcast_schedule' => 'series_id = :id',
+            'series_additional_overview' => 'series_id = :id',
+            'series_cast' => 'series_id = :id',
+            'series_image' => 'series_id = :id',
+            'series_localized_name' => 'series_id = :id',
+            'series_localized_overview' => 'series_id = :id',
+            'series_video' => 'series_id = :id',
+            'series_watch_link' => 'series_id = :id',
+            'season_localized_overview' => 'series_id = :id',
+            /* Sans clé étrangère */
+            'season_poster' => 'series_id = :id',
+            'episode_translation' => 'series_id = :id',
+            'series' => 'id = :id',
+        ];
+
+        return $this->em->getConnection()->transactional(
+            function (Connection $connection) use ($updates, $deletes, $params, $types): array {
+                $commentImagePaths = $connection->fetchFirstColumn(
+                    'SELECT eci.`path` FROM episode_comment_image eci INNER JOIN episode_comment ec ON ec.id = eci.episode_comment_id WHERE ec.series_id = :id',
+                    $params, $types
+                );
+                foreach ($updates as $sql) {
+                    $connection->executeStatement($sql, $params, $types);
+                }
+                $deleted = [];
+                foreach ($deletes as $table => $where) {
+                    $deleted[$table] = (int)$connection->executeStatement("DELETE FROM $table WHERE $where", $params, $types);
+                }
+
+                return ['deleted' => $deleted, 'commentImagePaths' => $commentImagePaths];
+            }
+        );
     }
 
     /**

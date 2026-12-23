@@ -30,6 +30,7 @@ return [
     'AdminMessages' => ['path' => './assets/js/admin/AdminMessages.js'],
     'AdminMovieEdit' => ['path' => './assets/js/admin/AdminMovieEdit.js'],
     'AdminPointsOfInterest' => ['path' => './assets/js/admin/AdminPointsOfInterest.js'],
+    'AdminSeriesDelete' => ['path' => './assets/js/admin/AdminSeriesDelete.js'],
     'AdminSeriesUpdates' => ['path' => './assets/js/admin/AdminSeriesUpdates.js'],
     'AdminEpisodesCheck' => ['path' => './assets/js/admin/AdminEpisodesCheck.js'],
     'AdminPeopleCredits' => ['path' => './assets/js/admin/AdminPeopleCredits.js'],

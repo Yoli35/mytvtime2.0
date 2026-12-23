@@ -7,6 +7,7 @@ import {AdminMessages} from "AdminMessages";
 import {AdminMovieEdit} from "AdminMovieEdit";
 import {AdminPeopleCredits} from "AdminPeopleCredits";
 import {AdminPointsOfInterest} from "AdminPointsOfInterest";
+import {AdminSeriesDelete} from "AdminSeriesDelete";
 import {AdminSeriesUpdates} from "AdminSeriesUpdates";
 import {AdminTools} from "AdminTools";
 import {AlbumShow} from "AlbumShow";
@@ -91,6 +92,10 @@ window.addEventListener("DOMContentLoaded", () => {
         }
         if (admin.querySelector(".admin__points_of_interest")) {
             new AdminPointsOfInterest();
+            return;
+        }
+        if (admin.querySelector(".admin__series__edit")) {
+            new AdminSeriesDelete();
             return;
         }
         if (admin.querySelector(".admin__series__updates")) {

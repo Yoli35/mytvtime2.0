@@ -1,0 +1,7 @@
+{# Mail « Série supprimée », envoyé aux utilisateurs qui la suivaient ou l'avaient commentée #}
+<h1>{{ 'Series deleted'|trans }}</h1>
+<p>{{ 'Hello %username%,'|trans({'%username%': username}) }}</p>
+<p>{{ 'The series "%name%" has been deleted from My TvTime, along with your viewing history and comments for it.'|trans({'%name%': seriesName}) }}</p>
+{% if reason %}
+    <p>{{ 'Reason:'|trans }}<br>{{ reason|nl2br }}</p>
+{% endif %}

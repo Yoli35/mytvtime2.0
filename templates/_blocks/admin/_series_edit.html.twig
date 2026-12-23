@@ -6,6 +6,39 @@
                 <div>{{ seriesLocalizedNames.0.name }}</div>
             {% endif %}
         </div>
+        <div class="delete">
+            <button class="delete__button" id="admin-series-delete">
+                {{ ux_icon('mdi:delete') }} {{ 'Delete'|trans }}
+            </button>
+            <dialog class="delete__dialog" id="admin-series-delete-dialog">
+                <form method="dialog" data-id="{{ series.id }}" data-redirect="{{ path('admin_series') }}" data-error="{{ 'An error occurred, please try again later'|trans }}">
+                    <p>{{ 'Delete this series and all its data?'|trans }}</p>
+                    {% if affectedUsers|length %}
+                        <p>{{ 'These users will lose their data:'|trans }}</p>
+                        <ul>
+                            {% for user in affectedUsers %}
+                                <li>{{ user.username }} ({{ 'Watched episodes: %watched%, comments: %comments%'|trans({'%watched%': user.watched_count, '%comments%': user.comment_count}) }})</li>
+                            {% endfor %}
+                        </ul>
+                        <p>{{ 'They will receive an internal message.'|trans }}</p>
+                        <label>
+                            <input type="checkbox" name="notify" checked>
+                            {{ 'Also notify them by email'|trans }}
+                        </label>
+                        <label>
+                            {{ 'Reason (optional, added to the message)'|trans }}
+                            <textarea name="reason" rows="3"></textarea>
+                        </label>
+                    {% else %}
+                        <p>{{ 'No user is affected.'|trans }}</p>
+                    {% endif %}
+                    <div class="delete__dialog__buttons">
+                        <button type="button" class="cancel" autofocus>{{ 'Cancel'|trans }}</button>
+                        <button type="submit" class="confirm">{{ 'Delete'|trans }}</button>
+                    </div>
+                </form>
+            </dialog>
+        </div>
         <div class="abstract">
             <div class="admin__series__edit__title__id">
                 {{ ux_icon('mdi:database-outline') }}

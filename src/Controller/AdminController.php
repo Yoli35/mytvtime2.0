@@ -724,6 +724,7 @@ class AdminController extends AbstractController
             'seriesLocalizedOverviews' => $seriesLocalizedOverviews,
             'seriesNetworks' => $seriesNetworks,
             'seriesWatchLinks' => $seriesWatchLinks,
+            'affectedUsers' => $this->seriesRepository->usersAffectedByDeletion($id),
             'appendToResponse' => $appendToResponse,
             'appendToResponseDates' => ['end_date' => $now->format("Y-m-d"), 'start_date' => $start->format("Y-m-d")],
             'languages' => Languages::getNames(),
