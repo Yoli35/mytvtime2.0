@@ -148,8 +148,13 @@ class ImageService
         $source = $base_url . $poster_path;
 
         $destination = pathinfo($poster_path, PATHINFO_FILENAME) . '.webp';
+
         $tempFile = $this->publicDir . '/images/temp' . $poster_path;
         $imagePath = $this->publicDir . '/series/season_posters/';
+
+        if ($this->fileExist($source, $imagePath . $destination, false)) {
+            return $destination;
+        }
 
         $this->saveImageFromUrl($source, $tempFile);
         $webp = $this->webpImage("", $tempFile, $imagePath . $destination, 100, 780, 1170);
@@ -730,7 +735,7 @@ class ImageService
 
     public function saveImageFromUrl(string $imageUrl, string $localeFile): bool
     {
-        $fileExists = file_exists($localeFile);
+        /*$fileExists = file_exists($localeFile);
         if ($fileExists) {
             $localSize = filesize($localeFile);
             $originalSize = $this->getDistantFileSize($imageUrl);
@@ -740,6 +745,9 @@ class ImageService
         }
 
         if ($fileExists and $localSize == $originalSize) {
+            return true;
+        }*/
+        if ($this->fileExist($imageUrl, $localeFile)) {
             return true;
         }
 
@@ -757,6 +765,23 @@ class ImageService
         } catch (Exception) {
             return false;
         }
+    }
+
+    private function fileExist(string $imageUrl, string $localeFile, bool $evalSize = true): bool
+    {
+        $fileExists = file_exists($localeFile);
+        if ($fileExists && $evalSize) {
+            $localSize = filesize($localeFile);
+            $originalSize = $this->getDistantFileSize($imageUrl);
+        } else {
+            $localSize = 0;
+            $originalSize = 0;
+        }
+
+        if ($fileExists and $localSize == $originalSize) {
+            return true;
+        }
+        return false;
     }
 
     private function getDistantFileSize($url): int|false

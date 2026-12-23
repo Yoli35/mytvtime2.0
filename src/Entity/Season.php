@@ -24,7 +24,7 @@ class Season
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\ManyToOne]
+    #[ORM\ManyToOne(inversedBy: "seasons")]
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
     private ?Series $series = null;
 

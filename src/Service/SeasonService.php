@@ -72,7 +72,8 @@ readonly class SeasonService
             $seasonPoster = $this->seasonPosterRepository->findOneBy(['seasonId' => $season['id']], ['id' => SortDirection::Descending]);
             $localPath = "/series/season_posters/";
             // Le poster est stocké en local au format webp : "/xxx.jpg" → "xxx.webp"
-            $webpName = $season['poster_path'] ? pathinfo($season['poster_path'], PATHINFO_FILENAME) . '.webp' : null;
+//            $webpName = $season['poster_path'] ? pathinfo($season['poster_path'], PATHINFO_FILENAME) . '.webp' : null;
+            $webpName = $this->imageService->seasonPosterToWebp($season['poster_path'], $posterUrl);
             if ($seasonPoster && (!$webpName || $seasonPoster->getPosterPath() === $webpName)) {
                 $season['poster_path'] = $localPath . $seasonPoster->getPosterPath();
                 return $season;

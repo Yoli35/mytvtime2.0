@@ -50,6 +50,9 @@ class Series
     #[ORM\Column(type: Types::INTEGER, options: ['default' => 0])]
     private ?int $visitNumber = null;
 
+    #[ORM\OneToMany(targetEntity: Season::class, mappedBy: 'series', orphanRemoval: true)]
+    private Collection $seasons;
+
     #[ORM\OneToMany(targetEntity: SeriesLocalizedName::class, mappedBy: 'series', orphanRemoval: true)]
     private Collection $seriesLocalizedNames;
 
@@ -148,6 +151,7 @@ class Series
         $this->episodeComments = new ArrayCollection();
         $this->keywords = new ArrayCollection();
         $this->networks = new ArrayCollection();
+        $this->seasons = new ArrayCollection();
         $this->seasonLocalizedOverviews = new ArrayCollection();
         $this->seriesAdditionalOverviews = new ArrayCollection();
         $this->seriesBroadcastSchedules = new ArrayCollection();
@@ -332,6 +336,14 @@ class Series
     }
 
     /**
+     * @return Collection<int, Season>
+     */
+    public function getSeasons(): Collection
+    {
+        return $this->seasons;
+    }
+
+    /**
      * @return Collection<int, SeriesLocalizedName>
      */
     public function getSeriesLocalizedNames(): Collection
@@ -339,7 +351,7 @@ class Series
         return $this->seriesLocalizedNames;
     }
 
-    public function getLocalizedName($locale): ?SeriesLocalizedName
+    public function getLocalizedName(string $locale): ?SeriesLocalizedName
     {
         foreach ($this->seriesLocalizedNames as $seriesLocalizedName) {
             if ($seriesLocalizedName->getLocale() === $locale) {
