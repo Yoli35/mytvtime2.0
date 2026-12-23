@@ -95,6 +95,9 @@ final class SeriesShowController extends AbstractController
     {
     }
 
+    /**
+     * @throws Exception
+     */
     #[Route('/tmdb/{id}-{slug}', name: 'tmdb', requirements: ['id' => Requirement::DIGITS])]
     public function tmdb(#[CurrentUser] User $user, Request $request, int $id): Response
     {
