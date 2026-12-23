@@ -844,6 +844,38 @@ class SeriesController extends AbstractController
     }
 
     /**
+     */
+    #[IsGranted('ROLE_USER')]
+    #[Route('/schedules/delete', name: 'schedule_delete', methods: ['DELETE'])]
+    public function schedulesDelete(Request $request): JsonResponse
+    {
+        $id = $request->getPayload()->getInt('id');
+        $schedule = $this->seriesBroadcastScheduleRepository->find($id);
+
+        if (!$schedule) {
+            return new JsonResponse([
+                'status' => 'error',
+                'message' => 'Schedule not found',
+            ]);
+        }
+
+        $userSeasons = $schedule->getUserSeasons();
+        foreach ($userSeasons as $userSeason) {
+            $userSeason->removeBroadcastSchedule($schedule);
+        }
+        $this->userSeasonRepository->flush();
+
+        $this->seriesBroadcastScheduleRepository->remove($schedule);
+
+        $this->addFlash('success', 'Schedule deleted successfully');
+
+        return new JsonResponse([
+            'status' => 'success',
+            'message' => 'Schedule deleted successfully',
+        ]);
+    }
+
+    /**
      * @throws Exception
      */
     #[IsGranted('ROLE_USER')]

@@ -1281,7 +1281,7 @@ h2 {
             display: flex;
             gap: 1rem;
             height: 4rem;
-            justify-content: space-around;
+            justify-content: space-between;
             width: 100%;
 
             .previous-series, .next-series {
@@ -1301,6 +1301,7 @@ h2 {
                 padding-inline: 1rem;
                 text-wrap: nowrap;
                 text-overflow: ellipsis;
+                width: fit-content;
 
                 &:last-child {
                     justify-content: flex-end;
@@ -2098,6 +2099,14 @@ h2 {
                         &:hover {
                             background-color: var(--orange-40);
                             border: 2px solid var(--orange-60);
+                        }
+
+                        &.danger {
+                            background-color: var(--red);
+
+                            &:hover {
+                                outline: 2px solid var(--red);
+                            }
                         }
                     }
                 }

@@ -33,6 +33,12 @@ class SeriesBroadcastScheduleRepository extends ServiceEntityRepository
         $this->em->flush();
     }
 
+    public function remove(SeriesBroadcastSchedule $schedule): void
+    {
+        $this->em->remove($schedule);
+        $this->em->flush();
+    }
+
     /**
      * @throws Exception
      */

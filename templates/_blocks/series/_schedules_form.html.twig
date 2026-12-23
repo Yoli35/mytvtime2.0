@@ -156,6 +156,9 @@
                     <input type="checkbox" switch name="override-{{ schedule.id }}" id="override-{{ schedule.id }}" {% if schedule.override %}checked{% endif %} class="big-switch">
                     {{ 'Override TMDB'|trans }}
                 </label>
+                {% if schedule.id > 0 %}
+                    <button type="button" class="danger" onclick="DeleteSchedule({{ schedule.id }})">{{ 'Delete'|trans }}</button>
+                {% endif %}
                 <button type="button" onclick="ToggleScheduleForm({{ schedule.id }})">{{ 'Close'|trans }}</button>
                 <button type="button" onclick="SaveSchedule({{ schedule.id }})">{{ 'Save'|trans }}</button>
             </div>

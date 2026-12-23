@@ -130,6 +130,27 @@
             });
     }
 
+    function DeleteSchedule(id) {
+        const data = {
+            id: id
+        };
+        fetch('{{ path('app_series_schedule_delete') }}', {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: JSON.stringify(data)
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    ToggleScheduleForm(id);
+                    window.location.reload();
+                }
+            });
+    }
+
     function convertDateTime(id, selectName) {
         const form = document.getElementById('schedule-form-' + id);
         const dateSelector = 'input[name="date-' + id + '"]';
