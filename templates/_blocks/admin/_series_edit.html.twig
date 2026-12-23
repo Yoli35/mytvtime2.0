@@ -12,6 +12,16 @@
             </button>
             <dialog class="delete__dialog" id="admin-series-delete-dialog">
                 <form method="dialog" data-id="{{ series.id }}" data-redirect="{{ path('admin_series') }}" data-error="{{ 'An error occurred, please try again later'|trans }}">
+                    {% if series.poster_path %}
+                        <div class="poster">
+                            <img src="{{ posterUrl ~ series.poster_path }}" alt="{{ series.name }}">
+                        </div>
+                    {% endif %}
+                    {% if series.backdrop_path %}
+                        <div class="backdrop">
+                            <img src="{{ backdropUrl ~ series.backdrop_path }}" alt="{{ series.name }}">
+                        </div>
+                    {% endif %}
                     <p>{{ 'Delete this series and all its data?'|trans }}</p>
                     {% if affectedUsers|length %}
                         <p>{{ 'These users will lose their data:'|trans }}</p>
@@ -67,95 +77,95 @@
                 </div>
             </div>
             <div class="admin__series__edit__title__tmdb__id">
-            <img src="/images/interface/the-movie-database.png" alt="TMDB" class="admin__series__edit__title__tmdb__id__logo">
-            <a href="https://www.themoviedb.org/tv/{{ series.tmdb_id }}" target="_blank" class="admin__series__edit__title__tmdb__id__link">
-                {{ series.tmdb_id }}
-            </a>
-            <div class="series__tmdb">
-                {% for key, value in tmdbSeries %}
-                    <div class="series__tmdb__property">
-                        {#                        <div class="series__tmdb__property_value__item"> #}
-                        <div class="series__tmdb__property_key">{{ key }}</div>
-                        {% if value is iterable %}
-                            <div class="series__tmdb__property_value__iterable">
-                                {% for item_key, item_value in value %}
-                                    <div class="series__tmdb__property_value__item">
-                                        <div class="series__tmdb__property_key">{{ item_key }}</div>
-                                        {% if item_value is iterable %}
-                                            <div class="series__tmdb__property_value__iterable">
-                                                {% for sub_item_key, sub_item_value in item_value %}
-                                                    <div class="series__tmdb__property_value__item">
-                                                        <div class="series__tmdb__property_key">{{ sub_item_key }}</div>
-                                                        {% if sub_item_key == 'origin_country' and sub_item_value|length %}
-                                                            <div class="series__tmdb__property_value__item" data-title="{{ sub_item_key ~ ': ' ~ sub_item_value|country_name }}">
-                                                                {{ getEmojiFlag(sub_item_value) }}
-                                                            </div>
-                                                        {% elseif sub_item_key == 'iso_3166_1' and sub_item_value|length %}
-                                                            <div class="series__tmdb__property_value__item" data-title="{{ sub_item_key ~ ': ' ~ sub_item_value }}">
-                                                                {{ getEmojiFlag(sub_item_value) }}
-                                                            </div>
-                                                        {% elseif sub_item_key == 'logo_path' and sub_item_value|length %}
-                                                            <div class="series__tmdb__property_value__item" data-title="{{ sub_item_key }}">
-                                                                <img src="https://image.tmdb.org/t/p/w500{{ sub_item_value }}" alt="{{ sub_item_key }}" class="admin__image__logo">
-                                                            </div>
-                                                        {% elseif sub_item_key == 'still_path' and sub_item_value|length %}
-                                                            <div class="series__tmdb__property_value__item" data-title="{{ sub_item_key }}">
-                                                                <img src="https://image.tmdb.org/t/p/w300{{ sub_item_value }}" alt="{{ sub_item_key }}" class="admin__image__still">
-                                                            </div>
-                                                        {% elseif sub_item_key == 'poster_path' and sub_item_value|length %}
-                                                            <div class="series__tmdb__property_value__item" data-title="{{ sub_item_key }}">
-                                                                <img src="https://image.tmdb.org/t/p/w780{{ sub_item_value }}" alt="{{ sub_item_key }}" class="admin__image__poster">
-                                                            </div>
-                                                        {% elseif sub_item_key == 'profile_path' and sub_item_value|length %}
-                                                            <div class="series__tmdb__property_value__item" data-title="{{ sub_item_key }}">
-                                                                <img src="https://image.tmdb.org/t/p/h632{{ sub_item_value }}" alt="{{ sub_item_key }}" class="admin__image__profile">
-                                                            </div>
-                                                        {% else %}
-                                                            <div class="series__tmdb__property_value__item" data-title="{{ sub_item_key ~ ': ' ~ sub_item_value }}">
-                                                                "{{ sub_item_value }}"
-                                                            </div>
-                                                        {% endif %}
-                                                    </div>
-                                                {% endfor %}
-                                            </div>
-                                        {% elseif item_key == 'profile_path' and item_value|length %}
-                                            <div class="series__tmdb__property_value__item" data-title="{{ key }}">
-                                                <img src="https://image.tmdb.org/t/p/h632{{ item_value }}" alt="{{ item_key }}" class="admin__image__profile">
-                                            </div>
-                                        {% elseif item_key == 'still_path' and item_value|length %}
-                                            <div class="series__tmdb__property_value__item" data-title="{{ item_key }}">
-                                                <img src="https://image.tmdb.org/t/p/w300{{ item_value }}" alt="{{ item_key }}" class="admin__image__still">
-                                            </div>
-                                        {% elseif key == 'origin_country' %}
-                                            <div class="series__tmdb__property_value__item" data-title="{{ item_value|country_name }}">
-                                                {{ getEmojiFlag(item_value) }}
-                                            </div>
-                                        {% else %}
-                                            <div class="series__tmdb__property_value__item" data-title="{{ item_key ~ ': ' ~ item_value }}">
-                                                "{{ item_value }}"
-                                            </div>
-                                        {% endif %}
-                                    </div>
-                                {% endfor %}
-                            </div>
-                        {% elseif key == 'backdrop_path' and value|length %}
-                            <div class="series__tmdb__property_value" data-title="{{ key }}">
-                                <img src="https://image.tmdb.org/t/p/w1280{{ value }}" alt="{{ key }}" class="admin__image__backdrop">
-                            </div>
-                        {% elseif key == 'poster_path' and value|length %}
-                            <div class="series__tmdb__property_value" data-title="{{ key }}">
-                                <img src="https://image.tmdb.org/t/p/w780{{ value }}" alt="{{ key }}" class="admin__image__poster">
-                            </div>
-                        {% else %}
-                            <div class="series__tmdb__property_value">
-                                "{{ value }}"
-                            </div>
-                        {% endif %}
-                        {#                        </div> #}
-                    </div>
-                {% endfor %}
+                <img src="/images/interface/the-movie-database.png" alt="TMDB" class="admin__series__edit__title__tmdb__id__logo">
+                <a href="https://www.themoviedb.org/tv/{{ series.tmdb_id }}" target="_blank" class="admin__series__edit__title__tmdb__id__link">
+                    {{ series.tmdb_id }}
+                </a>
+                <div class="series__tmdb">
+                    {% for key, value in tmdbSeries %}
+                        <div class="series__tmdb__property">
+                            {#                        <div class="series__tmdb__property_value__item"> #}
+                            <div class="series__tmdb__property_key">{{ key }}</div>
+                            {% if value is iterable %}
+                                <div class="series__tmdb__property_value__iterable">
+                                    {% for item_key, item_value in value %}
+                                        <div class="series__tmdb__property_value__item">
+                                            <div class="series__tmdb__property_key">{{ item_key }}</div>
+                                            {% if item_value is iterable %}
+                                                <div class="series__tmdb__property_value__iterable">
+                                                    {% for sub_item_key, sub_item_value in item_value %}
+                                                        <div class="series__tmdb__property_value__item">
+                                                            <div class="series__tmdb__property_key">{{ sub_item_key }}</div>
+                                                            {% if sub_item_key == 'origin_country' and sub_item_value|length %}
+                                                                <div class="series__tmdb__property_value__item" data-title="{{ sub_item_key ~ ': ' ~ sub_item_value|country_name }}">
+                                                                    {{ getEmojiFlag(sub_item_value) }}
+                                                                </div>
+                                                            {% elseif sub_item_key == 'iso_3166_1' and sub_item_value|length %}
+                                                                <div class="series__tmdb__property_value__item" data-title="{{ sub_item_key ~ ': ' ~ sub_item_value }}">
+                                                                    {{ getEmojiFlag(sub_item_value) }}
+                                                                </div>
+                                                            {% elseif sub_item_key == 'logo_path' and sub_item_value|length %}
+                                                                <div class="series__tmdb__property_value__item" data-title="{{ sub_item_key }}">
+                                                                    <img src="https://image.tmdb.org/t/p/w500{{ sub_item_value }}" alt="{{ sub_item_key }}" class="admin__image__logo">
+                                                                </div>
+                                                            {% elseif sub_item_key == 'still_path' and sub_item_value|length %}
+                                                                <div class="series__tmdb__property_value__item" data-title="{{ sub_item_key }}">
+                                                                    <img src="https://image.tmdb.org/t/p/w300{{ sub_item_value }}" alt="{{ sub_item_key }}" class="admin__image__still">
+                                                                </div>
+                                                            {% elseif sub_item_key == 'poster_path' and sub_item_value|length %}
+                                                                <div class="series__tmdb__property_value__item" data-title="{{ sub_item_key }}">
+                                                                    <img src="https://image.tmdb.org/t/p/w780{{ sub_item_value }}" alt="{{ sub_item_key }}" class="admin__image__poster">
+                                                                </div>
+                                                            {% elseif sub_item_key == 'profile_path' and sub_item_value|length %}
+                                                                <div class="series__tmdb__property_value__item" data-title="{{ sub_item_key }}">
+                                                                    <img src="https://image.tmdb.org/t/p/h632{{ sub_item_value }}" alt="{{ sub_item_key }}" class="admin__image__profile">
+                                                                </div>
+                                                            {% else %}
+                                                                <div class="series__tmdb__property_value__item" data-title="{{ sub_item_key ~ ': ' ~ sub_item_value }}">
+                                                                    "{{ sub_item_value }}"
+                                                                </div>
+                                                            {% endif %}
+                                                        </div>
+                                                    {% endfor %}
+                                                </div>
+                                            {% elseif item_key == 'profile_path' and item_value|length %}
+                                                <div class="series__tmdb__property_value__item" data-title="{{ key }}">
+                                                    <img src="https://image.tmdb.org/t/p/h632{{ item_value }}" alt="{{ item_key }}" class="admin__image__profile">
+                                                </div>
+                                            {% elseif item_key == 'still_path' and item_value|length %}
+                                                <div class="series__tmdb__property_value__item" data-title="{{ item_key }}">
+                                                    <img src="https://image.tmdb.org/t/p/w300{{ item_value }}" alt="{{ item_key }}" class="admin__image__still">
+                                                </div>
+                                            {% elseif key == 'origin_country' %}
+                                                <div class="series__tmdb__property_value__item" data-title="{{ item_value|country_name }}">
+                                                    {{ getEmojiFlag(item_value) }}
+                                                </div>
+                                            {% else %}
+                                                <div class="series__tmdb__property_value__item" data-title="{{ item_key ~ ': ' ~ item_value }}">
+                                                    "{{ item_value }}"
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            {% elseif key == 'backdrop_path' and value|length %}
+                                <div class="series__tmdb__property_value" data-title="{{ key }}">
+                                    <img src="https://image.tmdb.org/t/p/w1280{{ value }}" alt="{{ key }}" class="admin__image__backdrop">
+                                </div>
+                            {% elseif key == 'poster_path' and value|length %}
+                                <div class="series__tmdb__property_value" data-title="{{ key }}">
+                                    <img src="https://image.tmdb.org/t/p/w780{{ value }}" alt="{{ key }}" class="admin__image__poster">
+                                </div>
+                            {% else %}
+                                <div class="series__tmdb__property_value">
+                                    "{{ value }}"
+                                </div>
+                            {% endif %}
+                            {#                        </div> #}
+                        </div>
+                    {% endfor %}
+                </div>
             </div>
-        </div>
         </div>
     </div>
     <div class="admin__localized__names">

@@ -728,6 +728,8 @@ class AdminController extends AbstractController
             'appendToResponse' => $appendToResponse,
             'appendToResponseDates' => ['end_date' => $now->format("Y-m-d"), 'start_date' => $start->format("Y-m-d")],
             'languages' => Languages::getNames(),
+            'posterUrl' => $this->imageConfiguration->getUrl('poster_sizes', 5),
+            'backdropUrl' => $this->imageConfiguration->getUrl('backdrop_sizes', 3)
         ]);
     }
 

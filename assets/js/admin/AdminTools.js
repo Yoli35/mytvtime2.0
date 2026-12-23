@@ -11,10 +11,7 @@ export class AdminTools {
         self.tmdbCalls = 0;
         self.createdSeasons = 0;
 
-
         self.checkPostersForm = document.getElementById("check-posters");
-        self.adjustButton = self.checkPostersForm.querySelector("button[value='adjust']");
-        self.checkButton = self.checkPostersForm.querySelector("button[value='check']");
 
         self.init();
     }
@@ -23,7 +20,11 @@ export class AdminTools {
         console.log("Tools loaded");
 
         this.initZipCommand();
-        this.initCheckPosters();
+        if (self.checkPostersForm) {
+            self.adjustButton = self.checkPostersForm.querySelector("button[value='adjust']");
+            self.checkButton = self.checkPostersForm.querySelector("button[value='check']");
+            this.initCheckPosters();
+        }
     }
 
     initZipCommand() {

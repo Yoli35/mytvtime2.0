@@ -70,7 +70,7 @@ window.addEventListener("DOMContentLoaded", () => {
             new AdminPeopleCredits();
             return;
         }
-        if (admin.querySelector(".admin__tools")) {
+        if (admin.querySelector(".admin__tools .tools")) {
             new AdminTools(toolTips);
             return;
         }
@@ -86,16 +86,15 @@ window.addEventListener("DOMContentLoaded", () => {
             new AdminMessages();
             return;
         }
-        if (admin.querySelector(".admin__movie__edit") || admin.querySelector(".admin__series__edit")) {
-            new AdminMovieEdit();
-            return;
-        }
         if (admin.querySelector(".admin__points_of_interest")) {
             new AdminPointsOfInterest();
             return;
         }
-        if (admin.querySelector(".admin__series__edit")) {
-            new AdminSeriesDelete();
+        if (admin.querySelector(".admin__movie__edit") || admin.querySelector(".admin__series__edit")) {
+            new AdminMovieEdit();
+            if (admin.querySelector(".admin__series__edit")) {
+                new AdminSeriesDelete();
+            }
             return;
         }
         if (admin.querySelector(".admin__series__updates")) {
