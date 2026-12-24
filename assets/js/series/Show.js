@@ -1,5 +1,4 @@
 import {AddCast} from 'AddCast';
-import {CopyName} from "CopyName";
 import {Diaporama} from 'Diaporama';
 import {EpisodeActions} from "EpisodeActions";
 import {EpisodeList} from "EpisodeList";
@@ -235,11 +234,6 @@ export class Show {
                 }
             });
         });
-
-        /******************************************************************************
-         * Add a copy badge to the name and localized name.                           *
-         ******************************************************************************/
-        new CopyName(document.querySelector('.header .name h1'));
 
         /******************************************************************************
          * Fetch localized season overviews.                                          *
