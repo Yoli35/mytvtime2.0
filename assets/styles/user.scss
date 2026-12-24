@@ -64,7 +64,6 @@
             color: var(--ardoise-10);
             display: flex;
             justify-content: center;
-            outline: 4px solid hsl(from var(--ardoise-10) h s l / .25);
             padding-inline-start: 1.5rem;
 
             > :last-child {
@@ -198,7 +197,7 @@
             .add-watch-link {
                 align-items: center;
                 anchor-name: --watch-link-button;
-                background-color: var(--orange-50);
+                background-color: hsl(from var(--orange-50) h s l / .5);
                 color: var(--orange-90);
                 cursor: pointer;
                 display: flex;
@@ -223,7 +222,6 @@
             font-weight: 300;
             gap: .5rem;
             justify-content: center;
-            outline: 4px solid hsl(from var(--ardoise-10) h s l / .25);
             padding: .5rem 1rem;
 
             .rating-stars {
@@ -269,7 +267,6 @@
                 gap: .25rem;
                 justify-content: center;
                 height: 3.25rem;
-                outline: 4px solid hsl(from var(--ardoise-10) h s l / .25);
                 width: 3.25rem;
 
                 svg {
@@ -282,7 +279,6 @@
         .actions {
             border-radius: 5rem;
             display: flex;
-            outline: 4px solid hsl(from var(--ardoise-10) h s l / .25);
 
             .action {
                 align-items: center;
@@ -364,8 +360,6 @@
 
 .glowing-border {
     --gradient-glow: transparent 0deg, var(--orange) 45deg, transparent 90deg, var(--orange) 135deg, transparent 180deg, var(--orange) 225deg, transparent 270deg, var(--orange) 315deg, transparent 360deg;
-    /*--gradient-glow: red, orange, yellow, green, blue, indigo, violet, red;*/
-    /*--gradient-glow: var(--orange-80), var(--orange-20), var(--green-80), var(--green-20), var(--green-80), var(--orange-20), var(--orange-80);*/
 
     animation: glow 10s linear infinite;
     background: linear-gradient(var(--green-80) 0 0) padding-box,
@@ -450,7 +444,6 @@
                     }
 
                     input[type="file"]::file-selector-button {
-                        /*display: none;*/
                         background-color: transparent;
                         border: none;
                         color: transparent;

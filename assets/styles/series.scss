@@ -4,7 +4,6 @@
 h2 {
     background-color: var(--orange-50);
     border-radius: 5rem;
-    /*color: var(--orange-90);*/
     padding: .5rem 1rem;
 }
 
@@ -99,7 +98,6 @@ h2 {
         justify-content: center;
         overflow: hidden;
         position: relative;
-        /*width: 10rem;*/
 
         .count {
             color: var(--orange-60);
@@ -172,11 +170,6 @@ h2 {
                     background-color: var(--orange-50);
                     color: var(--orange-90);
                 }
-
-                /*&.ended {
-                    background-color: var(--that-s-all-folks);
-                    color: var(--green-10);
-                }*/
             }
         }
     }
@@ -228,7 +221,6 @@ h2 {
             display: flex;
             gap: 1rem;
             justify-content: flex-start;
-            /*margin-inline-start: auto;*/
 
             input[type="search"] {
                 background-color: var(--orange-30);
@@ -484,7 +476,6 @@ h2 {
                 }
 
                 &:has(.name.by-country) {
-                    /*height: 27.5rem;*/
                 }
             }
         }
@@ -493,11 +484,6 @@ h2 {
 
 .series-by-provider {
     h1 {
-        /*border-radius: 2rem 2rem 0 0;
-        left: 3rem;
-        padding-block: 1rem .5rem;
-        top: 6rem;*/
-
         span.by {
             align-items: center;
             display: inline-flex;
@@ -916,7 +902,6 @@ h2 {
                     align-items: flex-start;
                     display: flex;
                     margin-block: auto 0;
-                    /*padding: 2rem;*/
                     position: relative;
 
                     h1 {
@@ -1100,7 +1085,6 @@ h2 {
                                 .source, .locale, .edit, .delete {
                                     align-items: center;
                                     border-radius: .25rem;
-                                    /*color: var(--orange-90);*/
                                     display: flex;
                                     font-size: 1rem;
                                     font-weight: 300;
@@ -1266,7 +1250,6 @@ h2 {
 
             .keyword {
                 align-items: center;
-                background-color: hsl(0 0 0 / .25); /*var(--green-50);*/
                 border-radius: 5rem;
                 color: var(--orange-90);
                 display: flex;
@@ -1516,10 +1499,6 @@ h2 {
                 height: 2rem;
                 justify-content: center;
                 width: 2rem;
-
-                /*&:last-of-type {
-                    margin-inline-end: 1rem;
-                }*/
             }
         }
 
@@ -1538,9 +1517,6 @@ h2 {
 
             .video {
                 aspect-ratio: 16/9;
-                /*mask: linear-gradient(transparent 6%, hsla(0, 100%, 100%, 1) 10%, hsla(0, 100%, 100%, 1) 90%, transparent 92%);
-                margin-block: -3rem;
-                position: relative;*/
                 width: 100%;
 
                 iframe {
@@ -1573,8 +1549,6 @@ h2 {
 
     .schedules {
         align-items: stretch;
-        /*background-color: hsla(from var(--ardoise-90) h s l / .2);
-        border-radius: .5rem;*/
         display: flex;
         flex-direction: column;
         font-size: 1rem;
@@ -1906,7 +1880,6 @@ h2 {
             width: calc(100% + 2rem);
 
             &.show {
-                /*height: fit-content;*/
                 margin-block-end: 1rem;
                 padding: 1rem;
             }
@@ -1999,10 +1972,6 @@ h2 {
                         display: flex;
                         gap: .5rem;
                         margin-inline-start: 0;
-
-                        /*&:hover, &.active {
-                            border-bottom: 2px solid var(--orange-50);
-                        }*/
                     }
 
                     label[for^=season-number] {
@@ -2067,21 +2036,13 @@ h2 {
                     }
 
                     label:has(input[type=checkbox]) {
-                        /*background-color: var(--orange-30);*/
                         border-radius: .25rem;
-                        /*border: 2px solid var(--orange-50);*/
                         cursor: pointer;
                         justify-content: center;
                         padding-inline: .5rem;
-
-                        /*input[type=checkbox] {
-                            display: none;
-                        }*/
                     }
 
                     label:has(input[type=checkbox]:checked) {
-                        /*background-color: var(--green-60);*/
-                        /*border: 2px solid var(--green-30);*/
                     }
 
                     input[type=number] {
@@ -2306,7 +2267,6 @@ h2 {
             gap: .5rem;
             height: 3.5rem;
             justify-content: center;
-            outline: 4px solid hsl(from var(--ardoise-10) h s l / .25);
             padding-inline: 2rem;
 
             &.status-rumored, &.status-planned,
@@ -2348,7 +2308,6 @@ h2 {
 
         .content-seasons {
             flex-shrink: 0;
-            /*width: 70%;*/
 
             .all-seasons {
                 display: flex;
@@ -2416,11 +2375,6 @@ h2 {
                 flex-direction: column;
                 gap: .5rem;
                 width: 100%;
-
-                /*h2 {
-                    width: 8rem;
-                    flex-shrink: 0;
-                }*/
 
                 .wrapper {
                     display: flex;
@@ -2604,10 +2558,6 @@ h2 {
                 right: 0;
                 top: .5rem;
                 width: 2rem;
-
-                /*.hidden {
-                    display: none;
-                }*/
             }
         }
 
@@ -3067,10 +3017,6 @@ h2 {
                     display: flex;
                     gap: .5rem;
                     margin-inline-start: 0;
-
-                    /*&:hover, &.active {
-                        border-bottom: 2px solid var(--orange-50);
-                    }*/
                 }
 
                 label[for^=season-number] {
@@ -3134,21 +3080,13 @@ h2 {
                 }
 
                 label:has(input[type=checkbox]) {
-                    /*background-color: var(--orange-30);*/
                     border-radius: .25rem;
-                    /*border: 2px solid var(--orange-50);*/
                     cursor: pointer;
                     justify-content: center;
                     padding-inline: .5rem;
-
-                    /*input[type=checkbox] {
-                        display: none;
-                    }*/
                 }
 
                 label:has(input[type=checkbox]:checked) {
-                    /*background-color: var(--green-60);*/
-                    /*border: 2px solid var(--green-30);*/
                 }
 
                 input[type=number] {
@@ -3445,7 +3383,6 @@ h2 {
 .add-backdrop-dialog {
     .dropzone-container {
         border: 2px dashed var(--orange-50);
-        /*padding: 2rem 1rem;*/
         border-radius: .5rem;
 
         .dropzone-preview-image {
@@ -3615,7 +3552,6 @@ h2 {
             .season__overview {
                 font-size: 1rem;
                 border-radius: 1rem;
-                /*box-shadow: 0 0 1rem rgba(0, 0, 0, .25) inset;*/
                 font-weight: 300;
                 max-width: 75ch;
                 padding: 1rem 0;
@@ -3634,7 +3570,7 @@ h2 {
 
                 .episode-count {
                     background-color: var(--orange-50);
-                    border-radius: .25rem;
+                    border-radius: 5rem;
                     color: var(--ardoise-10);
                     font-weight: 500;
                     padding: .25rem .5rem;
@@ -3905,7 +3841,6 @@ dialog.episode-list-dialog {
 
                     &.watched {
                         background-color: var(--green);
-                        /*color: var(--green-90);*/
                     }
 
                     svg {
@@ -3941,15 +3876,13 @@ aside:has(.episode__cards) {
     gap: .5rem;
     height: 24rem;
     overflow-x: auto;
-    /*overscroll-behavior: contain;*/
-    padding-block: .5rem 1.5rem;
+    padding-block: 1rem 1.5rem;
     scroll-snap-type: x mandatory;
     transition: opacity 0.6s ease-in-out;
     width: 100%;
 
     .episode-card {
         border-radius: 1.25rem;
-        border: 4px solid hsla(from var(--ardoise-20) h s l / .25);
         display: flex;
         flex-direction: column;
         height: 22rem;
@@ -4045,7 +3978,6 @@ aside:has(.episode__cards) {
                 .episode-number {
                     align-items: center;
                     background-color: var(--orange);
-                    border: 2px solid var(--ardoise-10);
                     border-radius: 50%;
                     color: var(--ardoise-10);
                     display: flex;
@@ -4122,17 +4054,10 @@ aside:has(.episode__cards) {
                     position: relative;
                     width: 5rem;
 
-                    /*&:hover {
-                        .episode-vote-block {
-                            display: flex;
-                        }
-                    }*/
-
                     .episode-vote-block {
                         align-items: center;
                         background-color: hsla(from var(--orange) h s l / .5);
                         border-radius: 5rem;
-                        border: 2px solid hsla(from var(--ardoise-10) h s l / .05);
                         display: flex;
                         height: 2rem;
                         inset: 0;
@@ -4191,7 +4116,6 @@ aside:has(.episode__cards) {
                 }
 
                 .provider-logo {
-                    border: 2px solid var(--select-background-color);
                     border-radius: 5rem;
                     height: 2.25rem;
                     width: 2.25rem;
@@ -4259,7 +4183,6 @@ aside:has(.episode__cards) {
         .blue-light {
             background-color: hsl(from var(--ardoise-30) h s l / .75);
             border: 1px solid hsl(from var(--ardoise-50) h s l / .75);
-            /*border-radius: .25rem;*/
             border-radius: 5rem;
             height: .25rem;
             width: 1rem;
@@ -4415,7 +4338,6 @@ aside:has(.episode__cards) {
         }
 
         svg {
-            /*transform: scale(1.75);*/
             height: 1.5rem;
             width: 1.5rem;
         }
@@ -4458,7 +4380,6 @@ aside:has(.episode__cards) {
     border-radius: 1.25rem;
     display: flex;
     flex-wrap: wrap;
-    /*gap: .25rem;*/
     height: 3.5rem;
     justify-content: center;
     overflow-x: auto;
@@ -4489,7 +4410,6 @@ aside:has(.episode__cards) {
 
         &:hover {
             border: 2px solid var(--orange-50);
-            /*border-radius: 5rem;*/
             transform: scale(1.75);
             z-index: 3;
         }
@@ -4497,14 +4417,12 @@ aside:has(.episode__cards) {
         &:has(+ .quick-link:hover),
         &:hover + .quick-link {
             border: 2px solid hsla(from var(--orange-50) h s l / .5);
-            /*border-radius: 1rem;*/
             transform: scale(1.5);
             z-index: 2;
         }
 
         &:has(+ .quick-link + .quick-link:hover),
         &:hover + .quick-link + .quick-link {
-            /*border-radius: .5rem;*/
             transform: scale(1.20);
             z-index: 1;
         }
@@ -4535,7 +4453,6 @@ aside:has(.episode__cards) {
         width: 2rem;
     }
 
-    /*.quick-future, .future-future {*/
     .quick-link {
         &.first {
             border-bottom-left-radius: 5rem;
@@ -4747,9 +4664,6 @@ aside:has(.episode__cards) {
         box-shadow: 0 0 1rem hsl(0 0 0 / .25);
 
         span {
-            /*background-color: hsla(from var(--ardoise-90) h s l / .2);*/
-            /*border-radius: .5rem;*/
-            /*padding-inline: .5rem;*/
         }
 
         .localization-span {
@@ -4795,8 +4709,6 @@ aside:has(.episode__cards) {
     --episode-aspect-ratio: 16/9;
     width: 100%;
 
-    /*container: episodes / inline-size;*/
-
     .episode-wrapper {
         display: flex;
         flex-direction: column;
@@ -4823,7 +4735,6 @@ aside:has(.episode__cards) {
                 flex-shrink: 0;
                 height: 100%;
                 justify-content: center;
-                /*max-width: 57%;*/
                 position: relative;
                 transition: width 0.3s ease-in-out;
 
@@ -4980,7 +4891,6 @@ aside:has(.episode__cards) {
                 position: relative;
                 transition: width .3s ease-in-out;
                 width: calc(100% - calc(calc(var(--episode-height) * var(--episode-aspect-ratio)) + 4.75rem));
-                /*width: 100%;*/
 
                 .infos-content {
                     display: flex;
@@ -5003,7 +4913,6 @@ aside:has(.episode__cards) {
 
                     .episode-name {
                         align-items: center;
-                        /*color: var(--ardoise-10);*/
                         display: flex;
                         flex-wrap: wrap;
                         font-size: 1.5rem;
@@ -5053,12 +4962,6 @@ aside:has(.episode__cards) {
                             transition: opacity 0.3s ease-in-out;
                             width: 2rem;
                         }
-
-                        /*&:not(:has(form)):hover {
-                            .edit {
-                                display: flex;
-                            }
-                        }*/
                     }
 
                     .episode-name, .episode-overview {
@@ -5153,12 +5056,6 @@ aside:has(.episode__cards) {
                             transition: opacity 0.3s ease-in-out;
                             width: 2rem;
                         }
-
-                        /*&:not(:has(form)):hover {
-                            .edit {
-                                display: flex;
-                            }
-                        }*/
                     }
 
                     .episodes, .runtime {
@@ -5331,8 +5228,6 @@ aside:has(.episode__cards) {
 
                 .select-provider, .select-vote {
                     display: flex;
-                    /*font-size: 1.25rem;
-                    margin-block: unset;*/
                 }
             }
         }
@@ -5449,7 +5344,6 @@ aside:has(.episode__cards) {
                 align-items: center;
                 background-color: var(--orange-40);
                 border-radius: 0;
-                /*border: 2px solid var(--orange-60);*/
                 color: var(--orange-90);
                 display: flex;
                 cursor: pointer;
@@ -5465,7 +5359,6 @@ aside:has(.episode__cards) {
 
                 &:hover {
                     background-color: hsl(from var(--orange-40) h s l / 0.25);
-                    /*border: 2px solid var(--orange-70);*/
                 }
 
                 &:first-child {
@@ -5518,7 +5411,6 @@ aside:has(.episode__cards) {
     .episode-group {
         background-color: hsl(0 0% 0% / .1);
         border-radius: 1rem;
-        box-shadow: 0 0 1rem hsla(0 0% 0% / .25) inset;
         padding: .5rem;
 
         .episode-group-header {
@@ -5575,7 +5467,6 @@ aside:has(.episode__cards) {
 
     .comment {
         display: flex;
-        /*flex-direction: column;*/
         gap: .5rem;
 
         &:last-of-type {
@@ -5635,17 +5526,10 @@ aside:has(.episode__cards) {
     }
 
     .answer-button {
-        /*background-color: hsla(from var(--green-50) h s l / .5);*/
-        /*border-radius: 5rem;*/
         color: hsla(from var(--green-50) h s l / .25);
         cursor: pointer;
-        /*display: inline-flex;*/
-        /*font-size: .875rem;*/
-        /*font-weight: 300;*/
-        /*padding-inline: .75rem;*/
         position: absolute;
         right: 0;
-        /*width: fit-content;*/
 
         &:hover {
             color: var(--green-50);
@@ -6236,7 +6120,6 @@ aside:has(.episode__cards) {
                         }
 
                         .series-infos {
-                            /*border: 1px dashed var(--orange-50);*/
                             bottom: 1.25rem;
                             display: flex;
                             flex-direction: column;
@@ -6282,9 +6165,7 @@ aside:has(.episode__cards) {
                             border: 2px solid var(--orange-40);
                             bottom: .25rem;
                             height: .75rem;
-                            /*left: 0;*/
                             position: absolute;
-                            /*right: 0;*/
 
                             .progress-bar {
                                 background-color: var(--orange-50);
@@ -6489,7 +6370,6 @@ aside:has(.episode__cards) {
 
 .cast, .crew, .guest-stars {
     overflow-x: auto;
-    /*overscroll-behavior: contain;*/
     width: 100%;
 
     .wrapper {
@@ -6502,6 +6382,10 @@ aside:has(.episode__cards) {
 
         .people-card {
             cursor: pointer;
+
+            &:hover {
+                border-color: var(--orange);
+            }
         }
 
         .people {
@@ -6576,8 +6460,6 @@ aside:has(.episode__cards) {
                     width: fit-content;
 
                     &.updated, &.update {
-                        /*background-color: hsl(from var(--orange-50) h s l /.5);*/
-                        /*box-shadow: 0 0 2rem var(--orange-50);*/
                         padding-block: .25rem;
                         text-shadow: 0 0 2rem var(--orange-50);
                     }
@@ -6613,12 +6495,10 @@ aside:has(.episode__cards) {
         justify-content: stretch;
 
         .people:has(.job) {
-            /*height: 100%;*/
-
             .infos {
                 gap: .25rem;
                 height: unset;
-                min-height: 25%;
+                min-height: 15%;
                 overflow: unset;
                 padding: .25rem;
 
@@ -6777,7 +6657,6 @@ aside:has(.episode__cards) {
                         }
 
                         .series-infos {
-                            /*border: 1px dashed var(--orange-50);*/
                             bottom: 1.25rem;
                             display: flex;
                             flex-direction: column;
@@ -6982,13 +6861,6 @@ aside:has(.episode__cards) {
     .episodes .episode-wrapper .episode:hover {
         .user-episode, .user-episode:last-of-type {
             .back-to-top, .back-to-series {
-                /*font-size: 1.25rem;
-                width: 1.75rem;
-
-                svg {
-                    height: 1.25rem;
-                    width: 1.25rem;
-                }*/
             }
         }
     }
@@ -6997,47 +6869,6 @@ aside:has(.episode__cards) {
         font-size: 1rem;
         font-weight: 400;
         height: var(--episode-height);
-
-        /*.add-this-episode, .remove-this-episode,
-        .select-provider, .select-device, .select-vote {
-            font-size: 1.25rem;
-            width: 1.75rem;
-
-            svg {
-                height: 1.25rem;
-                width: 1.25rem;
-            }
-        }
-
-        .select-provider, .select-device, .select-vote {
-            img {
-                height: 1.25rem;
-                width: 1.25rem;
-            }
-
-            .list {
-                right: 2.75rem;
-
-                .item {
-                    height: 2rem;
-                    width: 2rem;
-
-                    img {
-                        height: 2rem;
-                        width: 2rem;
-                    }
-                }
-
-                .separator {
-                    height: 2rem;
-                }
-
-                button {
-                    height: 2rem;
-                    width: 2rem;
-                }
-            }
-        }*/
 
         .select-provider, .select-vote {
             .list {
@@ -7229,12 +7060,6 @@ aside:has(.episode__cards) {
                 .user-episode {
                     border: 2px solid hsla(from var(--orange-40) h s l / .5);
                 }
-
-                /*&:hover {
-                    .infos {
-                        width: calc(100% - 3.75rem) !important;
-                    }
-                }*/
             }
         }
     }
@@ -7299,25 +7124,7 @@ dialog {
     width: 64rem;
     z-index: 10;
 
-    /* background:
-             radial-gradient(circle at 50% 250%, var(--green-80), var(--green-70)) padding-box,
-             linear-gradient(90deg, var(--orange-50), var(--orange-30)) border-box;
-     border: transparent 8px solid;*/
     border-right-width: 0;
-
-    //&::before {
-    //    background: linear-gradient(90deg, var(--orange-50), var(--orange-30)) border-box;
-    //    border: var(--border-width) solid transparent;
-    //    border-right-width: 0;
-    //    border-radius: inherit;
-    //    content: "";
-    //    inset: 0;
-    //    mask: linear-gradient(black) border-box,
-    //    linear-gradient(black) padding-box;
-    //    mask-composite: subtract;
-    //    position: absolute;
-    //    z-index: -1;
-    //}
 
     &.open {
         opacity: 1;
@@ -7401,10 +7208,6 @@ dialog, .side-panel {
             &.flex-2 {
                 flex: 2;
             }
-
-            /*&:has(+ .form-field) {
-                width: 50%;
-            }*/
 
             &:has(button) {
                 justify-content: flex-end;
@@ -7575,7 +7378,6 @@ dialog, .side-panel {
             }
 
             input, textarea {
-                /*background-color: var(--ardoise-80);*/
                 background: hsl(from var(--green-80) h s l / 0.45);
                 border: 2px solid var(--orange-50);
                 color: var(--ardoise-10);
@@ -7601,15 +7403,6 @@ dialog, .side-panel {
                 cursor: copy;
                 outline: 2px dashed var(--green-50);
             }
-
-            /*input[type=file]::file-selector-button {
-                background-color: var(--ardoise-80);
-                border: 2px dashed var(--orange-50);
-                border-radius: .25rem;
-                color: var(--ardoise-10);
-                cursor: pointer;
-                padding: .25rem .5rem;
-            }*/
         }
 
         .submit-row {
@@ -7619,7 +7412,6 @@ dialog, .side-panel {
 
             button {
                 background-color: var(--orange-30);
-                /*border: 2px solid var(--orange-90);*/
                 border-radius: 5rem;
                 color: var(--orange-90);
                 cursor: pointer;
@@ -7677,20 +7469,8 @@ dialog, .side-panel {
     }
 
     .location-images {
-        /*display: flex;
-        gap: .5rem;
-        width: 100%;*/
         max-height: 30rem;
         overflow-y: auto;
-
-        /*.still, .additional-images {
-            display: flex;
-            flex-direction: column;
-        }*/
-
-        /*.additional-images {
-            width: calc(100% - 17rem);
-        }*/
 
         .wrapper {
             display: flex;

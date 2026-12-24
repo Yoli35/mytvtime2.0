@@ -217,7 +217,7 @@
 
             <div class="block-infos user-actions">
                 <div class="wrapper">
-                    <div class="series-status {{ tv.status_css }}">
+                    <div class="series-status glass {{ tv.status_css }}">
                         {% if tv.status == 'Returning Series' and tv.last_episode_to_air is null %}
                             {{ 'Upcoming Series'|trans }}
                         {% elseif tv.status == 'Returning Series' and tv.next_episode_to_air is not null %}
@@ -294,7 +294,7 @@
                                             {% endif %}
                                         </div>
                                         <div class="season__episodes">
-                                            <div class="episode-count">
+                                            <div class="episode-count glass">
                                                 {{ season.episode_count }} {{ (season.episode_count>1?'episodes':'episode')|trans }}
                                             </div>
                                             <div class="watched">

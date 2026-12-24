@@ -334,7 +334,7 @@ export class SeasonComments {
         }
         // Episode comment group
         episodeGroup = document.createElement("div");
-        episodeGroup.classList.add("episode-group");
+        episodeGroup.classList.add("episode-group", "glass");
         episodeGroup.style.order = episodeNumber.toString();
         episodeGroup.setAttribute("id", "episode-comments-" + episodeNumber);
 
