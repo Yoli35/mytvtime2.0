@@ -56,7 +56,7 @@ readonly class ApiCommentMenu
             'ok' => true,
             'update' => true,
             'block' => ($this->renderView)('_blocks/_comment_menu.html.twig', [
-                'seriesList' => $this->episodeCommentRepository->commentCountBySeries(),
+                'seriesList' => $this->episodeCommentRepository->commentCountBySeries($user->getId()),
                 'lastCommentId' => $actualLastCommentId,
             ]),
             'lastCommentId' => $actualLastCommentId,

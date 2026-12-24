@@ -1499,6 +1499,14 @@ label:has(input[type="text"]) {
                 background-color: var(--orange-50);
                 color: var(--orange-90);
             }
+
+            .no-series-found {
+                align-items: center;
+                color: var(--orange-90);
+                display: flex;
+                gap: 1rem;
+                padding: .125rem 1rem;
+            }
         }
     }
 

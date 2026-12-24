@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\Entity\EpisodeComment;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\DBAL\Exception;
+use Doctrine\DBAL\ParameterType;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -41,7 +42,7 @@ class EpisodeCommentRepository extends ServiceEntityRepository
     /**
      * @throws Exception
      */
-    public function commentCountBySeries(): array
+    public function commentCountBySeries(int $userId): array
     {
         $sql = <<<SQL
                     SELECT s.`id`                    AS id,
@@ -55,12 +56,13 @@ class EpisodeCommentRepository extends ServiceEntityRepository
                          LIMIT 1)                    AS last_comment
                     FROM `episode_comment` ec
                         LEFT JOIN `series` s ON s.`id`=ec.`series_id`
+                        INNER JOIN user_series us ON us.`series_id`=s.`id` AND us.`user_id`=:userId
                         LEFT JOIN `series_localized_name` sln ON sln.`series_id`=s.`id`
                     GROUP BY ec.`series_id`, s.`id`, sln.`id`, ec.`season_number`
                     ORDER BY last_comment DESC
                 SQL;
 
-        return $this->em->getConnection()->fetchAllAssociative($sql);
+        return $this->em->getConnection()->fetchAllAssociative($sql, ['userId' => $userId], ['userId' => ParameterType::INTEGER]);
     }
 
     /**

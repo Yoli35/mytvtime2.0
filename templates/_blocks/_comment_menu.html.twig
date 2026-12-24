@@ -7,6 +7,10 @@
                     <div>{{ sl.last_comment|format_datetime('relative_medium', 'short') }}</div>
                 </a>
             </li>
+        {% else %}
+            <li class="debug-comment-item">
+                <div class="no-series-found">{{ ux_icon('mdi:tv-off') }} {{ 'No series with comment found'|trans }}</div>
+            </li>
         {% endfor %}
     </ul>
 </div>
