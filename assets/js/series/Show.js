@@ -168,7 +168,7 @@ export class Show {
                 const element = headerDiv.querySelector(selector);
                 if (element) {
                     element.style.display = element.dataset.display;
-                    const scrollHeight = element.scrollHeight
+                    const scrollHeight = element.scrollHeight;
                     setTimeout(() => {
                         element.style.height = scrollHeight + 'px';
                         element.style.opacity = 1;

@@ -923,18 +923,19 @@ readonly class SeriesService
     public function getUserSeriesAround(int $userId, int $userSeriesId, string $locale): array
     {
         $seriesAround = $this->userSeriesRepository->getUserSeriesAround($userId, $userSeriesId, $locale);
+        dump($seriesAround);
         $previousSeries = null;
         $nextSeries = null;
         if (count($seriesAround) == 2) {
             $previousSeries = $seriesAround[0];
             $nextSeries = $seriesAround[1];
         }
-        if (count($seriesAround) == 1 and $seriesAround[0]['id'] < $userSeriesId) {
+        if (count($seriesAround) == 1 and $seriesAround[0]['us_id'] < $userSeriesId) {
             $previousSeries = $seriesAround[0];
-            $nextSeries = $this->userSeriesRepository->getFirstUserSeries($userId, $locale)[0];
+            $nextSeries = $this->userSeriesRepository->getFirstUserSeries($userId, $locale);
         }
-        if (count($seriesAround) == 1 and $seriesAround[0]['id'] > $userSeriesId) {
-            $previousSeries = $this->userSeriesRepository->getLastUserSeries($userId, $locale)[0];
+        if (count($seriesAround) == 1 and $seriesAround[0]['us_id'] > $userSeriesId) {
+            $previousSeries = $this->userSeriesRepository->getLastUserSeries($userId, $locale);
             $nextSeries = $seriesAround[0];
         }
         return [

@@ -154,7 +154,7 @@ class ImageService
         $tempFile = $this->publicDir . '/images/temp' . $poster_path;
         $imagePath = $this->publicDir . '/series/season_posters/';
 
-        if ($this->fileExist($source, $imagePath . $destination, false)) {
+        if ($this->fileExists($source, $imagePath . $destination, false)) {
             return $destination;
         }
 
@@ -749,7 +749,7 @@ class ImageService
         if ($fileExists and $localSize == $originalSize) {
             return true;
         }*/
-        if ($this->fileExist($imageUrl, $localeFile)) {
+        if ($this->fileExists($imageUrl, $localeFile)) {
             return true;
         }
 
@@ -769,7 +769,7 @@ class ImageService
         }
     }
 
-    private function fileExist(string $imageUrl, string $localeFile, bool $evalSize = true): bool
+    private function fileExists(string $imageUrl, string $localeFile, bool $evalSize = true): bool
     {
         $fileExists = file_exists($localeFile);
         if ($fileExists && $evalSize) {

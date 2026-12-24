@@ -747,6 +747,10 @@ h2 {
     margin-block-start: 4rem;
     width: 100%;
 
+    h2 {
+        border-radius: 5rem;
+    }
+
     h3 {
         align-items: center;
         background-color: hsl(from var(--orange-80) h s l /0.25);
@@ -993,7 +997,7 @@ h2 {
                     background-color: var(--orange-50);
                     border-radius: 5rem;
                     color: var(--ardoise-10);
-                    display: none;
+                    display: block;
                     font-size: 2rem;
                     font-weight: 300;
                     margin-block: auto;
@@ -1391,14 +1395,23 @@ h2 {
             padding-block-end: .5rem;
         }
 
+        .images {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-inline: auto;
+            width: 100%;
+        }
 
         .backdrops, .logos, .posters {
             align-items: center;
             display: flex;
             gap: .5rem;
             justify-content: flex-start;
+            max-width: 100%;
             overflow-x: hidden;
             padding-block-end: .5rem;
+            width: fit-content;
 
             .wrapper {
                 align-items: center;

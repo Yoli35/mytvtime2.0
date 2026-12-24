@@ -700,11 +700,12 @@ class UserSeriesRepository extends ServiceEntityRepository
 
         $sql = <<<SQL
                 SELECT
-                    s.`id` AS id,
-                    IF(sln.`id`, sln.`name`, s.`name`) AS name,
-                    IF(sln.`id`, sln.`slug`, s.`slug`) AS slug,
-                    s.`poster_path` AS poster_path,
-                    us.progress AS progress
+                    us.`id`                      AS us_id,
+                    s.`id`                       AS id,
+                    IFNULL(sln.`name`, s.`name`) AS name,
+                    IFNULL(sln.`slug`, s.`slug`) AS slug,
+                    s.`poster_path`              AS poster_path,
+                    us.progress                  AS progress
                 FROM `user_series` us
                     LEFT JOIN `series` s ON s.`id`=us.`series_id`
                     LEFT JOIN `series_localized_name` sln ON sln.`series_id`=s.`id` AND sln.`locale`=:locale
@@ -744,11 +745,11 @@ class UserSeriesRepository extends ServiceEntityRepository
 
         $sql = <<<SQL
                 SELECT
-                    s.`id` AS id,
-                    IF(sln.`id`, sln.`name`, s.`name`) AS name,
-                    IF(sln.`id`, sln.`slug`, s.`slug`) AS slug,
-                    s.`poster_path` AS poster_path,
-                    us.progress AS progress
+                    s.`id`                       AS id,
+                    IFNULL(sln.`name`, s.`name`) AS name,
+                    IFNULL(sln.`slug`, s.`slug`) AS slug,
+                    s.`poster_path`              AS poster_path,
+                    us.`progress`                AS progress
                 FROM `user_series` us
                     LEFT JOIN `series` s ON s.`id`=us.`series_id`
                     LEFT JOIN `series_localized_name` sln ON sln.`series_id`=s.`id` AND sln.`locale` = :locale
@@ -756,7 +757,7 @@ class UserSeriesRepository extends ServiceEntityRepository
                 ORDER BY us.`id` LIMIT 1
             SQL;
 
-        return $this->getAll($sql, $params, $types);
+        return $this->getAssociative($sql, $params, $types);
     }
 
     /**
@@ -775,11 +776,11 @@ class UserSeriesRepository extends ServiceEntityRepository
 
         $sql = <<<SQL
                 SELECT
-                    s.`id` AS id,
-                    IF(sln.`id`, sln.`name`, s.`name`) AS name,
-                    IF(sln.`id`, sln.`slug`, s.`slug`) AS slug,
-                    s.`poster_path` AS poster_path,
-                    us.progress AS progress
+                    s.`id`                       AS id,
+                    IFNULL(sln.`name`, s.`name`) AS name,
+                    IFNULL(sln.`slug`, s.`slug`) AS slug,
+                    s.`poster_path`              AS poster_path,
+                    us.`progress`                AS progress
                 FROM `user_series` us
                     LEFT JOIN `series` s ON s.`id`=us.`series_id`
                     LEFT JOIN `series_localized_name` sln ON sln.`series_id`=s.`id` AND sln.`locale` = :locale
@@ -787,7 +788,7 @@ class UserSeriesRepository extends ServiceEntityRepository
                 ORDER BY us.`id` DESC LIMIT 1
             SQL;
 
-        return $this->getAll($sql, $params, $types);
+        return $this->getAssociative($sql, $params, $types);
     }
 
     /**
@@ -1621,6 +1622,14 @@ class UserSeriesRepository extends ServiceEntityRepository
     public function getAll(string $sql, array $params = [], array $types = []): array
     {
         return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
+    }
+
+    /**
+     * @throws Exception
+     */
+    public function getAssociative(string $sql, array $params = [], array $types = []): array
+    {
+        return $this->em->getConnection()->fetchAssociative($sql, $params, $types);
     }
 
     /**
