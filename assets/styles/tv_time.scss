@@ -481,7 +481,7 @@ body.screen-saver {
                 .block {
                     position: relative;
 
-                    &:not(:has(.tv-card)) {
+                    &.my-list:not(:has(.tv-card)) {
                         .divider, .content {
                             display: none;
                         }
