@@ -860,6 +860,7 @@ h2 {
 
         .infos {
             align-items: center;
+            color: var(--orange-100);
             display: flex;
             flex-direction: column;
             flex-grow: 1;
@@ -871,38 +872,14 @@ h2 {
 
             &:hover {
                 .infos-content {
+                    gap: clamp(.5rem, 1vw, 2rem);
+
                     .name {
                         width: 100%;
 
                         .localization-tools {
                             display: flex;
                         }
-                    }
-
-                    .series-overview {
-                        display: flex;
-                        height: fit-content !important;
-                        opacity: 1 !important;
-                    }
-
-                    .series-name, .visit-number {
-                        display: block;
-                        height: fit-content !important;
-                        opacity: 1 !important;
-                    }
-                }
-
-                .more-overviews {
-                    display: flex;
-                    gap: 1rem;
-                    height: fit-content !important;
-                    opacity: 1 !important;
-
-                    .overviews, .season-overview {
-                        display: flex;
-                        height: fit-content !important;
-                        opacity: 1 !important;
-                        padding: 1rem;
                     }
                 }
             }
@@ -921,14 +898,14 @@ h2 {
                 border-radius: 2.5rem;
                 display: flex;
                 flex-direction: column;
-                gap: clamp(.5rem, 1vw, 2rem);
+                gap: 0;
                 max-height: 100%;
                 justify-content: flex-start;
                 margin-inline: auto;
                 overflow-y: auto;
                 padding: 2rem;
                 position: relative;
-                transition: all 0.3s ease-in-out;
+                transition: gap 0.3s ease-in-out;
                 width: fit-content;
 
                 .name {
@@ -994,11 +971,11 @@ h2 {
                     height: 0;
                     line-height: 1.1;
                     opacity: 0;
+                    overflow: hidden;
                     transition: opacity 0.3s ease-in-out, height 0.3s ease-in-out;
                 }
 
                 .series-overview {
-                    align-items: center;
                     display: none;
                     font-size: clamp(1.25rem, 1.5vw, 2.5rem);
                     font-weight: 300;
@@ -1008,8 +985,8 @@ h2 {
                     line-height: 1.1;
                     max-width: 75ch;
                     opacity: 0;
+                    overflow: hidden;
                     transition: opacity 0.3s ease-in-out, height 0.3s ease-in-out;
-                    transition-behavior: allow-discrete;
                 }
 
                 .no-air-date {
@@ -1032,36 +1009,19 @@ h2 {
                 gap: 1rem;
                 height: 0;
                 opacity: 0;
+                overflow: hidden;
                 transition: height 0.3s ease-in-out, opacity 0.3s ease-in-out;
-                transition-behavior: allow-discrete;
 
                 .overviews {
-                    display: none;
+                    display: flex;
                     flex-direction: column;
                     gap: .5rem;
-                    height: 0;
                     justify-content: center;
                     margin-inline: auto;
-                    opacity: 0;
-                    overflow: hidden;
-                    transition: opacity 0.3s ease-in-out, height 0.3s ease-in-out;
-                    transition-behavior: allow-discrete;
                     width: fit-content;
 
                     &.localized, &.additional {
                         &:not(:has(.content)) {
-                            display: none;
-                        }
-                    }
-
-                    .localized-h4, .additional-h4 {
-                        font-size: clamp(1.25rem, 1.5vw, 2.5rem);
-                        font-weight: 300;
-                        line-height: 1.1;
-                        padding-block: .25rem;
-                        padding-inline: .5rem;
-
-                        &.hide {
                             display: none;
                         }
                     }
@@ -2282,7 +2242,7 @@ h2 {
 
             .external {
                 background-color: hsla(from var(--orange-40) h s l / .5);
-                border-radius: 1rem;
+                border-radius: 5rem;
                 color: var(--orange-90);
                 font-size: 1.75rem;
                 font-weight: 300;
@@ -6521,7 +6481,7 @@ aside:has(.episode__cards) {
 
     .wrapper {
         display: flex;
-        gap: .1rem;
+        gap: 1rem;
         flex-shrink: 0;
         justify-content: flex-start;
         padding-block: 1rem;
@@ -6536,7 +6496,7 @@ aside:has(.episode__cards) {
             flex-direction: column;
             height: 30rem;
             position: relative;
-            width: 15rem;
+            width: 18rem;
 
             &.small {
                 height: 20rem;
@@ -6551,7 +6511,7 @@ aside:has(.episode__cards) {
                 display: flex;
                 flex-direction: column;
                 gap: 1rem;
-                height: 75%;
+                height: 85%;
                 justify-content: center;
                 text-align: center;
                 width: 100%;
@@ -6583,7 +6543,7 @@ aside:has(.episode__cards) {
                 font-size: 1rem;
                 justify-content: center;
                 line-height: 1.25rem;
-                height: 25%;
+                height: 15%;
                 overflow: hidden;
                 width: 100%;
 

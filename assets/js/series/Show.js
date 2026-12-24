@@ -160,6 +160,32 @@ export class Show {
             }
         });
 
+        const headerDiv = document.querySelector('.series-show .header');
+        const infosDiv = headerDiv.querySelector('.infos');
+        infosDiv.addEventListener('mouseenter', () => {
+            ['.series-name', '.visit-number', '.series-overview', '.more-overviews'].forEach((selector) => {
+                const element = headerDiv.querySelector(selector);
+                if (element) {
+                    element.style.display = element.dataset.display;
+                    const scrollHeight = element.scrollHeight
+                    setTimeout(() => {
+                        element.style.height = scrollHeight + 'px';
+                        element.style.opacity = 1;
+                    }, 0);
+                }
+            });
+        });
+        infosDiv.addEventListener('mouseleave', () => {
+            ['.series-name', '.visit-number', '.series-overview', '.more-overviews'].forEach((selector) => {
+                const element = headerDiv.querySelector(selector);
+                if (element) {
+                    element.style.height = 0;
+                    element.style.opacity = 0;
+                    setTimeout(() => element.style.display = 'none', 300);
+                }
+            });
+        });
+
         /******************************************************************************
          * cast and crew preferred name change monitoring                             *
          ******************************************************************************/
@@ -384,29 +410,29 @@ export class Show {
                     }
                     span2.innerHTML = /*self.svgRightArrow.outerHTML + " " +*/ (d ? (days + " ") : "") + elapsedTime;
                 } else {
-                   /* let dayPart; // today, tomorrow, after tomorrow, x days
-                      let day = Math.floor((airDay - currentDay) / (1000 * 3600 * 24));
-                     if (day === 0) {
-                          if (airDayOfMonth === currentDayOfMonth) {
-                              dayPart = translations["Today"] + " ";
-                          } else {
-                              dayPart = translations["Tomorrow"] + "  ";
-                          }
-                      } else if (day === 1) {
-                          if (currentDayOfMonth - airDayOfMonth === 1) {
-                              dayPart = translations["Tomorrow"];
-                          } else {
-                              dayPart = translations["After tomorrow"] + " ";
-                          }
-                      } else if (day === 2) {
-                          if (currentDayOfMonth - airDayOfMonth === 2) {
-                              dayPart = translations["After tomorrow"] + " ";
-                          } else {
-                              dayPart = "";
-                          }
-                      } else {
-                          dayPart = "";
-                      }*/
+                    /* let dayPart; // today, tomorrow, after tomorrow, x days
+                       let day = Math.floor((airDay - currentDay) / (1000 * 3600 * 24));
+                      if (day === 0) {
+                           if (airDayOfMonth === currentDayOfMonth) {
+                               dayPart = translations["Today"] + " ";
+                           } else {
+                               dayPart = translations["Tomorrow"] + "  ";
+                           }
+                       } else if (day === 1) {
+                           if (currentDayOfMonth - airDayOfMonth === 1) {
+                               dayPart = translations["Tomorrow"];
+                           } else {
+                               dayPart = translations["After tomorrow"] + " ";
+                           }
+                       } else if (day === 2) {
+                           if (currentDayOfMonth - airDayOfMonth === 2) {
+                               dayPart = translations["After tomorrow"] + " ";
+                           } else {
+                               dayPart = "";
+                           }
+                       } else {
+                           dayPart = "";
+                       }*/
                     span2.innerHTML = /*dayPart +*/ (d ? (days + " ") : "") + elapsedTime;
                 }
             }, 1000);
@@ -719,21 +745,21 @@ export class Show {
                         'link': link
                     })
                 })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        addVideoDialog.close();
-                        const block = data.block;
-                        const tempDiv = document.createElement('div');
-                        tempDiv.innerHTML = block;
-                        const newVideoSection = tempDiv.querySelector('#series-videos');
-                        const existingVideos = document.querySelector('#series-videos');
-                        existingVideos.replaceWith(newVideoSection);
-                        self.flashMessage.add('success', data['message']);
-                    } else {
-                        self.flashMessage.add('danger', data['message']);
-                    }
-                });
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            addVideoDialog.close();
+                            const block = data.block;
+                            const tempDiv = document.createElement('div');
+                            tempDiv.innerHTML = block;
+                            const newVideoSection = tempDiv.querySelector('#series-videos');
+                            const existingVideos = document.querySelector('#series-videos');
+                            existingVideos.replaceWith(newVideoSection);
+                            self.flashMessage.add('success', data['message']);
+                        } else {
+                            self.flashMessage.add('danger', data['message']);
+                        }
+                    });
             }
         });
 
