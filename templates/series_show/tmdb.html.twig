@@ -90,7 +90,7 @@
                         <div class="providers">
                             <div class="wrapper">
                                 {% for provider in tv['watch/providers'].flatrate %}
-                                    <div class="provider">
+                                    <div class="provider glass">
                                         <img src="{{ provider.logo_path }}" alt="{{ provider.provider_name }}">
                                         <div>{{ provider.provider_name }}</div>
                                     </div>
@@ -104,7 +104,7 @@
                         <div class="providers">
                             <div class="wrapper">
                                 {% for provider in tv['watch/providers'].rent %}
-                                    <div class="provider">
+                                    <div class="provider glass">
                                         <img src="{{ provider.logo_path }}" alt="{{ provider.provider_name }}">
                                         <div>{{ provider.provider_name }}</div>
                                     </div>
@@ -118,7 +118,7 @@
                         <div class="providers">
                             <div class="wrapper">
                                 {% for provider in tv['watch/providers'].buy %}
-                                    <div class="provider">
+                                    <div class="provider glass">
                                         <img src="{{ provider.logo_path }}" alt="{{ provider.provider_name }}">
                                         <div>{{ provider.provider_name }}</div>
                                     </div>
@@ -132,38 +132,38 @@
                     <h3>{{ 'Key facts'|trans }}</h3>
                     <div class="facts">
                         {% if tv.average_episode_run_time %}
-                            <div class="fact">
+                            <div class="fact glass">
                                 <div class="fact-label">{{ 'Average episode runtime'|trans }}</div>
                                 <div class="fact-content">{{ tv.average_episode_run_time }} {{ 'minutes'|trans }}</div>
                             </div>
                         {% endif %}
-                        <div class="fact">
+                        <div class="fact glass">
                             <div class="fact-label">{{ 'Original name'|trans }}</div>
                             <div class="fact-content">{{ tv.original_name }}</div>
                         </div>
-                        <div class="fact">
+                        <div class="fact glass">
                             <div class="fact-label">{{ 'Original language'|trans }}</div>
                             <div class="fact-content">{{ tv.original_language|language_name }}</div>
                         </div>
-                        <div class="fact">
+                        <div class="fact glass">
                             <div class="fact-label">{{ 'Original Country'|trans }}</div>
                             {% for country in tv.origin_country %}
                                 <div class="fact-content">{{ country|country_name }}</div>
                             {% endfor %}
                         </div>
-                        <div class="fact">
+                        <div class="fact glass">
                             <div class="fact-label">{{ 'Status'|trans }}</div>
                             <div class="fact-content">{{ tv.status|trans }}</div>
                         </div>
                         <div class="fact">
-                            <div class="fact-label">{{ (tv.networks|length>1?'Networks':'Network')|trans }}</div>
+                            {#<div class="fact-label">{{ (tv.networks|length>1?'Networks':'Network')|trans }}</div>#}
                             <div class="networks">
                                 {% if tv.homepage %}
-                                    <a href="{{ tv.homepage }}" target="_blank" rel="noopener noreferrer" class="homepage-link">{{ 'Homepage'|trans }}</a>
+                                    <a href="{{ tv.homepage }}" target="_blank" rel="noopener noreferrer" class="homepage-link glass">{{ 'Homepage'|trans }}</a>
                                 {% endif %}
                                 {% for network in tv.networks %}
                                     <div class="network-detail">
-                                        <div class="frame">
+                                        <div class="frame glass">
                                             {% if network.logo_path %}
                                                 <img src="{{ network.logo_path }}" alt="{{ network.name }}" loading="lazy">
                                             {% else %}
@@ -178,7 +178,7 @@
                             <div class="fact">
                                 <div class="keywords">
                                     {% for k in tv.keywords.results %}
-                                        <div class="keyword" data-title="{{ k.name|trans([], 'keywords') }}">{{ k.name }}</div>
+                                        <div class="keyword glass" data-title="{{ k.name|trans([], 'keywords') }}">{{ k.name }}</div>
                                     {% endfor %}
                                 </div>
                             </div>
