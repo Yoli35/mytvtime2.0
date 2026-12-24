@@ -654,23 +654,23 @@
         {{ include('_blocks/forms/_keyword_translation.html.twig') }}
     </div>
     {{ include('_blocks/series/_map_stuff.html.twig', {locations: locations, mapSettings: mapSettings, addLocationFormData: addLocationFormData}) }}
-    <div id="globs" style="display: none">{# |replace({'\'': '\\\'', '"': '\\"'}}) #}
+    <div id="globs" style="display: none">
         {
-        "seriesId": {{ series.id }},
-        "userSeriesId": {{ userSeries.id }},
-        "messages": {{ messages|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
-        "providers": {{ providers|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
-        "devices": {{ devices|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
-        "translations": {{ translations|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
-        "locations": {{ locations|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
-        "api": {
-        "directLinkCrud": {
-        "create": "{{ path('api_watch_link_series_create') }}",
-        "read": "{{ path('api_watch_link_series_read', {id: 0})|slice(0,-1) }}",
-        "update": "{{ path('api_watch_link_series_update', {id: 0})|slice(0,-1) }}",
-        "delete": "{{ path('api_watch_link_series_delete', {id: 0})|slice(0,-1) }}"
-        }
-        }
+            "seriesId": {{ series.id }},
+            "userSeriesId": {{ userSeries.id }},
+            "messages": {{ messages|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
+            "providers": {{ providers|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
+            "devices": {{ devices|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
+            "translations": {{ translations|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
+            "locations": {{ locations|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
+            "api": {
+                "directLinkCrud": {
+                    "create": "{{ path('api_watch_link_series_create') }}",
+                    "read": "{{ path('api_watch_link_series_read', {id: 0})|slice(0,-1) }}",
+                    "update": "{{ path('api_watch_link_series_update', {id: 0})|slice(0,-1) }}",
+                    "delete": "{{ path('api_watch_link_series_delete', {id: 0})|slice(0,-1) }}"
+                }
+            }
         }
     </div>
     <div id="svgs" style="display: none">

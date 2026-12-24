@@ -245,7 +245,10 @@ window.addEventListener("DOMContentLoaded", () => {
         /******************************************************************************
          * Initialize people cards                                                    *
          ******************************************************************************/
-        new PeopleCard();
+        //new PeopleCard();
+        const preferredName = new PreferredName();
+        const show = new Show(preferredName);
+        show.init(menu);
     }
 
     const userListPage = document.querySelector(".user-lists");

@@ -160,6 +160,7 @@ export class Show {
             }
         });
 
+        //TODO: Sortir ce code dans un autre module à appeler pour series_show/series.html.twig et series_show/tmdb.html.twig
         const headerDiv = document.querySelector('.series-show .header');
         const infosDiv = headerDiv.querySelector('.infos');
         infosDiv.addEventListener('mouseenter', () => {
@@ -185,6 +186,7 @@ export class Show {
                 }
             });
         });
+        // Fin du code spécifique à series_show/tmdb.html.twig
 
         /******************************************************************************
          * cast and crew preferred name change monitoring                             *
@@ -202,6 +204,11 @@ export class Show {
          * Initialize people cards                                                    *
          ******************************************************************************/
         new PeopleCard();
+
+        const isTmdbPage = document.querySelector('.series-show.tmdb-series');
+        if (isTmdbPage) {
+            return;
+        }
 
         /******************************************************************************
          * Animation for the progress bar.                                            *

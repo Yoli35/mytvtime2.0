@@ -52,12 +52,12 @@
                         <div class="name">
                             <h1>
                                 {% if localizedName %}
-                                    <span class="localization-span copy-text">{{ localizedName }}</span><br>
+                                    <span class="localization-span copy-text">{{ localizedName }}</span>
                                 {% else %}
                                     <span class="copy-text">{{ tv.name }}</span>
                                 {% endif %}
                                 {% if tv.first_air_date %}
-                                    ({{ tv.first_air_date|date("Y") }})
+                                    <span>({{ tv.first_air_date|date("Y") }})</span>
                                 {% endif %}
                             </h1>
                             {% if tv.vote_average %}
@@ -259,13 +259,56 @@
             </div>
         </div>
     </div>
+    <div id="globs" style="display: none">
+        {
+            "seriesId": -1,
+            "userSeriesId": -1,
+            "messages": [{{ []|json_encode(constant('JSON_PRETTY_PRINT'))|raw }}],
+            "providers": {{ []|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
+            "devices": {{ []|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
+            "translations": {{ []|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
+            "locations": {{ []|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
+            "api": {
+                "directLinkCrud": {
+                    "create": "{{ path('api_watch_link_series_create') }}",
+                    "read": "{{ path('api_watch_link_series_read', {id: 0})|slice(0,-1) }}",
+                    "update": "{{ path('api_watch_link_series_update', {id: 0})|slice(0,-1) }}",
+                    "delete": "{{ path('api_watch_link_series_delete', {id: 0})|slice(0,-1) }}"
+                }
+            }
+        }
+    </div>
+    <div id="globs-map" style="display: none">
+        {
+            "locations": {{ []|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
+            "bounds": {{ []|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
+            "emptyLocation": {{ []|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
+            "fieldList": {{ []|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
+            "locationImagePath": "/images/map",
+            "poiImagePath": "/images/poi"
+        }
+    </div>
+    <div id="svgs" style="display: none">
+        {{ ux_icon('mdi:content-copy', {id: 'copy', height: '18px', width: '18px'}) }}
+        {{ ux_icon('mdi:asterisk', {id: 'asterisk'}) }}
+        {{ ux_icon('mdi:close', {id: 'cancel' }) }}
+        <div class="svg" id="arrow-down">{{ ux_icon('mdi:arrow-down') }}</div>
+        <div class="svg" id="arrow-up">{{ ux_icon('mdi:arrow-up') }}</div>
+        <div class="svg" id="arrow-left">{{ ux_icon('mdi:arrow-left') }}</div>
+        <div class="svg" id="arrow-right">{{ ux_icon('mdi:arrow-right') }}</div>
+        <div class="svg" id="xmark">{{ ux_icon('mdi:close') }}</div>
+        <div class="svg" id="pen">{{ ux_icon('mdi:pencil') }}</div>
+        <div class="svg" id="copy">{{ ux_icon('mdi:content-paste') }}</div>
+        <div class="svg" id="check">{{ ux_icon('mdi:check') }}</div>
+        <div class="svg" id="trash">{{ ux_icon('mdi:trash') }}</div>
+        <div id="svg-xmark">{{ ux_icon('mdi:close') }}</div>
+        <div id="svg-bookmark">{{ ux_icon('mdi:bookmark') }}</div>
+        <div id="svg-bookmark-outline">{{ ux_icon('mdi:bookmark-outline') }}</div>
+    </div>
     {% if app.user %}
         <a href="{{ path('app_series_add', {id: tv.id}) }}">
             <div class="add-this">{{ 'Add this series to your watchlist'|trans }}</div>
         </a>
     {% endif %}
-    <div id="svgs" style="display: none">
-        {{ ux_icon('mdi:close', {id: 'cancel' }) }}
-    </div>
     {% include '_blocks/_footer.html.twig' %}
 {% endblock %}
