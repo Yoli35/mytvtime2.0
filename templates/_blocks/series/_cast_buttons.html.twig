@@ -1,11 +1,11 @@
 <div class="cast-buttons">
     {% if seasonVotes is defined %}
-        <div class="season-average-vote"{% if seasonVotes.averageVote > 10 %} data-title="{{ seasonVotes.averageVote }} / 10"{% endif %}>
+        <div class="season-average-vote glass"{% if seasonVotes.averageVote > 10 %} data-title="{{ seasonVotes.averageVote }} / 10"{% endif %}>
             <span>{{ seasonVotes.averageVote <= 10 ? (seasonVotes.averageVote > 0 ? seasonVotes.averageVote : '—') : '10+' }}</span> / 10
         </div>
     {% endif %}
     <a href="{{ path('app_tv_series', {id: seriesId, slug: seriesName|slug}) }}">
-        <div class="series-name">
+        <div class="series-name glass">
             {% if seriesLocalizedName %}
                 <span class="localization-span">{{ seriesLocalizedName }}</span>
             {% else %}
@@ -14,7 +14,7 @@
         </div>
     </a>
     {% if "ROLE_ADMIN" in app.user.roles %}
-        <div class="add-cast-button" data-title="{{ 'Add someone to the cast'|trans }}">
+        <div class="add-cast-button glass" data-title="{{ 'Add someone to the cast'|trans }}">
             {{ ux_icon('mdi:plus') }}
         </div>
         {{ include('_blocks/people/_search.html.twig') }}

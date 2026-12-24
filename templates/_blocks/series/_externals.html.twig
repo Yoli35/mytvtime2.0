@@ -5,7 +5,7 @@
         </h2>
         <div class="wrapper">
             {% for e in externals %}
-                <div class="external" data-title="{{ e.name }}">
+                <div class="external glass" data-title="{{ e.name }}">
                     <a href="{{ e.fullUrl }}" target="_blank" rel="noopener noreferrer">
                         {% if e.logoPath %}
                             <img src="{{ e.logoPath }}" alt="{{ e.name }}">

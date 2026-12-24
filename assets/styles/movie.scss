@@ -1437,18 +1437,6 @@ body {
             display: none;
         }
     }
-
-    .glass {
-        backdrop-filter: blur(4rem);
-        background: linear-gradient(to bottom, hsla(from var(--ardoise-90) h s l / .25) 0%, hsla(from var(--ardoise-90) h s l / .5) 100%);
-        border-bottom: 2px solid hsl(from var(--ardoise-10) h s 100% /.25);
-        border-left: 0 solid transparent;
-        border-radius: 1rem;
-        border-right: 0 solid transparent;
-        border-top: 2px solid hsl(from var(--ardoise-10) h s 100% /.25);
-        box-shadow: 0 0 1rem hsl(from var(--ardoise-90) h s l /.5);
-        overflow: clip;
-    }
 }
 
 .blur-background {
