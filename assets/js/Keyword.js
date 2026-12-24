@@ -110,7 +110,7 @@ export class Keyword {
             const field = ' \
                 <div class="form-field">\n \
                     <label for="translated-' + index + '">\n \
-                        <div class="keyword-translation-label">' + keyword + '</div>\n \
+                        <div class="keyword-translation-label glass">' + keyword + '</div>\n \
                         <input id="translated-' + index + '" type="text" data-original="' + keyword + '" value="' + keyword + '">\n \
                     </label>\n \
             </div>\n';/* style="width: ' + self.maxLength + 'ch"*/
