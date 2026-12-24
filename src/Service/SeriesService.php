@@ -143,7 +143,7 @@ readonly class SeriesService
         $tv['seasons'] = $this->seasonService->posters($tv['seasons'], $series->getId(), $tv['id'], $posterUrl);
         $tv['additional_overviews'] = $series->getSeriesAdditionalLocaleOverviews($locale);
         $tv['translations'] = $this->getTranslations($tv['translations']['translations'], $country, $locale);
-        $tv['localized_name'] = $this->getTvLocalizedName($tv, $series, $locale);
+        $tv['localized_name'] = $this->getTvLocalizedName($tv['name'], $tv['translations'], $series, $locale);
         $tv['localized_overviews'] = $series->getLocalizedOverviews($locale);
         $tv['keywords']['results'] = $this->keywordService->saveKeywords($tv['keywords']['results'], 'controller');
         $tv['missing_translations'] = $this->keywordService->keywordsTranslation($tv['keywords']['results'], $locale);
@@ -1152,15 +1152,15 @@ readonly class SeriesService
         return true;
     }
 
-    public function getTvLocalizedName(array $tv, Series $series, string $locale): ?SeriesLocalizedName
+    public function getTvLocalizedName(string $name, array $translations, Series $series, string $locale): ?SeriesLocalizedName
     {
         $newLocalizedName = $series->getLocalizedName($locale);
 
-        if (!$newLocalizedName && $tv['translations'] && $tv['name'] != $tv['translations']['data']['name']) {
-            if (strlen($tv['translations']['data']['name'])) {
+        if (!$newLocalizedName && $translations && $name != $translations['data']['name']) {
+            if (strlen($translations['data']['name'])) {
                 $slugger = new AsciiSlugger();
-                $slug = $slugger->slug($tv['translations']['data']['name'])->lower()->toString();
-                $newLocalizedName = new SeriesLocalizedName($series, $tv['translations']['data']['name'], $slug, $locale);
+                $slug = $slugger->slug($translations['data']['name'])->lower()->toString();
+                $newLocalizedName = new SeriesLocalizedName($series, $translations['data']['name'], $slug, $locale);
                 $this->seriesLocalizedNameRepository->save($newLocalizedName, true);
                 ($this->addFlash)('success', 'The series name “' . $newLocalizedName->getName() . '” has been added to the database.');
             }

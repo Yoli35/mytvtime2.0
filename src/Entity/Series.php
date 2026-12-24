@@ -518,11 +518,11 @@ class Series
         return $this->seriesLocalizedOverviews;
     }
 
-    public function getLocalizedOverview($locale): ?SeriesLocalizedOverview
+    public function getLocalizedOverview(string $locale): array|null
     {
         foreach ($this->seriesLocalizedOverviews as $seriesLocalizedOverview) {
             if ($seriesLocalizedOverview->getLocale() === $locale) {
-                return $seriesLocalizedOverview;
+                return ['overview' => $seriesLocalizedOverview->getOverview(), 'iso_639_1' => $seriesLocalizedOverview->getLocale()];
             }
         }
         return null;
@@ -569,7 +569,7 @@ class Series
         return $this->seriesAdditionalOverviews;
     }
 
-    public function getSeriesAdditionalLocaleOverviews($locale): array
+    public function getSeriesAdditionalLocaleOverviews(string $locale): array
     {
         $additionalLocaleOverviews = [];
         foreach ($this->seriesAdditionalOverviews as $seriesAdditionalOverview) {

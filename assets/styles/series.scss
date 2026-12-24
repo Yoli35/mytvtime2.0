@@ -859,18 +859,50 @@ h2 {
         }
 
         .infos {
-            align-items: flex-end;
+            align-items: center;
             display: flex;
+            flex-direction: column;
             flex-grow: 1;
+            gap: 1rem;
             height: fit-content;
             position: relative;
-            transition: padding-block-start 0.3s ease-in-out;
+            transition: height 0.3s ease-in-out;
+            transition-behavior: allow-discrete;
 
             &:hover {
                 .infos-content {
-                    .series-overview, .overviews, .season-overview {
+                    .name {
+                        width: 100%;
+
+                        .localization-tools {
+                            display: flex;
+                        }
+                    }
+
+                    .series-overview {
+                        display: flex;
                         height: fit-content !important;
                         opacity: 1 !important;
+                    }
+
+                    .series-name, .visit-number {
+                        display: block;
+                        height: fit-content !important;
+                        opacity: 1 !important;
+                    }
+                }
+
+                .more-overviews {
+                    display: flex;
+                    gap: 1rem;
+                    height: fit-content !important;
+                    opacity: 1 !important;
+
+                    .overviews, .season-overview {
+                        display: flex;
+                        height: fit-content !important;
+                        opacity: 1 !important;
+                        padding: 1rem;
                     }
                 }
             }
@@ -884,8 +916,7 @@ h2 {
 
             .infos-content {
                 align-items: flex-start;
-                //background-color: hsla(from var(--grey-50) h s l / .1);
-                background: linear-gradient(to bottom, hsla(from var(--ardoise-90) h s l / 0) 0%, hsla(from var(--ardoise-90) h s l / 0) 100%);
+                background-color: hsl(from var(--orange) h s l / .5);
                 color: var(--ardoise-10);
                 border-radius: 2.5rem;
                 display: flex;
@@ -893,23 +924,19 @@ h2 {
                 gap: clamp(.5rem, 1vw, 2rem);
                 max-height: 100%;
                 justify-content: flex-start;
+                margin-inline: auto;
                 overflow-y: auto;
                 padding: 2rem;
                 position: relative;
                 transition: all 0.3s ease-in-out;
-                width: 100%;
-
-                &:hover {
-                    background: linear-gradient(to bottom, hsla(from var(--ardoise-90) h s l / .25) 0%, hsla(from var(--ardoise-90) h s l / .5) 100%);
-                    box-shadow: inset 0 0 5rem 1rem hsl(0 0 0 /.5), 0 0 .5rem hsl(0 0 0 /.5);
-                }
+                width: fit-content;
 
                 .name {
                     align-items: flex-start;
                     display: flex;
                     margin-block: auto 0;
+                    /*padding: 2rem;*/
                     position: relative;
-                    width: 100%;
 
                     h1 {
                         font-size: clamp(1rem, 5vw, 4rem);
@@ -920,21 +947,6 @@ h2 {
 
                         .localization-span, .from-schedule {
                             font-weight: 300;
-                        }
-
-                        span {
-                            position: relative;
-
-                            .copy-badge {
-                                right: -2.5rem;
-                                top: -.5rem;
-                            }
-
-                            &:hover {
-                                .copy-badge {
-                                    opacity: 1;
-                                }
-                            }
                         }
                     }
 
@@ -960,9 +972,34 @@ h2 {
                     }
                 }
 
+                .localization-tools {
+                    display: none;
+                }
+
+                .series-name {
+                    display: none;
+                    font-size: clamp(1rem, 5vw, 4rem);
+                    font-weight: 100;
+                    height: 0;
+                    line-height: clamp(1.25rem, 6.25vw, 5rem);
+                    opacity: 0;
+                    overflow: hidden;
+                    transition: opacity 0.3s ease-in-out, height 0.3s ease-in-out;
+                }
+
+                .visit-number {
+                    display: none;
+                    font-size: 1rem;
+                    font-weight: 300;
+                    height: 0;
+                    line-height: 1.1;
+                    opacity: 0;
+                    transition: opacity 0.3s ease-in-out, height 0.3s ease-in-out;
+                }
+
                 .series-overview {
                     align-items: center;
-                    display: flex;
+                    display: none;
                     font-size: clamp(1.25rem, 1.5vw, 2.5rem);
                     font-weight: 300;
                     gap: .5rem;
@@ -975,17 +1012,41 @@ h2 {
                     transition-behavior: allow-discrete;
                 }
 
+                .no-air-date {
+                    background-color: var(--orange-50);
+                    border-radius: 5rem;
+                    color: var(--ardoise-10);
+                    display: none;
+                    font-size: 2rem;
+                    font-weight: 300;
+                    margin-block: auto;
+                    margin-inline: auto;
+                    padding-block: 1.25rem;
+                    padding-inline: 2.5rem;
+                }
+            }
+
+            .more-overviews {
+                display: none;
+                flex-wrap: wrap;
+                gap: 1rem;
+                height: 0;
+                opacity: 0;
+                transition: height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+                transition-behavior: allow-discrete;
+
                 .overviews {
-                    display: flex;
+                    display: none;
                     flex-direction: column;
                     gap: .5rem;
                     height: 0;
                     justify-content: center;
+                    margin-inline: auto;
                     opacity: 0;
                     overflow: hidden;
                     transition: opacity 0.3s ease-in-out, height 0.3s ease-in-out;
                     transition-behavior: allow-discrete;
-                    width: 100%;
+                    width: fit-content;
 
                     &.localized, &.additional {
                         &:not(:has(.content)) {
@@ -996,6 +1057,7 @@ h2 {
                     .localized-h4, .additional-h4 {
                         font-size: clamp(1.25rem, 1.5vw, 2.5rem);
                         font-weight: 300;
+                        line-height: 1.1;
                         padding-block: .25rem;
                         padding-inline: .5rem;
 
@@ -1006,24 +1068,26 @@ h2 {
 
                     .overview {
                         align-items: center;
+                        border-radius: 2rem;
                         display: flex;
-                        font-size: clamp(1rem, 1.25vw, 1.75rem);
+                        font-size: clamp(1.25rem, 1.5vw, 2.5rem);
                         gap: .5rem;
                         line-height: 1.1em;
                         justify-content: flex-start;
                         max-width: 75ch;
+                        min-height: 9.25rem;
+                        overflow: clip;
                         width: 100%;
 
                         &.localized, &.additional {
-                            font-weight: 100;
-                            letter-spacing: .05rem;
+                            padding-inline-end: 2rem;
                             position: relative;
 
                             .content {
-                                border-radius: .5rem;
+                                border-radius: 2rem;
                                 display: block;
                                 margin-block-end: unset;
-                                padding: .5rem;
+                                padding: 2rem;
 
                                 &::after {
                                     content: "";
@@ -1042,17 +1106,20 @@ h2 {
                             }
 
                             .tools {
+                                backdrop-filter: blur(1rem);
                                 background-color: hsla(from var(--ardoise-90) h s l / .5);
-                                border-radius: .25rem;
+                                border-radius: .75rem;
                                 display: flex;
+                                flex-direction: column;
                                 gap: .5rem;
                                 margin-inline-start: auto;
                                 opacity: 0;
                                 padding: .5rem;
                                 position: absolute;
-                                right: -1rem;
+                                right: 1rem;
                                 top: 1rem;
                                 transition: opacity 0.3s ease-in-out;
+                                z-index: 1;
 
                                 .source, .locale, .edit {
                                     background-color: var(--orange-50);
@@ -1093,26 +1160,14 @@ h2 {
                             }
 
                             &:nth-child(odd) {
-                                border-left: 4px solid hsl(from var(--orange) h s l / .5);
+                                background-color: hsl(from var(--orange) h s l / .5);
                             }
 
                             &:nth-child(even) {
-                                border-left: 4px solid hsl(from var(--green) h s l / .5);
+                                background-color: hsl(from var(--green) h s l / .5);
                             }
                         }
                     }
-                }
-
-                .no-air-date {
-                    background-color: var(--orange-50);
-                    border-radius: 5rem;
-                    color: var(--ardoise-10);
-                    font-size: 2rem;
-                    font-weight: 300;
-                    margin-block: auto;
-                    margin-inline: auto;
-                    padding-block: 1.25rem;
-                    padding-inline: 2.5rem;
                 }
             }
 
@@ -1290,7 +1345,6 @@ h2 {
                 color: var(--ardoise-10);
                 cursor: pointer;
                 display: flex;
-                flex: 1;
                 font-size: 1.25rem;
                 font-weight: 300;
                 gap: .5rem;
@@ -1298,7 +1352,7 @@ h2 {
                 height: 3rem;
                 line-height: 1.25em;
                 overflow-x: auto;
-                padding-inline: 1rem;
+                padding-inline: 2rem;
                 text-wrap: nowrap;
                 text-overflow: ellipsis;
                 width: fit-content;
@@ -2228,8 +2282,7 @@ h2 {
 
             .external {
                 background-color: hsla(from var(--orange-40) h s l / .5);
-                border-radius: .5rem;
-                border: 4px solid hsl(from var(--ardoise-20) h s l / .25);
+                border-radius: 1rem;
                 color: var(--orange-90);
                 font-size: 1.75rem;
                 font-weight: 300;
@@ -2407,14 +2460,13 @@ h2 {
                     .provider {
                         align-items: center;
                         background-color: hsl(from var(--ardoise-20) h s l / .25);
-                        border-radius: .5rem;
-                        border: 4px solid hsl(from var(--ardoise-20) h s l / .25);
+                        border-radius: 5rem;
                         display: flex;
                         flex-shrink: 0;
                         gap: .5rem;
                         height: 3rem;
                         justify-content: center;
-                        padding-inline-end: .5rem;
+                        padding-inline-end: 1.5rem;
                         transition: background-color .25s ease-in-out, border-color .25s ease-in-out, color .25s ease-in-out;
 
                         &:hover {
@@ -2436,7 +2488,7 @@ h2 {
                 align-items: center;
                 display: flex;
                 flex-wrap: wrap;
-                gap: .5rem;
+                gap: 1rem;
                 justify-content: center;
 
                 &.hidden {
@@ -2446,7 +2498,7 @@ h2 {
                 .fact {
                     align-items: center;
                     background-color: hsla(from var(--ardoise-90) h s l / .1);
-                    border-radius: .25rem;
+                    border-radius: 1rem;
                     display: flex;
                     gap: .5rem;
                     justify-content: center;
@@ -6469,10 +6521,10 @@ aside:has(.episode__cards) {
 
     .wrapper {
         display: flex;
-        gap: .5rem;
+        gap: .1rem;
         flex-shrink: 0;
         justify-content: flex-start;
-        padding-block-end: 1rem;
+        padding-block: 1rem;
         padding-inline: 1rem;
 
         .people-card {

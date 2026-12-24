@@ -70,7 +70,7 @@ class ApiSeriesOverview extends AbstractController
         ]);
     }
 
-    #[Route('/remove/{id}', name: 'remove', requirements: ['id' => Requirement::DIGITS], methods: ['POST'])]
+    #[Route('/remove/{id}', name: 'remove', requirements: ['id' => Requirement::DIGITS], methods: ['DELETE'])]
     public function remove(Request $request, int $id): Response
     {
         $data = json_decode($request->getContent(), true);

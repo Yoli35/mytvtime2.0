@@ -122,7 +122,7 @@ final class SeriesShowController extends AbstractController
             $this->seriesRepository->save($series, true);
             $localizedName = $series->getLocalizedName($locale);
             $localizedOverview = $series->getLocalizedOverview($locale);
-            $localizedOverview = $localizedOverview?->getOverview() ?? null;
+            $localizedOverview = $localizedOverview ? $localizedOverview['overview'] : null;
         } else {
             $localization = $this->localizeSeries($tv);
             $localizedName = $localization['localizedName'];
@@ -1085,7 +1085,8 @@ final class SeriesShowController extends AbstractController
         return $this->getQuickLinks($quickLinks);
     }
 
-    private function getQuickLinks(array $quickLinks): array{
+    private function getQuickLinks(array $quickLinks): array
+    {
         $count = count($quickLinks);
         if ($count <= 10) {
             $quickLinks[0]['class'] .= ' first';

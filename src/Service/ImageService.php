@@ -143,8 +143,10 @@ class ImageService
         return $image;
     }
 
-    public function seasonPosterToWebp(string $poster_path, string $base_url): ?string
+    public function seasonPosterToWebp(?string $poster_path, string $base_url): ?string
     {
+        if (!$poster_path) return null;
+
         $source = $base_url . $poster_path;
 
         $destination = pathinfo($poster_path, PATHINFO_FILENAME) . '.webp';

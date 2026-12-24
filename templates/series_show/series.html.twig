@@ -65,15 +65,14 @@
                             {% endif %}
                         </div>
                     </div>
-                    <div class="infos-content">
+                    <div class="infos-content glass">
                         <div class="name">
                             <h1>
-                                {% if tv.localized_name and tv.localized_name != series.name %}
-                                    <span class="localization-span copy-text">{{ tv.localized_name.name }}</span><br>
-                                {% elseif tv.original_language != app.locale and tv.name == tv.original_name and tv.translations and tv.translations.data.name %}
-                                    <span class="localization-span copy-text">{{ tv.translations.data.name }}</span><br>
+                                {% if tv.localized_name and tv.localized_name.name != series.name %}
+                                    <span class="localization-span copy-text">{{ tv.localized_name.name }}</span>
+                                {% else %}
+                                    <span class="name-span copy-text">{{ series.name }}</span>
                                 {% endif %}
-                                <span class="name-span copy-text">{{ series.name }}</span>
                                 {% if series.firstAirDate %}
                                     <span title="{{ series.firstAirDate|date("d/m/Y") }}">({{ series.firstAirDate|date("Y") }})</span>
                                 {% elseif series.schedules|length %}
@@ -86,22 +85,44 @@
                             {% endif %}
                             {{ include('_blocks/translations/_tools.html.twig', {type: 'series', hidden: 0}) }}
                         </div>
+                        {% if tv.localized_name and tv.localized_name.name != series.name %}
+                            <div class="series-name">
+                                <span class="name-span copy-text">{{ series.name }}</span>
+                            </div>
+                        {% endif %}
                         {{ include('_blocks/forms/_delete_overview.html.twig') }}
                         {{ include('_blocks/forms/_localized_name.html.twig', {localized_name: tv.localized_name}) }}
                         {{ include('_blocks/forms/_overview.html.twig', {sources: tv.sources}) }}
-                        <h5>
+                        <div class="visit-number">
                             {% set n = series.visitNumber+1 %}
                             {% if n > 1000 %}
                                 {% set n = (n / 1000)|round(1, 'floor') ~ 'k' %}
                             {% endif %}
                             {{ n }} {{ (n > 1 ? 'visits':'visit')|trans }} - {{ 'Added at'|trans }} {{ userSeries.addedAt|format_date('long') }}
-                        </h5>
-                        <div class="series-overview copy-text"><div class="content">{{ tv.overview }}</div></div>
-                        <div class="localized overviews">
-{#                            <h4 class="localized-h4">{{ 'Localized overviews'|trans }}</h4>#}
+                        </div>
+                        <div class="series-overview copy-text">
+                            <div class="content">{{ tv.overview }}</div>
+                        </div>
+
+                        {% if series.updates %}
+                            <h4>{{ 'Updates'|trans }}</h4>
+                            <div class="updates">
+                                <div class="wrapper">
+                                    {% for update in series.updates %}
+                                        <div class="update">{{ update }}</div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        {% endif %}
+                        {% if series.firstAirDate is null %}
+                            <div class="no-air-date">{{ 'No date yet'|trans }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="more-overviews">
+                        <div class="localized overviews" data-title="{{ 'Localized overviews'|trans }}">
                             {% if tv.localized_overviews|length %}
                                 {% for overview in tv.localized_overviews %}
-                                    <div class="localized overview" data-id="{{ overview.id }}">
+                                    <div class="localized overview glass" data-id="{{ overview.id }}">
                                         <div class="content copy-text" data-overview="{{ overview.overview }}">
                                             {{ overview.overview|nl2br }}
                                         </div>
@@ -118,11 +139,10 @@
                                 {% endfor %}
                             {% endif %}
                         </div>
-                        <div class="additional overviews">
-                            <h4 class="additional-h4">{{ 'Additional overviews'|trans }}</h4>
+                        <div class="additional overviews" data-title="{{ 'Additional overviews'|trans }}">
                             {% if tv.additional_overviews|length %}
                                 {% for overview in tv.additional_overviews %}
-                                    <div class="additional overview" data-id="{{ overview.id }}" data-source-id="{{ overview.source.id }}">
+                                    <div class="additional overview glass" data-id="{{ overview.id }}" data-source-id="{{ overview.source.id }}">
                                         <div class="content copy-text" data-overview="{{ overview.overview }}">
                                             <img src="{{ overview.source.LogoPath }}" alt="{{ overview.source.name }}">{{ overview.overview|nl2br }}
                                         </div>
@@ -144,19 +164,6 @@
                                 {% endfor %}
                             {% endif %}
                         </div>
-                        {% if series.updates %}
-                            <h4>{{ 'Updates'|trans }}</h4>
-                            <div class="updates">
-                                <div class="wrapper">
-                                    {% for update in series.updates %}
-                                        <div class="update">{{ update }}</div>
-                                    {% endfor %}
-                                </div>
-                            </div>
-                        {% endif %}
-                        {% if series.firstAirDate is null %}
-                            <div class="no-air-date">{{ 'No date yet'|trans }}</div>
-                        {% endif %}
                     </div>
                 </div>
                 {% if oldSeriesAdded %}
@@ -186,7 +193,7 @@
                     {% if series.seriesAround.previous %}
                         {% set previousSeries = series.seriesAround.previous %}
                         <a href="{{ path('app_tv_series', {id: previousSeries.id, slug: previousSeries.slug}) }}"
-                           class="previous-series" data-title="{{ 'Previous series'|trans }}">
+                           class="previous-series glass" data-title="{{ 'Previous series'|trans }}">
                             {{ ux_icon('mdi:arrow-left-bold') }}
                             {{ previousSeries.name }} ({{ previousSeries.progress|format_number({max_fraction_digit:2}) }}%)
                             {% if previousSeries.poster_path %}
@@ -197,7 +204,7 @@
                     {% if series.seriesAround.next %}
                         {% set nextSeries = series.seriesAround.next %}
                         <a href="{{ path('app_tv_series', {id: nextSeries.id, slug: nextSeries.slug}) }}"
-                           class="next-series" data-title="{{ 'Next series'|trans }}">
+                           class="next-series glass" data-title="{{ 'Next series'|trans }}">
                             {{ nextSeries.name }} ({{ nextSeries.progress|format_number({max_fraction_digit:2}) }}%)
                             {{ ux_icon('mdi:arrow-right-bold') }}
                             {% if nextSeries.poster_path %}
@@ -324,9 +331,9 @@
                                         {#                                        }); #}
                                         {#                                    </script> #}
                                         {% if season.season_number > 0 %}
-                                        <div class="view-episode-list" data-season-id="{{ userSeries.userSeasons|filter(userSeason => userSeason.seasonNumber == season.season_number)|first.id }}">
-                                            {{ ux_icon('mdi:view-list') }}
-                                        </div>
+                                            <div class="view-episode-list" data-season-id="{{ userSeries.userSeasons|filter(userSeason => userSeason.seasonNumber == season.season_number)|first.id }}">
+                                                {{ ux_icon('mdi:view-list') }}
+                                            </div>
                                         {% endif %}
                                     </div>
                                 </div>
@@ -380,7 +387,7 @@
                                     <h2>{{ 'Streaming'|trans }}</h2>
                                     <div class="wrapper">
                                         {% for provider in tv['watch/providers'].flatrate %}
-                                            <div class="provider" data-title="{{ provider.provider_name }}">
+                                            <div class="provider glass" data-title="{{ provider.provider_name }}">
                                                 <img src="{{ provider.logo_path }}" alt="{{ provider.provider_name }}">
                                                 <div>{{ provider.provider_name }}</div>
                                             </div>
@@ -393,7 +400,7 @@
                                     <h2>{{ 'Rental'|trans }}</h2>
                                     <div class="wrapper">
                                         {% for provider in tv['watch/providers'].rent %}
-                                            <div class="provider" data-title="{{ provider.provider_name }}">
+                                            <div class="provider glass" data-title="{{ provider.provider_name }}">
                                                 <img src="{{ provider.logo_path }}" alt="{{ provider.provider_name }}">
                                                 <div>{{ provider.provider_name }}</div>
                                             </div>
@@ -406,7 +413,7 @@
                                     <h2>{{ 'Purchase'|trans }}</h2>
                                     <div class="wrapper">
                                         {% for provider in tv['watch/providers'].buy %}
-                                            <div class="provider" data-title="{{ provider.provider_name }}">
+                                            <div class="provider glass" data-title="{{ provider.provider_name }}">
                                                 <img src="{{ provider.logo_path }}" alt="{{ provider.provider_name }}">
                                                 <div>{{ provider.provider_name }}</div>
                                             </div>
@@ -425,20 +432,20 @@
                     <h2>{{ 'Key facts'|trans }}</h2>
                     <div class="facts">
                         {% if tv.average_episode_run_time %}
-                            <div class="fact">
+                            <div class="fact glass">
                                 <div class="fact-label">{{ 'Average episode runtime'|trans }}</div>
                                 <div class="fact-content">{{ tv.average_episode_run_time }} {{ 'minutes'|trans }}</div>
                             </div>
                         {% endif %}
-                        <div class="fact">
+                        <div class="fact glass">
                             <div class="fact-label">{{ 'Original name'|trans }}</div>
                             <div class="fact-content">{{ tv.original_name }}</div>
                         </div>
-                        <div class="fact">
+                        <div class="fact glass">
                             <div class="fact-label">{{ 'Original language'|trans }}</div>
                             <div class="fact-content">{{ tv.original_language|language_name }}</div>
                         </div>
-                        <div class="fact">
+                        <div class="fact glass">
                             <div class="fact-label">{{ 'Original Country'|trans }}</div>
                             {% for country in tv.origin_country %}
                                 <div class="fact-content"><span>{{ getEmojiFlag(country) }}</span> {{ country|country_name }}</div>
@@ -451,7 +458,7 @@
                             <div class="fact">
                                 <div class="networks">
                                     {% if tv.homepage %}
-                                        <a href="{{ tv.homepage }}" target="_blank" rel="noopener noreferrer" class="homepage-link">{{ 'Homepage'|trans }}</a>
+                                        <a href="{{ tv.homepage }}" target="_blank" rel="noopener noreferrer" class="homepage-link glass">{{ 'Homepage'|trans }}</a>
                                     {% endif %}
                                     {% for network in tv.networks %}
                                         <div class="network-detail">
@@ -463,7 +470,7 @@
                                                 {% endif %}
                                             </div>
                                             {% if network.homepage %}
-                                                <a href="{{ network.homepage }}" target="_blank" rel="noopener noreferrer" class="network-name">
+                                                <a href="{{ network.homepage }}" target="_blank" rel="noopener noreferrer" class="network-name glass">
                                                     <div class="link">{{ ux_icon('mdi:external-link') }}</div>
                                                 </a>
                                             {% endif %}
@@ -615,7 +622,7 @@
             <div class="content column">
                 {% if tv.similar.total_results %}
                     <div class="series-group">
-                        <h2>{{ 'Similar series'|trans }}</h2>
+                        <h2 class="glass">{{ 'Similar series'|trans }}</h2>
                         <div class="wrapper">
                             <div class="content">
                                 {% for s in tv.similar.results %}
@@ -628,7 +635,7 @@
 
                 {% if tv.lists.total_results %}
                     <div class="series-group">
-                        <h2>{{ 'Lists'|trans }}</h2>
+                        <h2 class="glass">{{ 'Lists'|trans }}</h2>
                         <div class="lists">
                             <ul>
                                 {% for list in tv.lists.results %}
@@ -649,21 +656,21 @@
     {{ include('_blocks/series/_map_stuff.html.twig', {locations: locations, mapSettings: mapSettings, addLocationFormData: addLocationFormData}) }}
     <div id="globs" style="display: none">{# |replace({'\'': '\\\'', '"': '\\"'}}) #}
         {
-            "seriesId": {{ series.id }},
-            "userSeriesId": {{ userSeries.id }},
-            "messages": {{ messages|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
-            "providers": {{ providers|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
-            "devices": {{ devices|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
-            "translations": {{ translations|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
-            "locations": {{ locations|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
-            "api": {
-                "directLinkCrud": {
-                    "create": "{{ path('api_watch_link_series_create') }}",
-                    "read": "{{ path('api_watch_link_series_read', {id: 0})|slice(0,-1) }}",
-                    "update": "{{ path('api_watch_link_series_update', {id: 0})|slice(0,-1) }}",
-                    "delete": "{{ path('api_watch_link_series_delete', {id: 0})|slice(0,-1) }}"
-                }
-            }
+        "seriesId": {{ series.id }},
+        "userSeriesId": {{ userSeries.id }},
+        "messages": {{ messages|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
+        "providers": {{ providers|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
+        "devices": {{ devices|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
+        "translations": {{ translations|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
+        "locations": {{ locations|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
+        "api": {
+        "directLinkCrud": {
+        "create": "{{ path('api_watch_link_series_create') }}",
+        "read": "{{ path('api_watch_link_series_read', {id: 0})|slice(0,-1) }}",
+        "update": "{{ path('api_watch_link_series_update', {id: 0})|slice(0,-1) }}",
+        "delete": "{{ path('api_watch_link_series_delete', {id: 0})|slice(0,-1) }}"
+        }
+        }
         }
     </div>
     <div id="svgs" style="display: none">
