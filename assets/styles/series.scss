@@ -5411,6 +5411,8 @@ aside:has(.episode__cards) {
     display: flex;
     flex-direction: column;
     gap: .25rem;
+    margin-inline: auto;
+    width: min(75ch, 100%);
 
     .episode-group {
         background-color: hsl(0 0% 0% / .1);
