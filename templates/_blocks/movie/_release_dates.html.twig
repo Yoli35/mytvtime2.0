@@ -10,8 +10,7 @@
             {% else %}
                 {% if movie.release_date %}
                     <div class="release-date">
-                        <div class="note">{{ 'Release date'|trans }}</div>
-                        <div class="release-date">{{ movie.release_date|date("d/m/Y") }}</div>
+                        <div class="release-date">{{ movie.release_date|format_date("relative_full")|capitalize }}</div>
                     </div>
                 {% endif %}
             {% endfor %}

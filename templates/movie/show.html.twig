@@ -52,11 +52,10 @@
                         <div class="title">
                             <h1>
                                 {% if movie.localized_name|length %}
-                                    <span class="localization-span copy-text">{{ movie.localized_name.name }}</span><br>
-                                    {# {% elseif movie.translations and movie.original_language != app.locale and movie.title == movie.original_title and movie.translations.data.title %}
-                                    <span class="localization-span copy-text">{{ movie.translations.data.title }}</span><br> #}
+                                    <span class="localization-span copy-text">{{ movie.localized_name.name }}</span>
+                                {% else %}
+                                    <span class="name-span copy-text">{{ movie.title }}</span>
                                 {% endif %}
-                                <span class="name-span copy-text">{{ movie.title }}</span>
                                 {% if movie.release_date %}
                                     <span title="{{ movie.release_date|date("d/m/Y") }}">({{ movie.release_date|date("Y") }})</span>
                                 {% endif %}
@@ -74,6 +73,9 @@
                         {{ include('_blocks/forms/_localized_name.html.twig', {localized_name: movie.localized_name}) }}
                         {{ include('_blocks/forms/_overview.html.twig', {sources: movie.sources}) }}
                         {{ include('_blocks/forms/_overview_conflict.html.twig') }}
+                        {% if movie.tagline|length %}
+                            <div class="movie-tagline copy-text">{{ ux_icon('mdi:format-quote-open') }}{{ movie.tagline }}{{ ux_icon('mdi:format-quote-close') }}</div>
+                        {% endif %}
                         {% if movie.overview|length %}
                             <div class="movie-overview copy-text">{{ movie.overview|nl2br }}</div>
                         {% endif %}
@@ -108,7 +110,7 @@
             <main>
                 <section>
                     {% if movie.release_date|date("Y-m-d") > 'now'|date('Y-m-d') %}
-                        <div class="coming-soon-banner">
+                        <div class="coming-soon-banner glass">
                             {{ movie.release_date|format_date('relative_long')|capitalize }}
                         </div>
                     {% endif %}
@@ -118,20 +120,20 @@
                                 <div class="wrapper">
                                     {{ include('_blocks/_watch_links.html.twig', {type: 'movie', media: movie}) }}
                                     <div class="watch-button" data-um-id="{{ userMovie.id }}">
-                                        <div class="mark-as-viewed{% if userMovie.lastViewedAt %} viewed{% endif %}">
+                                        <div class="mark-as-viewed glass{% if userMovie.lastViewedAt %} viewed{% endif %}">
                                             <div class="mark-as-viewed-eye">{{ ux_icon('mdi:eye') }}</div>
                                             <div class="mark-as-viewed-plus">{{ ux_icon('mdi:plus') }}</div>
                                         </div>
                                         {% for viewDate in userMovie.viewArray %}
-                                            <div class="watched-at" data-watched-at="{{ viewDate|date("Y-m-d H:i:s", "UTC") }}">
+                                            <div class="watched-at glass" data-watched-at="{{ viewDate|date("Y-m-d H:i:s", "UTC") }}">
                                                 {{ viewDate|format_datetime('relative_full', 'short', timezone: timezone)|capitalize }}
                                             </div>
                                         {% endfor %}
                                         {% if userMovie.lastViewedAt %}
-                                            <div class="watched-at" data-watched-at="{{ userMovie.lastViewedAt|date("Y-m-d H:i:s", "UTC") }}"> {{ userMovie.lastViewedAt|format_datetime('relative_full', 'short', timezone: timezone)|capitalize }}</div>
+                                            <div class="watched-at glass" data-watched-at="{{ userMovie.lastViewedAt|date("Y-m-d H:i:s", "UTC") }}"> {{ userMovie.lastViewedAt|format_datetime('relative_full', 'short', timezone: timezone)|capitalize }}</div>
                                         {% endif %}
                                     </div>
-                                    <div class="rating">
+                                    <div class="rating glass">
                                         <div class="rating-stars">
                                             <div class="stars" data-trans-rating="Cancel rating|{{ 'Cancel rating'|trans }}" data-trans-star="star|{{ 'star'|trans }}" data-trans-stars="stars|{{ 'stars'|trans }}">
                                                 {% for i in 1..10 %}
@@ -142,7 +144,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="actions">
+                                    <div class="actions glass">
                                         {#                                <div class="action toggle-pinned-movie{% if userMovie.userPinnedSeries %} pinned{% endif %}" data-title="{{ (userMovie.userPinnedSeries ? "Remove from pinned series" : "Add to pinned series")|trans }}"> #}
                                         {#                                    {{ ux_icon('fa6-solid:paperclip') }} #}
                                         {#                                </div> #}
@@ -181,16 +183,16 @@
                 <section>
                     <div class="navigation">
                         {% if previousUserMovie %}
-                            <a href="{{ path('app_movie_show', {'id': previousUserMovie.id}) }}" class="previous" data-title="{{ previousUserMovie.title }}">
+                            <a href="{{ path('app_movie_show', {'id': previousUserMovie.id}) }}" class="previous glass" data-title="{{ previousUserMovie.title }}">
                                 <div class="poster"><img src="/movies/posters{{ previousUserMovie.poster_path }}" alt="Previous movie"></div>
                                 {{ ux_icon('mdi:chevron-double-left') }}
                                 <div class="title">{{ previousUserMovie.title }}</div>
                                 <div class="year">({{ previousUserMovie.year }})</div>
                             </a>
                         {% endif %}
-                        <a href="{{ path('app_movie_index') }}" class="my-movies">{{ 'My movies'|trans }}</a>
+                        <a href="{{ path('app_movie_index') }}" class="my-movies glass">{{ 'My movies'|trans }}</a>
                         {% if nextUserMovie %}
-                            <a href="{{ path('app_movie_show', {'id': nextUserMovie.id}) }}" class="next" data-title="{{ nextUserMovie.title }}">
+                            <a href="{{ path('app_movie_show', {'id': nextUserMovie.id}) }}" class="next glass" data-title="{{ nextUserMovie.title }}">
                                 <div class="title">{{ nextUserMovie.title }}</div>
                                 <div class="year">({{ nextUserMovie.year }})</div>
                                 {{ ux_icon('mdi:chevron-double-right') }}

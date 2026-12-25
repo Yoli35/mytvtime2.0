@@ -356,10 +356,10 @@ body {
             justify-content: center;
             margin-block: auto 5rem;
             margin-inline: auto;
+            max-width: 200ch;
             padding-inline: 2rem;
             position: relative;
             transition: padding-block .2s ease-in-out, width .2s ease-in-out;
-            width: fit-content;
 
             .infos-content {
                 align-items: flex-start;
@@ -432,7 +432,11 @@ body {
                     transition-behavior: allow-discrete;
                 }
 
-                .movie-overview {
+                .movie-tagline {
+                    font-style: italic;
+                }
+
+                .movie-overview, .movie-tagline {
                     color: var(--ardoise-10);
                     display: none;
                     font-size: clamp(1rem, 1.5vw, 2rem);
@@ -441,7 +445,6 @@ body {
                     height: 0;
                     line-height: clamp(1.25rem, 1.875vw, 2.5rem);
                     opacity: 0;
-                    padding: 1rem;
                     transition: opacity 0.3s ease-in-out, height 0.3s ease-in-out;
                     transition-behavior: allow-discrete;
                     width: min(60ch, 100%);
@@ -586,7 +589,7 @@ body {
                         display: flex;
                     }
 
-                    .added-at, .movie-overview, .overviews {
+                    .added-at, .movie-tagline, .movie-overview, .overviews {
                         display: flex;
                         height: fit-content;
                         opacity: 1;
@@ -609,6 +612,8 @@ body {
             flex-wrap: wrap;
             gap: 1rem;
             height: 0;
+            margin-inline: auto;
+            max-width: 200ch;
             opacity: 0;
             overflow: hidden;
             padding-block-end: 1rem;
@@ -657,7 +662,8 @@ body {
                 }
 
                 .tagline {
-                    text-transform: italic;
+                    gap: 0;
+                    font-style: italic;
                 }
 
                 .overview {
@@ -704,6 +710,7 @@ body {
             font-weight: 300;
             line-height: 1.1em;
             justify-content: center;
+            margin-block-start: 3rem;
             margin-inline: auto;
             padding: 1rem 5rem;
             width: fit-content;
@@ -1009,7 +1016,7 @@ body {
                 font-size: 1.25rem;
                 gap: .5rem;
                 height: 3rem;
-                outline: 4px solid hsl(from var(--ardoise-10) h s l / .25);
+                padding-block: .25rem;
 
                 .title {
                     overflow: hidden;
@@ -1051,9 +1058,11 @@ body {
 
             .previous {
                 padding-inline-end: 1rem;
+                padding-inline-start: .25rem;
             }
 
             .next {
+                padding-inline-end: .25rem;
                 padding-inline-start: 1rem;
             }
         }
@@ -1157,10 +1166,7 @@ body {
                             background-color: var(--orange-50);
                             border-radius: 5rem;
                             cursor: pointer;
-                            /*display: flex;*/
                             height: 3.5rem;
-                            /*justify-content: center;*/
-                            outline: 4px solid hsl(from var(--ardoise-10) h s l / .25);
                             position: relative;
                             width: 3.5rem;
 
@@ -1212,7 +1218,6 @@ body {
                             font-size: 1.5rem;
                             font-weight: 300;
                             height: 3.5rem;
-                            outline: 4px solid hsl(from var(--ardoise-10) h s l / .25);
                             padding-inline: 1.5rem;
 
                             &:has(.watched-at-modify) {
