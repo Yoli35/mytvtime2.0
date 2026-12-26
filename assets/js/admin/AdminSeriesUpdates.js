@@ -23,28 +23,74 @@ export class AdminSeriesUpdates {
         this.urls = this.globs['urls'];
         this.units = this.globs['units'];
         this.api_series_update_series = this.globs['api_series_update_series'];
+        this.api_series_update_ids = this.globs['api_series_update_ids'];
         const svgs = document.querySelector("#svgs");
         this.rightArrow = svgs.querySelector("#right-arrow");
         this.init();
     }
 
     init() {
-        const updatesButton = document.querySelector("#admin-series-updates");
-        const forceUpdateSwitch = document.querySelector("#admin-series-force-update");
+        window.addEventListener('visibilitychange', (e) => {
+            if (document.visibilityState === 'visible') {
+                fetch(self.api_series_update_ids)
+                    .then(response => response.json())
+                    .then(data => {
+                        this.ids = data.ids;
+                    });
+            }
+        });
+
+        const updatesButton = document.querySelector("#admin-all-series-updates");
+        const updateButton = document.querySelector("#admin-one-series-updates");
+        const forceUpdateSwitch = document.querySelector("#admin-series-force-updates");
+        const seriesOffsetInput = document.querySelector("#admin-series-offset-updates");
+        const seriesLimitInput = document.querySelector("#admin-series-limit-updates");
+        const seriesIdInput = document.querySelector("#admin-series-id-updates");
         const goToTopButton = document.querySelector('.go-to-top');
         const goToBottomButton = document.querySelector('.go-to-bottom');
 
         updatesButton.addEventListener("click", () => {
             const updateDiv1 = self.newUpdateDiv("updates header");
-            self.newLine([{'className': 'header', 'label': 'Starting updates...'}], updateDiv1);
-            /*const updateDiv2 = self.newUpdateDiv("updates after header");
-            self.newLine([], updateDiv2);*/
-            updatesButton.setAttribute("disabled", "");
+            self.newLine([{'className': 'header', 'label': 'Starting updates…'}], updateDiv1);
+            self.disableButtons();
 
             self.forceUpdate = forceUpdateSwitch.checked;
-            self.startIndex = 0;
+            self.offset = seriesOffsetInput.value;
+            self.limit = seriesLimitInput.value;
+            if (self.offset < 0 || self.offset > self.ids.length) {
+                self.newLine([{'className': 'error', 'label': 'Invalid offset / limit values…'}], updateDiv1);
+                self.newLine([{'className': 'footer, aborted', 'label': 'Updates check aborted'}], updateDiv1);
+                seriesOffsetInput.focus();
+                self.enableButtons();
+                return;
+            }
+            if (self.limit < 1 || self.offset + self.limit > self.ids.length) {
+                seriesLimitInput.focus();
+                self.enableButtons();
+                return;
+            }
             self.startDate = new Date();
-            self.updates();
+            self.updates('all');
+        });
+
+        updateButton.addEventListener("click", () => {
+            const updateDiv1 = self.newUpdateDiv("updates header");
+            self.newLine([{'className': 'header', 'label': 'Starting updates...'}], updateDiv1);
+            self.disableButtons();
+
+            self.forceUpdate = forceUpdateSwitch.checked;
+            self.offset = seriesOffsetInput.value;
+            self.limit = seriesLimitInput.value;
+            self.series = self.ids.find(id => id.id === parseInt(seriesIdInput.value));
+            if (!self.series) {
+                self.newLine([{'className': 'not-found', 'label': 'Series not found…'}], updateDiv1);
+                self.newLine([{'className': 'footer, aborted', 'label': 'Updates check aborted'}], updateDiv1);
+                seriesIdInput.focus();
+                self.enableButtons();
+                return;
+            }
+            self.startDate = new Date();
+            self.updates('one');
         });
 
         goToBottomButton.addEventListener("click", () => {
@@ -60,13 +106,30 @@ export class AdminSeriesUpdates {
         })
     }
 
-    updates() {
-        const count = self.ids.length;
-        const limit = 5;
-        let arr = self.ids.slice(self.startIndex, self.startIndex + limit);
-        let blockStart = 100 * self.startIndex / count;
-        let blockEnd = 100 * (self.startIndex + limit) / count;
+    disableButtons() {
+        const buttons = document.querySelectorAll(".admin__button");
+        buttons.forEach(button => {
+            button.disabled = true;
+        });
+    }
+
+    enableButtons() {
+        const buttons = document.querySelectorAll(".admin__button");
+        buttons.forEach(button => {
+            button.disabled = false;
+        });
+    }
+
+    updates(type) {
+        const one = type === 'one';
+        let offset = one ? 0 : self.offset;
+        const limit = one ? 1 : self.limit;
+        let arr = one ? [self.series] : self.ids.slice(offset, offset + limit);
+        const count = arr.length;
+        let blockStart = 100 * offset / count;
+        let blockEnd = 100 * (offset + limit) / count;
         if (blockEnd > 100) blockEnd = 100;
+
         const data = {
             ids: arr,
             force: self.forceUpdate,
@@ -74,6 +137,7 @@ export class AdminSeriesUpdates {
             blockStart: blockStart,
             blockEnd: blockEnd
         };
+
         fetch(self.api_series_update_series,
             {
                 method: 'POST',
@@ -100,17 +164,14 @@ export class AdminSeriesUpdates {
                     }
                     self.displayInfos(data['progressInfos']);
                 });
-                if (data['results'].length + self.startIndex >= count) {
-                    /*const updateDiv1 = self.newUpdateDiv("updates before footer");
-                    self.newLine([], updateDiv1);*/
+                if (data['results'].length + limit >= count) {
                     self.endDate = new Date();
                     const elapsed = (self.endDate.getTime() - self.startDate.getTime()) / 1000;
                     const updateDiv2 = self.newUpdateDiv("updates footer");
                     self.newLine([{'className': 'footer', 'label': 'Updates completed in ' + elapsed + ' seconds.'}], updateDiv2);
-                    const updatesButton = document.querySelector("#admin-series-updates");
-                    updatesButton.removeAttribute("disabled");
+                    self.enableButtons();
                 } else {
-                    self.startIndex += limit;
+                    offset += limit;
                     self.updates();
                 }
             }
@@ -140,7 +201,15 @@ export class AdminSeriesUpdates {
         lineDiv.classList.add("admin__series__updates__line");
         arr.forEach(item => {
             const itemDiv = document.createElement("div");
-            itemDiv.classList.add(item.className);
+            // Si className contient une virgule, on la transforme en tableau
+            if (item.className && item.className.includes(',')) {
+                const classNames = item.className.split(',');
+                classNames.forEach(className => {
+                    itemDiv.classList.add(className.trim());
+                });
+            } else {
+                itemDiv.classList.add(item.className);
+            }
             itemDiv.appendChild(document.createTextNode(item.label));
             lineDiv.appendChild(itemDiv);
         })

@@ -50,6 +50,13 @@ readonly class SeasonService
      */
     public function refreshSeason(Series $series, int $seasonNumber, string $locale, ?Season $season): ?Season
     {
+        $countries = [
+            'fr'=>'FR',
+            'en'=>'US',
+            'es'=>'ES',
+            'ko'=>'KR',
+            'de'=>'DE'
+        ];
         $tmdbSeason = json_decode($this->tmdbService->getTvSeason($series->getTmdbId(), $seasonNumber, $locale), true);
         if (!$tmdbSeason || isset($tmdbSeason['error']) || !isset($tmdbSeason['id'])) {
             return $season;
@@ -57,7 +64,7 @@ readonly class SeasonService
 
         $now = new DateTimeImmutable();
         if (!$season) {
-            $season = new Season($series, $tmdbSeason['id'], $locale, $now);
+            $season = new Season($series, $tmdbSeason['id'], $countries[$locale], $locale, $now);
         }
         $season->update($tmdbSeason, $now);
         $this->seasonRepository->save($season);

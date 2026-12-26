@@ -59,11 +59,18 @@ class Season
     #[ORM\OrderBy(['episodeNumber' => SortDirection::Ascending])]
     private Collection $episodes;
 
-    public function __construct(Series $series, int $tmdbId, string $locale, DateTimeImmutable $now)
+    #[ORM\Column(length: 2, nullable: true)]
+    private ?string $iso_639_1 = null;
+
+    #[ORM\Column(length: 2, nullable: true)]
+    private ?string $iso_3166_1 = null;
+
+    public function __construct(Series $series, int $tmdbId, string $iso_3166_1, string $iso_639_1, DateTimeImmutable $now)
     {
         $this->series = $series;
         $this->tmdbId = $tmdbId;
-        $this->locale = $locale;
+        $this->iso_3166_1 = $iso_3166_1;
+        $this->iso_639_1 = $iso_639_1;
         $this->createdAt = $now;
         $this->updatedAt = $now;
         $this->episodes = new ArrayCollection();
@@ -123,9 +130,23 @@ class Season
         return $this->locale;
     }
 
+    public function setLocale(?string $locale): static
+    {
+        $this->locale = $locale;
+
+        return $this;
+    }
+
     public function getAirDate(): ?DateTimeImmutable
     {
         return $this->airDate;
+    }
+
+    public function setAirDate(?DateTimeImmutable $airDate): static
+    {
+        $this->airDate = $airDate;
+
+        return $this;
     }
 
     public function getName(): ?string
@@ -133,9 +154,23 @@ class Season
         return $this->name;
     }
 
+    public function setName(?string $name): static
+    {
+        $this->name = $name;
+
+        return $this;
+    }
+
     public function getOverview(): ?string
     {
         return $this->overview;
+    }
+
+    public function setOverview(?string $overview): static
+    {
+        $this->overview = $overview;
+
+        return $this;
     }
 
     public function getPosterPath(): ?string
@@ -143,9 +178,23 @@ class Season
         return $this->posterPath;
     }
 
+    public function setPosterPath(?string $posterPath): static
+    {
+        $this->posterPath = $posterPath;
+
+        return $this;
+    }
+
     public function getSeasonNumber(): ?int
     {
         return $this->seasonNumber;
+    }
+
+    public function setSeasonNumber(int $seasonNumber): static
+    {
+        $this->seasonNumber = $seasonNumber;
+
+        return $this;
     }
 
     public function getCreatedAt(): ?DateTimeImmutable
@@ -156,6 +205,13 @@ class Season
     public function getUpdatedAt(): ?DateTimeImmutable
     {
         return $this->updatedAt;
+    }
+
+    public function setUpdatedAt(DateTimeImmutable $updatedAt): static
+    {
+        $this->updatedAt = $updatedAt;
+
+        return $this;
     }
 
     /**
@@ -169,5 +225,29 @@ class Season
     public function getEpisode(int $tmdbId): ?Episode
     {
         return $this->episodes->get($tmdbId);
+    }
+
+    public function getIso_639_1(): ?string
+    {
+        return $this->iso_639_1;
+    }
+
+    public function setIso_639_1(?string $iso_639_1): static
+    {
+        $this->iso_639_1 = $iso_639_1;
+
+        return $this;
+    }
+
+    public function getIso_3166_1(): ?string
+    {
+        return $this->iso_3166_1;
+    }
+
+    public function setIso_3166_1(?string $iso_3166_1): static
+    {
+        $this->iso_3166_1 = $iso_3166_1;
+
+        return $this;
     }
 }

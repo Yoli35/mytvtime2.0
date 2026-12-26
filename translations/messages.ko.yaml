@@ -119,6 +119,8 @@ English: 영어
 'Episodes watched in the last %dayCount% hours (%count%)': '최근 %dayCount%시간 동안 시청한 에피소드 (%count%)'
 'Episodes watched in the last %dayCount% days (%count%)': '최근 %dayCount%일 동안 시청한 에피소드 (%count%)'
 French: 프랑스어
+German: 독일어
+Spanish: 스페인어
 Guest: 게스트
 'Hide preview': '미리보기 숨기기'
 Home: 홈
@@ -1158,8 +1160,10 @@ Address: 주소
 'Already in blocked list': '이미 차단 목록에 있습니다'
 Calculate: 계산
 Channel: 채널
+'Check all series': '모든 시리즈 확인'
 'Check for updates': '업데이트 확인'
 'Check if airing series have a new poster': '현재 방영 중인 시리즈에 새 포스터가 있는지 확인하기'
+'Check one series': '한 개의 시리즈 확인'
 Check: 확인
 City: 도시
 Coordinates: '연락처 세부 정보'

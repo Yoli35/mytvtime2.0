@@ -146,6 +146,9 @@ class Series
     #[ORM\ManyToMany(targetEntity: Keyword::class, inversedBy: 'series')]
     private Collection $keywords;
 
+    #[ORM\Column(length: 2, nullable: true)]
+    private ?string $iso_639_1 = null;
+
     public function __construct()
     {
         $this->episodeComments = new ArrayCollection();
@@ -887,6 +890,18 @@ class Series
     public function removeKeyword(Keyword $keyword): static
     {
         $this->keywords->removeElement($keyword);
+
+        return $this;
+    }
+
+    public function getIso_639_1(): ?string
+    {
+        return $this->iso_639_1;
+    }
+
+    public function setIso_639_1(?string $iso_639_1): static
+    {
+        $this->iso_639_1 = $iso_639_1;
 
         return $this;
     }

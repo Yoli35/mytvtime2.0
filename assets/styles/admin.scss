@@ -1076,6 +1076,25 @@
         justify-content: center;
         padding: 1rem;
 
+        &:has(.row) {
+            flex-direction: column;
+
+            .row {
+                align-items: center;
+                display: flex;
+                justify-content: space-between;
+                width: 100%;
+
+                label Span {
+                    flex-shrink: 0;
+                }
+
+                .admin__button {
+                    margin-inline-start: auto;
+                }
+            }
+        }
+
         .tools {
             display: flex;
             flex-direction: column;
@@ -1469,7 +1488,7 @@
         .admin__button {
             align-items: center;
             background-color: hsla(from var(--orange-40) h s l / .5);
-            border-radius: .25rem;
+            border-radius: 5rem;
             border: 2px solid var(--orange-50);
             color: var(--ardoise-10);
             cursor: pointer;
@@ -1486,7 +1505,7 @@
         }
 
         .admin__button[disabled] {
-            background-color: hsla(from var(--ardoise-80) h s l / .5);
+            background-color: hsla(from var(--orange-20) h s l / .5);
             border-color: hsla(from var(--ardoise-90) h s l / .5);
             color: var(--ardoise-30);
             cursor: not-allowed;
@@ -1583,7 +1602,7 @@
                 display: flex;
                 flex-direction: column;
                 gap: .25rem;
-                margin-inline: auto;
+                width: 100%;
 
                 &.row {
                     flex-direction: row;
@@ -1603,6 +1622,7 @@
                     font-size: 1rem;
                     gap: 1rem;
                     padding: .25rem;
+                    width: 100%;
 
                     .header, .footer {
                         background-color: hsla(from var(--ardoise-60) h s l / .5);
@@ -1612,7 +1632,7 @@
                         padding: .25rem 1rem;
                     }
 
-                    .ended, .updated, .passed, .no-changes, .not-found {
+                    .ended, .updated, .passed, .no-changes, .error, .not-found {
                         align-items: center;
                         border-radius: .25rem;
                         color: var(--ardoise-10);
@@ -1620,7 +1640,11 @@
                         font-weight: bold;
                         height: 1.5rem;
                         justify-content: center;
-                        width: 8rem;
+                        padding: .25rem 1rem;
+                    }
+
+                    .aborted {
+                        background-color: var(--orange);
                     }
 
                     .ended {
@@ -1639,7 +1663,7 @@
                         background-color: var(--ardoise-50);
                     }
 
-                    .not-found {
+                    .error, .not-found {
                         background-color: var(--red-50);
                     }
 
@@ -1652,7 +1676,7 @@
                         font-weight: bold;
                         overflow-x: auto;
                         text-wrap: nowrap;
-                        width: 20rem;
+                        width: 17.5rem;
                     }
 
                     .localized-name {

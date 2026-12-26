@@ -73,23 +73,23 @@ class AdminController extends AbstractController
         private readonly PeopleCreditService               $peopleCreditService,
         private readonly PeopleRepository                  $peopleRepository,
         private readonly PointOfInterestCategoryRepository $pointOfInterestCategoryRepository,
-        private readonly PointOfInterestImageRepository $pointOfInterestImageRepository,
-        private readonly PointOfInterestRepository      $pointOfInterestRepository,
-        private readonly ProviderService                $providerService,
-        private readonly SeriesRepository               $seriesRepository,
-        private readonly SeasonRepository               $seasonRepository,
-        private readonly SeasonService                  $seasonService,
-        private readonly SeriesService                  $seriesService,
-        private readonly SettingsRepository             $settingsRepository,
-        private readonly TMDBService                    $tmdbService,
-        private readonly TranslatorInterface            $translator,
-        private readonly UserEpisodeCheckService        $userEpisodeCheckService,
-        private readonly UserRepository                 $userRepository,
-        private readonly UserSeriesRepository           $userSeriesRepository,
-        private readonly VideoCategoryRepository        $categoryRepository,
-        private readonly YoutubeController              $youtubeController,
-        private readonly VideoRepository                $videoRepository,
-        private readonly WatchProviderRepository        $watchProviderRepository
+        private readonly PointOfInterestImageRepository    $pointOfInterestImageRepository,
+        private readonly PointOfInterestRepository         $pointOfInterestRepository,
+        private readonly ProviderService                   $providerService,
+        private readonly SeriesRepository                  $seriesRepository,
+        private readonly SeasonRepository                  $seasonRepository,
+        private readonly SeasonService                     $seasonService,
+        private readonly SeriesService                     $seriesService,
+        private readonly SettingsRepository                $settingsRepository,
+        private readonly TMDBService                       $tmdbService,
+        private readonly TranslatorInterface               $translator,
+        private readonly UserEpisodeCheckService           $userEpisodeCheckService,
+        private readonly UserRepository                    $userRepository,
+        private readonly UserSeriesRepository              $userSeriesRepository,
+        private readonly VideoCategoryRepository           $categoryRepository,
+        private readonly YoutubeController                 $youtubeController,
+        private readonly VideoRepository                   $videoRepository,
+        private readonly WatchProviderRepository           $watchProviderRepository
     )
     {
     }
@@ -379,7 +379,8 @@ class AdminController extends AbstractController
                     if (key_exists('error', $tmdbSeason))
                         continue;
                     $now = new DateTimeImmutable();
-                    $dbSeason = new Season($dbSeries, $tmdbSeason['id'], 'fr', $now);
+                    //TODO: Gérer les différentes locales
+                    $dbSeason = new Season($dbSeries, $tmdbSeason['id'], 'FR', 'fr', $now);
                     $dbSeason->update($tmdbSeason, $now);
                     $this->seasonRepository->save($dbSeason, true);
                 }
@@ -405,7 +406,7 @@ class AdminController extends AbstractController
                 ];
             }
         }
-        if (!$optionDry) $this->seasonService->posters($seasons,  $dbSeries->getId(), $tv['id'], $posterUrl);
+        if (!$optionDry) $this->seasonService->posters($seasons, $dbSeries->getId(), $tv['id'], $posterUrl);
 
         if ($updatedSeason) {
             $this->seasonRepository->flush();
@@ -488,7 +489,7 @@ class AdminController extends AbstractController
                 'api' => '/api/resources/',
                 'health' => '/health',
                 'swagger' => [
-                    'metadata' =>[
+                    'metadata' => [
                         'name' => 'Metadata',
                         'value' => '/',
                     ],
@@ -496,19 +497,19 @@ class AdminController extends AbstractController
                         'name' => 'Profile',
                         'value' => '/profile/',
                     ],
-                    'spec'=>[
+                    'spec' => [
                         'name' => 'Swagger',
                         'value' => '/swagger/',
                     ],
-                    'data json'=>[
+                    'data json' => [
                         'name' => 'Data (json)',
                         'value' => '/data/',
                     ],
-                    'data csv'=>[
+                    'data csv' => [
                         'name' => 'Data (csv)',
                         'value' => '/data/cvs/',
                     ],
-                    'data json stream'=>[
+                    'data json stream' => [
                         'name' => 'Data (json stream)',
                         'value' => '/data/json/',
                     ],

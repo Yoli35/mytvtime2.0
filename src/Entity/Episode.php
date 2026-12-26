@@ -65,6 +65,12 @@ class Episode
     #[ORM\Column]
     private ?DateTimeImmutable $updatedAt = null;
 
+    #[ORM\Column(length: 2, nullable: true)]
+    private ?string $iso_639_1 = null;
+
+    #[ORM\Column(length: 2, nullable: true)]
+    private ?string $iso_3166_1 = null;
+
     public function __construct(Season $season, int $tmdbId, DateTimeImmutable $now)
     {
         $this->series = $season->getSeries();
@@ -169,5 +175,29 @@ class Episode
     public function getUpdatedAt(): ?DateTimeImmutable
     {
         return $this->updatedAt;
+    }
+
+    public function getIso_639_1(): ?string
+    {
+        return $this->iso_639_1;
+    }
+
+    public function setIso_639_1(?string $iso_639_1): static
+    {
+        $this->iso_639_1 = $iso_639_1;
+
+        return $this;
+    }
+
+    public function getIso_3166_1(): ?string
+    {
+        return $this->iso_3166_1;
+    }
+
+    public function setIso_3166_1(?string $iso_3166_1): static
+    {
+        $this->iso_3166_1 = $iso_3166_1;
+
+        return $this;
     }
 }

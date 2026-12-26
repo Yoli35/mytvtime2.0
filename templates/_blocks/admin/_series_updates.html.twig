@@ -1,12 +1,34 @@
 <section class="admin__tools">
     {# <div class="admin__wip">{{ 'Work in progress'|trans }}</div> #}
-    <div class="admin__button" id="admin-series-updates">{{ 'Check for updates'|trans }}</div>
-    <label class="admin__label">
-        <input type="checkbox" switch id="admin-series-force-update" name="forceUpdate" checked>
-        <span class="admin__checkbox__label">{{ 'Force update'|trans }}</span>
-    </label>
+    <div class="row">
+        {{ 'Check for updates'|trans }}
+        <label for="admin-series-force-updates" class="admin__label">
+            <input type="checkbox" switch id="admin-series-force-updates" name="forceUpdate" checked>
+            <span class="admin__checkbox__label">{{ 'Force update'|trans }}</span>
+        </label>
+    </div>
+    <div class="row">
+        <label for="admin-series-offset-updates" class="admin__label">
+            <span class="admin__checkbox__label">{{ 'Series ID'|trans }}</span>
+            <input type="number" id="admin-series-offset-updates" name="offset" value="0">
+        </label>
+        <label for="admin-series-limit-updates" class="admin__label">
+            <span class="admin__checkbox__label">{{ 'Series ID'|trans }}</span>
+            <input type="number" id="admin-series-limit-updates" name="limit" value="5">
+        </label>
+        <button class="admin__button" id="admin-all-series-updates">{{ 'Check all series'|trans }}</button>
+    </div>
+    <div class="row">
+        <label for="admin-series-id-updates" class="admin__label">
+            <span class="admin__checkbox__label">{{ 'Series ID'|trans }}</span>
+            <input type="number" id="admin-series-id-updates" name="seriesId" value="">
+        </label>
+        <button class="admin__button" id="admin-one-series-updates">{{ 'Check one series'|trans }}</button>
+    </div>
     {% if lastUpdateString %}
-        <div id="progress-infos">{{ 'Last update'|trans }} {{ lastUpdateString }} ({{ lastDurationString }})</div>
+        <div class="row">
+            <div id="progress-infos">{{ 'Last update'|trans }} {{ lastUpdateString }} ({{ lastDurationString }})</div>
+        </div>
     {% endif %}
 </section>
 <section class="admin__series__updates">
@@ -18,10 +40,11 @@
 
 <div id="globs" style="display: none;">
     {
-        "ids": {{ ids|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
-        "units": {{ units|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
-        "urls": {{ urls|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
-        "api_series_update_series": "{{ path('api_series_update_series') }}"
+    "ids": {{ ids|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
+    "units": {{ units|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
+    "urls": {{ urls|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
+    "api_series_update_series": "{{ path('api_series_update_series') }}",
+    "api_series_update_ids": "{{ path('api_series_update_ids') }}"
     }
 </div>
 <div id="svgs" style="display: none;">
