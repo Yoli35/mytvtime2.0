@@ -13,7 +13,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-#[Route('/{_locale}/user/list', name: 'app_user_list_', requirements: ['_locale' => 'en|fr|ko'])]
+#[Route('/{_locale}/user/list', name: 'app_user_list_', requirements: ['_locale' => 'fr|en|es|de|ko'])]
 final class UserListController extends AbstractController
 {
     public function __construct(

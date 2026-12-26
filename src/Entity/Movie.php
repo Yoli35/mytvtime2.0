@@ -42,7 +42,7 @@ class Movie
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $posterPath = null;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     private ?DateTimeInterface $releaseDate = null;
 
     #[ORM\Column(nullable: true)]

@@ -28,7 +28,7 @@ class SeriesBroadcastSchedule
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     private ?DateTimeImmutable $firstAirDate = null;
 
-    #[ORM\Column(type: Types::TIME_MUTABLE)]
+    #[ORM\Column(type: Types::TIME_IMMUTABLE)]
     private ?DateTimeInterface $airAt = null;
 
     #[ORM\Column(type: 'json')]

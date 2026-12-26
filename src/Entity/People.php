@@ -27,10 +27,10 @@ class People
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $biography;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     private ?DateTimeInterface $birthday;
 
-    #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
+    #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     private ?DateTimeInterface $deathday;
 
     #[ORM\Column]
