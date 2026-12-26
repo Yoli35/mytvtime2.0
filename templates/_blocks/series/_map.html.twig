@@ -27,11 +27,11 @@
                     </div>
                 </li>
                 {% for location in locations %}
-                    <li class="location-item" data-loc-id="{{ location.id }}" style="--location-anchor: --location-{{ location.id }}">
+                    <li class="location-item glass" data-loc-id="{{ location.id }}" style="--location-anchor: --location-{{ location.id }}">
                         <div class="series-location-image" data-title="{{ location.title }}" data-position="0">
                             <img src="/images/map{{ location.still_path }}" alt="{{ location.title }}">
                             {% if location.filmingLocationImages|length > 1 %}
-                                <div class="count">
+                                <div class="count glass">
                                     {{ location.filmingLocationImages|length }}
                                 </div>
                                 <div class="image-list" data-still-id="{{ location.still_id }}">
@@ -41,11 +41,11 @@
                                 </div>
                             {% endif %}
                             {% if location.season_number and location.episode_number %}
-                                <div class="episode">
+                                <div class="episode glass">
                                     {{ 'S%02dE%02d'|format(location.season_number, location.episode_number) }}
                                 </div>
                             {% elseif location.season_number %}
-                                <div class="episode">
+                                <div class="episode glass">
                                     {{ 'S%02d'|format(location.season_number) }}
                                 </div>
                             {% endif %}
@@ -53,7 +53,16 @@
                         <div class="location target-map" data-loc-id="{{ location.id }}" data-lat="{{ location.latitude }}" data-lng="{{ location.longitude }}">
                             {{ location.location }}
                         </div>
-                        <div class="series-location-image-tools">
+                        <div class="series-location-image-tools glass">
+                            <div class="tool-user" data-title="{{ 'Added by'|trans }} {{ location.added_by_user }} — {{ location.created_at|format_datetime('relative_long', 'short') }}">
+                                <div class="avatar">
+                                    {% if loc.added_by_user_avatar %}
+                                        <img src="/images/users/avatars/{{ loc.added_by_user_avatar }}" alt="User avatar">
+                                    {% else %}
+                                        {{ loc.added_by_user|first|upper }}
+                                    {% endif %}
+                                </div>
+                            </div>
                             <div class="tool-edit" data-loc-id="{{ location.id }}">{{ ux_icon('mdi:pencil') }}</div>
                             <div class="tool-images" data-loc-id="{{ location.id }}">{{ ux_icon('mdi:images') }}</div>
                             <div class="tool-left">{{ ux_icon('mdi:arrow-left') }}</div>
