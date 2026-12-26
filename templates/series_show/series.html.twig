@@ -429,7 +429,7 @@
                     </div>
                 {% endif %}
                 <div class="content-infos">
-                    <h2>{{ 'Key facts'|trans }}</h2>
+                    <h2 class="glass">{{ 'Key facts'|trans }}</h2>
                     <div class="facts">
                         {% if tv.average_episode_run_time %}
                             <div class="fact glass">
@@ -453,7 +453,7 @@
                         </div>
                     </div>
                     {% if tv.networks|length %}
-                        <h2>{{ (tv.networks|length>1?'Networks':'Network')|trans }}</h2>
+                        <h2 class="glass">{{ (tv.networks|length>1?'Networks':'Network')|trans }}</h2>
                         <div class="facts">
                             <div class="fact">
                                 <div class="networks">
@@ -535,7 +535,18 @@
             </div>
 
             <div class="block-images">
-                <h2>{{ 'Images'|trans }}</h2>
+                <div class="block-images-tools">
+                    <div class="add-backdrop" data-title="{{ 'Add a backdrop'|trans }}">
+                        {{ ux_icon('mdi:plus', {height: '36px', width:'36px'}) }}
+                    </div>
+                    <div class="add-all-backdrops"
+                         data-series-id="{{ series.tmdbId }}"
+                         data-series-name="{{ tv.localized_name.name ?? series.name }}"
+                         data-title="{{ 'Add all available backdrops from TMDB'|trans }}">
+                        {{ ux_icon('mdi:arrow-down', {height: '36px', width:'36px'}) }}
+                    </div>
+                </div>
+                <h2 class="glass">{{ 'Images'|trans }}</h2>
                 <div class="images">
                     <div class="posters">
                         <div class="wrapper">
@@ -566,15 +577,6 @@
                             {% endfor %}
                         </div>
                     </div>
-                </div>
-                <div class="add-backdrop" data-title="{{ 'Add a backdrop'|trans }}">
-                    {{ ux_icon('mdi:plus', {height: '36px', width:'36px'}) }}
-                </div>
-                <div class="add-all-backdrops"
-                     data-series-id="{{ series.tmdbId }}"
-                     data-series-name="{{ tv.localized_name.name ?? series.name }}"
-                     data-title="{{ 'Add all available backdrops from TMDB'|trans }}">
-                    {{ ux_icon('mdi:arrow-down', {height: '36px', width:'36px'}) }}
                 </div>
                 <dialog class="add-all-images-dialog">
                     <div class="dialog-content">
@@ -656,21 +658,21 @@
     {{ include('_blocks/series/_map_stuff.html.twig', {locations: locations, mapSettings: mapSettings, addLocationFormData: addLocationFormData}) }}
     <div id="globs" style="display: none">
         {
-            "seriesId": {{ series.id }},
-            "userSeriesId": {{ userSeries.id }},
-            "messages": {{ messages|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
-            "providers": {{ providers|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
-            "devices": {{ devices|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
-            "translations": {{ translations|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
-            "locations": {{ locations|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
-            "api": {
-                "directLinkCrud": {
-                    "create": "{{ path('api_watch_link_series_create') }}",
-                    "read": "{{ path('api_watch_link_series_read', {id: 0})|slice(0,-1) }}",
-                    "update": "{{ path('api_watch_link_series_update', {id: 0})|slice(0,-1) }}",
-                    "delete": "{{ path('api_watch_link_series_delete', {id: 0})|slice(0,-1) }}"
-                }
-            }
+        "seriesId": {{ series.id }},
+        "userSeriesId": {{ userSeries.id }},
+        "messages": {{ messages|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
+        "providers": {{ providers|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
+        "devices": {{ devices|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
+        "translations": {{ translations|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
+        "locations": {{ locations|json_encode(constant('JSON_PRETTY_PRINT'))|raw }},
+        "api": {
+        "directLinkCrud": {
+        "create": "{{ path('api_watch_link_series_create') }}",
+        "read": "{{ path('api_watch_link_series_read', {id: 0})|slice(0,-1) }}",
+        "update": "{{ path('api_watch_link_series_update', {id: 0})|slice(0,-1) }}",
+        "delete": "{{ path('api_watch_link_series_delete', {id: 0})|slice(0,-1) }}"
+        }
+        }
         }
     </div>
     <div id="svgs" style="display: none">
