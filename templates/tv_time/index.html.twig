@@ -12,133 +12,135 @@
 
 {% block body %}
     {% include('_blocks/_menu.html.twig') %}
-    <div class="container-fluid series-tv-time">
-        <h1>
-            <span class="series-tab-name{% if tab == 0 %} active{% endif %}">{{ 'tv-time.series'|trans }}</span>
-            <span class="movies-tab-name{% if tab == 1 %} active{% endif %}">{{ 'tv-time.movies'|trans }}</span>
-            <span class="coming-tab-name{% if tab == 2 %} active{% endif %}">{{ 'tv-time.coming'|trans }}</span>
-        </h1>
-        <div class="search-block{% if tab == 0 %} active{% endif %}" data-tab="0">
-            {{ include('_blocks/series/_search.html.twig') }}
-        </div>
-        <div class="search-block{% if tab == 1 %} active{% endif %}" data-tab="1">
-            {{ include('_blocks/movie/_search.html.twig') }}
-        </div>
-        <div class="search-block{% if tab == 2 %} active{% endif %}" data-tab="2">
-            <div class="fill-the-block"></div>
-        </div>
-        <header>
-            <div class="tab-names">
-                <div class="active-tab-name"></div>
-                <div class="series-tab-name{% if tab == 0 %} active{% endif %}" data-tab-index="0">{{ 'tv-time.series'|trans }}</div>
-                <div class="movies-tab-name{% if tab == 1 %} active{% endif %}" data-tab-index="1">{{ 'tv-time.movies'|trans }}</div>
-                <div class="coming-tab-name{% if tab == 2 %} active{% endif %}" data-tab-index="2">{{ 'tv-time.coming'|trans }}</div>
+    <div class="container-fluid " style="background-image: url('{{ bgImage }}'); background-size: cover; background-position: center;">
+        <div class="series-tv-time">
+            <h1>
+                <span class="series-tab-name{% if tab == 0 %} active{% endif %}">{{ 'tv-time.series'|trans }}</span>
+                <span class="movies-tab-name{% if tab == 1 %} active{% endif %}">{{ 'tv-time.movies'|trans }}</span>
+                <span class="coming-tab-name{% if tab == 2 %} active{% endif %}">{{ 'tv-time.coming'|trans }}</span>
+            </h1>
+            <div class="search-block{% if tab == 0 %} active{% endif %}" data-tab="0">
+                {{ include('_blocks/series/_search.html.twig') }}
             </div>
-            <div class="tab-headers">
-                <!-- Series tab header-->
-                <div class="tab-header series-tab-header{% if tab == 0 %} active{% endif %}" data-tab-index="0">
-                    <div class="tab-name">{{ 'tv-time.my-list'|trans }}</div>
-                    <div class="remaining-time" data-title="{{ 'tv-time.remaining-time'|trans }}"></div>
-                    <div class="tab-filter">
-                        <label for="filter-series-input">
-                            {{ 'Filter'|trans }}
-                            <input type="search" id="filter-series-input" placeholder="{{ 'Start typing…'|trans }}">
-                        </label>
-                    </div>
-                    <div class="tab-filter{% if tab == 0 and seriesKind < 2 %} d-none{% endif %}">
-                        <label for="filter-series-specials-week" data-title="{{ 'tv-time.week-number'|trans }}">
-                            <input type="number" id="filter-series-specials-week" value="{{ week }}">
-                            {{ 'tv-time.weeks'|trans }}
-                        </label>
-                    </div>
-                    {{ include('_blocks/tv_time/_tab_menu.html.twig', {
-                        menuId: 'series-sort-menu',
-                        tab: seriesSort, class: 'sort-by',
-                        list: [
-                            {id: 'remaining-days', title: 'tv-time.remaining-days'|trans, icon: ux_icon('mdi:calendar'), text: ''},
-                            {id: 'last-watch-at', title: 'tv-time.last-episodes-seen'|trans, icon: ux_icon('mdi:eye-outline'), text: ''},
-                            {id: 'air-date', title: 'tv-time.air-date'|trans, icon: ux_icon('mdi:wifi'), text: ''}
-                        ] }) }}
-                    {{ include('_blocks/tv_time/_tab_menu.html.twig', {
-                        menuId: 'series-kind-menu',
-                        tab: seriesKind, class: 'kind-by',
-                        list: [
-                            {id: 'in-progress', title: 'tv-time.in-progress-title'|trans, icon: '', text: 'tv-time.in-progress'|trans},
-                            {id: 'ended', title: 'tv-time.ended-title'|trans, icon: '', text: 'tv-time.ended'|trans},
-                            {id: 'specials', title: 'tv-time.specials-title'|trans, icon: '', text: 'tv-time.specials'|trans}
-                        ] }) }}
-                </div>
-
-                <!-- Movies tab header-->
-                <div class="tab-header movies-tab-header{% if tab == 1 %} active{% endif %}" data-tab-index="1">
-                    <div class="infos">{{ 'tv-time.my-list'|trans }}</div>
-                    {{ include('_blocks/tv_time/_tab_menu.html.twig', {
-                        menuId: 'movies-sort-menu',
-                        tab: moviesSort, class: 'sort-by',
-                        list: [
-                            {id: 'release-date', title: 'tv-time.release-date-title'|trans, icon: ux_icon('mdi:calendar'), text: ''},
-                            {id: 'added-at', title: 'tv-time.added-at-title'|trans, icon: ux_icon('mdi:clock'), text: ''}
-                        ] }) }}
-                    {{ include('_blocks/tv_time/_tab_menu.html.twig', {
-                        menuId: 'movies-kind-menu',
-                        tab: moviesKind, class: 'kind-by',
-                        list: [
-                            {id: 'not-seen', title: 'tv-time.not-seen-title'|trans, icon: '', text: 'tv-time.not-seen'|trans},
-                            {id: 'seen', title: 'tv-time.seen-title'|trans, icon: '', text: 'tv-time.seen'|trans}
-                        ] }) }}
-                </div>
-
-                <!-- Coming tab header-->
-                <div class="tab-header coming-tab-header{% if tab == 2 %} active{% endif %}" data-tab-index="2">
-                    <div class="infos">{{ 'tv-time.coming'|trans }}</div>
-                    {{ include('_blocks/tv_time/_tab_menu.html.twig', {
-                        menuId: 'coming-kind-menu',
-                        tab: comingKind, class: 'kind-by',
-                        list: [
-                            {id: 'my-list', title: 'tv-time.coming.my-list'|trans, icon: '', text: 'tv-time.coming.my-list'|trans},
-                            {id: 'actors', title: 'tv-time.coming.actors'|trans, icon: '', text: 'tv-time.coming.actors'|trans}
-                        ] }) }}
-                </div>
-                <div class="tab-layout">
-                    <div class="display-list" data-title="{{ 'tv-time.layout.list'|trans }}">{{ ux_icon('mdi:format-list-bulleted') }}</div>
-                    <div class="display-grid" data-title="{{ 'tv-time.layout.grid'|trans }}">{{ ux_icon('mdi:grid') }}</div>
-                </div>
+            <div class="search-block{% if tab == 1 %} active{% endif %}" data-tab="1">
+                {{ include('_blocks/movie/_search.html.twig') }}
             </div>
-        </header>
-        <main>
-            <article id="tv-time-series" class="content-tab series-tab{% if tab == 0 %} active{% endif %}" data-tab-index="0">
-                {{ include('_blocks/tv_time/_wrapper_series.html.twig') }}
-            </article>
-            <article id="tv-time-movies" class="content-tab movies-tab{% if tab == 1 %} active{% endif %}" data-tab-index="1">
-                {{ include('_blocks/tv_time/_wrapper_movies.html.twig', {movies: movies.results, movieCount: movies.count, loadCount: loadCount}) }}
-            </article>
-            <article id="tv-time-coming" class="content-tab coming-tab{% if tab == 2 %} active{% endif %}" data-tab-index="2">
-                {{ include('_blocks/tv_time/_wrapper_coming.html.twig', {comingMedia: coming.media, comingActors: coming.actors, loadCount: loadCount}) }}
-            </article>
-        </main>
-        <div id="global-data" class="hidden">{# "episodesAvailable": {{ episodesAvailable|json_encode|raw }}, #}
-            {
-                "tab": {{ tab }},
-                "seriesKind": {{ seriesKind }},
-                "moviesKind": {{ moviesKind }},
-                "comingKind": {{ comingKind }},
-                "seriesSort": {{ seriesSort }},
-                "moviesSort": {{ moviesSort }},
-                "tmdbIds": {{ tmdbIds|json_encode|raw }},
-                "api_series_tmdb_check": "{{ path('api_series_tmdb_check') }}",
-                "remainingSecondes": {{ remainingSecondes }}
-            }
+            <div class="search-block{% if tab == 2 %} active{% endif %}" data-tab="2">
+                <div class="fill-the-block"></div>
+            </div>
+            <header>
+                <div class="tab-names">
+                    <div class="active-tab-name"></div>
+                    <div class="series-tab-name{% if tab == 0 %} active{% endif %}" data-tab-index="0">{{ 'tv-time.series'|trans }}</div>
+                    <div class="movies-tab-name{% if tab == 1 %} active{% endif %}" data-tab-index="1">{{ 'tv-time.movies'|trans }}</div>
+                    <div class="coming-tab-name{% if tab == 2 %} active{% endif %}" data-tab-index="2">{{ 'tv-time.coming'|trans }}</div>
+                </div>
+                <div class="tab-headers">
+                    <!-- Series tab header-->
+                    <div class="tab-header series-tab-header{% if tab == 0 %} active{% endif %}" data-tab-index="0">
+                        <div class="tab-name">{{ 'tv-time.my-list'|trans }}</div>
+                        <div class="remaining-time" data-title="{{ 'tv-time.remaining-time'|trans }}"></div>
+                        <div class="tab-filter">
+                            <label for="filter-series-input">
+                                {{ 'Filter'|trans }}
+                                <input type="search" id="filter-series-input" placeholder="{{ 'Start typing…'|trans }}">
+                            </label>
+                        </div>
+                        <div class="tab-filter{% if tab == 0 and seriesKind < 2 %} d-none{% endif %}">
+                            <label for="filter-series-specials-week" data-title="{{ 'tv-time.week-number'|trans }}">
+                                <input type="number" id="filter-series-specials-week" value="{{ week }}">
+                                {{ 'tv-time.weeks'|trans }}
+                            </label>
+                        </div>
+                        {{ include('_blocks/tv_time/_tab_menu.html.twig', {
+                            menuId: 'series-sort-menu',
+                            tab: seriesSort, class: 'sort-by',
+                            list: [
+                                {id: 'remaining-days', title: 'tv-time.remaining-days'|trans, icon: ux_icon('mdi:calendar'), text: ''},
+                                {id: 'last-watch-at', title: 'tv-time.last-episodes-seen'|trans, icon: ux_icon('mdi:eye-outline'), text: ''},
+                                {id: 'air-date', title: 'tv-time.air-date'|trans, icon: ux_icon('mdi:wifi'), text: ''}
+                            ] }) }}
+                        {{ include('_blocks/tv_time/_tab_menu.html.twig', {
+                            menuId: 'series-kind-menu',
+                            tab: seriesKind, class: 'kind-by',
+                            list: [
+                                {id: 'in-progress', title: 'tv-time.in-progress-title'|trans, icon: '', text: 'tv-time.in-progress'|trans},
+                                {id: 'ended', title: 'tv-time.ended-title'|trans, icon: '', text: 'tv-time.ended'|trans},
+                                {id: 'specials', title: 'tv-time.specials-title'|trans, icon: '', text: 'tv-time.specials'|trans}
+                            ] }) }}
+                    </div>
+
+                    <!-- Movies tab header-->
+                    <div class="tab-header movies-tab-header{% if tab == 1 %} active{% endif %}" data-tab-index="1">
+                        <div class="infos">{{ 'tv-time.my-list'|trans }}</div>
+                        {{ include('_blocks/tv_time/_tab_menu.html.twig', {
+                            menuId: 'movies-sort-menu',
+                            tab: moviesSort, class: 'sort-by',
+                            list: [
+                                {id: 'release-date', title: 'tv-time.release-date-title'|trans, icon: ux_icon('mdi:calendar'), text: ''},
+                                {id: 'added-at', title: 'tv-time.added-at-title'|trans, icon: ux_icon('mdi:clock'), text: ''}
+                            ] }) }}
+                        {{ include('_blocks/tv_time/_tab_menu.html.twig', {
+                            menuId: 'movies-kind-menu',
+                            tab: moviesKind, class: 'kind-by',
+                            list: [
+                                {id: 'not-seen', title: 'tv-time.not-seen-title'|trans, icon: '', text: 'tv-time.not-seen'|trans},
+                                {id: 'seen', title: 'tv-time.seen-title'|trans, icon: '', text: 'tv-time.seen'|trans}
+                            ] }) }}
+                    </div>
+
+                    <!-- Coming tab header-->
+                    <div class="tab-header coming-tab-header{% if tab == 2 %} active{% endif %}" data-tab-index="2">
+                        <div class="infos">{{ 'tv-time.coming'|trans }}</div>
+                        {{ include('_blocks/tv_time/_tab_menu.html.twig', {
+                            menuId: 'coming-kind-menu',
+                            tab: comingKind, class: 'kind-by',
+                            list: [
+                                {id: 'my-list', title: 'tv-time.coming.my-list'|trans, icon: '', text: 'tv-time.coming.my-list'|trans},
+                                {id: 'actors', title: 'tv-time.coming.actors'|trans, icon: '', text: 'tv-time.coming.actors'|trans}
+                            ] }) }}
+                    </div>
+                    <div class="tab-layout">
+                        <div class="display-list" data-title="{{ 'tv-time.layout.list'|trans }}">{{ ux_icon('mdi:format-list-bulleted') }}</div>
+                        <div class="display-grid" data-title="{{ 'tv-time.layout.grid'|trans }}">{{ ux_icon('mdi:grid') }}</div>
+                    </div>
+                </div>
+            </header>
+            <main>
+                <article id="tv-time-series" class="content-tab series-tab{% if tab == 0 %} active{% endif %}" data-tab-index="0">
+                    {{ include('_blocks/tv_time/_wrapper_series.html.twig') }}
+                </article>
+                <article id="tv-time-movies" class="content-tab movies-tab{% if tab == 1 %} active{% endif %}" data-tab-index="1">
+                    {{ include('_blocks/tv_time/_wrapper_movies.html.twig', {movies: movies.results, movieCount: movies.count, loadCount: loadCount}) }}
+                </article>
+                <article id="tv-time-coming" class="content-tab coming-tab{% if tab == 2 %} active{% endif %}" data-tab-index="2">
+                    {{ include('_blocks/tv_time/_wrapper_coming.html.twig', {comingMedia: coming.media, comingActors: coming.actors, loadCount: loadCount}) }}
+                </article>
+            </main>
+            <div id="global-data" class="hidden">{# "episodesAvailable": {{ episodesAvailable|json_encode|raw }}, #}
+                {
+                    "tab": {{ tab }},
+                    "seriesKind": {{ seriesKind }},
+                    "moviesKind": {{ moviesKind }},
+                    "comingKind": {{ comingKind }},
+                    "seriesSort": {{ seriesSort }},
+                    "moviesSort": {{ moviesSort }},
+                    "tmdbIds": {{ tmdbIds|json_encode|raw }},
+                    "api_series_tmdb_check": "{{ path('api_series_tmdb_check') }}",
+                    "remainingSecondes": {{ remainingSecondes }}
+                }
+            </div>
+            <div id="svgs" style="display: none">
+                <div id="svg-xmark">{{ ux_icon('mdi:close') }}</div>
+                <div id="svg-bookmark">{{ ux_icon('mdi:bookmark') }}</div>
+                <div id="svg-bookmark-outline">{{ ux_icon('mdi:bookmark-outline') }}</div>
+                <div>{{ ux_icon('mdi:close', {id: 'cancel'}) }}</div>
+            </div>
+            {% if tab == 0 %}
+                {{ include('_blocks/tv_time/_card_series_vote.html.twig', {seriesArr: noVoteArr}) }}
+            {% endif %}
+            {% include('_blocks/_footer.html.twig') %}
         </div>
-        <div id="svgs" style="display: none">
-            <div id="svg-xmark">{{ ux_icon('mdi:close') }}</div>
-            <div id="svg-bookmark">{{ ux_icon('mdi:bookmark') }}</div>
-            <div id="svg-bookmark-outline">{{ ux_icon('mdi:bookmark-outline') }}</div>
-            <div>{{ ux_icon('mdi:close', {id: 'cancel'}) }}</div>
-        </div>
-        {% if tab == 0 %}
-            {{ include('_blocks/tv_time/_card_series_vote.html.twig', {seriesArr: noVoteArr}) }}
-        {% endif %}
-        {% include('_blocks/_footer.html.twig') %}
     </div>
     <div class="screen-saver-block">
         {{ ux_icon('mdi:sleep') }}

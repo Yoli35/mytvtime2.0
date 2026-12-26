@@ -1,7 +1,7 @@
 {# Onglet « À venir › Série » #}
 {% set slink = path('app_tv_series', {id: item.id, slug: item.name|slug|lower}) %}
 {% set elink = path('app_tv_episode', {id: item.id, slug: item.name|slug|lower, seasonNumber: item.seasonNumber, episodeNumber: item.episodeNumber}) %}
-<div class="coming-tv-card" data-date="{{ item.date }}" data-title="{{ item.name }}">
+<div class="coming-tv-card glass" data-date="{{ item.date }}" data-title="{{ item.name }}">
     <a class="poster" href="{{ slink }}" target="_blank">
         {% if item.seasonPosterPath %}
             <img src="https://image.tmdb.org/t/p/w342{{ item.seasonPosterPath }}" alt="{{ item.name }}" loading="lazy">

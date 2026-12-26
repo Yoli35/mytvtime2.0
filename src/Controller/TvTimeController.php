@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\User;
+use App\Service\BackgroundService;
 use App\Service\TvTimeService;
 use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -15,7 +16,8 @@ use Symfony\Component\Security\Http\Attribute\CurrentUser;
 final class TvTimeController extends AbstractController
 {
     public function __construct(
-        private readonly TvTimeService        $tvTimeService,
+        private readonly BackgroundService $backgroundService,
+        private readonly TvTimeService     $tvTimeService,
     )
     {
     }
@@ -48,6 +50,7 @@ final class TvTimeController extends AbstractController
             'list' => $data['list'],
             'week' => $data['week'],
             'remainingSecondes' => $data['remainingSecondes'],
+            'bgImage' => $this->backgroundService->getRandomBackgroundImage(),
         ]);
     }
 }
