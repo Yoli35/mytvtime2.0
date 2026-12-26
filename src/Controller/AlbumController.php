@@ -22,7 +22,7 @@ use Symfony\Component\Routing\Requirement\Requirement;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /** @method User|null getUser() */
-#[Route('/{_locale}/album', name: 'app_album_', requirements: ['_locale' => 'en|fr|ko'])]
+#[Route('/{_locale}/album', name: 'app_album_', requirements: ['_locale' => 'fr|en|es|de|ko'])]
 final class AlbumController extends AbstractController
 {
     public function __construct(

@@ -55,7 +55,7 @@ use Symfony\Component\String\Slugger\AsciiSlugger;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Extra\Intl\IntlExtension;
 
-#[Route('/{_locale}/tv', name: 'app_tv_', requirements: ['_locale' => 'fr|en|ko'])]
+#[Route('/{_locale}/tv', name: 'app_tv_', requirements: ['_locale' => 'fr|en|es|de|ko'])]
 final class SeriesShowController extends AbstractController
 {
     private bool $reloadUserEpisodes = false;

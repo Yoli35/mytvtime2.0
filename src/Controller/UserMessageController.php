@@ -16,7 +16,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[IsGranted('ROLE_USER')]
-#[Route('/{_locale}/messages', name: 'app_user_message_', requirements: ['_locale' => 'fr|en|ko'])]
+#[Route('/{_locale}/messages', name: 'app_user_message_', requirements: ['_locale' => 'fr|en|es|de|ko'])]
 class UserMessageController extends AbstractController
 {
     public function __construct(

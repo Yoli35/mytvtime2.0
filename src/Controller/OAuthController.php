@@ -18,7 +18,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 final class OAuthController extends AbstractController
 {
     #[IsGranted('ROLE_USER')]
-    #[Route('/{_locale}/account/connections', name: 'app_account_connections', requirements: ['_locale' => 'fr|en|ko'], methods: ['GET'])]
+    #[Route('/{_locale}/account/connections', name: 'app_account_connections', requirements: ['_locale' => 'fr|en|es|de|ko'], methods: ['GET'])]
     public function connections(
         #[CurrentUser] User $user,
         UserOAuthAccountRepository $accounts
@@ -35,7 +35,7 @@ final class OAuthController extends AbstractController
     }
 
     #[IsGranted('ROLE_USER')]
-    #[Route('/{_locale}/connect/{provider}', name: 'app_oauth_connect', requirements: ['_locale' => 'fr|en|ko', 'provider' => 'google|github|apple'], methods: ['GET'])]
+    #[Route('/{_locale}/connect/{provider}', name: 'app_oauth_connect', requirements: ['_locale' => 'fr|en|es|de|ko', 'provider' => 'google|github|apple'], methods: ['GET'])]
     public function connect(Request $request, string $provider, ClientRegistry $clientRegistry): RedirectResponse
     {
         $locale = $request->getLocale();
@@ -55,7 +55,7 @@ final class OAuthController extends AbstractController
     }
 
     #[IsGranted('ROLE_USER')]
-    #[Route('/{_locale}/connect/{provider}/check', name: 'app_oauth_check', requirements: ['_locale' => 'fr|en|ko', 'provider' => 'google|github|apple'], methods: ['GET'])]
+    #[Route('/{_locale}/connect/{provider}/check', name: 'app_oauth_check', requirements: ['_locale' => 'fr|en|es|de|ko', 'provider' => 'google|github|apple'], methods: ['GET'])]
     public function check(
         Request $request,
         string $provider,
@@ -113,7 +113,7 @@ final class OAuthController extends AbstractController
     }
 
     #[IsGranted('ROLE_USER')]
-    #[Route('/{_locale}/account/connections/{provider}/unlink', name: 'app_oauth_unlink', requirements: ['_locale' => 'fr|en|ko', 'provider' => 'google|github|apple'], methods: ['POST'])]
+    #[Route('/{_locale}/account/connections/{provider}/unlink', name: 'app_oauth_unlink', requirements: ['_locale' => 'fr|en|es|de|ko', 'provider' => 'google|github|apple'], methods: ['POST'])]
     public function unlink(
         Request $request,
         string $provider,

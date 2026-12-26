@@ -36,7 +36,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Extra\Intl\IntlExtension;
 
 /** @method User|null getUser() */
-#[Route('/{_locale}/movie', name: 'app_movie_', requirements: ['_locale' => 'fr|en|ko'])]
+#[Route('/{_locale}/movie', name: 'app_movie_', requirements: ['_locale' => 'fr|en|es|de|ko'])]
 class MovieController extends AbstractController
 {
     public function __construct(

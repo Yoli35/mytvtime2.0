@@ -41,7 +41,7 @@ class RegistrationController extends AbstractController
     {
     }
 
-    #[Route('/{_locale}/register', name: 'app_register', requirements: ['_locale' => 'fr|en|ko'])]
+    #[Route('/{_locale}/register', name: 'app_register', requirements: ['_locale' => 'fr|en|es|de|ko'])]
     public function register(Request $request, UserPasswordHasherInterface $userPasswordHasher, EntityManagerInterface $entityManager): Response
     {
         $user = new User();
@@ -99,7 +99,7 @@ class RegistrationController extends AbstractController
      * session once the password has been validated, and it is consumed here: each
      * resend requires a new login attempt with the right password.
      */
-    #[Route('/{_locale}/verify/resend', name: 'app_verify_resend', requirements: ['_locale' => 'fr|en|ko'], methods: ['POST'])]
+    #[Route('/{_locale}/verify/resend', name: 'app_verify_resend', requirements: ['_locale' => 'fr|en|es|de|ko'], methods: ['POST'])]
     public function resendVerificationEmail(Request $request, UserRepository $userRepository): Response
     {
         if (!$this->isCsrfTokenValid('verify_resend', (string)$request->request->get('_token'))) {

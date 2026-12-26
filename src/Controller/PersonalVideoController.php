@@ -21,7 +21,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 use Throwable;
 
 /** @method User|null getUser() */
-#[Route('/{_locale}/video/personal', name: 'app_video_personal_', requirements: ['_locale' => 'en|fr|ko'])]
+#[Route('/{_locale}/video/personal', name: 'app_video_personal_', requirements: ['_locale' => 'fr|en|es|de|ko'])]
 #[IsGranted('ROLE_USER')]
 final class PersonalVideoController extends AbstractController
 {

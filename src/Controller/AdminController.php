@@ -55,7 +55,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 /** @method User|null getUser() */
 #[IsGranted('ROLE_ADMIN')]
-#[Route('/{_locale}/admin', name: 'admin_', requirements: ['_locale' => 'fr|en|ko'])]
+#[Route('/{_locale}/admin', name: 'admin_', requirements: ['_locale' => 'fr|en|es|de|ko'])]
 class AdminController extends AbstractController
 {
 

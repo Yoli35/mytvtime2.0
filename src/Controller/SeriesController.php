@@ -53,7 +53,7 @@ use Symfony\Component\String\Slugger\AsciiSlugger;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /** @method User|null getUser() */
-#[Route('/{_locale}/series', name: 'app_series_', requirements: ['_locale' => 'fr|en|ko'])]
+#[Route('/{_locale}/series', name: 'app_series_', requirements: ['_locale' => 'fr|en|es|de|ko'])]
 class SeriesController extends AbstractController
 {
     public function __construct(

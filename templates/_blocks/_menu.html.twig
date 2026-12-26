@@ -313,10 +313,16 @@
                 <div class="menu-theme" data-theme="dark">{{ 'Dark'|trans }}</div>
                 <div class="separation">{{ 'Language'|trans }}</div>
                 <a href="{{ path(route, route_params|merge({'_locale': 'fr'})) ~ p }}"{% if app.locale=='fr' %} class="active"{% endif %}>
-                    {{ getEmojiFlag('FR') }} Français - French - 프랑스어
+                    {{ getEmojiFlag('FR') }} Français - French - {{ 'French'|trans({}, domain = 'messages', locale = 'ko') }}
                 </a>
                 <a href="{{ path(route, route_params|merge({'_locale': 'en'})) ~ p }}"{% if app.locale=='en' %} class="active"{% endif %}>
-                    {{ getEmojiFlag('GB') }} Anglais - English - 영어
+                    {{ getEmojiFlag('GB') }} Anglais - English - {{ 'English'|trans({}, domain = 'messages', locale = 'ko') }}
+                </a>
+                <a href="{{ path(route, route_params|merge({'_locale': 'de'})) ~ p }}"{% if app.locale=='de' %} class="active"{% endif %}>
+                    {{ getEmojiFlag('DE') }} Allemand - Deutsch - {{ 'German'|trans({}, domain = 'messages', locale = 'ko') }}
+                </a>
+                <a href="{{ path(route, route_params|merge({'_locale': 'es'})) ~ p }}"{% if app.locale=='es' %} class="active"{% endif %}>
+                    {{ getEmojiFlag('ES') }} Espagnol - Spañol - {{ 'Spanish'|trans({}, domain = 'messages', locale = 'ko') }}
                 </a>
                 <a href="{{ path(route, route_params|merge({'_locale': 'ko'})) ~ p }}"{% if app.locale=='ko' %} class="active"{% endif %}>
                     {{ getEmojiFlag('KR') }} Coréen - Korean - 한국어

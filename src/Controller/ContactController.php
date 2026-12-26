@@ -20,7 +20,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-#[Route('/{_locale}/contact', name: 'app_contact_', requirements: ['_locale' => 'fr|en|ko'])]
+#[Route('/{_locale}/contact', name: 'app_contact_', requirements: ['_locale' => 'fr|en|es|de|ko'])]
 class ContactController extends AbstractController
 {
     private const array BLOCKED_REDIRECT_URLS = [

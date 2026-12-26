@@ -59,7 +59,7 @@ class HomeController extends AbstractController
     /**
      * @throws Exception
      */
-    #[Route('/{_locale}/home/', name: 'index', requirements: ['_locale' => 'fr|en|ko'])]
+    #[Route('/{_locale}/home/', name: 'index', requirements: ['_locale' => 'fr|en|es|de|ko'])]
     public function index(Request $request): Response
     {
         $user = $this->getUser();
@@ -216,7 +216,7 @@ class HomeController extends AbstractController
         ]);
     }
 
-    #[Route('/{_locale}/load-new-series', name: 'load_new_series', requirements: ['_locale' => 'fr|en|ko'])]
+    #[Route('/{_locale}/load-new-series', name: 'load_new_series', requirements: ['_locale' => 'fr|en|es|de|ko'])]
     public function loadNewSeries(): Response
     {
         $user = $this->getUser();

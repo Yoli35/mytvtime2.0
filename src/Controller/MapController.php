@@ -17,7 +17,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Intl\Countries;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route('/{_locale}/map', name: 'app_map_', requirements: ['_locale' => 'fr|en|ko'])]
+#[Route('/{_locale}/map', name: 'app_map_', requirements: ['_locale' => 'fr|en|es|de|ko'])]
 class MapController extends AbstractController
 {
     public function __construct(

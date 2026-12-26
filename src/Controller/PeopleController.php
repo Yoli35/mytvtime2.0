@@ -31,7 +31,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 /** @method User|null getUser() */
 #[IsGranted('ROLE_USER')]
-#[Route('{_locale}/people', name: 'app_people_', requirements: ['_locale' => 'fr|en|ko'])]
+#[Route('{_locale}/people', name: 'app_people_', requirements: ['_locale' => 'fr|en|es|de|ko'])]
 class PeopleController extends AbstractController
 {
 
