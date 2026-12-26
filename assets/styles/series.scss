@@ -1337,17 +1337,17 @@ h2 {
 
         h2 {
             background-color: transparent;
-            padding: 0;
-            position: sticky;
-            left: 0;
+            padding-block: .25rem;
+            padding-inline: 1rem;
+            width: fit-content;
         }
 
-        .add-backdrop {
-            right: 2.5rem;
-        }
-
-        .add-all-backdrops {
+        .block-images-tools {
+            display: flex;
+            gap: 1rem;
+            position: absolute;
             right: 0;
+            top: 0;
         }
 
         .add-backdrop, .add-all-backdrops {
@@ -1359,8 +1359,6 @@ h2 {
             display: flex;
             height: 2rem;
             justify-content: center;
-            position: absolute;
-            top: 0;
             width: 2rem;
 
             svg {
@@ -2199,11 +2197,9 @@ h2 {
         gap: .5rem;
 
         h2 {
-            align-items: center;
-            background-color: transparent;
-            display: flex;
-            gap: .5rem;
-            padding: 0;
+            padding-block: .25rem;
+            padding-inline: 1rem;
+            width: fit-content;
         }
 
         .wrapper {
@@ -2359,9 +2355,9 @@ h2 {
 
             h2 {
                 background-color: transparent;
-                padding: 0;
-                position: sticky;
-                left: 0;
+                padding-block: .25rem;
+                padding-inline: 1rem;
+                width: fit-content;
             }
 
             .watch {
@@ -2905,7 +2901,9 @@ h2 {
         background-color: unset;
 
         h2 {
-            padding: 0 1rem;
+            padding-block: .25rem;
+            padding-inline: 1rem;
+            width: fit-content;
         }
     }
 
