@@ -46,6 +46,7 @@ export class AdminSeriesUpdates {
         const seriesOffsetInput = document.querySelector("#admin-series-offset-updates");
         const seriesLimitInput = document.querySelector("#admin-series-limit-updates");
         const seriesIdInput = document.querySelector("#admin-series-id-updates");
+        const followingSeriesSwitch = document.querySelector("#admin-following-series-updates");
         const goToTopButton = document.querySelector('.go-to-top');
         const goToBottomButton = document.querySelector('.go-to-bottom');
 
@@ -57,6 +58,7 @@ export class AdminSeriesUpdates {
             self.forceUpdate = forceUpdateSwitch.checked;
             self.offset = seriesOffsetInput.value;
             self.limit = seriesLimitInput.value;
+            self.following = false;
             if (self.offset < 0 || self.offset > self.ids.length) {
                 self.newLine([{'className': 'error', 'label': 'Invalid offset / limit values…'}], updateDiv1);
                 self.newLine([{'className': 'footer, aborted', 'label': 'Updates check aborted'}], updateDiv1);
@@ -81,7 +83,8 @@ export class AdminSeriesUpdates {
             self.forceUpdate = forceUpdateSwitch.checked;
             self.offset = seriesOffsetInput.value;
             self.limit = seriesLimitInput.value;
-            self.series = self.ids.find(id => id.id === parseInt(seriesIdInput.value));
+            self.following = followingSeriesSwitch.checked;
+            self.series = self.ids.find(item => item.id === parseInt(seriesIdInput.value));
             if (!self.series) {
                 self.newLine([{'className': 'not-found', 'label': 'Series not found…'}], updateDiv1);
                 self.newLine([{'className': 'footer, aborted', 'label': 'Updates check aborted'}], updateDiv1);
@@ -135,7 +138,8 @@ export class AdminSeriesUpdates {
             force: self.forceUpdate,
             units: self.units,
             blockStart: blockStart,
-            blockEnd: blockEnd
+            blockEnd: blockEnd,
+            following: self.following
         };
 
         fetch(self.api_series_update_series,
@@ -150,7 +154,7 @@ export class AdminSeriesUpdates {
                 data['results'].forEach(item => {
                     const hasUpdates = item['updates'].length > 0;
                     const updateDiv = self.newUpdateDiv(item.id);
-                    const  displayedLine = self.newLine([
+                    const displayedLine = self.newLine([
                             {'className': self.kebabCase(item['check']), 'label': item['check']},
                             {'className': 'id', 'label': item['id']},
                             {'className': 'name', 'label': item['name']},
@@ -174,6 +178,18 @@ export class AdminSeriesUpdates {
                     offset += limit;
                     self.updates();
                 }
+            }
+            if (data['debug']) {
+                console.log(data);
+                const updateDiv2 = self.newUpdateDiv("updates footer");
+                self.newLine([{'className': 'footer', 'label': 'Debug session ended. See console for details.'}], updateDiv2);
+                self.enableButtons();
+            }
+            if (data['error']) {
+                console.log(data['error']);
+                const updateDiv2 = self.newUpdateDiv("updates footer");
+                self.newLine([{'className': 'footer', 'label': 'Error, see console for details.'}], updateDiv2);
+                self.enableButtons();
             }
         });
     }
@@ -290,7 +306,6 @@ export class AdminSeriesUpdates {
                         afterDiv.innerText = 'No poster';
                     }
                     break;
-
                 case 'backdrop_path':
                     fieldDiv.innerText = item.label;
                     let backdropPath = item.valueBefore
@@ -316,6 +331,11 @@ export class AdminSeriesUpdates {
                     } else {
                         afterDiv.innerText = 'No backdrop';
                     }
+                    break;
+                case 'series translations':
+                case 'season':
+                case 'season translations':
+                    fieldDiv.innerText = item.label;
                     break;
             }
             detailDiv.append(fieldDiv);
@@ -343,8 +363,7 @@ export class AdminSeriesUpdates {
         summaryDiv.scrollIntoView({behavior: 'instant', block: 'end'});
     }
 
-    displayInfos(infos)
-    {
+    displayInfos(infos) {
         const infosDiv = document.getElementById('progress-infos');
         infosDiv.innerText = infos['progress'] + '%, ' + infos['endDate'] + ' (' + infos['duration'] + ')';
     }

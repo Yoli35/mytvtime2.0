@@ -152,10 +152,16 @@ readonly class SeriesUpdateService
             $translation = array_find($seriesTranslations, fn($trans) => $trans['iso_639_1'] == $iso_639_1);
             if (!$dbSeriesTranslations) {
                 $dbSeriesTranslations = new SeriesTranslations($series->getTmdbId(), $iso_639_1);
+                $updates[] = [
+                    'field' => 'series translations',
+                    'label' => 'New series translations ("'.$iso_639_1.'")',
+                    'valueBefore' => 0,
+                    'valueAfter' => 0
+                ];
             }
             if ($translation) {
-                $dbSeriesTranslations->setName($translation['data']['name']);
-                $dbSeriesTranslations->setOverview($translation['data']['overview']);
+                $dbSeriesTranslations->setName($translation['data']['name'] ?? '');
+                $dbSeriesTranslations->setOverview($translation['data']['overview'] ?? '');
                 $dbSeriesTranslations->setUpdatedAt($now);
             }
             $this->seriesTranslationsRepository->save($dbSeriesTranslations, true);
@@ -172,7 +178,7 @@ readonly class SeriesUpdateService
             if (!$dbSeason) {
                 $dbSeason = new Season($series, $season['id'], 'US', 'en', $now);
                 $updates[] = [
-                    'field' => 'new_season',
+                    'field' => 'season',
                     'label' => 'New season #' . $season['season_number'] . '("en")',
                     'valueBefore' => 0,
                     'valueAfter' => 0
@@ -197,9 +203,9 @@ readonly class SeriesUpdateService
                 $translation = array_find($seasonTranslation, fn($trans) => $trans['iso_639_1'] == $iso_639_1);
 
                 if (!$dbSeasonTranslations) {
-                    $dbSeasonTranslations = new SeasonTranslations($iso_639_1, $seasonUS['id'], $translation['data']['name'], $translation['data']['overview'], $seasonUS['poster_path']);
+                    $dbSeasonTranslations = new SeasonTranslations($iso_639_1, $seasonUS['id'], $translation['data']['name']??'', $translation['data']['overview']??'', $seasonUS['poster_path']);
                     $updates[] = [
-                        'field' => 'new_season',
+                        'field' => 'season translations',
                         'label' => 'New translation for season #' . $season['season_number'] . '("' . $iso_639_1 . '")',
                         'valueBefore' => 0,
                         'valueAfter' => 0

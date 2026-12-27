@@ -9,11 +9,11 @@
     </div>
     <div class="row">
         <label for="admin-series-offset-updates" class="admin__label">
-            <span class="admin__checkbox__label">{{ 'Series ID'|trans }}</span>
+            <span class="admin__checkbox__label">{{ 'Offset'|trans }}</span>
             <input type="number" id="admin-series-offset-updates" name="offset" value="0">
         </label>
         <label for="admin-series-limit-updates" class="admin__label">
-            <span class="admin__checkbox__label">{{ 'Series ID'|trans }}</span>
+            <span class="admin__checkbox__label">{{ 'Limit'|trans }}</span>
             <input type="number" id="admin-series-limit-updates" name="limit" value="5">
         </label>
         <button class="admin__button" id="admin-all-series-updates">{{ 'Check all series'|trans }}</button>
@@ -22,6 +22,10 @@
         <label for="admin-series-id-updates" class="admin__label">
             <span class="admin__checkbox__label">{{ 'Series ID'|trans }}</span>
             <input type="number" id="admin-series-id-updates" name="seriesId" value="">
+        </label>
+        <label for="admin-following-series-updates" class="admin__label">
+            <input type="checkbox" switch id="admin-following-series-updates" name="followingUpdate" checked>
+            <span class="admin__checkbox__label">{{ 'Following series'|trans }}</span>
         </label>
         <button class="admin__button" id="admin-one-series-updates">{{ 'Check one series'|trans }}</button>
     </div>

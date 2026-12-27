@@ -325,6 +325,20 @@ class SeriesRepository extends ServiceEntityRepository
         return $this->getOne($sql, $params, $types);
     }
 
+    /**
+     * @throws Exception
+     */
+    public function followingSeries(int $id): array
+    {
+        $sql = <<<SQL
+                SELECT s.id AS id, s.tmdb_id AS tmdb_id
+                FROM `series` s
+                WHERE `id` >= :id
+            SQL;
+
+        return $this->getAll($sql, ['id' => $id], ['id' => ParameterType::INTEGER]);
+    }
+
     public function userSeriesInfos(User $user): array
     {
         $userId = $user->getId();
