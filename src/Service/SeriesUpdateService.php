@@ -48,7 +48,7 @@ readonly class SeriesUpdateService
                 'name' => 'Unknown in database',
                 'localizedName' => '',
                 'updates' => [],
-                'lastUpdate' => ucfirst($this->dateService->formatDateRelativeLong($now->format('Y-m-d H:i:s'), "Europe/Paris", "fr")),
+                'lastUpdate' => ucfirst($this->dateService->formatDateRelativeLong($now->format('Y-m-d H:i:s'), "Europe/Paris")),
             ];
         }
         $name = $series->getName() ?: 'Unknown Series';
@@ -70,7 +70,7 @@ readonly class SeriesUpdateService
                 'name' => $name,
                 'localizedName' => $series->getLocalizedName('fr')?->getName() ?? '',
                 'updates' => [],
-                'lastUpdate' => ucfirst($this->dateService->formatDateRelativeLong($lastUpdate->format('Y-m-d H:i:s'), "Europe/Paris", "fr")),
+                'lastUpdate' => ucfirst($this->dateService->formatDateRelativeLong($lastUpdate->format('Y-m-d H:i:s'), "Europe/Paris")),
             ];
         }
 
@@ -87,7 +87,7 @@ readonly class SeriesUpdateService
                 'name' => $name,
                 'localizedName' => '',
                 'updates' => [],
-                'lastUpdate' => ucfirst($this->dateService->formatDateRelativeLong($lastUpdate->format('Y-m-d H:i:s'), "Europe/Paris", "fr")),
+                'lastUpdate' => ucfirst($this->dateService->formatDateRelativeLong($lastUpdate->format('Y-m-d H:i:s'), "Europe/Paris")),
             ];
         }
 
@@ -244,7 +244,7 @@ readonly class SeriesUpdateService
             'name' => $name,
             'localizedName' => $series->getLocalizedName('fr')?->getName() ?? '',
             'updates' => $updates,
-            'lastUpdate' => ucfirst($this->dateService->formatDateRelativeLong($lastUpdate->format('Y-m-d H:i:s'), "Europe/Paris", "fr")),
+            'lastUpdate' => ucfirst($this->dateService->formatDateRelativeLong($lastUpdate->format('Y-m-d H:i:s'), "Europe/Paris")),
         ];
     }
 }

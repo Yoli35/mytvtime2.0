@@ -321,7 +321,7 @@ class PeopleController extends AbstractController
             return round(($indexedSeriesInfos[$cast['id']]['progress'] ?? 0), 2);
         } else {
             if ($indexedMovieInfos[$cast['id']]['lastViewedAt']) {
-                return ucfirst($this->dateService->formatDateRelativeShort($indexedMovieInfos[$cast['id']]['lastViewedAt'], 'UTC', 'fr'));
+                return ucfirst($this->dateService->formatDateRelativeShort($indexedMovieInfos[$cast['id']]['lastViewedAt'], 'UTC'));
             }
         }
         return 0;

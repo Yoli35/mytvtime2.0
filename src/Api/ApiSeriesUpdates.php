@@ -67,7 +67,7 @@ class ApiSeriesUpdates extends AbstractController
                     'name' => 'Unknown in database',
                     'localizedName' => '',
                     'updates' => [],
-                    'lastUpdate' => ucfirst($this->dateService->formatDateRelativeLong($now->format('Y-m-d H:i:s'), "Europe/Paris", "fr")),
+                    'lastUpdate' => ucfirst($this->dateService->formatDateRelativeLong($now->format('Y-m-d H:i:s'), "Europe/Paris")),
                 ];
                 continue;
             }
@@ -254,7 +254,7 @@ class ApiSeriesUpdates extends AbstractController
                 'name' => $series->getname(),
                 'localizedName' => $series->getLocalizedName('fr')?->getName() ?? '',
                 'updates' => $updates,
-                'lastUpdate' => ucfirst($this->dateService->formatDateRelativeLong($lastUpdate->format('Y-m-d H:i:s'), "Europe/Paris", "fr")),
+                'lastUpdate' => ucfirst($this->dateService->formatDateRelativeLong($lastUpdate->format('Y-m-d H:i:s'), "Europe/Paris")),
             ];
         }
 

@@ -1681,7 +1681,7 @@ readonly class SeriesService
                 $str = $this->translator->trans("All at once");
                 break;
             case 2: // Daily
-                $str = $this->translator->trans("%N% episode%s% every %day%", ['%N%' => 1, '%s%' => '', '%day%' => 'day']);
+                $str = $this->translator->trans('1 episode every day');
                 break;
             case 3: // Weekly, one at a time
                 $str = $this->translator->trans("%N% episode%s% every %day%", ['%N%' => 1, '%s%' => '', '%day%' => $dayName]);

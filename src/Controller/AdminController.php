@@ -1216,9 +1216,9 @@ class AdminController extends AbstractController
         $pageCount = ceil($locationCount / $limit);
 
         $locations = array_map(function ($l) {
-            $l['created_at'] = $this->dateService->formatDateRelativeMedium($l['created_at'], 'UTC', 'fr') . " " . $this->translator->trans('at') . " " . substr($l['created_at'], 11, 5);
+            $l['created_at'] = $this->dateService->formatDateRelativeMedium($l['created_at'], 'UTC') . " " . $this->translator->trans('at') . " " . substr($l['created_at'], 11, 5);
             if (!is_numeric($l['created_at'][0])) $l['created_at'] = ucfirst($l['created_at']);
-            $l['updated_at'] = $this->dateService->formatDateRelativeMedium($l['updated_at'], 'UTC', 'fr') . " " . $this->translator->trans('at') . " " . substr($l['updated_at'], 11, 5);
+            $l['updated_at'] = $this->dateService->formatDateRelativeMedium($l['updated_at'], 'UTC') . " " . $this->translator->trans('at') . " " . substr($l['updated_at'], 11, 5);
             if (!is_numeric($l['updated_at'][0])) $l['updated_at'] = ucfirst($l['updated_at']);
             $l['origin_country'] = json_decode($l['origin_country'], true);
             return $l;
@@ -1255,11 +1255,11 @@ class AdminController extends AbstractController
             throw $this->createNotFoundException('Filming location not found');
         }
         $location['origin_country'] = json_decode($location['origin_country'], true);
-        $location['created_at'] = $this->dateService->formatDateRelativeShort($location['created_at'], 'Europe/Paris', 'fr') . " " . $this->translator->trans('at') . " " . substr($location['created_at'], 11, 5);
+        $location['created_at'] = $this->dateService->formatDateRelativeShort($location['created_at'], 'Europe/Paris') . " " . $this->translator->trans('at') . " " . substr($location['created_at'], 11, 5);
         if (!is_numeric($location['created_at'][0])) {
             $location['created_at'] = ucfirst($location['created_at']);
         }
-        $location['updated_at'] = $this->dateService->formatDateRelativeShort($location['updated_at'], 'Europe/Paris', 'fr') . " " . $this->translator->trans('at') . " " . substr($location['updated_at'], 11, 5);
+        $location['updated_at'] = $this->dateService->formatDateRelativeShort($location['updated_at'], 'Europe/Paris') . " " . $this->translator->trans('at') . " " . substr($location['updated_at'], 11, 5);
         if (!is_numeric($location['updated_at'][0])) {
             $location['updated_at'] = ucfirst($location['updated_at']);
         }
@@ -1325,9 +1325,9 @@ class AdminController extends AbstractController
             $bounds = [[$maxLng + .1, $maxLat + .1], [$minLng - .1, $minLat - .1]];
         }
         foreach ($pois as &$poi) {
-            $poi['created_at'] = $this->dateService->formatDateRelativeMedium($poi['created_at'], 'UTC', 'fr') . " " . $this->translator->trans('at') . " " . substr($poi['created_at'], 11, 5);
+            $poi['created_at'] = $this->dateService->formatDateRelativeMedium($poi['created_at'], 'UTC') . " " . $this->translator->trans('at') . " " . substr($poi['created_at'], 11, 5);
             if (!is_numeric($poi['created_at'][0])) $poi['created_at'] = ucfirst($poi['created_at']);
-            $poi['updated_at'] = $this->dateService->formatDateRelativeMedium($poi['updated_at'], 'UTC', 'fr') . " " . $this->translator->trans('at') . " " . substr($poi['updated_at'], 11, 5);
+            $poi['updated_at'] = $this->dateService->formatDateRelativeMedium($poi['updated_at'], 'UTC') . " " . $this->translator->trans('at') . " " . substr($poi['updated_at'], 11, 5);
             if (!is_numeric($poi['updated_at'][0])) $poi['updated_at'] = ucfirst($poi['updated_at']);
             $poi['images'] = $poiImages[$poi['id']] ?? [];
             $poi['categories'] = $poiCategories[$poi['id']] ?? [];
@@ -1395,11 +1395,11 @@ class AdminController extends AbstractController
         if (!$poi) {
             throw $this->createNotFoundException('Point of Interest not found');
         }
-        $poi['created_at'] = $this->dateService->formatDateRelativeShort($poi['created_at'], 'Europe/Paris', 'fr') . " " . $this->translator->trans('at') . " " . substr($poi['created_at'], 11, 5);
+        $poi['created_at'] = $this->dateService->formatDateRelativeShort($poi['created_at'], 'Europe/Paris') . " " . $this->translator->trans('at') . " " . substr($poi['created_at'], 11, 5);
         if (!is_numeric($poi['created_at'][0])) {
             $poi['created_at'] = ucfirst($poi['created_at']);
         }
-        $poi['updated_at'] = $this->dateService->formatDateRelativeShort($poi['updated_at'], 'Europe/Paris', 'fr') . " " . $this->translator->trans('at') . " " . substr($poi['updated_at'], 11, 5);
+        $poi['updated_at'] = $this->dateService->formatDateRelativeShort($poi['updated_at'], 'Europe/Paris') . " " . $this->translator->trans('at') . " " . substr($poi['updated_at'], 11, 5);
         if (!is_numeric($poi['updated_at'][0])) {
             $poi['updated_at'] = ucfirst($poi['updated_at']);
         }
@@ -1569,9 +1569,9 @@ class AdminController extends AbstractController
         $pageCount = ceil($videoCount / $limit);
 
         $videos = array_map(function ($v) {
-            $v['published_at'] = $this->dateService->formatDateRelativeMedium($v['published_at'], 'UTC', 'fr') . " " . $this->translator->trans('at') . " " . substr($v['published_at'], 11, 5);
+            $v['published_at'] = $this->dateService->formatDateRelativeMedium($v['published_at'], 'UTC') . " " . $this->translator->trans('at') . " " . substr($v['published_at'], 11, 5);
             if (!is_numeric($v['published_at'][0])) $v['published_at'] = ucfirst($v['published_at']);
-            $v['updated_at'] = $this->dateService->formatDateRelativeMedium($v['updated_at'], 'UTC', 'fr') . " " . $this->translator->trans('at') . " " . substr($v['updated_at'], 11, 5);
+            $v['updated_at'] = $this->dateService->formatDateRelativeMedium($v['updated_at'], 'UTC') . " " . $this->translator->trans('at') . " " . substr($v['updated_at'], 11, 5);
             if (!is_numeric($v['updated_at'][0])) $v['updated_at'] = ucfirst($v['updated_at']);
             $v['duration'] = $this->youtubeController->formatDuration($v['duration']);
             return $v;
@@ -1605,7 +1605,7 @@ class AdminController extends AbstractController
         $categories = $this->categoryRepository->findAll();
 
         $publishedDate = $video->getPublishedAt();
-        $publishedAt = $this->dateService->formatDateRelativeShort($publishedDate->format('Y-m-d H:i:s'), 'Europe/Paris', 'fr');
+        $publishedAt = $this->dateService->formatDateRelativeShort($publishedDate->format('Y-m-d H:i:s'), 'Europe/Paris');
         if (is_numeric($publishedAt[0])) {
             $publishedAt = $this->translator->trans("Published at") . ' ' . $publishedAt;
         } else {

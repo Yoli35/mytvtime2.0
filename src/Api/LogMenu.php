@@ -33,8 +33,7 @@ class LogMenu extends AbstractController
                 // on ajoute la date au format 'relative_medium'
                 $dates[$dateKey] = ucfirst($this->dateService->formatDateRelativeMedium(
                     $dateKey,
-                    $user->getTimezone() ?? "Europe/Paris",
-                    $user->getPreferredLanguage() ?? 'fr'));
+                    $user->getTimezone() ?? "Europe/Paris"));
             }
             return [
                 'id' => $l->getId(),

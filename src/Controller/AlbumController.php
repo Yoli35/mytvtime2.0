@@ -499,7 +499,7 @@ final class AlbumController extends AbstractController
             if ($diff->days > 1 && $diff->days < 7) {
                 $name = $this->translator->trans($date->format('l'));
             } else {
-                $name = ucfirst($this->dateService->formatDateRelativeMedium($day, 'UTC', $this->getUser()->getPreferredLanguage() ?? 'en'));
+                $name = ucfirst($this->dateService->formatDateRelativeMedium($day, 'UTC'));
             }
             if (!$album) {
                 $album = new Album($user, false, $day, $now);

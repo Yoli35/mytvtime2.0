@@ -26,7 +26,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 #[Route('/api/watchlist/add', name: 'api_watchlist_add_')]
 readonly class ApiWatchlistAdd
 {
-    private const array LOCALES = ['fr', 'en', 'ko'];
+    private const array LOCALES = ['fr', 'en', 'es', 'de', 'ko'];
 
     public function __construct(
         #[AutowireMethodOf(ControllerHelper::class)]

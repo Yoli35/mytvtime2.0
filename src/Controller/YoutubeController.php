@@ -527,8 +527,8 @@ final class YoutubeController extends AbstractController
         $publishedDate = $userVideo->getVideo()->getPublishedAt();
         $addedDate = $userVideo->getCreatedAt();
 
-        $publishedAt = $this->dateService->formatDateRelativeShort($publishedDate->format('Y-m-d H:i:s'), 'Europe/Paris', 'fr');
-        $addedAt = $this->dateService->formatDateRelativeShort($addedDate->format('Y-m-d H:i:s'), 'Europe/Paris', 'fr');
+        $publishedAt = $this->dateService->formatDateRelativeShort($publishedDate->format('Y-m-d H:i:s'), 'Europe/Paris');
+        $addedAt = $this->dateService->formatDateRelativeShort($addedDate->format('Y-m-d H:i:s'), 'Europe/Paris');
 
         if (is_numeric($publishedAt[0])) {
             $publishedAt = $this->translator->trans("Published at") . ' ' . $publishedAt;
@@ -553,8 +553,8 @@ final class YoutubeController extends AbstractController
         $publishedDate = $dbVideo['published_at'];
         $addedDate = $dbVideo['added_at'];
 
-        $publishedAt = $this->dateService->formatDateRelativeShort($publishedDate, 'Europe/Paris', 'fr');
-        $addedAt = $this->dateService->formatDateRelativeShort($addedDate, 'Europe/Paris', 'fr');
+        $publishedAt = $this->dateService->formatDateRelativeShort($publishedDate, 'Europe/Paris');
+        $addedAt = $this->dateService->formatDateRelativeShort($addedDate, 'Europe/Paris');
 
         if (is_numeric($publishedAt[0])) {
             $publishedAt = $this->translator->trans("Published at") . ' ' . $publishedAt;
@@ -580,7 +580,7 @@ final class YoutubeController extends AbstractController
     {
         $publishedDate = $video->getPublishedAt()->format('Y-m-d H:i:s');
 
-        $publishedAt = $this->dateService->formatDateRelativeShort($publishedDate, 'Europe/Paris', 'fr');
+        $publishedAt = $this->dateService->formatDateRelativeShort($publishedDate, 'Europe/Paris');
 
         if (is_numeric($publishedAt[0])) {
             $publishedAt = $this->translator->trans("Published at") . ' ' . $publishedAt;
@@ -595,7 +595,7 @@ final class YoutubeController extends AbstractController
 
     public function formatCommentDate(string $date): string
     {
-        $publishedAt = $this->dateService->formatDateRelativeShort($date, 'Europe/Paris', 'fr');
+        $publishedAt = $this->dateService->formatDateRelativeShort($date, 'Europe/Paris');
 
         if (is_numeric($publishedAt[0])) {
             $publishedAt = $this->translator->trans("Published at") . ' ' . $publishedAt;

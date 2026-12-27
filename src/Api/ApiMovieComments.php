@@ -41,7 +41,7 @@ readonly class ApiMovieComments
     #[Route('/comments/{id}', name: 'comments', requirements: ['id' => Requirement::DIGITS], methods: ['GET'])]
     public function get(#[CurrentUser] User $user, Request $request, Movie $movie): JsonResponse
     {
-        $locale = $user->getPreferredLanguage() ?? $request->getLocale();
+        $locale = $request->getLocale();
         $timezone = $this->timezone($user);
 
         $comments = array_map(function (MovieComment $c) use ($timezone, $locale) {
@@ -112,7 +112,7 @@ readonly class ApiMovieComments
         }
 
         $comment = $commentEntity->toArray();
-        $comment['createdAt'] = $this->dateService->formatDateRelativeLong($comment['createdAt'], $this->timezone($user), $user->getPreferredLanguage() ?? $request->getLocale());
+        $comment['createdAt'] = $this->dateService->formatDateRelativeLong($comment['createdAt'], $this->timezone($user));
 
         return ($this->json)([
             'ok' => true,

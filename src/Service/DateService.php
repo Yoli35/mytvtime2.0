@@ -118,9 +118,10 @@ readonly class DateService
         return datefmt_format($format, $timestamp);
     }
 
-    public function formatDateRelativeLong(string $dateString, ?string $timeZone, string $locale): string
+    public function formatDateRelativeLong(string $dateString, ?string $timeZone, ?string $locale = null): string
     {
-        $at = ['en' => ', at ', 'fr' => ', à ', 'ko' => ' '];
+        $locale ??= $this->translator->getLocale();
+        $at = ['en' => ', at ', 'fr' => ', à ', 'de' => ', ', 'es' => ', ', 'ko' => ' '];
         $timezone = $timeZone ?? date_default_timezone_get();
         $date = $this->newDateImmutable($dateString, $timeZone);
         $now = $this->getNowImmutable($timezone);
@@ -155,15 +156,17 @@ readonly class DateService
         )) . ($time ? $at[$locale] . $time : '');
     }
 
-    public function formatDateRelativeMedium(string $dateString, string $timeZone, string $locale): string
+    public function formatDateRelativeMedium(string $dateString, string $timeZone, ?string $locale = null): string
     {
+        $locale ??= $this->translator->getLocale();
         $timestamp = strtotime($dateString);
         $format = datefmt_create($locale, IntlDateFormatter::RELATIVE_MEDIUM, IntlDateFormatter::NONE, $timeZone, IntlDateFormatter::GREGORIAN);
         return datefmt_format($format, $timestamp);
     }
 
-    public function formatDateRelativeShort(string $dateString, string $timeZone, string $locale): string
+    public function formatDateRelativeShort(string $dateString, string $timeZone, ?string $locale = null): string
     {
+        $locale ??= $this->translator->getLocale();
         $timestamp = strtotime($dateString);
         $format = datefmt_create($locale, IntlDateFormatter::RELATIVE_SHORT, IntlDateFormatter::NONE, $timeZone, IntlDateFormatter::GREGORIAN);
         return datefmt_format($format, $timestamp);

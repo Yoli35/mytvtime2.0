@@ -1022,7 +1022,7 @@ class SeriesController extends AbstractController
         $dayIndex = $dateTime->format('N');
         $dayOfTheWeek = $this->translator->trans($dateTime->format('l'));
         $dateTimeString = $dateTime->format('Y-m-d H:i');
-        $relativeDateTimeString = $this->dateService->formatDateRelativeLong($dateTimeString, null, $user->getPreferredLanguage() ?? 'fr');
+        $relativeDateTimeString = $this->dateService->formatDateRelativeLong($dateTimeString, null);
 
         return new JsonResponse([
             'ok' => true,

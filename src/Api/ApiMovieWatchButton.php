@@ -45,7 +45,7 @@ class ApiMovieWatchButton extends AbstractController
             'ok' => true,
             'viewed' => $viewed,
             'dateString' => $now->format("Y-m-d H:i:s"),
-            'lastViewedAt' => ucfirst($this->dateService->formatDateRelativeLong($now->format("Y-m-d"), 'UTC', $userMovie->getUser()->getPreferredLanguage() ?? 'fr'))
+            'lastViewedAt' => ucfirst($this->dateService->formatDateRelativeLong($now->format("Y-m-d"), 'UTC'))
         ]);
     }
 
@@ -78,7 +78,7 @@ class ApiMovieWatchButton extends AbstractController
         return $this->json([
             'ok' => true,
             'dateString' => $newDatetimeString,
-            'date' => ucfirst($this->dateService->formatDateRelativeLong($newDateString, 'UTC', $userMovie->getUser()->getPreferredLanguage() ?? 'fr'))
+            'date' => ucfirst($this->dateService->formatDateRelativeLong($newDateString, 'UTC'))
         ]);
     }
 

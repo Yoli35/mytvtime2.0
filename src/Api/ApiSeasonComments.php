@@ -52,7 +52,7 @@ readonly class ApiSeasonComments
         }
 
         $timezone = 'UTC';//$user->getTimezone() ?? 'UTC';
-        $locale = $user->getPreferredLanguage() ?? $request->getLocale();
+        $locale = $request->getLocale();
 
         $comments = array_map(function ($c) use ($timezone, $locale) {
             return [
@@ -150,7 +150,7 @@ readonly class ApiSeasonComments
 
         if (count($files) === 0) {
             $comment = $commentEntity->toArray();
-            $comment['createdAt'] = $this->dateService->formatDateRelativeLong($comment['createdAt'], 'UTC', $user->getPreferredLanguage() ?? $request->getLocale());
+            $comment['createdAt'] = $this->dateService->formatDateRelativeLong($comment['createdAt'], 'UTC');
 
             return ($this->json)([
                 'ok' => true,
@@ -179,7 +179,7 @@ readonly class ApiSeasonComments
         }
 
         $comment = $commentEntity->toArray();
-        $comment['createdAt'] = $this->dateService->formatDateRelativeLong($comment['createdAt'], 'UTC', $user->getPreferredLanguage() ?? $request->getLocale());
+        $comment['createdAt'] = $this->dateService->formatDateRelativeLong($comment['createdAt'], 'UTC');
 
         return ($this->json)([
             'ok' => true,
