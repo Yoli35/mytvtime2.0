@@ -56,8 +56,6 @@ export class TranslationsForms {
         const overviews = document.querySelectorAll('.overview');
 
 
-
-
         if (localizedName && this.seasonNumber == null) {
             const cancelButton = this.nameForm?.querySelector('button[type="button"]');
             const deleteButton = this.nameForm?.querySelector('button[value="delete"]');
@@ -187,7 +185,7 @@ export class TranslationsForms {
     openLocalizedOverviewForm() {
         const firstRow = this.overviewForm.querySelector('.form-row:first-child');
         const hiddenInputTool = this.overviewForm.querySelector('#tool');
-        const isSeriesPage =  this.seasonNumber == null;
+        const isSeriesPage = this.seasonNumber == null;
         let overviewText = '';
         hiddenInputTool.setAttribute('data-type', 'localized');
         hiddenInputTool.setAttribute('data-crud', 'add');
@@ -268,13 +266,19 @@ export class TranslationsForms {
                 console.log(data);
                 if (data.success) {
                     self.hideForm(self.overviewFormContainer);
+                    /** @type {Source} */
+                    const sourceRecord = data.source;
 
                     if (crud === 'edit') {
                         const overviewDiv = document.querySelector('.' + type + '.overview[data-id="' + overviewId + '"]');
                         const contentDiv = overviewDiv.querySelector('.content');
                         const newContentText = overviewField.value;
                         contentDiv.setAttribute('data-overview', newContentText);
-                        contentDiv.innerHTML = newContentText.replace(/\n/g, '<br>');
+                        if (type === 'localized')
+                            contentDiv.innerHTML = newContentText.replace(/\n/g, '<br>');
+                        else
+                            contentDiv.innerHTML = '<img src="' + sourceRecord.logoPath + '" alt="' + sourceRecord.name + '" />'
+                                + newContentText.replace(/\n/g, '<br>');
                         const toolsDiv = overviewDiv.querySelector('.tools');
                         self.setSource(toolsDiv, data.source);
                         return;
@@ -282,20 +286,21 @@ export class TranslationsForms {
 
                     // crud: add
                     const infosDiv = document.querySelector('.infos');
-                    const infosContentDiv = infosDiv.querySelector('.infos-content');
-                    let overviewsDiv = infosContentDiv.querySelector('.' + type + '.overviews');
+                    let overviewsDiv = infosDiv.querySelector('.' + type + '.overviews');
 
                     const newId = data.id;
-                    /** @type {Source} */
-                    const sourceRecord = data.source;
 
                     const overviewDiv = document.createElement('div');
-                    overviewDiv.classList.add(type, 'overview');
+                    overviewDiv.classList.add(type, 'overview', 'glass');
                     overviewDiv.setAttribute('data-id', newId);
                     const contentDiv = document.createElement('div');
                     contentDiv.classList.add('content');
                     contentDiv.setAttribute('data-overview', overviewField.value);
-                    contentDiv.innerHTML = overviewField.value.replace(/\n/g, '<br>');
+                    if (type === 'localized')
+                        contentDiv.innerHTML = overviewField.value.replace(/\n/g, '<br>');
+                    else
+                        contentDiv.innerHTML = '<img src="' + sourceRecord.logoPath + '" alt="' + sourceRecord.name + '" />'
+                            + overviewField.value.replace(/\n/g, '<br>');
                     overviewDiv.appendChild(contentDiv);
 
                     const toolsDiv = document.createElement('div');
@@ -545,5 +550,6 @@ export class TranslationsForms {
         } catch {
             this.clipboardCache = "";
         }
+        console.log(this.clipboardCache);
     }
 }
