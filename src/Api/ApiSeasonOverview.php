@@ -13,6 +13,7 @@ use Symfony\Component\DependencyInjection\Attribute\AutowireMethodOf;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Routing\Requirement\Requirement;
 
 #[Route('/api/season/overview', name: 'api_season_overview_')]
@@ -47,6 +48,7 @@ readonly class ApiSeasonOverview
         ]);
     }
 
+    #[IsGranted('ROLE_ADMIN')]
     #[Route('/add/{id}', name: 'add', requirements: ['id' => Requirement::DIGITS], methods: ['POST'])]
     public function add(Request $request, Series $series): Response
     {
@@ -82,6 +84,7 @@ readonly class ApiSeasonOverview
         ]);
     }
 
+    #[IsGranted('ROLE_ADMIN')]
     #[Route('/remove/{id}', name: 'remove', requirements: ['id' => Requirement::DIGITS], methods: ['DELETE'])]
     public function remove(?SeasonLocalizedOverview $overview): Response
     {

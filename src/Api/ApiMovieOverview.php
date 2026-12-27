@@ -27,7 +27,7 @@ class ApiMovieOverview extends abstractController
     {
     }
 
-    #[IsGranted('ROLE_USER')]
+    #[IsGranted('ROLE_ADMIN')]
     #[Route('/add/{id}', name: 'add', requirements: ['id' => Requirement::DIGITS], methods: ['POST'])]
     public function add(#[CurrentUser] User $user, Request $request, UserMovie $userMovie): Response
     {
@@ -57,7 +57,7 @@ class ApiMovieOverview extends abstractController
         ]);
     }
 
-    #[IsGranted('ROLE_USER')]
+    #[IsGranted('ROLE_ADMIN')]
     #[Route('/resolve/{id}', name: 'resolve', requirements: ['id' => Requirement::DIGITS], methods: ['POST'])]
     public function resolve(Request $request, int $id): Response
     {
@@ -79,7 +79,7 @@ class ApiMovieOverview extends abstractController
         ]);
     }
 
-    #[IsGranted('ROLE_USER')]
+    #[IsGranted('ROLE_ADMIN')]
     #[Route('/remove/{id}', name: 'remove', requirements: ['id' => Requirement::DIGITS], methods: ['DELETE'])]
     public function remove(Request $request, int $id): Response
     {

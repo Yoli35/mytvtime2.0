@@ -128,10 +128,10 @@
                                         </div>
                                         <div class="tools">
                                             <div class="locale">{{ overview.locale|upper }}</div>
-                                            <button class="edit" data-id="{{ overview.id }}" data-title="{{ 'Edit'|trans }}" popovertarget="overview-form-container">
+                                            <button class="edit" data-id="{{ overview.id }}"{% if not is_granted('ROLE_ADMIN') %} style="display: none"{% endif %} data-title="{{ 'Edit'|trans }}" popovertarget="overview-form-container">
                                                 {{ ux_icon('mdi:pencil') }}
                                             </button>
-                                            <button class="delete" data-id="{{ overview.id }}" data-title="{{ 'Delete'|trans }}" popovertarget="delete-overview-form-container">
+                                            <button class="delete" data-id="{{ overview.id }}"{% if not is_granted('ROLE_ADMIN') %} style="display: none"{% endif %} data-title="{{ 'Delete'|trans }}" popovertarget="delete-overview-form-container">
                                                 {{ ux_icon('mdi:trash') }}
                                             </button>
                                         </div>
@@ -153,10 +153,10 @@
                                                 </a>
                                             </div>
                                             <div class="locale">{{ overview.locale|upper }}</div>
-                                            <button class="edit" data-id="{{ overview.id }}" data-title="{{ 'Edit'|trans }}" popovertarget="overview-form-container">
+                                            <button class="edit" data-id="{{ overview.id }}"{% if not is_granted('ROLE_ADMIN') %} style="display: none"{% endif %} data-title="{{ 'Edit'|trans }}" popovertarget="overview-form-container">
                                                 {{ ux_icon('mdi:pencil') }}
                                             </button>
-                                            <button class="delete" data-id="{{ overview.id }}" data-title="{{ 'Delete'|trans }}" popovertarget="delete-overview-form-container">
+                                            <button class="delete" data-id="{{ overview.id }}"{% if not is_granted('ROLE_ADMIN') %} style="display: none"{% endif %} data-title="{{ 'Delete'|trans }}" popovertarget="delete-overview-form-container">
                                                 {{ ux_icon('mdi:trash') }}
                                             </button>
                                         </div>

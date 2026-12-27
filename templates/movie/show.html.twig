@@ -88,10 +88,10 @@
                                         </div>
                                         <div class="tools">
                                             <div class="locale">{{ overview.iso_639_1|upper }}</div>
-                                            <div class="edit" data-id="{{ overview.id }}" data-title="{{ 'Edit'|trans }}">
+                                            <div class="edit" data-id="{{ overview.id }}"{% if not is_granted('ROLE_ADMIN') %} style="display: none"{% endif %} data-title="{{ 'Edit'|trans }}">
                                                 {{ ux_icon('mdi:pencil') }}
                                             </div>
-                                            <div class="delete" data-id="{{ overview.id }}" data-title="{{ 'Delete'|trans }}">
+                                            <div class="delete" data-id="{{ overview.id }}"{% if not is_granted('ROLE_ADMIN') %} style="display: none"{% endif %} data-title="{{ 'Delete'|trans }}">
                                                 {{ ux_icon('mdi:trash') }}
                                             </div>
                                         </div>

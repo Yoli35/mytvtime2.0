@@ -50,7 +50,7 @@
                     <div class="name-block">
                         {% set name = episode.user_episode.substitute_name ?: episode.name %}
                         <h1>{{ episode.episode_number }} / {{ season.episode_count }}. <span class="copy-text">{{ name }}</span></h1>
-                        <button class="name-edit" popovertarget="episode-name-edit" popovertargetaction="show" data-name="{{ 'Edit episode name'|trans }}">
+                        <button class="name-edit"{% if not is_granted('ROLE_ADMIN') %} style="display: none"{% endif %} popovertarget="episode-name-edit" popovertargetaction="show" data-name="{{ 'Edit episode name'|trans }}">
                             {{ ux_icon('mdi:pencil', {height: '24px', width: '24px'}) }}
                         </button>
                         <dialog class="episode-name-dialog" id="episode-name-edit" popover="auto">
@@ -82,7 +82,7 @@
                     <div class="overview-block">
                         {% set overview = episode.user_episode.localized_overview ?: episode.overview %}
                         <div class="overview copy-text">{{ overview|nl2br }}</div>
-                        <button class="overview-edit" popovertarget="episode-overview-edit" popovertargetaction="show" data-title="{{ 'Edit episode overview'|trans }}">
+                        <button class="overview-edit"{% if not is_granted('ROLE_ADMIN') %} style="display: none"{% endif %} popovertarget="episode-overview-edit" popovertargetaction="show" data-title="{{ 'Edit episode overview'|trans }}">
                             {{ ux_icon('mdi:pencil', {height: '24px', width: '24px'}) }}
                         </button>
                         <dialog class="episode-overview-dialog" id="episode-overview-edit" popover="auto">

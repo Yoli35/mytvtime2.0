@@ -67,10 +67,10 @@
                                     </div>
                                     <div class="tools">
                                         <div class="locale">{{ overview.locale|upper }}</div>
-                                        <button class="edit" data-id="{{ overview.id }}" data-title="{{ 'Edit'|trans }}" popovertarget="overview-form-container">
+                                        <button class="edit" data-id="{{ overview.id }}"{% if not is_granted('ROLE_ADMIN') %} style="display: none"{% endif %} data-title="{{ 'Edit'|trans }}" popovertarget="overview-form-container">
                                             {{ ux_icon('mdi:pencil') }}
                                         </button>
-                                        <button class="delete" data-id="{{ overview.id }}" data-title="{{ 'Delete'|trans }}" popovertarget="delete-overview-form-container">
+                                        <button class="delete" data-id="{{ overview.id }}"{% if not is_granted('ROLE_ADMIN') %} style="display: none"{% endif %} data-title="{{ 'Delete'|trans }}" popovertarget="delete-overview-form-container">
                                             {{ ux_icon('mdi:trash') }}
                                         </button>
                                     </div>
@@ -197,7 +197,7 @@
                         {#                </div> #}
                         <div class="separator">{{ ux_icon('mdi:circle') }}</div>
                         {#                <div class="user-actions"> #}
-                        <div class="edit-episode-infos" data-title="{{ 'Edit all episodes name and overview'|trans }}">
+                        <div class="edit-episode-infos"{% if not is_granted('ROLE_ADMIN') %} style="display: none"{% endif %} data-title="{{ 'Edit all episodes name and overview'|trans }}">
                             {{ ux_icon('mdi:edit-box-outline') }}
                         </div>
                     </div>
@@ -262,7 +262,7 @@
                                                             {{ ue.substitute_name }}
                                                         </div>
                                                     {% endif %}
-                                                    <div class="edit"
+                                                    <div class="edit"{% if not is_granted('ROLE_ADMIN') %} style="display: none"{% endif %}
                                                          data-title="{{ 'Suggest a title'|trans }}"
                                                          data-id="{{ episode.id }}"
                                                          data-type="name"
@@ -287,7 +287,7 @@
                                                     {% if (episode.overview or ue.localized_overview|length) == 0 %}
                                                         <div class="overview additional">{{ 'No overview'|trans }}</div>
                                                     {% endif %}
-                                                    <div class="edit"
+                                                    <div class="edit"{% if not is_granted('ROLE_ADMIN') %} style="display: none"{% endif %}
                                                          data-title="{{ 'Suggest an overview'|trans }}"
                                                          data-id="{{ episode.id }}"
                                                          data-type="overview"

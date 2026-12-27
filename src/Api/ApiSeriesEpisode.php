@@ -464,6 +464,7 @@ readonly class ApiSeriesEpisode
         ]);
     }
 
+    #[IsGranted('ROLE_ADMIN')]
     #[Route('/update/info/{id}', name: 'update_info', requirements: ['id' => Requirement::DIGITS], methods: ['POST'])]
     public function update(Request $request, int $id): Response
     {
@@ -508,6 +509,7 @@ readonly class ApiSeriesEpisode
         ]);
     }
 
+    #[IsGranted('ROLE_ADMIN')]
     #[Route('/update/infos', name: 'update_infos', methods: ['POST'])]
     public function updates(Request $request): JsonResponse
     {

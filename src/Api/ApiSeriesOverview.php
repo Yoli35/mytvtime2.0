@@ -12,6 +12,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Routing\Requirement\Requirement;
 
 #[Route('/api/series/overview', name: 'api_overview_')]
@@ -25,6 +26,7 @@ class ApiSeriesOverview extends AbstractController
     )
     {}
 
+    #[IsGranted('ROLE_ADMIN')]
     #[Route('/add/{id}', name: 'add', requirements: ['id' => Requirement::DIGITS], methods: ['POST'])]
     public function add(Request $request, int $id): Response
     {
@@ -70,6 +72,7 @@ class ApiSeriesOverview extends AbstractController
         ]);
     }
 
+    #[IsGranted('ROLE_ADMIN')]
     #[Route('/remove/{id}', name: 'remove', requirements: ['id' => Requirement::DIGITS], methods: ['DELETE'])]
     public function remove(Request $request, int $id): Response
     {

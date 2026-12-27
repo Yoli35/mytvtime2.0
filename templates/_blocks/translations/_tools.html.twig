@@ -1,4 +1,4 @@
-<div class="localization-tools{% if hidden %} d-none{% endif %}">
+<div class="localization-tools{% if hidden %} d-none{% endif %}"{% if type != 'people' and not is_granted('ROLE_ADMIN') %} style="display: none"{% endif %}>
     <div class="localization-tools-button">
         {{ ux_icon('mdi:ellipsis-vertical') }}
     </div>
