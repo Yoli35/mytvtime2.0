@@ -12,7 +12,7 @@ use Doctrine\ORM\Mapping as ORM;
  * Les données (name, overview) dépendant de la langue de la requête, un épisode est stocké par locale.
  */
 #[ORM\Entity(repositoryClass: EpisodeRepository::class)]
-#[ORM\UniqueConstraint(name: 'uniq_episode_tmdb_id_locale', columns: ['tmdb_id', 'locale'])]
+#[ORM\UniqueConstraint(name: 'uniq_episode_tmdb_id_locale', columns: ['tmdb_id', 'iso_639_1'])]
 #[ORM\Index(name: 'idx_episode_series_season', columns: ['series_id', 'season_number', 'episode_number'])]
 class Episode
 {
@@ -23,17 +23,14 @@ class Episode
 
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
-    private ?Series $series = null;
+    private ?Series $series;
 
     #[ORM\ManyToOne(inversedBy: 'episodes')]
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
-    private ?Season $season = null;
+    private ?Season $season;
 
     #[ORM\Column]
-    private ?int $tmdbId = null;
-
-    #[ORM\Column(length: 8)]
-    private ?string $locale = null;
+    private ?int $tmdbId;
 
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     private ?DateTimeImmutable $airDate = null;
@@ -60,13 +57,13 @@ class Episode
     private ?string $stillPath = null;
 
     #[ORM\Column]
-    private ?DateTimeImmutable $createdAt = null;
+    private ?DateTimeImmutable $createdAt;
 
     #[ORM\Column]
-    private ?DateTimeImmutable $updatedAt = null;
+    private ?DateTimeImmutable $updatedAt;
 
     #[ORM\Column(length: 2, nullable: true)]
-    private ?string $iso_639_1 = null;
+    private ?string $iso_639_1;
 
     #[ORM\Column(length: 2, nullable: true)]
     private ?string $iso_3166_1 = null;
@@ -76,7 +73,7 @@ class Episode
         $this->series = $season->getSeries();
         $this->season = $season;
         $this->tmdbId = $tmdbId;
-        $this->locale = $season->getLocale();
+        $this->iso_639_1 = $season->getIso_639_1();
         $this->createdAt = $now;
         $this->updatedAt = $now;
     }
@@ -120,11 +117,6 @@ class Episode
     public function getTmdbId(): ?int
     {
         return $this->tmdbId;
-    }
-
-    public function getLocale(): ?string
-    {
-        return $this->locale;
     }
 
     public function getAirDate(): ?DateTimeImmutable

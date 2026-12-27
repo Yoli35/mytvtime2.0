@@ -15,8 +15,8 @@ use SortDirection;
  * Les données (name, overview) dépendant de la langue de la requête, une saison est stockée par locale.
  */
 #[ORM\Entity(repositoryClass: SeasonRepository::class)]
-#[ORM\UniqueConstraint(name: 'uniq_season_tmdb_id_locale', columns: ['tmdb_id', 'locale'])]
-#[ORM\Index(name: 'idx_season_series_number_locale', columns: ['series_id', 'season_number', 'locale'])]
+#[ORM\UniqueConstraint(name: 'uniq_season_tmdb_id_locale', columns: ['tmdb_id', 'iso_639_1'])]
+#[ORM\Index(name: 'idx_season_series_number_locale', columns: ['series_id', 'season_number', 'iso_639_1'])]
 class Season
 {
     #[ORM\Id]
@@ -30,9 +30,6 @@ class Season
 
     #[ORM\Column]
     private ?int $tmdbId = null;
-
-    #[ORM\Column(length: 8)]
-    private ?string $locale = null;
 
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
     private ?DateTimeImmutable $airDate = null;
@@ -123,18 +120,6 @@ class Season
     public function getTmdbId(): ?int
     {
         return $this->tmdbId;
-    }
-
-    public function getLocale(): ?string
-    {
-        return $this->locale;
-    }
-
-    public function setLocale(?string $locale): static
-    {
-        $this->locale = $locale;
-
-        return $this;
     }
 
     public function getAirDate(): ?DateTimeImmutable
