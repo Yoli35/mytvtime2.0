@@ -48,7 +48,7 @@ class SeasonRepository extends ServiceEntityRepository
         $qb = $this->createQueryBuilder('s')
             ->addSelect('e')
             ->leftJoin('s.episodes', 'e')
-            ->where('s.locale = :locale')
+            ->where('s.iso_639_1 = :locale')
             ->setParameter('locale', $locale);
         $or = $qb->expr()->orX();
         foreach (array_values($keys) as $i => $key) {
