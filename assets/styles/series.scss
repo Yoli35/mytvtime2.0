@@ -1255,8 +1255,9 @@ h2 {
                 display: flex;
                 font-size: clamp(1rem, 1.25vw, 1.5rem);
                 font-weight: 300;
-                height: clamp(2rem, 3vw, 3.5rem);
                 justify-content: center;
+                line-height: 1.25;
+                padding-block: clamp(.25rem, .375vw,.5rem);
                 padding-inline: clamp(1rem, 1vw, 1.5rem);
                 position: relative;
 
