@@ -81,7 +81,7 @@ final class OAuthController extends AbstractController
 
         $providerUserId = (string) $resourceOwner->getId();
         if ($providerUserId === '') {
-            $this->addFlash('error', 'Impossible de récupérer votre identifiant chez le fournisseur.');
+            $this->addFlash('error', 'Impossible de récupérer ton identifiant chez le fournisseur.');
             return $this->redirectToRoute('app_account_connections', ['_locale' => $request->getLocale()]);
         }
 
@@ -95,7 +95,7 @@ final class OAuthController extends AbstractController
         // 2) Empêcher de lier 2x le même provider au même user
         $existingForUser = $accounts->findOneByUserAndProvider((int) $user->getId(), $provider);
         if ($existingForUser) {
-            $this->addFlash('info', 'Ce fournisseur est déjà lié à votre compte.');
+            $this->addFlash('info', 'Ce fournisseur est déjà lié à ton compte.');
             return $this->redirectToRoute('app_account_connections', ['_locale' => $request->getLocale()]);
         }
 
@@ -107,7 +107,7 @@ final class OAuthController extends AbstractController
         $em->persist($link);
         $em->flush();
 
-        $this->addFlash('success', ucfirst($provider) . ' a été lié à votre compte.');
+        $this->addFlash('success', ucfirst($provider) . ' a été lié à ton compte.');
 
         return $this->redirectToRoute('app_account_connections', ['_locale' => $request->getLocale()]);
     }

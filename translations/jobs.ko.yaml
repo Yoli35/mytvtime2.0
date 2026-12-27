@@ -318,7 +318,7 @@ Story: 역사
 'Story Manager': '스토리 매니저'
 'Story Supervisor': '기록 관리자'
 Storyboard: 스토리보드
-Teleplay: 텔레텍스트
+Teleplay: 'TV 대본'
 'Theatre Play': 희곡
 Writer: '스크립트 작성기'
 "Writers' Assistant": '대본 작가 지원'
@@ -1002,7 +1002,7 @@ job.Director.he: 디렉터
 job.Director.she: 디렉터
 'job.Documentation & Support.he': '문서 및 지원'
 'job.Documentation & Support.she': '문서 및 지원'
-job.Editor.he: 편집장
+job.Editor.he: '편집 기사'
 'job.Executive Co-Producer.he': '공동 총괄 프로듀서'
 'job.Executive Co-Producer.she': '공동 총괄 프로듀서'
 'job.Executive Producer.he': '총괄 프로듀서'
@@ -1033,7 +1033,7 @@ job.Story.he: 작성자(스토리)
 'job.Stunt Double.he': 스턴트맨
 'job.Stunt Double.she': 스턴트우먼
 job.Stunts.he: 스턴트맨
-job.Teleplay.he: 텔레텍스트
+job.Teleplay.he: 'TV 대본'
 job.Thanks.he: 감사
 job.Thanks.she: 감사
 'job.Theme Song Performance.he': '주제곡 연주자'

@@ -1,4 +1,4 @@
-'You should agree to our terms.': 'Vous devez accepter nos conditions.'
-'Please enter a password': 'Veuillez saisir un mot de passe'
-'Your password should be at least {{ limit }} characters': 'Votre mot de passe doit contenir au moins {{ limit }} caractères'
-'Your password must contain at least one letter and one digit': 'Votre mot de passe doit contenir au moins une lettre et un chiffre'
+'You should agree to our terms.': 'Tu dois accepter nos conditions.'
+'Please enter a password': 'Saisis un mot de passe'
+'Your password should be at least {{ limit }} characters': 'Ton mot de passe doit contenir au moins {{ limit }} caractères'
+'Your password must contain at least one letter and one digit': 'Ton mot de passe doit contenir au moins une lettre et un chiffre'

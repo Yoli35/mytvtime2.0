@@ -59,6 +59,7 @@ Dismiss: Dismiss
 'All locations': 'All locations'
 Apply: Apply
 'Change your avatar on your account page': 'Change your avatar on your account page'
+'Connect to an other account': 'Connect to an other account'
 'Contact me': 'Contact me'
 'Display the poster': 'Display the poster'
 'Final air date': 'Final air date'
@@ -74,10 +75,12 @@ Limit: Limit
 'My media': 'My media'
 'My viewing history': 'My viewing history'
 'No history': 'No history'
+'No series with comment found': 'No series with comment found'
 'Open in a new tab': 'Open in a new tab'
 'Order by': 'Order by'
 'Please log in to see more options': 'Please log in to see more options'
 'Search options': 'Search options'
+Site: Site
 'What next to watch': 'What next to watch'
 'Event countdown': 'Event countdown'
 'Event label': 'Event label'
@@ -322,6 +325,7 @@ Years: Years
 'starting at': 'starting at'
 '%N% episode%s% this %day%': '%N% episode%s% this %day%'
 '%N% episode%s% every %day%': '%N% episode%s% every %day%'
+'1 episode every day': '1 episode every day'
 '%N% first episode%s% on %day%, then one episode every week': '%N% first episode%s% on %day%, then one episode every week'
 day_of_week_0: Sunday
 day_of_week_1: Monday
@@ -343,7 +347,9 @@ General: General
 '%count% episodes have been removed from the series (%list%)': '%count% episodes have been removed from the series (%list%)'
 'An episode has been removed from the series (%id%)': 'An episode has been removed from the series (%id%)'
 'Episodes replaced by TMDB: %list%': 'Episodes replaced by TMDB: %list%'
+'File type not accepted: %files%': 'File type not accepted: %files%'
 'New episode available: %list%': 'New episode available: %list%'
+'Too many files, not added: %files%': 'Too many files, not added: %files%'
 '%count% new episodes available: %list%': '%count% new episodes available: %list%'
 'Episode %number% has been updated': 'Episode %number% has been updated'
 
@@ -375,6 +381,7 @@ Add: Add
 'Air date': 'Air date'
 'All episodes seen': 'All episodes seen'
 'All languages': 'All languages'
+'All providers': 'All providers'
 'All seasons': 'All seasons'
 'Alternate schedules': 'Alternate schedules'
 'Are you sure you want to delete this overview?': 'Are you sure you want to delete this overview?'
@@ -697,6 +704,10 @@ tv-time.coming.actors: Actors
 tv-time.coming.actors-empty: 'Follow actors ("Follow" button on their page) to see their upcoming movies and series here.'
 tv-time.coming.my-list: 'My list'
 tv-time.coming: 'Coming soon'
+tv-time.ended: Ended
+tv-time.ended-title: 'Ended series'
+tv-time.in-progress: 'In progress'
+tv-time.in-progress-title: 'Series in progress'
 tv-time.last-episodes-seen: 'Last episodes watched'
 tv-time.layout.grid: Grid
 tv-time.layout.list: List
@@ -713,8 +724,15 @@ tv-time.show-cast: 'Show / Hide season cast'
 tv-time.show-more: 'Show more'
 tv-time.special: 'Special episode'
 tv-time.specials: 'Show / Hide special episodes'
+tv-time.specials-title: 'Special episodes'
 tv-time.weeks: weeks
 tv-time.week-number: 'Number of weeks for special episodes'
+tv-time.release-date-title: 'By release date'
+tv-time.added-at-title: 'By date added'
+tv-time.not-seen-title: 'Not watched'
+tv-time.seen-title: Watched
+tv-time.not-seen: 'Not watched'
+tv-time.seen: Watched
 visit: visit
 visits: visits
 vote: vote
@@ -852,6 +870,7 @@ People: People
 'Personal Informations': 'Personal Informations'
 'Place of birth': 'Place of birth'
 Production: Production
+'Remove preferred name': 'Remove preferred name'
 Self: Self
 Serie: Serie
 'Set as preferred name': 'Set as preferred name'
@@ -889,6 +908,7 @@ Security: Security
 # Contact
 Contact: Contact
 Name: Name
+'New addition': 'New addition'
 Subject: Subject
 Message: Message
 Cancel: Cancel
@@ -898,6 +918,7 @@ Send: Send
 From: From
 'Your message has been sent': 'Your message has been sent'
 'An error occurred, please try again later': 'An error occurred, please try again later'
+Availability: Availability
 
 # User / Profile
 Avatar: Avatar
@@ -952,6 +973,7 @@ Genres: Genres
 Logos: Logos
 Logo: Logo
 'Mark as viewed': 'Mark as viewed'
+'Movie added at': 'Movie added at'
 'Movie not found on TMDB': 'Movie not found on TMDB'
 Movies: Movies
 'Movies by ID': 'Movies by ID'
@@ -963,6 +985,7 @@ Movies: Movies
 Note: Note
 'Origin language': 'Origin language'
 Physical: Physical
+'Post Production': 'Post Production'
 Posters: Posters
 Poster: Poster
 Premiere: Premiere
@@ -1011,6 +1034,7 @@ Popularity: Popularity
 
 # Map
 'Add a shooting location': 'Add a shooting location'
+'Added by': 'Added by'
 'All countries': 'All countries'
 'All series': 'All series'
 'Arrow keys': 'Arrow keys'
@@ -1150,8 +1174,10 @@ Address: Address
 'Already in blocked list': 'Already in blocked list'
 Calculate: Calculate
 Channel: Channel
+'Check all series': 'Check all series'
 'Check for updates': 'Check for updates'
 'Check if airing series have a new poster': 'Check if airing series have a new poster'
+'Check one series': 'Check one series'
 Check: Check
 City: City
 Coordinates: Coordinates
@@ -1307,6 +1333,10 @@ logo: logo
 'Offset': 'Offset'
 'Next batch': 'Next batch'
 'Only show watched episodes no longer on TMDB': 'Only show watched episodes no longer on TMDB'
+'The passwords do not match': 'The passwords do not match'
+'Resend the verification email': 'Resend the verification email'
+'A new verification email has been sent to you. Please check your inbox (and your spam folder).': 'A new verification email has been sent to you. Please check your inbox (and your spam folder).'
+'An email has been sent to you. Please check your inbox to verify your email address.': 'An email has been sent to you. Please check your inbox to verify your email address.'
 'Add the missing movie': 'Add the missing movie'
 'Add the %count% missing movies': 'Add the %count% missing movies'
 'Add all %count% movies': 'Add all %count% movies'

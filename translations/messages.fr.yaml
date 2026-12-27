@@ -43,8 +43,8 @@ more notifications: notifications supplémentaires
 # Blog
 Abort: Annuler les modifications
 Apply changes: Appliquer les modifications
-Are you sure you want to delete this article? : Êtes-vous sûr de vouloir supprimer cet article ?
-Are you sure you want to dismiss modifications? : Êtes-vous sûr de vouloir annuler les modifications ?
+Are you sure you want to delete this article?: 'Es-tu sûr de vouloir supprimer cet article ?'
+Are you sure you want to dismiss modifications?: 'Es-tu sûr de vouloir annuler les modifications ?'
 Author: Auteur
 Back to article: Retour à l'article
 Back to blog: Retour au blog
@@ -58,9 +58,9 @@ Save article: Enregistrer l'article
 # Menu
 All locations: Tous les lieux
 Apply: Appliquer
-Change your avatar on your account page: Changez votre avatar sur la page de votre compte
+Change your avatar on your account page: 'Change ton avatar sur la page de ton compte'
 Connect to an other account: Se connecter à un autre compte
-Contact me: Contactez-moi
+Contact me: Contacte-moi
 Display the countdown: Afficher le compte à rebours
 Display the poster: Montrer l'affiche
 Event countdown: Compte à rebours
@@ -82,7 +82,7 @@ No history: Pas d'historique
 No series with comment found: Aucune série avec commentaire trouvée
 Open in a new tab: Ouvrir dans un nouvel onglet
 Order by: Trier par
-Please log in to see more options: Veuillez vous connecter pour voir plus d'options
+Please log in to see more options: "Connecte-toi pour voir plus d'options"
 Search options: Options de recherche
 Site: Site
 What next to watch: Que regarder ensuite
@@ -93,16 +93,16 @@ A series: Une série
 Accent color: Couleur d'accentuation
 Add to pinned series: Ajouter aux séries épinglées
 Admin: Admin
-Advanced among your series: Avancée parmi vos séries
-Among your series: Parmi vos séries
+Advanced among your series: 'Avancée parmi tes séries'
+Among your series: 'Parmi tes séries'
 Any questions or comments?: Des questions ou des commentaires ?
 Automatic: Automatique
 Average episode runtime: Durée moyenne d'un épisode
-Choose a username: Choisissez un nom d'utilisateur
-Click here to add an image: Clique ici pour ajouter une image
+Choose a username: "Choisis un nom d'utilisateur"
+Click here to add an image: 'Clique ici pour ajouter une image'
 Close menu: Fermer le menu
 Coming soon: Bientôt
-Confirm password: Confirmez le mot de passe
+Confirm password: 'Confirme le mot de passe'
 Connect: Se connecter
 Country: Pays
 Dark: Sombre
@@ -146,13 +146,13 @@ No backdrop: Pas de bannière
 Open menu: Ouvrir le menu
 Options: Options
 Password: Mot de passe
-Paste your image here (green): Colle ton image ici (vert)
+Paste your image here (green): 'Colle ton image ici (vert)'
 Pinned series: Séries épinglées
 Preferred language: Langue préférée
 Providers (episode count): Plateformes (nombre d'épisodes)
 Providers this month (episode count): Plateformes ce mois (nombre d'épisodes)
 Rating: Note
-Re-type your password: Répétez votre mot de passe
+Re-type your password: 'Répète ton mot de passe'
 Recent movies: Films récents
 Recent series: Séries récentes
 Pause the carousel: Mettre le carrousel en pause
@@ -160,7 +160,7 @@ Resume the carousel: Relancer le carrousel
 Register: S'inscrire
 Remember me: Se souvenir de moi
 Remove from pinned series: Retirer des séries épinglées
-Search among your series: Rechercher parmi vos séries
+Search among your series: 'Rechercher parmi tes séries'
 Series by country: Séries par pays
 Series history: Dernières séries regardées
 Series.by country: Par pays
@@ -185,10 +185,10 @@ User networks: Réseaux de l'utilisateur
 User providers: Plateformes de streaming de l'utilisateur
 User: Utilisateur
 Username: Nom d'utilisateur
-Your country will be used to determine the correct time for TV shows and movies.: Votre pays sera utilisé pour déterminer l'heure correcte pour les émissions de télévision et les films.
-Your preferred language for series descriptions and reviews. You can change this later.: Votre langue préférée pour les descriptions et les critiques de séries. Vous pouvez changer cela plus tard.
-Your series: Vos séries
-Your timezone will be used to determine the correct time for TV shows and movies.: Votre fuseau horaire sera utilisé pour déterminer l'heure correcte pour les émissions de télévision et les films.
+Your country will be used to determine the correct time for TV shows and movies.: "Ton pays sera utilisé pour déterminer l'heure correcte pour les émissions de télévision et les films."
+Your preferred language for series descriptions and reviews. You can change this later.: 'Ta langue préférée pour les descriptions et les critiques de séries. Tu peux changer cela plus tard.'
+Your series: 'Tes séries'
+Your timezone will be used to determine the correct time for TV shows and movies.: "Ton fuseau horaire sera utilisé pour déterminer l'heure correcte pour les émissions de télévision et les films."
 '%count% day ago': il y a %count% jour
 '%count% days ago': il y a %count% jours
 history entries: entrées d'historique
@@ -223,7 +223,7 @@ All: Toutes
 Alternative Titles: Titres alternatifs
 Ascending: Croissant
 Changes: Modifications
-Choose an option: Choisissez une option
+Choose an option: 'Choisis une option'
 Close: Fermer
 Credits: Crédits (cast, équipes techniques, ...)
 Date added: Date d'ajout
@@ -296,10 +296,10 @@ Search for a series…: Rechercher une série…
 Addition of older series: Ajout de séries plus anciennes
 No, thanks: Non, merci
 Episodes are considered viewed on the day of broadcast: Les épisodes sont considérés comme vus le jour de la diffusion
-Start watching the series now!: Commencez à regarder la série maintenant !
-The series has been added to your watchlist: La série a été ajoutée à votre liste de suivi
+Start watching the series now!: 'Commence à regarder la série maintenant !'
+The series has been added to your watchlist: 'La série a été ajoutée à ta liste de suivi'
 This series is more than 2 years old: Cette série a plus de 2 ans
-Have you already watched it and want to mark all episodes as viewed?: L'avez-vous déjà regardée et souhaitez-vous marquer tous les épisodes comme vus ?
+Have you already watched it and want to mark all episodes as viewed?: "L'as-tu déjà regardée et souhaites-tu marquer tous les épisodes comme vus ?"
 
 # Series tools
 Add this series to the list public: Ajouter cette série à la liste publique
@@ -325,6 +325,7 @@ Years: Années
 'starting at': 'à partir de'
 '%N% episode%s% this %day%': '%N% épisode%s% ce %day%'
 '%N% episode%s% every %day%': '%N% épisode%s%, chaque %day%'
+'1 episode every day': '1 épisode par jour'
 '%N% first episode%s% on %day%, then one episode every week': '%N% premier épisode%s% le %day%, puis un épisode par semaine'
 day_of_week_0: dimanche
 day_of_week_1: lundi
@@ -368,7 +369,7 @@ Add an additional overview: Ajouter un aperçu supplémentaire
 Add answer: Ajouter une réponse
 Add images: Ajouter des images
 Add someone to the cast: Ajouter quelqu'un au casting
-Add this series to your watchlist: Ajouter cette série à votre liste de suivi
+Add this series to your watchlist: 'Ajouter cette série à ta liste de suivi'
 Add to favorites: Ajouter aux favoris
 Add: Ajouter
 Additional image: Image supplémentaire
@@ -383,7 +384,7 @@ All languages: Toutes les langues
 All providers: Tous les plateformes
 All seasons: Toutes les saisons
 Alternate schedules: Horaires alternatifs
-Are you sure you want to delete this overview?: Êtes-vous sûr de vouloir supprimer cet aperçu ?
+Are you sure you want to delete this overview?: 'Es-tu sûr de vouloir supprimer cet aperçu ?'
 Assistant Foley Artist: Assistant artiste Foley
 Assistant Picture Car Coordinator: Assistant coordinateur des voitures de cinéma
 Available: Disponible
@@ -402,10 +403,10 @@ Cancel rating: Annuler la note
 Canceled: Série annulée
 Cast: Casting
 Character‘s name: nom du personnage
-Choose a device: Choisissez un appareil
-Choose a provider: Choisissez une plateforme
-Click to select images: Cliquez pour sélectionner des images
-Click to select, then paste your overview.: Cliquez pour sélectionner, puis collez votre aperçu.
+Choose a device: 'Choisis un appareil'
+Choose a provider: 'Choisis une plateforme'
+Click to select images: 'Clique pour sélectionner des images'
+Click to select, then paste your overview.: 'Clique pour sélectionner, puis colle ton aperçu.'
 Collapse all videos: Réduire toutes les vidéos
 Complete cast: Casting complet
 Complete crew: Équipe complète
@@ -425,10 +426,10 @@ Delete watch link: Supprimer le lien
 Delete: Supprimer
 Desktop: Ordinateur de bureau
 Discover TV: Découvrir des séries
-Drag and drop a file or click to browse: Glissez-déposez un fichier ou cliquez pour parcourir
-Drop your file here: Déposez votre fichier ici
-Drop your image file here: Déposez votre image ici
-Drop your images files here: Déposez vos images supplémentaires ici
+Drag and drop a file or click to browse: 'Glisse-dépose un fichier ou clique pour parcourir'
+Drop your file here: 'Dépose ton fichier ici'
+Drop your image file here: 'Dépose ton image ici'
+Drop your images files here: 'Dépose tes images supplémentaires ici'
 Edit Schedule: Modifier le planning
 Edit all episodes name and overview: Modifier le nom et l'aperçu de tous les épisodes
 Edit episode name: Modifier le nom de l'épisode
@@ -457,7 +458,7 @@ Five days ago: Il y a cinq jours
 Fly to the location: Aller au lieu
 Four days ago: Il y a quatre jours
 Freq.: Fréquence
-Give a rating: Donnez une note
+Give a rating: 'Donne une note'
 Go to episode: Aller à l'épisode
 Guest stars: Personnages invités
 In Production: En Production
@@ -480,7 +481,7 @@ Last watched series: Dernière séries regardées
 Latest LGBT & bl Series: Dernières séries LGBT et boys love
 Links to: Liens vers
 Loading filming locations…: Chargement des lieux de tournage…
-Local files: Fichiers depuis votre ordinateur
+Local files: 'Fichiers depuis ton ordinateur'
 Localized name: Nom localisé
 Localized overviews for the series: Aperçus localisés pour la série
 Localized overviews: Aperçus localisés
@@ -519,7 +520,7 @@ No poster: Pas d'affiche
 No selected days of week.: Aucun jour de semaine sélectionné.
 No still: Pas de vignette
 No votes: Pas de votes
-Not a valid file type. Update your selection: Type de fichier non valide. Mettez à jour votre sélection
+Not a valid file type. Update your selection: 'Type de fichier non valide. Mets à jour ta sélection'
 Not watched in a while: Pas vu depuis un moment
 Not watched yet: Pas encore vu
 Nothing to show here: Rien à montrer ici
@@ -539,7 +540,7 @@ Overview for the season: Aperçu pour la saison
 Overview for the series: Aperçu pour la série
 Overview updated: Aperçu mis à jour
 Overview: Aperçu
-Paste your translation here: Collez (⌘ V / ⌃ V) votre traduction ici (depuis le presser-papier)
+Paste your translation here: 'Colle (⌘ V / ⌃ V) ta traduction ici (depuis le presse-papier)'
 Pilot: Pilote
 Planned: Planifié
 Poster added: Affiche ajoutée
@@ -555,14 +556,14 @@ Quick day watch badge unlocked: Badge de visionnage rapide débloqué
 Quick week watch badge unlocked: Badge de visionnage rapide hebdomadaire débloqué
 Remove from a list: Ajouter à ou retirer d'une liste
 Remove from favorites: Retirer des favoris
-Remove this series from your watchlist: Retirer cette série de votre liste de suivi
+Remove this series from your watchlist: 'Retirer cette série de ta liste de suivi'
 Remove this series: Retirer cette série
 Remove: Pas vu
 Rental: Location
 Returning Series: Série renouvelée
 Save: Enregistrer
 Schedules: Horaires
-Scroll down to submit: Faites défiler vers le bas pour soumettre
+Scroll down to submit: 'Fais défiler vers le bas pour soumettre'
 Search for a person…: Rechercher une personne…
 Season completed: Saison terminée
 Season finale: Fin de la saison
@@ -576,13 +577,13 @@ Seasons: Saisons
 See all: Voir tout
 See later list not found: Liste à regarder plus tard non trouvée
 See on Google: Voir sur Google
-Select a provider: Sélectionnez une plateforme
-Select a source: Sélectionnez une source
-Select timezone: Sélectionnez le fuseau horaire
-Send your comment: Envoyez votre commentaire
-Series added to your watchlist: Série ajoutée à votre liste de suivi
+Select a provider: 'Sélectionne une plateforme'
+Select a source: 'Sélectionne une source'
+Select timezone: 'Sélectionne le fuseau horaire'
+Send your comment: 'Envoie ton commentaire'
+Series added to your watchlist: 'Série ajoutée à ta liste de suivi'
 Series airing this week: Séries diffusées cette semaine
-Series already in your watchlist: Série déjà dans votre liste de suivi
+Series already in your watchlist: 'Série déjà dans ta liste de suivi'
 Series credits: Crédits de la série
 Series currently airing: Séries en cours
 Series finale: Fin de la série
@@ -604,7 +605,7 @@ Slug updated: Slug mis à jour
 Source: Source
 Special episodes: Épisodes spéciaux
 Specials: Épisodes spéciaux
-Start typing…: Commencer à taper…
+Start typing…: 'Commence à taper…'
 Status: Statut
 Still: Vignette
 Streaming: Streaming
@@ -618,9 +619,9 @@ Television: Télévision
 That's all!: C'est tout !
 That's all, Folks!: C'est tout, les amis !
 The first day of the week must be in the selected days of the week.: Le premier jour de la semaine doit être dans les jours de la semaine sélectionnés.
-The link has been copied to your clipboard: Le lien a été copié dans votre presse-papiers
+The link has been copied to your clipboard: 'Le lien a été copié dans ton presse-papiers'
 This field is required: Ce champ est requis
-This series belongs to your watch later list!: Cette série appartient à votre liste de suivi ultérieurement !
+This series belongs to your watch later list!: 'Cette série appartient à ta liste à regarder plus tard !'
 Three days ago: Il y a trois jours
 Thumbnail and images: Vignette et images
 Thumbnail, additional images: Vignette, images supplémentaires
@@ -640,7 +641,7 @@ Up to date!: À jour !
 Up to date: À jour
 Upcoming Series: Séries à venir
 Updates: Mises à jour
-Upload it!: Téléversez-le !
+Upload it!: 'Téléverse-le !'
 Url: URL
 Urls: URLs
 User actions: Actions de l'utilisateur
@@ -659,9 +660,9 @@ What else to watch?: Que regarder d'autre ?
 What to watch next?: Que regarder ensuite ?
 Where was "%name%" filmed?: Où a été filmé "%name%" ?
 With watched episodes without provider: Avec épisodes vus sans plateforme
-Write your overview here: Écrire votre résumé ici
+Write your overview here: 'Écris ton résumé ici'
 Yesterday: Hier
-Your episodes have been updated according to the series information.: Vos épisodes ont été mis à jour selon les informations de la série.
+Your episodes have been updated according to the series information.: 'Tes épisodes ont été mis à jour selon les informations de la série.'
 and: et
 available: disponible
 backdrops: arrière-plans
@@ -817,7 +818,7 @@ Page: Page
 Popularity ascending: Popularité croissante
 Popularity descending: Popularité décroissante
 Reality: Télé-réalité
-Refine your search: Affinez votre recherche
+Refine your search: 'Affine ta recherche'
 Rent: Location
 Reset: Réinitialiser
 Runtime greater than: Durée supérieure à
@@ -829,7 +830,7 @@ Search: Recherche
 Series name: Nom de la série
 Show: Afficher
 Sort by: Trier par
-Start typing to search: Commencez à taper pour rechercher
+Start typing to search: 'Commence à taper pour rechercher'
 Status and type: Statut et type
 Talk Show: Talk Show
 Type: Type
@@ -875,8 +876,8 @@ Serie: Série
 Set as preferred name: Définir comme nom préféré
 Star people: Personnes étoilées
 Writing: Écriture
-Your rating: Votre note
-Your stars: Vos étoiles
+Your rating: 'Ta note'
+Your stars: 'Tes étoiles'
 Copy to clipboard: Copier dans le presse-papiers
 Add a localized biography: Ajouter une biographie localisée
 Biography: Biographie
@@ -905,7 +906,7 @@ Where to watch, rent or buy: Où regarder, louer ou acheter
 
 
 # Contact
-An error occurred, please try again later: Une erreur s'est produite, veuillez réessayer plus tard
+An error occurred, please try again later: "Une erreur s'est produite, réessaie plus tard"
 Availability: Disponibilité
 Cancel: Annuler
 Contact form: Formulaire de contact
@@ -917,7 +918,7 @@ Name: Nom
 New addition: Nouvel ajout
 Send: Envoyer
 Subject: Sujet
-Your message has been sent: Votre message a été envoyé
+Your message has been sent: 'Ton message a été envoyé'
 
 # User / Profile
 Avatar: Avatar
@@ -927,7 +928,7 @@ Choose a color: Choisir une couleur
 Confirm deletion of Apple link?: Confirmer la suppression de la liaison Apple ?
 Confirm deletion of Github link?: Confirmer la suppression de la liaison GitHub ?
 Confirm deletion of Google link?: Confirmer la suppression de la liaison Google ?
-Drop your file here or click to upload: Déposez votre image ou cliquez ici pour la choisir
+Drop your file here or click to upload: 'Dépose ton image ou clique ici pour la choisir'
 Filter: Filtre
 Link Apple: Lier Apple
 Link GitHub: Lier GitHub
@@ -935,16 +936,16 @@ Link Google: Lier Google
 Link or unlink external accounts (Google, GitHub, Apple): Lier ou délier des comptes externes (Google, GitHub, Apple)
 Manage connections: Gérer les connexions
 'Delete my account': 'Supprimer mon compte'
-'All your data (series, movies, episodes, lists, albums, comments, etc.) will be permanently deleted.': 'Toutes vos données (séries, films, épisodes, listes, albums, commentaires, etc.) seront définitivement supprimées.'
-'Are you sure you want to delete your account? This action cannot be undone.': 'Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est irréversible.'
-'Your account has been deleted': 'Votre compte a été supprimé'
+'All your data (series, movies, episodes, lists, albums, comments, etc.) will be permanently deleted.': 'Toutes tes données (séries, films, épisodes, listes, albums, commentaires, etc.) seront définitivement supprimées.'
+'Are you sure you want to delete your account? This action cannot be undone.': 'Es-tu sûr de vouloir supprimer ton compte ? Cette action est irréversible.'
+'Your account has been deleted': 'Ton compte a été supprimé'
 'Invalid token': 'Jeton invalide'
 Preferred Language: Langue préférée
 Preferred Languages: Langues préférées
 Profile: Profil
 See selected: Voir la sélection
 Select Language: Sélectionner la langue
-Start taping...: Commencez à taper...
+Start taping...: 'Commence à taper...'
 Targeted Languages: Langues cibles
 Translation Settings: Paramètres de traduction
 Unlink Apple: Délier Apple
@@ -952,20 +953,20 @@ Unlink GitHub: Délier GitHub
 Unlink Google: Délier Google
 Connexions:	Connexions
 Update: Mettre à jour
-You can change the translations of the application here.: Vous pouvez modifier les traductions de l'application ici.
+You can change the translations of the application here.: "Tu peux modifier les traductions de l'application ici."
 
 # Movies
 '%minutes% minutes': '%minutes% minutes'
 1 minute: 1 minute
 2015: 2015
 Add a genre: Ajouter un genre
-Add this movie to your watchlist: Ajouter ce film à votre liste de suivi
+Add this movie to your watchlist: 'Ajouter ce film à ta liste de suivi'
 Average: Moyenne
 Backdrops: Arrière-plans
 Backdrop: Arrière-plan
 Collection: Collection
 Count: Nombre
-Delete this movie from your watchlist: Supprimer ce film de votre liste de suivi
+Delete this movie from your watchlist: 'Supprimer ce film de ta liste de suivi'
 Digital: Numérique
 Discover: Découvrir
 Genres: Genres
@@ -1014,8 +1015,8 @@ Where to buy or rent: Où acheter ou louer
 Where to buy: Où acheter
 Where to flatrate: Où regarder en streaming
 Where to rent: Où louer
-Your country: Votre pays
-Your list does not contain any movies: Votre liste ne contient aucun film
+Your country: 'Ton pays'
+Your list does not contain any movies: 'Ta liste ne contient aucun film'
 backdrop: arrière-plan
 movies: films
 poster: affiche
@@ -1038,7 +1039,7 @@ All countries: Tous les pays
 All series: Tous les séries
 Arrow keys: Touches fléchées
 Center the map on this location: Centrer la carte sur cet emplacement
-Click the map to copy the latitude and longitude to the clipboard: Cliquez sur la carte pour copier la latitude et la longitude dans le presse-papiers
+Click the map to copy the latitude and longitude to the clipboard: 'Clique sur la carte pour copier la latitude et la longitude dans le presse-papiers'
 Countries: Pays
 Decrease the pitch by 10 degrees: Diminuer la hauteur de 10 degrés
 Decrease the rotation by 15 degrees: Diminuer la rotation de 15 degrés
@@ -1058,14 +1059,14 @@ Locations: Lieux
 Longitude: Longitude
 Map styles: Styles de carte
 Pan by 100 pixels: Déplacer de 100 pixels
-Click on the map to copy latitude and longitude: Cliquez sur la carte pour copier la latitude et la longitude
-or paste them (Ctrl/Cmd + V): ou collez-les (Ctrl/Cmd + V)
-Paste Google maps url here to obtain latitude and longitude: Collez l'URL de Google maps ici pour obtenir la latitude et la longitude
+Click on the map to copy latitude and longitude: 'Clique sur la carte pour copier la latitude et la longitude'
+or paste them (Ctrl/Cmd + V): 'ou colle-les (Ctrl/Cmd + V)'
+Paste Google maps url here to obtain latitude and longitude: "Colle l'URL de Google maps ici pour obtenir la latitude et la longitude"
 Points of Interest toggle display: Affichage des points d'intérêt
 Recent additions: Ajouts récents
 Recent updates: Mises à jour récentes
 Results per page: Résultats par page
-Shooting locations for %d series: Lieux de tournage pour vos %d séries
+Shooting locations for %d series: 'Lieux de tournage pour tes %d séries'
 Shooting locations: Lieux de tournage
 Zoom to: Zoomer sur
 map additions: Derniers ajouts
@@ -1151,10 +1152,10 @@ views: vues
 
 # Error page
 Oops!: Oups!
-An error occurred while processing your request.: Une erreur s'est produite lors du traitement de votre demande.
-Please try again later or contact support if the issue persists.: Veuillez réessayer plus tard ou contacter le support si le problème persiste.
+An error occurred while processing your request.: "Une erreur s'est produite lors du traitement de ta demande."
+Please try again later or contact support if the issue persists.: 'Réessaie plus tard ou contacte le support si le problème persiste.'
 Go to Home: Aller à l'accueil
-Or you will be redirect to the last page: Ou vous serez redirigé vers la dernière page
+Or you will be redirect to the last page: 'Ou tu seras redirigé vers la dernière page'
 secondes: secondes
 
 
@@ -1163,7 +1164,7 @@ Add a new point of interest: Ajouter un nouveau point d'intérêt
 Address: Adresse
 Adjust starting day: Ajuster le jour de départ
 An error has occurred: Une erreur est survenue
-Are you sure you want to delete this message?: Êtes-vous sûr de vouloir supprimer ce message ?
+Are you sure you want to delete this message?: 'Es-tu sûr de vouloir supprimer ce message ?'
 Back to messages: Retour aux messages
 Block this email: Bloquer cet email
 Block this username: Bloquer ce nom d'utilisateur
@@ -1194,7 +1195,7 @@ Message details: Détails du message
 Messages: Messages
 Minutes passed since...: Minutes passées depuis...
 No messages: Aucun message
-'Are you sure you want to delete the selected messages?': 'Êtes-vous sûr de vouloir supprimer les messages sélectionnés ?'
+'Are you sure you want to delete the selected messages?': 'Es-tu sûr de vouloir supprimer les messages sélectionnés ?'
 Mark all as read: Tout marquer comme lu
 Mark as read: Marquer comme lu
 Mark as unread: Marquer comme non lu
@@ -1208,7 +1209,7 @@ Points of interrest: Points d'intérêt
 Results: Résultats
 See the filming location description: Voir la description du lieu de tournage
 See the point of interest description: Voir la description du point d'intérêt
-Select a country: Sélectionnez un pays
+Select a country: 'Sélectionne un pays'
 Start: Jour de départ
 TMDB ID: TMDB ID
 Tools: Outils
@@ -1253,8 +1254,8 @@ photos: photos
 'Article deleted successfully.': "L'article a été supprimé avec succès."
 'Article saved successfully.': "L'article a été enregistré avec succès."
 Deathday: 'Date de décès'
-'Drop your additional images files here': 'Déposez vos images supplémentaires ici'
-'Failed to remove season %number% from user series': 'Impossible de retirer la saison %number% de vos séries'
+'Drop your additional images files here': 'Dépose tes images supplémentaires ici'
+'Failed to remove season %number% from user series': 'Impossible de retirer la saison %number% de tes séries'
 'First day of the week → %day%': 'Premier jour de la semaine → %day%'
 'Movie poster': 'Affiche du film'
 'Movie backdrop': 'Arrière-plan du film'
@@ -1270,8 +1271,8 @@ Deathday: 'Date de décès'
 'Original title': 'Titre original'
 'Removed from blocked list': 'Retiré de la liste des bloqués'
 'Selected days of the week → %days%': 'Jours de la semaine sélectionnés → %days%'
-'Series already added to your watchlist': 'Série déjà ajoutée à votre liste de suivi'
-'Shooting locations for your %d series': 'Lieux de tournage pour vos %d séries'
+'Series already added to your watchlist': 'Série déjà ajoutée à ta liste de suivi'
+'Shooting locations for your %d series': 'Lieux de tournage pour tes %d séries'
 'Still in blocked list': 'Toujours dans la liste des bloqués'
 'The episode could not be loaded': "L'épisode n'a pas pu être chargé"
 'The season could not be loaded': "La saison n'a pas pu être chargée"
@@ -1282,11 +1283,11 @@ Deathday: 'Date de décès'
 logo: logo
 'Point of interest added successfully': "Le point d'intérêt a été ajouté avec succès"
 'No data received': 'Aucune donnée reçue'
-'Movie added to your watchlist': 'Film ajouté à votre liste'
-'Movie already added to your watchlist': 'Film déjà ajouté à votre liste'
-'Added to your watchlist': 'Ajouté à votre liste'
-'Your movie list is empty': 'Votre liste est vide'
-'Use the search field above to add movies': 'Utilisez le champ de recherche ci-dessus pour ajouter des films'
+'Movie added to your watchlist': 'Film ajouté à ta liste'
+'Movie already added to your watchlist': 'Film déjà ajouté à ta liste'
+'Added to your watchlist': 'Ajouté à ta liste'
+'Your movie list is empty': 'Ta liste est vide'
+'Use the search field above to add movies': 'Utilise le champ de recherche ci-dessus pour ajouter des films'
 'Add videos': 'Ajouter des vidéos'
 'Max. size': 'Taille max.'
 'Recorded at': 'Filmée le'
@@ -1299,7 +1300,7 @@ logo: logo
 'Not a video file': "Ce n'est pas un fichier vidéo"
 'Video updated': 'Vidéo modifiée'
 'Video deleted': 'Vidéo supprimée'
-'Video is being converted, try again later': 'La vidéo est en cours de conversion, réessayez plus tard'
+'Video is being converted, try again later': 'La vidéo est en cours de conversion, réessaie plus tard'
 'Delete this video?': 'Supprimer cette vidéo ?'
 'Modify thumbnails': 'Modifier la vignette'
 'No files currently selected for upload': 'Aucun fichier sélectionné'
@@ -1334,16 +1335,16 @@ logo: logo
 'Only show watched episodes no longer on TMDB': "N'afficher que les épisodes vus absents de TMDB"
 'The passwords do not match': 'Les mots de passe ne correspondent pas'
 'Resend the verification email': "Renvoyer l'e-mail de vérification"
-'A new verification email has been sent to you. Please check your inbox (and your spam folder).': 'Un nouvel e-mail de vérification vous a été envoyé. Consultez votre boîte de réception (et vos spams).'
-'An email has been sent to you. Please check your inbox to verify your email address.': 'Un e-mail vous a été envoyé. Consultez votre boîte de réception pour vérifier votre adresse e-mail.'
+'A new verification email has been sent to you. Please check your inbox (and your spam folder).': "Un nouvel e-mail de vérification t'a été envoyé. Consulte ta boîte de réception (et tes spams)."
+'An email has been sent to you. Please check your inbox to verify your email address.': "Un e-mail t'a été envoyé. Consulte ta boîte de réception pour vérifier ton adresse e-mail."
 'Add the missing movie': 'Ajouter le film manquant'
 'Add the %count% missing movies': 'Ajouter les %count% films manquants'
 'Add all %count% movies': 'Ajouter les %count% films'
 'Adding movies… %done% / %total%': 'Ajout des films… %done% / %total%'
-'All the movies of the collection are in your list': 'Tous les films de la collection sont dans votre liste'
+'All the movies of the collection are in your list': 'Tous les films de la collection sont dans ta liste'
 'A new overview is available on TMDB': 'Un nouveau résumé est disponible sur TMDB'
-'You have edited this overview. Which version do you want to keep?': 'Vous avez modifié ce résumé. Quelle version voulez-vous conserver ?'
-'Your version': 'Votre version'
+'You have edited this overview. Which version do you want to keep?': 'Tu as modifié ce résumé. Quelle version veux-tu conserver ?'
+'Your version': 'Ta version'
 'TMDB version': 'Version TMDB'
 'Keep my version': 'Garder ma version'
 'Use the TMDB version': 'Prendre la version TMDB'
@@ -1364,7 +1365,7 @@ logo: logo
 'No user is affected.': 'Aucun utilisateur n’est concerné.'
 'Series deleted': 'Série supprimée'
 'Hello %username%,': 'Bonjour %username%,'
-'The series "%name%" has been deleted from My TvTime, along with your viewing history and comments for it.': 'La série « %name% » a été supprimée de My TvTime, ainsi que votre historique de visionnage et vos commentaires la concernant.'
+'The series "%name%" has been deleted from My TvTime, along with your viewing history and comments for it.': 'La série « %name% » a été supprimée de My TvTime, ainsi que ton historique de visionnage et tes commentaires la concernant.'
 'Reason:': 'Raison :'
 'Emails not sent: %count%': 'E-mails non envoyés : %count%'
 'Also notify them by email': 'Les prévenir aussi par e-mail'
@@ -1377,6 +1378,6 @@ logo: logo
 'Read': 'Lu'
 'Recipient': 'Destinataire'
 'Do not allow replies': 'Ne pas autoriser les réponses'
-'Your reply': 'Votre réponse'
+'Your reply': 'Ta réponse'
 'Reply': 'Répondre'
-'You cannot reply to this message.': 'Vous ne pouvez pas répondre à ce message.'
+'You cannot reply to this message.': 'Tu ne peux pas répondre à ce message.'

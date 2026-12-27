@@ -318,7 +318,7 @@ Story: Histoire
 'Story Manager': "Responsable de l'histoire"
 'Story Supervisor': "Superviseur d'histoire"
 Storyboard: Storyboard
-Teleplay: Télétexte
+Teleplay: 'Scénario (TV)'
 'Theatre Play': 'Pièce de théâtre'
 Writer: Scénariste
 "Writers' Assistant": 'Assistant des scénaristes'
@@ -1002,7 +1002,7 @@ job.Director.he: Réalisateur
 job.Director.she: Réalisatrice
 'job.Documentation & Support.he': 'Documentation & Support'
 'job.Documentation & Support.she': 'Documentation & Support'
-job.Editor.he: 'Rédacteur en chef'
+job.Editor.he: Monteur
 'job.Executive Co-Producer.he': 'Producteur co-exécutif'
 'job.Executive Co-Producer.she': 'Producteur co-exécutive'
 'job.Executive Producer.he': 'Producteur exécutif'
@@ -1033,7 +1033,7 @@ job.Story.he: 'Auteur (histoire)'
 'job.Stunt Double.he': Cascadeur
 'job.Stunt Double.she': Cascadeuse
 job.Stunts.he: Cascadeur
-job.Teleplay.he: Télétexte
+job.Teleplay.he: 'Scénariste (TV)'
 job.Thanks.he: Remerciements
 job.Thanks.she: Remerciements
 'job.Theme Song Performance.he': 'Interprète de la chanson de thème'

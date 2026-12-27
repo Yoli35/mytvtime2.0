@@ -1,0 +1,1383 @@
+#Admin
+Api: API
+Back to users: 'Volver a los usuarios'
+Base url: 'URL base'
+Catalog - API to enumerate datasets: 'Catálogo - API para enumerar los conjuntos de datos'
+Dashboard: 'Panel de control'
+Dataset - API to work on records: 'Conjunto de datos - API para trabajar con los registros'
+Endpoints: 'Puntos de acceso'
+Execute: Ejecutar
+Export a catalog in RDF/XML (DCAT): 'Exportar un catálogo en RDF/XML (DCAT)'
+Export a dataset in CSV format: 'Exportar un conjunto de datos en formato CSV'
+Export a dataset in GPX format: 'Exportar un conjunto de datos en formato GPX'
+Export a dataset in Parquet: 'Exportar un conjunto de datos en Parquet'
+Export a dataset: 'Exportar un conjunto de datos'
+Export catalog in CSV format: 'Exportar un catálogo en formato CSV'
+Export catalog in specified format: 'Exportar el catálogo en el formato especificado'
+Last activity: 'Última actividad'
+List dataset attachments: 'Listar los archivos adjuntos del conjunto de datos'
+List export formats for a dataset: 'Listar los formatos de exportación de un conjunto de datos'
+List export formats: 'Listar los formatos de exportación'
+List facet values for a dataset: 'Listar los valores de faceta de un conjunto de datos'
+List facet values: 'Listar los valores de faceta'
+Modules: Módulos
+Next message: 'Mensaje siguiente'
+Next user: 'Usuario siguiente'
+No next message: 'No hay mensaje siguiente'
+No next user: 'No hay usuario siguiente'
+No previous message: 'No hay mensaje anterior'
+No previous user: 'No hay usuario anterior'
+Not verified: 'No verificado'
+Previous message: 'Mensaje anterior'
+Previous user: 'Usuario anterior'
+Providers: Plataformas
+Query catalog datasets: 'Consultar los conjuntos de datos del catálogo'
+Query dataset records: 'Consultar los registros del conjunto de datos'
+Read a dataset record: 'Leer un registro del conjunto de datos'
+Show dataset information: 'Mostrar la información del conjunto de datos'
+Statistics: Estadísticas
+User details: 'Detalles del usuario'
+Users: Usuarios
+Verified: Verificado
+more notifications: 'notificaciones más'
+# Blog
+Abort: 'Descartar los cambios'
+Apply changes: 'Aplicar los cambios'
+Are you sure you want to delete this article?: '¿Seguro que deseas eliminar este artículo?'
+Are you sure you want to dismiss modifications?: '¿Seguro que deseas descartar los cambios?'
+Author: Autor
+Back to article: 'Volver al artículo'
+Back to blog: 'Volver al blog'
+Blog: Blog
+Content: Contenido
+Delete article: 'Eliminar el artículo'
+Dismiss: Cancelar
+Edit article: 'Editar el artículo'
+My blog: 'Mi blog'
+Save article: 'Guardar el artículo'
+# Menu
+All locations: 'Todos los lugares'
+Apply: Aplicar
+Change your avatar on your account page: 'Cambia tu avatar en la página de tu cuenta'
+Connect to an other account: 'Conectarse con otra cuenta'
+Contact me: Contáctame
+Display the countdown: 'Mostrar la cuenta atrás'
+Display the poster: 'Mostrar el póster'
+Event countdown: 'Cuenta atrás'
+Event date and time: 'Fecha y hora del evento'
+Event label: 'Nombre del evento'
+Final air date: 'Fecha de emisión final'
+In my movie list: 'En mi lista de películas'
+In my series list: 'En mi lista de series'
+Last adds: 'Últimos añadidos'
+Last watched: 'Última serie vista'
+Limit: Límite
+Link to: 'Enlace a'
+Menu people: Personas
+Movies, series, actors…: 'Películas, series, actores…'
+My browsing history: 'Mi historial de navegación'
+My media: 'Mis medios'
+My viewing history: 'Mi historial de visionado'
+No history: 'Sin historial'
+No series with comment found: 'No se ha encontrado ninguna serie con comentarios'
+Open in a new tab: 'Abrir en una pestaña nueva'
+Order by: 'Ordenar por'
+Please log in to see more options: 'Inicia sesión para ver más opciones'
+Search options: 'Opciones de búsqueda'
+Site: Sitio
+What next to watch: 'Qué ver a continuación'
+
+# Home
+A series by name/year: 'Una serie por nombre/año'
+A series: 'Una serie'
+Accent color: 'Color de énfasis'
+Add to pinned series: 'Añadir a las series fijadas'
+Admin: Admin
+Advanced among your series: 'Avanzada entre tus series'
+Among your series: 'Entre tus series'
+Any questions or comments?: '¿Tiene preguntas o comentarios?'
+Automatic: Automático
+Average episode runtime: 'Duración media de un episodio'
+Choose a username: 'Elige un nombre de usuario'
+Click here to add an image: 'Haz clic aquí para añadir una imagen'
+Close menu: 'Cerrar el menú'
+Coming soon: Próximamente
+Confirm password: 'Confirma la contraseña'
+Connect: 'Iniciar sesión'
+Country: País
+Dark: Oscuro
+Day count: 'Número de días'
+Device: Dispositivo
+Disconnect: 'Cerrar sesión'
+Email address: 'Dirección de correo electrónico'
+Email: 'Correo electrónico'
+English: Inglés
+Episode history (%d): 'Episodios vistos en los últimos %d días'
+Episode history (%h): 'Episodios vistos en las últimas %h horas'
+Episodes detail: 'Detalles de los episodios'
+Episodes to watch: 'Próximos episodios disponibles para ver'
+Episodes watched in the last %dayCount% hours (%count%): 'Episodios vistos en las últimas %dayCount% horas (%count%)'
+Episodes watched in the last %dayCount% days (%count%): 'Episodios vistos en los últimos %dayCount% días (%count%)'
+French: Francés
+Guest: Invitado
+Hide preview: 'Ocultar la vista previa'
+Home: Inicio
+I agree to the terms and conditions: 'Acepto los términos y condiciones'
+In The Movie Database: 'En The Movie Database'
+In production: 'En producción'
+Korean: Coreano
+Last 14 days: 'Últimos 14 días'
+Last 24 hours: 'Últimas 24 horas'
+Last 30 days: 'Últimos 30 días'
+Last 7 days: 'Últimos 7 días'
+Last added series: 'Últimas series añadidas'
+Last viewed movies: 'Últimas películas vistas'
+Latest series added: 'Últimas series añadidas'
+Light: Claro
+in %count% day: 'dentro de %count% día'
+in %count% days: 'dentro de %count% días'
+My account: 'Mi cuenta'
+My networks: 'Mis cadenas'
+My providers: 'Mis plataformas de streaming'
+New episode date: 'Nueva fecha de episodio'
+New episode: 'Nuevo episodio'
+New series date: 'Nueva fecha de serie'
+No backdrop: 'Sin imagen de fondo'
+Open menu: 'Abrir el menú'
+Options: Opciones
+Password: Contraseña
+Paste your image here (green): 'Pega tu imagen aquí (verde)'
+Pinned series: 'Series fijadas'
+Preferred language: 'Idioma preferido'
+Providers (episode count): 'Plataformas (número de episodios)'
+Providers this month (episode count): 'Plataformas de este mes (número de episodios)'
+Rating: Valoración
+Re-type your password: 'Repite tu contraseña'
+Recent movies: 'Películas recientes'
+Recent series: 'Series recientes'
+Pause the carousel: 'Pausar el carrusel'
+Resume the carousel: 'Reanudar el carrusel'
+Register: Registrarse
+Remember me: Recordarme
+Remove from pinned series: 'Quitar de las series fijadas'
+Search among your series: 'Buscar entre tus series'
+Series by country: 'Series por país'
+Series history: 'Últimas series vistas'
+Series.by country: 'Por país'
+Series.by provider: 'Por plataforma'
+Series.by ranking vote: 'Clasificación por votos'
+Series.in progress: 'En curso'
+Series.favorites: 'Series favoritas'
+Series.not seen in a while: 'Sin ver desde hace tiempo'
+Series.to start: 'Por empezar'
+Series.tv time: 'Tv Time Like'
+Series.up coming series: Próximamente
+Series.week: 'Episodios de la semana'
+Settings: Ajustes
+Show preview: 'Mostrar la vista previa'
+Sign in: 'Iniciar sesión'
+Similar series: 'Series similares'
+Theme: Tema
+Timezone: 'Zona horaria'
+Total: Total
+Unknown: 'Fecha desconocida'
+User networks: 'Cadenas del usuario'
+User providers: 'Plataformas de streaming del usuario'
+User: Usuario
+Username: 'Nombre de usuario'
+Your country will be used to determine the correct time for TV shows and movies.: 'Tu país se utilizará para determinar la hora correcta de los programas de televisión y las películas.'
+Your preferred language for series descriptions and reviews. You can change this later.: 'Tu idioma preferido para las descripciones y las críticas de series. Podrás cambiarlo más adelante.'
+Your series: 'Tus series'
+Your timezone will be used to determine the correct time for TV shows and movies.: 'Tu zona horaria se utilizará para determinar la hora correcta de los programas de televisión y las películas.'
+'%count% day ago': 'hace %count% día'
+'%count% days ago': 'hace %count% días'
+history entries: 'entradas del historial'
+network.added: 'Plataforma añadida'
+network.updated: 'Plataforma actualizada'
+remaining episode to see: 'episodio por ver'
+remaining episodes to see: 'episodios por ver'
+series: serie
+seriess: series
+
+Days of the week: 'Días de la semana'
+Sunday: Domingo
+Monday: Lunes
+Tuesday: Martes
+Wednesday: Miércoles
+Thursday: Jueves
+Friday: Viernes
+Saturday: Sábado
+sunday: domingo
+monday: lunes
+tuesday: martes
+wednesday: miércoles
+thursday: jueves
+friday: viernes
+saturday: sábado
+
+# All my series
+Added on: 'Añadido el'
+Additional Overviews: 'Sinopsis adicionales'
+Additional information: 'Información adicional'
+All: Todas
+Alternative Titles: 'Títulos alternativos'
+Ascending: Ascendente
+Changes: Cambios
+Choose an option: 'Elige una opción'
+Close: Cerrar
+Credits: 'Créditos (reparto, equipo técnico, ...)'
+Date added: 'Fecha de incorporación'
+Default: Predeterminado
+Descending: Descendente
+Display priorities: 'Prioridades de visualización'
+Display priority: 'Prioridad de visualización'
+Episode air date: 'Fecha de emisión del episodio'
+Episode air date updated: 'Fecha de emisión del episodio actualizada'
+Episodes of the week: 'Episodios de la semana'
+External IDs: 'Identificadores externos'
+Filters: Filtros
+First air date: 'Fecha de primera emisión'
+Id: ID
+Images: Imágenes
+Last air date: 'Fecha de última emisión'
+Last episode: 'Último episodio'
+Last episode!: '¡Último episodio!'
+Last series watched: 'Última serie vista'
+Latest: Último
+Localized Names: 'Nombres localizados'
+Localized Overviews: 'Sinopsis localizadas'
+My series: 'Mis series'
+Next episode: 'Episodio siguiente'
+Next page: 'Página siguiente'
+Newer first: 'Más recientes primero'
+No: 'No'
+Number of elements per page: 'Número de elementos por página'
+Older first: 'Más antiguos primero'
+Order: Orden
+Pages: Páginas
+Previous episode: 'Episodio anterior'
+Previous page: 'Página anterior'
+Release Dates: 'Fechas de estreno'
+Release: Estreno
+Reviews: Críticas
+See the movie description: 'Ver la descripción de la película'
+See the provider description: 'Ver la descripción de la plataforma'
+See the series description: 'Ver la descripción de la serie'
+Series by ID: 'Series por ID'
+Series by name: 'Series por nombre'
+Series started: 'Series empezadas'
+Series to start: 'Series por empezar'
+Show / hide filter options: 'Mostrar / ocultar las opciones de filtro'
+Show / hide pages: 'Mostrar / ocultar los números de página'
+Similar: Similares
+Sort: Ordenación
+Synopsis: Sinopsis
+TMDB Id: 'ID de TMDB'
+The Movie DB ID: 'ID de The Movie DB'
+The Movie DB search: 'Búsqueda en The Movie DB'
+Translations: Traducciones
+Watch Providers: 'Plataformas de streaming'
+Watched series: 'Series terminadas'
+Yes: Sí
+providers: plataformas
+remaining episode: 'episodio restante'
+remaining episodes: 'episodios restantes'
+french: francés
+english: inglés
+korean: coreano
+Include image language: 'Incluir el idioma de la imagen'
+Get: Obtener
+Agregate credits: 'Créditos agregados'
+End date: 'Fecha de fin'
+Start date: 'Fecha de inicio'
+
+# Add a series
+Search for a series…: 'Buscar una serie…'
+Addition of older series: 'Incorporación de series más antiguas'
+No, thanks: 'No, gracias'
+Episodes are considered viewed on the day of broadcast: 'Los episodios se consideran vistos el día de su emisión'
+Start watching the series now!: '¡Empieza a ver la serie ahora!'
+The series has been added to your watchlist: 'La serie se ha añadido a tu lista de seguimiento'
+This series is more than 2 years old: 'Esta serie tiene más de 2 años'
+Have you already watched it and want to mark all episodes as viewed?: '¿Ya la has visto y deseas marcar todos los episodios como vistos?'
+
+# Series tools
+Add this series to the list public: 'Añadir esta serie a la lista pública'
+Add to a list: 'Añadir a una lista'
+Add to new list: 'Añadir a una lista nueva'
+Description of the list: 'Descripción de la lista'
+List name: 'Nombre de la lista'
+Make the list public: 'Hacer pública la lista'
+Mark as favorite: 'Marcar como favorita'
+Name of the list: 'Nombre de la lista'
+New list: 'Nueva lista'
+Public list: 'Lista pública'
+Required field: 'Campo obligatorio'
+Share: Compartir
+This series has been added to one or more lists: 'Esta serie se ha añadido a una o varias listas'
+
+# User lists
+My lists: 'Mis listas'
+Show/hide lists: 'Mostrar / ocultar las listas'
+Years: Años
+
+# Episode schedule
+'starting at': 'a partir de'
+'%N% episode%s% this %day%': '%N% episodio%s% este %day%'
+'%N% episode%s% every %day%': '%N% episodio%s% cada %day%'
+'1 episode every day': '1 episodio al día'
+'%N% first episode%s% on %day%, then one episode every week': '%N% episodio%s% de estreno el %day%, luego un episodio por semana'
+day_of_week_0: domingo
+day_of_week_1: lunes
+day_of_week_2: martes
+day_of_week_3: miércoles
+day_of_week_4: jueves
+day_of_week_5: viernes
+day_of_week_6: sábado
+
+# Settings
+Appearance: Apariencia
+General: General
+
+# Series Show
+'%cast% has been added to the season cast': 'Se ha añadido a %cast% al reparto de la temporada'
+'%cast% has been added to the series cast': 'Se ha añadido a %cast% al reparto de la serie'
+'%cast% is already in the season cast': '%cast% ya forma parte del reparto de la temporada'
+'%cast% is already in the series cast': '%cast% ya forma parte del reparto de la serie'
+'%count% episodes have been removed from the series (%list%)': 'Se han eliminado %count% episodios de la serie (%list%)'
+'%count% new episodes available: %list%': '%count% nuevos episodios disponibles: %list%'
+'An episode has been removed from the series (%id%)': 'Se ha eliminado un episodio de la serie (%id%)'
+'Episode %number% has been updated': 'El episodio %number% se ha actualizado'
+'Episodes replaced by TMDB: %list%': 'Episodios sustituidos por TMDB: %list%'
+'File type not accepted: %files%': 'Tipo de archivo no aceptado: %files%'
+'New episode available: %list%': 'Nuevo episodio disponible: %list%'
+'Too many files, not added: %files%': 'Demasiados archivos, no añadidos: %files%'
+
+1 episode seen: '1 episodio visto'
+A real binger!: '¡Todo un fan de los maratones de series!'
+A real marathoner!: '¡Todo un maratoniano!'
+Add a backdrop: 'Añadir una imagen de fondo'
+Add a comment or reply to it for the episode: 'Añadir un comentario o una respuesta para el episodio'
+Add a comment: 'Añadir un comentario'
+Add a localized overview: 'Añadir una sinopsis localizada'
+Add a re-edited version to this season: 'Añadir una versión reeditada a esta temporada'
+Add a video: 'Añadir un vídeo'
+Add a watch link: 'Añadir un enlace para ver'
+Add all available backdrops from TMDB: 'Añadir todas las imágenes de fondo disponibles de TMDB'
+Add all available images: 'Añadir todas las imágenes disponibles'
+Add an additional overview: 'Añadir una sinopsis adicional'
+Add answer: 'Añadir una respuesta'
+Add images: 'Añadir imágenes'
+Add someone to the cast: 'Añadir a alguien al reparto'
+Add this series to your watchlist: 'Añadir esta serie a tu lista de seguimiento'
+Add to favorites: 'Añadir a favoritos'
+Add: Añadir
+Additional image: 'Imagen adicional'
+Additional images: 'Imágenes adicionales'
+Additional overviews for the series: 'Sinopsis adicionales de la serie'
+Additional overviews: 'Sinopsis adicionales'
+Adjust search: 'Ajustar la búsqueda'
+After tomorrow: 'Pasado mañana'
+Air date: 'Fecha de emisión:'
+All episodes seen: 'Todos los episodios vistos'
+All languages: 'Todos los idiomas'
+All providers: 'Todas las plataformas'
+All seasons: 'Todas las temporadas'
+Alternate schedules: 'Horarios alternativos'
+Are you sure you want to delete this overview?: '¿Seguro que deseas eliminar esta sinopsis?'
+Assistant Foley Artist: 'Ayudante de artista de foley'
+Assistant Picture Car Coordinator: 'Ayudante de coordinación de vehículos de escena'
+Available: Disponible
+Back to season: 'Volver a la temporada'
+Back to series: 'Volver a la serie'
+Back to the season: 'Volver a la temporada'
+Back to the series page: 'Volver a la página de la serie'
+Back to top: 'Volver arriba'
+Backdrop added: 'Imagen de fondo añadida'
+Backdrop count: 'Número de imágenes de fondo'
+Backdrop updated: 'Imagen de fondo actualizada'
+Binge watcher badge unlocked: 'Insignia de maratón de series desbloqueada'
+Bookmarks: Marcadores
+Broadcast delay: 'Desfase de emisión'
+Cancel rating: 'Anular la valoración'
+Canceled: 'Serie cancelada'
+Cast: Reparto
+Character‘s name: 'nombre del personaje'
+Choose a device: 'Elige un dispositivo'
+Choose a provider: 'Elige una plataforma'
+Click to select images: 'Haz clic para seleccionar imágenes'
+Click to select, then paste your overview.: 'Haz clic para seleccionar y luego pega tu sinopsis.'
+Collapse all videos: 'Contraer todos los vídeos'
+Complete cast: 'Reparto completo'
+Complete crew: 'Equipo completo'
+Continuing: 'Serie en curso'
+Copy all: 'Copiar todo'
+Copy watch link: 'Copiar la dirección del enlace'
+Copy: Copiar
+Crew: Equipo
+Current series: 'Series en curso'
+Custom schedule: 'Horario personalizado'
+Dailies Manager: 'Responsable de copiones'
+Date added ascending: 'Fecha de incorporación ascendente'
+Date added descending: 'Fecha de incorporación descendente'
+Delay in days: 'Desfase en días'
+Delay: Desfase
+Delete watch link: 'Eliminar el enlace'
+Delete: Eliminar
+Desktop: 'Ordenador de sobremesa'
+Discover TV: 'Descubrir series'
+Drag and drop a file or click to browse: 'Arrastra y suelta un archivo o haz clic para examinar'
+Drop your file here: 'Suelta tu archivo aquí'
+Drop your image file here: 'Suelta tu imagen aquí'
+Drop your images files here: 'Suelta tus imágenes adicionales aquí'
+Edit Schedule: 'Editar la programación'
+Edit all episodes name and overview: 'Editar el nombre y la sinopsis de todos los episodios'
+Edit episode name: 'Editar el nombre del episodio'
+Edit episode overview: 'Editar la sinopsis del episodio'
+Edit location: 'Editar el lugar'
+Edit watch link: 'Editar el enlace'
+Edit: Editar
+End of season: 'Fin de temporada'
+Ended series - last episode: 'Serie terminada - último episodio visto'
+Ended: 'Serie terminada'
+Episode name: 'Nombre del episodio'
+Episode number: 'Número del episodio'
+Episode of the day: 'Episodio del día'
+Episode overview: 'Sinopsis del episodio'
+Episode page: 'Página del episodio'
+Episode: Episodio
+Episodes of the day: 'Episodios del día'
+Episodes watched as they come out: 'Serie vista a medida que se emite'
+Episodes: Episodios
+Error → votes and episodes do not match: 'Error → los votos y los episodios no coinciden'
+Expand all videos: 'Desplegar todos los vídeos'
+External sources: 'Fuentes externas'
+Filming locations map: 'Mapa de los lugares de rodaje'
+First air date updated: 'Fecha de primera emisión actualizada'
+Five days ago: 'Hace cinco días'
+Fly to the location: 'Ir al lugar'
+Four days ago: 'Hace cuatro días'
+Freq.: Frecuencia
+Give a rating: 'Da una valoración'
+Go to episode: 'Ir al episodio'
+Guest stars: 'Artistas invitados'
+In Production: 'En producción'
+In five days: 'Dentro de cinco días'
+In four days: 'Dentro de cuatro días'
+In progress: 'Visionado en curso'
+In seven days: 'Dentro de siete días'
+In six days: 'Dentro de seis días'
+In three days: 'Dentro de tres días'
+In two days: 'Dentro de dos días'
+In: 'Dentro de'
+Key facts: 'Datos clave'
+Laptop: 'Ordenador portátil'
+Last episode to air: 'Último episodio'
+Last episode watched: 'Último episodio visto'
+Last seen: 'Vista por última vez:'
+Last to air: 'Último por emitir'
+Last to watch: 'Último episodio por ver'
+Last watched series: 'Últimas series vistas'
+Latest LGBT & bl Series: 'Últimas series LGBT y boys love'
+Links to: 'Enlaces a'
+Loading filming locations…: 'Cargando los lugares de rodaje…'
+Local files: 'Archivos de tu ordenador'
+Localized name: 'Nombre localizado'
+Localized overviews for the series: 'Sinopsis localizadas de la serie'
+Localized overviews: 'Sinopsis localizadas'
+Location marker: 'Marcador de lugar'
+Logo added: 'Logo añadido'
+Marathoner badge unlocked: 'Insignia de maratoniano desbloqueada'
+Mark this episode as seen: 'Marcar este episodio como visto'
+Mobile: Móvil
+More episodes to come: 'Más episodios próximamente'
+My list: 'Mi lista'
+Name updated: 'Nombre actualizado'
+Network: Cadena
+Networks: Cadenas
+New schedule: 'Nuevo horario'
+New season: 'Nueva temporada'
+New series: 'Nueva serie    ESTRENO'
+New status: 'Nuevo estado'
+Next episode air date updated: 'Fecha de emisión del próximo episodio actualizada'
+Next episode to air: 'Próximo episodio'
+Next episode to watch is %episode%: 'El próximo episodio por ver es %episode%'
+Next episode to watch: 'Próximo episodio por ver'
+Next image: 'Imagen siguiente'
+Next season coming soon: 'Próxima temporada disponible en breve'
+Next series: 'Serie siguiente'
+No additional images currently selected for upload: 'No hay imágenes adicionales seleccionadas para subir'
+No date yet: 'Aún sin fecha'
+No date: 'Sin fecha'
+No episode seen: 'Ningún episodio visto'
+No image currently selected for upload: 'No hay ninguna imagen seleccionada para subir'
+No image: 'Sin imagen'
+No images currently selected for upload: 'No hay imágenes seleccionadas para subir'
+No logo: 'Sin logo'
+No overview: 'Sin sinopsis'
+No picture: 'Sin imagen'
+No poster: 'Sin póster'
+No selected days of week.: 'Ningún día de la semana seleccionado.'
+No still: 'Sin miniatura'
+No votes: 'Sin votos'
+Not a valid file type. Update your selection: 'Tipo de archivo no válido. Actualiza tu selección'
+Not watched in a while: 'Sin ver desde hace tiempo'
+Not watched yet: 'Aún sin ver'
+Nothing to show here: 'No hay nada que mostrar aquí'
+Now: Ahora
+Number of days after: 'Número de días después'
+Number of days before: 'Número de días antes'
+Number of episodes has changed: 'El número de episodios ha cambiado'
+On Set Key Props: 'Atrecista principal de rodaje'
+One backdrop: 'Una imagen de fondo'
+One logo: 'Un logo'
+One poster: 'Un póster'
+Original Country: 'País de origen'
+Original language: 'Idioma original'
+Original name updated: 'Nombre original actualizado'
+Original name: 'Nombre original'
+Overview for the season: 'Sinopsis de la temporada'
+Overview for the series: 'Sinopsis de la serie'
+Overview updated: 'Sinopsis actualizada'
+Overview: Sinopsis
+Paste your translation here: 'Pega (⌘ V / ⌃ V) tu traducción aquí (desde el portapapeles)'
+Pilot: Piloto
+Planned: Planificada
+Poster added: 'Póster añadido'
+Poster count: 'Número de pósteres'
+Poster of the next series: 'Póster de la serie siguiente'
+Poster of the previous series: 'Póster de la serie anterior'
+Poster updated: 'Póster actualizado'
+Previous image: 'Imagen anterior'
+Previous series: 'Serie anterior'
+Provider: Plataforma
+Purchase: Compra
+Quick day watch badge unlocked: 'Insignia de visionado rápido desbloqueada'
+Quick week watch badge unlocked: 'Insignia de visionado rápido semanal desbloqueada'
+Remove from a list: 'Añadir a una lista o quitar de ella'
+Remove from favorites: 'Quitar de favoritos'
+Remove this series from your watchlist: 'Quitar esta serie de tu lista de seguimiento'
+Remove this series: 'Quitar esta serie'
+Remove: 'No visto'
+Rental: Alquiler
+Returning Series: 'Serie renovada'
+Save: Guardar
+Schedules: Horarios
+Scroll down to submit: 'Desplázate hacia abajo para enviar'
+Search for a person…: 'Buscar a una persona…'
+Season completed: 'Temporada terminada'
+Season finale: 'Final de temporada'
+Season localized overview: 'Sinopsis localizada de la temporada'
+Season number: 'Número de la temporada'
+Season page: 'Página de la temporada'
+Season poster: 'Póster de la temporada'
+Season x: 'Temporada x'
+Season: Temporada
+Seasons: Temporadas
+See all: 'Ver todo'
+See later list not found: 'Lista para ver más tarde no encontrada'
+See on Google: 'Ver en Google'
+Select a provider: 'Selecciona una plataforma'
+Select a source: 'Selecciona una fuente'
+Select timezone: 'Selecciona la zona horaria'
+Send your comment: 'Envía tu comentario'
+Series added to your watchlist: 'Serie añadida a tu lista de seguimiento'
+Series airing this week: 'Series emitidas esta semana'
+Series already in your watchlist: 'La serie ya está en tu lista de seguimiento'
+Series credits: 'Créditos de la serie'
+Series currently airing: 'Series en curso'
+Series finale: 'Final de la serie'
+Series in progress: 'Series en curso'
+Series not found on The Movie Database: 'Serie no encontrada en The Movie Database'
+Series not found: 'Serie no encontrada'
+Series not seen in a while: 'Series sin ver desde hace tiempo'
+Series of the day: 'Serie del día'
+Series of the next 7 days: 'Series de los próximos 7 días'
+Series page: 'Página de la serie'
+Series removed from watch later list: 'Serie eliminada de la lista para ver más tarde'
+Series schedule menu range: 'Intervalo del menú de la agenda de series'
+Series: Series
+Seven days ago: 'Hace siete días'
+Show all: 'Mostrar todo'
+Since: 'Desde hace'
+Six days ago: 'Hace seis días'
+Slug updated: 'Slug actualizado'
+Source: Fuente
+Special episodes: 'Episodios especiales'
+Specials: 'Episodios especiales'
+Start typing…: 'Empieza a escribir…'
+Status: Estado
+Still: Miniatura
+Streaming: Streaming
+Suggest a localized name: 'Sugerir un nombre localizado'
+Suggest a name: 'Sugerir un nombre'
+Suggest a title: 'Sugerir un título'
+Suggest an overview: 'Sugerir una sinopsis'
+TBA: 'Por anunciar'
+Tablet: Tableta
+Television: Televisión
+That's all!: '¡Eso es todo!'
+That's all, Folks!: '¡Eso es todo, amigos!'
+The first day of the week must be in the selected days of the week.: 'El primer día de la semana debe estar entre los días de la semana seleccionados.'
+The link has been copied to your clipboard: 'El enlace se ha copiado en tu portapapeles'
+This field is required: 'Este campo es obligatorio'
+This series belongs to your watch later list!: '¡Esta serie está en tu lista para ver más tarde!'
+Three days ago: 'Hace tres días'
+Thumbnail and images: 'Miniatura e imágenes'
+Thumbnail, additional images: 'Miniatura, imágenes adicionales'
+Thumbnail: Miniatura
+Time: Hora
+To be continued: Continuará
+To start: 'Serie por empezar'
+Today: Hoy
+Toggle blur under overview: 'Activar el desenfoque bajo la sinopsis'
+Toggle image preview: 'Previsualizar las imágenes'
+Toggle text color: 'Cambiar el color del texto'
+Tomorrow: Mañana
+Translate: Traducir
+Two days ago: 'Hace dos días'
+URL: URL
+Up to date!: '¡Al día!'
+Up to date: 'Al día'
+Upcoming Series: 'Próximas series'
+Updates: Actualizaciones
+Upload it!: ¡Súbelo!
+Url: URL
+Urls: URL
+User actions: 'Acciones del usuario'
+Utility Stunts: 'Especialista auxiliar'
+Video Identifier (11 characters - i.e. 5KHgFEiPD4g): 'Identificador del vídeo (11 caracteres - p. ej., 5KHgFEiPD4g)'
+Videos: Vídeos
+View date: 'Fecha de visionado'
+Vote: Votar
+Watch on: 'Ver en'
+Watch season: 'Ver la temporada'
+Watch specials: 'Ver los episodios especiales'
+Watch: Ver
+Watched %time% times: 'Visto %time% veces'
+Watched again: 'Visto de nuevo'
+What else to watch?: '¿Qué más ver?'
+What to watch next?: '¿Qué ver a continuación?'
+Where was "%name%" filmed?: '¿Dónde se rodó "%name%"?'
+With watched episodes without provider: 'Con episodios vistos sin plataforma'
+Write your overview here: 'Escribe tu sinopsis aquí'
+Yesterday: Ayer
+Your episodes have been updated according to the series information.: 'Tus episodios se han actualizado según la información de la serie.'
+and: 'y'
+available: disponible
+backdrops: 'imágenes de fondo'
+count new episodes are now available in season number: 'count nuevos episodios en la temporada number'
+day: día
+days: días
+ep.Aired: 'episodios emitidos'
+ep.Total: 'episodios en total'
+ep.Viewed: 'episodios vistos'
+episode: episodio
+episodes seen: 'episodios vistos'
+episodes: episodios
+hour: hora
+hours: horas
+image: imagen
+images: imágenes
+in: 'dentro de'
+locations: lugares
+logos: logos
+minute: minuto
+minutes: minutos
+month: mes
+months: meses
+network.not_found: 'cadena no encontrada'
+new episodes have been added to the series: 'nuevos episodios se han añadido a la serie'
+on: en
+posters: pósteres
+season.number: 'la temporada'
+season: temporada
+second: segundo
+seconds: segundos
+since: 'desde hace'
+special.episode: 'el episodio especial'
+special.episodes: 'los episodios especiales'
+star: estrella
+stars: estrellas
+tv-time.air-date: 'Fecha de emisión'
+tv-time.coming.actors: Actores
+tv-time.coming.actors-empty: 'Sigue a actrices y actores (botón «Seguir» en su ficha) para ver aquí sus próximas películas y series.'
+tv-time.coming.my-list: 'Mi lista'
+tv-time.coming: Próximamente
+tv-time.ended: Terminadas
+tv-time.ended-title: 'Series terminadas'
+tv-time.in-progress: 'En curso'
+tv-time.in-progress-title: 'Series en curso'
+tv-time.last-episodes-seen: 'Últimos episodios vistos'
+tv-time.layout.grid: Cuadrícula
+tv-time.layout.list: Lista
+tv-time.movies.seen: Vistas
+tv-time.movies.to-see: 'Por ver'
+tv-time.movies: Películas
+tv-time.my-list: 'Mi lista'
+tv-time.remaining-days: 'Días restantes'
+tv-time.remaining-time: 'Tiempo restante hasta la actualización de la página'
+tv-time.series.ended: Terminadas
+tv-time.series.in-progress: 'En curso'
+tv-time.series: Series
+tv-time.show-cast: 'Mostrar / ocultar los actores de la temporada'
+tv-time.show-more: 'Mostrar más'
+tv-time.special: 'Episodio especial'
+tv-time.specials: Especiales
+tv-time.specials-title: 'Episodios especiales'
+tv-time.weeks: semanas
+tv-time.week-number: 'Número de semanas para los episodios especiales'
+tv-time.release-date-title: 'Por fecha de estreno'
+tv-time.added-at-title: 'Por fecha de incorporación'
+tv-time.not-seen-title: 'No visto'
+tv-time.seen-title: Visto
+tv-time.not-seen: 'No visto'
+tv-time.seen: Visto
+visit: visita
+visits: visitas
+vote: voto
+votes: votos
+x star: 'x estrella'
+x stars: 'x estrellas'
+year: año
+years: años
+
+#Schedule form
+All at once: 'Todos a la vez'
+Daily: Diario
+Ep.: Ep.
+Episode count: 'Número de episodios'
+First episode: 'Primer episodio'
+Frequency: Frecuencia
+Multi part: 'En varias partes'
+Override TMDB: 'Sustituir TMDB'
+Override the Movie Database schedule: 'Sustituir el horario de The Movie Database'
+Part: Parte
+Selected days, then weekly, one at a time: 'Días seleccionados, luego semanal, de uno en uno'
+This season will be broadcast in several parts: 'Esta temporada se emitirá en varias partes'
+Weekly, four at a time: 'Semanal, de cuatro en cuatro'
+Weekly, four, then one: 'Semanal, cuatro, luego uno'
+Weekly, four, then two: 'Semanal, cuatro, luego dos'
+Weekly, one at a time: 'Semanal, de uno en uno'
+Weekly, selected days: 'Semanal, días seleccionados'
+Weekly, three at a time: 'Semanal, de tres en tres'
+Weekly, three, then one: 'Semanal, tres, luego uno'
+Weekly, three, then two: 'Semanal, tres, luego dos'
+Weekly, two at a time: 'Semanal, de dos en dos'
+Weekly, two, then one: 'Semanal, dos, luego uno'
+
+January: Enero
+February: Febrero
+March: Marzo
+April: Abril
+May: Mayo
+June: Junio
+July: Julio
+August: Agosto
+September: Septiembre
+October: Octubre
+November: Noviembre
+December: Diciembre
+
+#Search
+Add this movie: 'Añadir esta película'
+Add this tv show: 'Añadir esta serie de televisión'
+Ads: Anuncios
+Advanced search: 'Búsqueda avanzada'
+After: Después
+All keywords: 'Todas las palabras clave'
+And: 'Y'
+Any keywords: 'Cualquier palabra clave'
+Before: Antes
+Buy: Compra
+Dates: Fechas
+Documentary: Documental
+First air date ascending: 'Fecha ascendente'
+First air date descending: 'Fecha descendente'
+First air date year: Año
+Flatrate: Suscripción
+Free: Gratis
+Go to page: 'Ir a la página'
+Hide: Ocultar
+Keywords: 'Palabras clave'
+Language: Idioma
+Miniseries: Miniserie
+Monetization type: 'Tipo de monetización'
+Name ascending: 'Nombre ascendente'
+Name descending: 'Nombre descendente'
+Name of the series: 'Nombre de la serie'
+News: Noticias
+No results: 'Sin resultados'
+Open in new tab: 'Abrir en una pestaña nueva'
+Or: O
+Origin country: 'País de origen'
+Origin: Origen
+Original name ascending: 'Nombre original ascendente'
+Original name descending: 'Nombre original descendente'
+Page: Página
+Popularity ascending: 'Popularidad ascendente'
+Popularity descending: 'Popularidad descendente'
+Reality: Telerrealidad
+Refine your search: 'Refina tu búsqueda'
+Rent: Alquiler
+Reset: Restablecer
+Runtime greater than: 'Duración superior a'
+Runtime less than: 'Duración inferior a'
+Scripted: 'Con guion'
+Search a series: 'Buscar una serie'
+Search results: 'Resultados de la búsqueda'
+Search: Buscar
+Series name: 'Nombre de la serie'
+Show: Mostrar
+Sort by: 'Ordenar por'
+Start typing to search: 'Empieza a escribir para buscar'
+Status and type: 'Estado y tipo'
+Talk Show: 'Programa de entrevistas'
+Type: Tipo
+Video: Vídeo
+Viewer place: 'Lugar del espectador'
+Vote average ascending: 'Voto medio ascendente'
+Vote average descending: 'Voto medio descendente'
+Vote count ascending: 'Número de votos ascendente'
+Vote count descending: 'Número de votos descendente'
+Watch providers: 'Plataformas de streaming'
+Year: Año
+results: resultados
+
+# People
+Acting: Interpretación
+Add a new name: 'Añadir un nuevo nombre'
+Also known as: 'También conocido como'
+Average rating: 'Valoración media'
+Birthday: 'Fecha de nacimiento'
+Directing: Dirección
+Female: Mujer
+Gender: Género
+Go: ¡Vamos!
+Herself: 'ella misma'
+Himself: 'él mismo'
+Homepage: 'Sitio web'
+Known appearances: 'Apariciones conocidas'
+Known for Department: 'Conocido por el departamento'
+Known for: 'Conocido por'
+Lists: Listas
+Male: Hombre
+Movie: Película
+No proposals: 'Sin propuestas'
+No rating yet: 'Aún sin valoración'
+'Number of new people added: %newPeople%': 'Número de personas nuevas añadidas: %newPeople%'
+People: Personas
+Personal Informations: 'Información personal'
+Place of birth: 'Lugar de nacimiento'
+Production: Producción
+Remove preferred name: 'Eliminar el nombre preferido'
+Self: 'sí mismo'
+Serie: Serie
+Set as preferred name: 'Establecer como nombre preferido'
+Star people: 'Personas con estrellas'
+Writing: Guion
+Your rating: 'Tu valoración'
+Your stars: 'Tus estrellas'
+Copy to clipboard: 'Copiar al portapapeles'
+Add a localized biography: 'Añadir una biografía localizada'
+Biography: Biografía
+Biography must be at least 20 characters long.: 'La biografía debe tener al menos 20 caracteres.'
+as.job: como
+items: elementos
+movie: película
+old: años
+tv: 'serie de televisión'
+
+# Divers
+
+Art: Arte
+Camera: Cámara
+Costume & Make-Up: 'Vestuario y maquillaje'
+Creator: Creador
+Editing: Montaje
+Hide all facts: 'Ocultar todos los datos'
+Hide all providers: 'Ocultar todas las plataformas'
+Lighting: Iluminación
+Other: Otro
+Security: Seguridad
+Show all facts: 'Mostrar todos los datos'
+Show all providers: 'Mostrar todas las plataformas'
+Where to watch, rent or buy: 'Dónde ver, alquilar o comprar'
+
+
+# Contact
+An error occurred, please try again later: 'Se ha producido un error, inténtalo de nuevo más tarde'
+Availability: Disponibilidad
+Cancel: Cancelar
+Contact form: 'Formulario de contacto'
+Contact message: 'Mensaje de contacto'
+Contact: Contacto
+From: De
+Message: Mensaje
+Name: Nombre
+New addition: 'Nueva incorporación'
+Send: Enviar
+Subject: Asunto
+Your message has been sent: 'Tu mensaje ha sido enviado'
+
+# User / Profile
+Avatar: Avatar
+Back to my account: 'Volver a mi cuenta'
+Banner: Banner
+Choose a color: 'Elegir un color'
+Confirm deletion of Apple link?: '¿Confirmar la eliminación de la vinculación con Apple?'
+Confirm deletion of Github link?: '¿Confirmar la eliminación de la vinculación con GitHub?'
+Confirm deletion of Google link?: '¿Confirmar la eliminación de la vinculación con Google?'
+Drop your file here or click to upload: 'Suelta tu imagen o haz clic aquí para elegirla'
+Filter: Filtro
+Link Apple: 'Vincular Apple'
+Link GitHub: 'Vincular GitHub'
+Link Google: 'Vincular Google'
+Link or unlink external accounts (Google, GitHub, Apple): 'Vincular o desvincular cuentas externas (Google, GitHub, Apple)'
+Manage connections: 'Gestionar las conexiones'
+'Delete my account': 'Eliminar mi cuenta'
+'All your data (series, movies, episodes, lists, albums, comments, etc.) will be permanently deleted.': 'Todos tus datos (series, películas, episodios, listas, álbumes, comentarios, etc.) se eliminarán definitivamente.'
+'Are you sure you want to delete your account? This action cannot be undone.': '¿Seguro que deseas eliminar tu cuenta? Esta acción es irreversible.'
+'Your account has been deleted': 'Tu cuenta ha sido eliminada'
+'Invalid token': 'Token no válido'
+Preferred Language: 'Idioma preferido'
+Preferred Languages: 'Idiomas preferidos'
+Profile: Perfil
+See selected: 'Ver la selección'
+Select Language: 'Seleccionar el idioma'
+Start taping...: 'Empieza a escribir...'
+Targeted Languages: 'Idiomas de destino'
+Translation Settings: 'Ajustes de traducción'
+Unlink Apple: 'Desvincular Apple'
+Unlink GitHub: 'Desvincular GitHub'
+Unlink Google: 'Desvincular Google'
+Connexions: Conexiones
+Update: Actualizar
+You can change the translations of the application here.: 'Aquí puedes modificar las traducciones de la aplicación.'
+
+# Movies
+'%minutes% minutes': '%minutes% minutos'
+1 minute: '1 minuto'
+2015: '2015'
+Add a genre: 'Añadir un género'
+Add this movie to your watchlist: 'Añadir esta película a tu lista de seguimiento'
+Average: Media
+Backdrops: 'Imágenes de fondo'
+Backdrop: 'Imagen de fondo'
+Collection: Colección
+Count: Número
+Delete this movie from your watchlist: 'Eliminar esta película de tu lista de seguimiento'
+Digital: Digital
+Discover: Descubrir
+Genres: Géneros
+Logos: Logos
+Logo: Logo
+Mark as viewed: 'Marcar como vista'
+Movie added at: 'Película añadida el'
+Movie not found on TMDB: 'Película no encontrada en The Movie Database'
+Movies: Películas
+Movies by ID: 'Películas por ID'
+My favorite movies: 'Mis películas favoritas'
+My movies: 'Mis películas'
+Name of the movie: 'Nombre de la película'
+Next video: 'Vídeo siguiente'
+Not found: 'No encontrado'
+Note: Valoración
+Origin language: 'Idioma de origen'
+Physical: Físico
+Post Production: Posproducción
+Posters: Pósteres
+Poster: Póster
+Premiere: Première
+Previous video: 'Vídeo anterior'
+Primary release year: 'Año de estreno principal'
+Production companies: Productoras
+Production countries: 'Países de producción'
+Recommendations: Recomendaciones
+Region: Región
+Release date year: 'Año de estreno'
+Release date: 'Fecha de estreno'
+Released before: 'Estrenada antes de'
+Released after: 'Estrenada después de'
+Released: Estrenada
+Runtime: Duración
+Search a movie: 'Buscar una película'
+Search for a movie…: 'Buscar una película…'
+Search on TMDB: 'Buscar en The Movie Database'
+Select a cast member: 'Seleccionar una actriz o un actor'
+Select a crew member: 'Seleccionar un miembro del equipo'
+Select a language: 'Seleccionar un idioma'
+TV: Televisión
+Theatrical (limited): 'Cines (limitado)'
+Theatrical: Cines
+Title: Título
+Where to buy or rent: 'Dónde comprar o alquilar'
+Where to buy: 'Dónde comprar'
+Where to flatrate: 'Dónde ver en streaming'
+Where to rent: 'Dónde alquilar'
+Your country: 'Tu país'
+Your list does not contain any movies: 'Tu lista no contiene ninguna película'
+backdrop: 'imagen de fondo'
+movies: películas
+poster: póster
+Title (ascending): 'Título (ascendente)'
+Title (descending): 'Título (descendente)'
+Original title (ascending): 'Título original (ascendente)'
+Original title (descending): 'Título original (descendente)'
+Popularity: Popularidad
+Popularity (reverse): 'Popularidad (descendente)'
+Release date (reverse): 'Fecha de estreno (descendente)'
+Vote average: 'Valoración media'
+Vote average (reverse): 'Valoración media (descendente)'
+Vote count: 'Número de votos'
+Vote count (reverse): 'Número de votos (descendente)'
+
+# Map
+Add a shooting location: 'Añadir un lugar de rodaje'
+Added by: 'Añadido por'
+All countries: 'Todos los países'
+All series: 'Todas las series'
+Arrow keys: 'Teclas de flecha'
+Center the map on this location: 'Centrar el mapa en esta ubicación'
+Click the map to copy the latitude and longitude to the clipboard: 'Haz clic en el mapa para copiar la latitud y la longitud al portapapeles'
+Countries: Países
+Decrease the pitch by 10 degrees: 'Reducir la inclinación 10 grados'
+Decrease the rotation by 15 degrees: 'Reducir la rotación 15 grados'
+Decrease the zoom level by 1: 'Reducir el nivel de zoom en 1'
+Decrease the zoom level by 2: 'Reducir el nivel de zoom en 2'
+Description: Descripción
+Go to: 'Ir a'
+Image: Imagen
+Increase the pitch by 10 degrees: 'Aumentar la inclinación 10 grados'
+Increase the rotation by 15 degrees: 'Aumentar la rotación 15 grados'
+Increase the zoom level by 1: 'Aumentar el nivel de zoom en 1'
+Increase the zoom level by 2: 'Aumentar el nivel de zoom en 2'
+Last: Últimas
+Latitude: Latitud
+Location: Lugar
+Locations: Lugares
+Longitude: Longitud
+Map styles: 'Estilos de mapa'
+Pan by 100 pixels: 'Desplazar 100 píxeles'
+Click on the map to copy latitude and longitude: 'Haz clic en el mapa para copiar la latitud y la longitud'
+or paste them (Ctrl/Cmd + V): 'o pégalas (Ctrl/Cmd + V)'
+Paste Google maps url here to obtain latitude and longitude: 'Pega aquí la URL de Google Maps para obtener la latitud y la longitud'
+Points of Interest toggle display: 'Visualización de los puntos de interés'
+Recent additions: 'Incorporaciones recientes'
+Recent updates: 'Actualizaciones recientes'
+Results per page: 'Resultados por página'
+Shooting locations for %d series: 'Lugares de rodaje de tus %d series'
+Shooting locations: 'Lugares de rodaje'
+Zoom to: 'Hacer zoom en'
+map additions: 'Últimas incorporaciones'
+map updates: 'Últimas actualizaciones'
+Zone radius: 'Radio de la zona'
+Radius: Radio
+
+# Points of interest
+Points of interest: 'Puntos de interés'
+
+# Videos
+Added at: 'Añadido el'
+Added: Añadido
+Agriculture: Agricultura
+Albert Moukheiber: 'Albert Moukheiber'
+All categories: 'Todas las categorías'
+Animal documentary: 'Documental de animales'
+Arte: Arte
+Artificial Intelligence: 'Inteligencia artificial'
+Asma Mhalla: 'Asma Mhalla'
+Aurélien Barrau: 'Aurélien Barrau'
+Back to my videos by category: 'Volver a mis vídeos por categoría'
+Back to my videos: 'Volver a mis vídeos'
+Balade mentale: 'Balade mentale'
+Capitalism: Capitalismo
+Cat: Gato
+Categories: Categorías
+Chinese tradition: 'Tradición china'
+Claire Nouvian: 'Claire Nouvian'
+Climate change: 'Cambio climático'
+Clément Viktorovitch: 'Clément Viktorovitch'
+Collapse: Colapso
+Comments: Comentarios
+Demography: Demografía
+Display less: 'Mostrar menos'
+Display more: 'Mostrar más'
+Economics: Economía
+Environment: 'Medio ambiente'
+Failed to copy video link: 'Error al copiar el enlace del vídeo'
+Gender bias: 'Sesgo de género'
+Golden: Golden
+It's important: 'Es importante'
+Jean-Luc Mélenchon: 'Jean-Luc Mélenchon'
+Kawai Yuto: 'Kawai Yuto'
+Link: 'Enlace o identificador de YouTube'
+Listen: Escuchar
+Lucy Darling: 'Lucy Darling'
+Manuel Bompart: 'Manuel Bompart'
+Mass extinction: 'Extinción masiva'
+Mercosur: Mercosur
+My videos: 'Mis vídeos'
+My YouTube videos: 'Mis vídeos de YouTube'
+Neoliberalism: Neoliberalismo
+New category: 'Nueva categoría'
+Nicolas Framont: 'Nicolas Framont'
+No comments: 'Sin comentarios'
+No video: 'Ningún vídeo'
+One video: 'Un vídeo'
+Pest: Plaga
+Politics: Política
+Published at: 'Publicado el'
+Published: Publicado
+Repression: Represión
+SNCF: SNCF
+Share this video: 'Compartir este vídeo'
+Taxation: Fiscalidad
+The Empire: 'El Imperio'
+The Sound of Silence: 'The Sound of Silence'
+Time spent watching these count videos: 'Tiempo dedicado a ver estos count vídeos'
+Transition: Transición
+Video link copied to clipboard: 'Enlace del vídeo copiado al portapapeles'
+World of work: 'Mundo laboral'
+You Raise Me Up: 'You Raise Me Up'
+YouTube Short: 'Vídeo corto de YouTube'
+at: 'a las'
+comments: comentarios
+count pages: 'count páginas'
+count videos: 'count vídeos'
+likes: 'me gusta'
+or: o
+seconds or: 'segundos o'
+views: visualizaciones
+
+# Error page
+Oops!: ¡Vaya!
+An error occurred while processing your request.: 'Se ha producido un error al procesar tu solicitud.'
+Please try again later or contact support if the issue persists.: 'Inténtalo de nuevo más tarde o ponte en contacto con el soporte si el problema persiste.'
+Go to Home: 'Ir al inicio'
+Or you will be redirect to the last page: 'O serás redirigido a la última página'
+secondes: segundos
+
+
+# Admin
+Add a new point of interest: 'Añadir un nuevo punto de interés'
+Address: Dirección
+Adjust starting day: 'Ajustar el día de inicio'
+An error has occurred: 'Se ha producido un error'
+Are you sure you want to delete this message?: '¿Seguro que deseas eliminar este mensaje?'
+Back to messages: 'Volver a los mensajes'
+Block this email: 'Bloquear este correo electrónico'
+Block this username: 'Bloquear este nombre de usuario'
+Unblock this email: 'Desbloquear este correo electrónico'
+Unblock this username: 'Desbloquear este nombre de usuario'
+Added to blocked list: 'Añadido a la lista de bloqueados'
+Already in blocked list: 'Ya está en la lista de bloqueados'
+Calculate: Calcular
+Channel: Canal
+Check all series: 'Comprobar todas las series'
+Check for updates: 'Buscar actualizaciones'
+Check if airing series have a new poster: 'Comprobar si las series en emisión tienen un nuevo póster'
+Check one series: 'Comprobar una serie'
+Check: Comprobar
+City: Ciudad
+Coordinates: Coordenadas
+Creation: Creación
+Delete message: 'Eliminar el mensaje'
+Duration: Duración
+Edit filming location: 'Editar el lugar de rodaje'
+Filming locations: 'Lugares de rodaje'
+Force update: 'Actualización forzada'
+Generate find/zip command: 'Generar el comando find/zip'
+Go to video page: 'Ir a la página del vídeo'
+Keywords updated successfully: 'Palabras clave actualizadas correctamente'
+Last update: 'Última actualización'
+Message details: 'Detalles del mensaje'
+Messages: Mensajes
+Minutes passed since...: 'Minutos transcurridos desde...'
+No messages: 'Ningún mensaje'
+'Are you sure you want to delete the selected messages?': '¿Seguro que deseas eliminar los mensajes seleccionados?'
+Mark all as read: 'Marcar todo como leído'
+Mark as read: 'Marcar como leído'
+Mark as unread: 'Marcar como no leído'
+Messages deleted: 'Mensajes eliminados'
+Messages updated: 'Mensajes actualizados'
+Select all: 'Seleccionar todo'
+Unread: 'No leídos'
+selected: seleccionado(s)
+Only one translation left!: '¡Solo queda una traducción!'
+Points of interrest: 'Puntos de interés'
+Results: Resultados
+See the filming location description: 'Ver la descripción del lugar de rodaje'
+See the point of interest description: 'Ver la descripción del punto de interés'
+Select a country: 'Selecciona un país'
+Start: 'Día de inicio'
+TMDB ID: 'ID de TMDB'
+Tools: Herramientas
+Translation: Traducción
+Update_: Actualización
+Video Id: 'ID del vídeo'
+Work in progress: 'Trabajo en curso'
+missing translations: 'traducciones pendientes'
+new message: 'mensaje nuevo'
+new messages: 'mensajes nuevos'
+point of interest: 'punto de interés'
+points of interest: 'puntos de interés'
+videos: vídeos
+
+# Albums
+Add a new album cover: 'Añadir una nueva portada de álbum'
+Add photos: 'Añadir fotos'
+Album: Álbum
+Albums: Álbumes
+Caption: 'Pie de foto'
+Create a new album: 'Crear un nuevo álbum'
+Create: Crear
+Created at: 'Creado el'
+Date: Fecha
+Modify album: 'Editar el álbum'
+Modify: Editar
+My albums: 'Mis álbumes'
+New album name: 'Nombre del nuevo álbum'
+Next album: 'Álbum siguiente'
+No album: 'Ningún álbum'
+Photo thumbnail: 'Miniatura de la foto'
+Previous album: 'Álbum anterior'
+Updated at: 'Actualizado el'
+Photos: Fotos
+Photo: Foto
+Last days: 'Últimos días'
+photo: foto
+photos: fotos
+
+#Missing keys
+'Add this series': 'Añadir esta serie'
+'Article deleted successfully.': 'El artículo se ha eliminado correctamente.'
+'Article saved successfully.': 'El artículo se ha guardado correctamente.'
+Deathday: 'Fecha de fallecimiento'
+'Drop your additional images files here': 'Suelta tus imágenes adicionales aquí'
+'Failed to remove season %number% from user series': 'No se ha podido quitar la temporada %number% de tus series'
+'First day of the week → %day%': 'Primer día de la semana → %day%'
+'Movie poster': 'Póster de la película'
+'Movie backdrop': 'Imagen de fondo de la película'
+'Movie collection': 'Colección de películas'
+'No date range': 'Sin periodo'
+'No lists found.': 'No se ha encontrado ninguna lista.'
+'No photo': 'Sin foto'
+'No profile': 'Sin foto de perfil'
+'No rating': 'Sin valoración'
+'No series found in this list.': 'No se ha encontrado ninguna serie en esta lista.'
+'Number of episodes updated': 'Número de episodios actualizado'
+'Number of seasons updated': 'Número de temporadas actualizado'
+'Original title': 'Título original'
+'Removed from blocked list': 'Eliminado de la lista de bloqueados'
+'Selected days of the week → %days%': 'Días de la semana seleccionados → %days%'
+'Series already added to your watchlist': 'La serie ya se ha añadido a tu lista de seguimiento'
+'Shooting locations for your %d series': 'Lugares de rodaje de tus %d series'
+'Still in blocked list': 'Sigue en la lista de bloqueados'
+'The episode could not be loaded': 'No se ha podido cargar el episodio'
+'The season could not be loaded': 'No se ha podido cargar la temporada'
+'Time machine': 'Máquina del tiempo'
+'From %start% to %end%': 'Del %start% al %end%'
+'Where to watch': 'Dónde ver'
+'Invalid request': 'Solicitud no válida'
+logo: logo
+'Point of interest added successfully': 'El punto de interés se ha añadido correctamente'
+'No data received': 'No se han recibido datos'
+'Movie added to your watchlist': 'Película añadida a tu lista'
+'Movie already added to your watchlist': 'La película ya se ha añadido a tu lista'
+'Added to your watchlist': 'Añadido a tu lista'
+'Your movie list is empty': 'Tu lista está vacía'
+'Use the search field above to add movies': 'Utiliza el campo de búsqueda de arriba para añadir películas'
+'Add videos': 'Añadir vídeos'
+'Max. size': 'Tamaño máx.'
+'Recorded at': 'Grabado el'
+'Conversion pending': 'Conversión pendiente'
+'Conversion in progress': 'Conversión en curso'
+'Video conversion failed': 'Error en la conversión'
+'Video added': 'Vídeo añadido'
+'Video added, conversion pending': 'Vídeo añadido, conversión pendiente'
+'No video file received': 'No se ha recibido ningún archivo de vídeo (¿archivo demasiado grande?)'
+'Not a video file': 'No es un archivo de vídeo'
+'Video updated': 'Vídeo modificado'
+'Video deleted': 'Vídeo eliminado'
+'Video is being converted, try again later': 'El vídeo se está convirtiendo, inténtalo de nuevo más tarde'
+'Delete this video?': '¿Eliminar este vídeo?'
+'Modify thumbnails': 'Modificar la miniatura'
+'No files currently selected for upload': 'Ningún archivo seleccionado'
+'Thumbnail updated': 'Miniatura modificada'
+'Thumbnail update failed': 'Error al modificar la miniatura'
+'Waiting': 'En espera'
+'Processing': Procesando
+'Done': Terminado
+'File too large': 'Archivo demasiado grande'
+'Upload failed': 'Error en la subida'
+# Admin : vérification des épisodes
+'Episode check': 'Comprobación de los episodios'
+'Check user episodes against TMDB': 'Comprobar los episodios de los usuarios con TMDB'
+'Missing episodes, gaps in numbering, duplicates and wrong TMDB ids. Without "Apply changes", nothing is modified.': 'Episodios que faltan, huecos en la numeración, duplicados e ID de TMDB erróneos. Sin «Aplicar los cambios», no se modifica nada.'
+'Series ID': 'ID de la serie'
+'User ID': 'ID del usuario'
+'User series ID': 'ID de la serie del usuario'
+'Deep check (every season, one TMDB request per season)': 'Comprobación completa (todas las temporadas, una solicitud a TMDB por temporada)'
+'Only show series with issues': 'Mostrar solo las series con anomalías'
+'Stop': Detener
+'Added during': 'Añadidas desde hace'
+'Any time': Siempre
+'1 day': '1 día'
+'1 week': '1 semana'
+'1 month': '1 mes'
+'3 months': '3 meses'
+'6 months': '6 meses'
+'1 year': '1 año'
+'Up to': 'Hasta el'
+'Offset': Desplazamiento
+'Next batch': 'Lote siguiente'
+'Only show watched episodes no longer on TMDB': 'Mostrar solo los episodios vistos que ya no están en TMDB'
+'The passwords do not match': 'Las contraseñas no coinciden'
+'Resend the verification email': 'Reenviar el correo de verificación'
+'A new verification email has been sent to you. Please check your inbox (and your spam folder).': 'Se te ha enviado un nuevo correo de verificación. Consulta tu bandeja de entrada (y tu carpeta de spam).'
+'An email has been sent to you. Please check your inbox to verify your email address.': 'Se te ha enviado un correo electrónico. Consulta tu bandeja de entrada para verificar tu dirección de correo electrónico.'
+'Add the missing movie': 'Añadir la película que falta'
+'Add the %count% missing movies': 'Añadir las %count% películas que faltan'
+'Add all %count% movies': 'Añadir las %count% películas'
+'Adding movies… %done% / %total%': 'Añadiendo películas… %done% / %total%'
+'All the movies of the collection are in your list': 'Todas las películas de la colección están en tu lista'
+'A new overview is available on TMDB': 'Hay una nueva sinopsis disponible en TMDB'
+'You have edited this overview. Which version do you want to keep?': 'Has modificado esta sinopsis. ¿Qué versión deseas conservar?'
+'Your version': 'Tu versión'
+'TMDB version': 'Versión de TMDB'
+'Keep my version': 'Conservar mi versión'
+'Use the TMDB version': 'Usar la versión de TMDB'
+'Decide later': 'Decidir más tarde'
+'Follow': Seguir
+'Following': Siguiendo
+'Followed people credits': 'Filmografía de las personas seguidas'
+'Sync followed people credits with TMDB': 'Sincronizar la filmografía de las personas seguidas con TMDB'
+'Same as the app:people:credits command: one TMDB request per person, plus one per recent ongoing series. With "Dry run", nothing is modified.': 'Equivalente al comando app:people:credits: una solicitud a TMDB por persona, más una por cada serie reciente en curso. Con «Simulación», no se modifica nada.'
+'People TMDB ID': 'ID de TMDB de la persona'
+'Only never synced people': 'Solo las personas nunca sincronizadas'
+'Show upcoming credits': 'Mostrar los próximos créditos'
+'Dry run': Simulación
+'Sync': Sincronizar
+'Delete this series and all its data?': '¿Eliminar esta serie y todos sus datos?'
+'These users will lose their data:': 'Estos usuarios perderán sus datos:'
+'Watched episodes: %watched%, comments: %comments%': 'Episodios vistos: %watched%, comentarios: %comments%'
+'No user is affected.': 'Ningún usuario se ve afectado.'
+'Series deleted': 'Serie eliminada'
+'Hello %username%,': 'Hola, %username%:'
+'The series "%name%" has been deleted from My TvTime, along with your viewing history and comments for it.': 'La serie «%name%» ha sido eliminada de My TvTime, junto con tu historial de visionado y tus comentarios sobre ella.'
+'Reason:': 'Motivo:'
+'Emails not sent: %count%': 'Correos no enviados: %count%'
+'Also notify them by email': 'Avisarles también por correo electrónico'
+'Reason (optional, added to the message)': 'Motivo (opcional, se añade al mensaje)'
+'They will receive an internal message.': 'Recibirán un mensaje interno.'
+'Series deleted. Messages: %messages%, emails sent: %emails%': 'Serie eliminada. Mensajes: %messages%, correos enviados: %emails%'
+'Received messages': 'Mensajes recibidos'
+'Sent messages': 'Mensajes enviados'
+'New message': 'Nuevo mensaje'
+'Read': Leído
+'Recipient': Destinatario
+'Do not allow replies': 'No permitir respuestas'
+'Your reply': 'Tu respuesta'
+'Reply': Responder
+'You cannot reply to this message.': 'No puedes responder a este mensaje.'

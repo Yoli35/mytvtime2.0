@@ -967,3 +967,75 @@ Swing: Swing
 Animator: Animator
 Compositors: Compositors
 'Post Production': 'Post Production'
+
+# Gendered jobs (job.<Job>.he|she)
+"job.Actor's Assistant.he": "Actor's Assistant"
+job.Adaptation.he: Adaptation
+job.Animation.she: Animation
+'job.Assistant Director.he': 'Assistant Director'
+'job.Associate Producer.he': 'Associate Producer'
+'job.Associate Producer.she': 'Associate Producer'
+job.Author.he: Author
+job.Book.he: Book
+job.Characters.he: Characters
+job.Cinematography.he: Cinematography
+'job.Co-Executive Producer.he': 'Co-Executive Producer'
+'job.Co-Executive Producer.she': 'Co-Executive Producer'
+job.Co-Producer.he: Co-Producer
+job.Co-Producer.she: Co-Producer
+job.Co-Writer.he: Co-Writer
+job.Co-Writer.she: Co-Writer
+'job.Comic Book.he': 'Comic Book'
+job.Conductor.he: Conductor
+'job.Consulting Producer.he': 'Consulting Producer'
+'job.Consulting Producer.she': 'Consulting Producer'
+'job.Creative Consultant.he': 'Creative Consultant'
+'job.Creative Consultant.she': 'Creative Consultant'
+'job.Creative Producer.he': 'Creative Producer'
+job.Creator.he: Creator
+job.Creator.she: Creator
+'job.Development Producer.he': 'Development Producer'
+'job.Development Producer.she': 'Development Producer'
+job.Dialogue.he: Dialogue
+'job.Director of Photography.he': 'Director of Photography'
+job.Director.he: Director
+job.Director.she: Director
+'job.Documentation & Support.he': 'Documentation & Support'
+'job.Documentation & Support.she': 'Documentation & Support'
+job.Editor.he: Editor
+'job.Executive Co-Producer.he': 'Executive Co-Producer'
+'job.Executive Co-Producer.she': 'Executive Co-Producer'
+'job.Executive Producer.he': 'Executive Producer'
+'job.Executive Producer.she': 'Executive Producer'
+job.Idea.he: Idea
+job.Idea.she: Idea
+'job.Lighting Technician.he': 'Lighting Technician'
+'job.Music Director.he': 'Music Director'
+'job.Music Supervisor.he': 'Music Supervisor'
+job.Music.he: Music
+job.Novel.he: Novel
+'job.Original Music Composer.he': 'Original Music Composer'
+'job.Original Story.he': 'Original Story'
+job.Presenter.he: Presenter
+job.Producer.he: Producer
+job.Producer.she: Producer
+'job.Production Assistant.he': 'Production Assistant'
+'job.Production Design.he': 'Production Design'
+'job.Production Executive.he': 'Production Executive'
+'job.Production Sound Mixer.he': 'Production Sound Mixer'
+job.Screenplay.he: Screenplay
+job.Screenstory.he: Screenstory
+job.Script.he: Script
+job.Songs.he: Songs
+job.Songs.she: Songs
+'job.Sound Mixer.he': 'Sound Mixer'
+job.Story.he: Story
+'job.Stunt Double.he': 'Stunt Double'
+'job.Stunt Double.she': 'Stunt Double'
+job.Stunts.he: Stunts
+job.Teleplay.he: Teleplay
+job.Thanks.he: Thanks
+job.Thanks.she: Thanks
+'job.Theme Song Performance.he': 'Theme Song Performance'
+job.Writer.he: Writer
+job.Writer.she: Writer

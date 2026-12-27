@@ -1,0 +1,4 @@
+'You should agree to our terms.': 'Debes aceptar nuestras condiciones.'
+'Please enter a password': 'Introduce una contraseña'
+'Your password should be at least {{ limit }} characters': 'Tu contraseña debe tener al menos {{ limit }} caracteres'
+'Your password must contain at least one letter and one digit': 'Tu contraseña debe contener al menos una letra y un número'
