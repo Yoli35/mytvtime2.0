@@ -17,41 +17,53 @@
         {% if pois|length %}
             {% set loc = pois.list|first %}
             {{ include('_blocks/map/_map_container.html.twig', {type: 'all', styleSettings: mapSettings.data.styles}) }}
-                <div class="locations">
-                    <ul>
-                        {% for location in pois.list %}
-                            <li class="location-item" data-loc-id="{{ location.id }}">
-                                <div class="series-location-image" data-title="{{ location.name }}" data-position="0">
-                                    <img src="/images/poi{{ location.still_path }}" alt="{{ location.name }}">
-                                    {% if location.images|length-1 %}
-                                        <div class="count">
-                                            {{ location.images|length }}
-                                        </div>
-                                        <div class="arrow left">{{ ux_icon('mdi:arrow-left') }}</div>
-                                        <div class="arrow right">{{ ux_icon('mdi:arrow-right') }}</div>
-                                        <div class="image-list">
-                                            {% for i in location.images %}
-                                                <img src="/images/poi{{ i.path }}" alt="{{ location.name ~ ' - ' ~ 'image'|trans ~ ' #' ~ (loop.index + 1) }}">
-                                            {% endfor %}
-                                        </div>
+            <div class="locations">
+                <ul>
+                    {% for location in pois.list %}
+                        <li class="location-item glass" data-loc-id="{{ location.id }}">
+                            <div class="series-location-image" data-title="{{ location.name }}" data-position="0">
+                                <img src="/images/poi{{ location.still_path }}" alt="{{ location.name }}">
+                                {% if location.images|length-1 %}
+                                    <div class="count glass">
+                                        {{ location.images|length }}
+                                    </div>
+                                    <div class="image-list">
+                                        {% for i in location.images %}
+                                            <img src="/images/poi{{ i.path }}" alt="{{ location.name ~ ' - ' ~ 'image'|trans ~ ' #' ~ (loop.index + 1) }}">
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="location poi" data-loc-id="{{ location.id }}" data-latitude="{{ location.latitude }}" data-longitude="{{ location.longitude }}">
+                                <div>{{ location.name }}</div>
+                                <div>
+                                    {% if location.city %}
+                                        <span class="city">{{ location.city }}</span>
                                     {% endif %}
-                                    <div class="edit" data-loc-id="{{ location.id }}">{{ ux_icon('mdi:pencil') }}</div>
+                                    {% if location.origin_country %}
+                                        <span class="country">{{ location.origin_country|country_name }} {{ getEmojiFlag(location.origin_country) }}</span>
+                                    {% endif %}
                                 </div>
-                                <div class="location poi" data-loc-id="{{ location.id }}">
-                                    <div>{{ location.name }}</div>
-                                    <div>
-                                        {% if location.city %}
-                                            <span class="city">{{ location.city }}</span>
-                                        {% endif %}
-                                        {% if location.origin_country %}
-                                            <span class="country">{{ location.origin_country|country_name }} {{ getEmojiFlag(location.origin_country) }}</span>
+                            </div>
+                            <div class="series-location-image-tools glass">
+                                <div class="tool-user" data-title="{{ 'Added by'|trans }} {{ location.added_by_user }} — {{ location.created_at }}">
+                                    <div class="avatar">
+                                        {% if loc.added_by_user_avatar %}
+                                            <img src="/images/users/avatars/{{ loc.added_by_user_avatar }}" alt="User avatar">
+                                        {% else %}
+                                            {{ loc.added_by_user|first|upper }}
                                         {% endif %}
                                     </div>
                                 </div>
-                            </li>
-                        {% endfor %}
-                    </ul>
-                </div>
+                                <div class="tool-edit" data-loc-id="{{ location.id }}">{{ ux_icon('mdi:pencil') }}</div>
+                                <div class="tool-images" data-loc-id="{{ location.id }}">{{ ux_icon('mdi:images') }}</div>
+                                <div class="tool-left">{{ ux_icon('mdi:arrow-left') }}</div>
+                                <div class="tool-right">{{ ux_icon('mdi:arrow-right') }}</div>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
         {% endif %}
     </div>
 </section>
@@ -96,6 +108,10 @@
                     {{ 'Title'|trans }}
                 </a>
             {% endif %}
+
+            <div class="points_of_interest__categories">
+                {{ 'Categories'|trans }}
+            </div>
 
             {% if sort == 'city' %}
                 {% if order == 'desc' %}
@@ -186,7 +202,9 @@
                 <a class="item" href="{{ path('admin_point_of_interest_edit', {id: p.id}) }}?p={{ page }}&s={{ sort }}&o={{ order }}&l={{ limit }}">
                     <div class="point_of_interest__id">{{ p.id }}</div>
                     <div class="point_of_interest__name">
-                        {{ p.name }}
+                        <div class="point_of_interest__name_string">{{ p.name }}</div>
+                    </div>
+                    <div class="point_of_interest__categories">
                         {% for c in p.categories %}
                             <div class="point_of_interest__category" data-title="{{ c.category_name }}">
                                 {{ ux_icon(c.category_icon) }}
@@ -197,8 +215,8 @@
                     <div class="point_of_interest__country">
                         {{ p.origin_country|country_name }} <span>{{ getEmojiFlag(p.origin_country) }}</span>
                     </div>
-                    <div class="point_of_interest__dates">{{ p.created_at }}</div>
-                    <div class="point_of_interest__dates">{% if p.created_at != p.updated_at %}{{ p.updated_at }}{% endif %}</div>
+                    <div class="point_of_interest__dates">{{ p.created_at_string }}</div>
+                    <div class="point_of_interest__dates">{% if p.created_at_string != p.updated_at_string %}{{ p.updated_at_string }}{% endif %}</div>
                 </a>
             </div>
         {% endfor %}

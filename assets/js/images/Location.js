@@ -18,6 +18,7 @@ export class Location {
         this.imageCount = 0;
         this.translations = data.translations || {};
         this.filmingLocations = data.locations;
+        this.pointsOfInterest = data.pointsOfInterest || {};
         this.emptyLocation = data.emptyLocation || {};
         this.imagePath = data.imagePath || '';
         this.seriesId = data.seriesId || null;
@@ -118,7 +119,7 @@ export class Location {
                     const editButton = imageDiv.closest("li").querySelector('.tool-edit');
                     editButton.addEventListener('click', function () {
                         const locationId = this.getAttribute('data-loc-id');
-                        const location = self.filmingLocations.find(location => location.id === parseInt(locationId));
+                        const location = self.type === 'loc' ? self.filmingLocations.find(location => location.id === parseInt(locationId)) : self.pointsOfInterest.find(location => location.id === parseInt(locationId));
                         self.openLocationPanel('update', location, self.translations['Update']);
                     });
                     const editImagesButton = imageDiv.closest("li").querySelector('.tool-images');
@@ -128,6 +129,15 @@ export class Location {
                         self.openLocationImagesPanel('update', location, self.translations['Update']);
                     });
                 }
+            });
+
+            const poiCaptions = locationsDiv.querySelectorAll('.location.poi');
+            poiCaptions.forEach(poiCaption => {
+                poiCaption.addEventListener('click', () => {
+                    const latitude = poiCaption.getAttribute('data-latitude');
+                    const longitude = poiCaption.getAttribute('data-longitude');
+                    self.map.map.flyTo({center: [longitude, latitude], duration: 5000, zoom: 12, curve: 2, easing: (n) => n, essential: true});
+                });
             });
         }
 
@@ -442,6 +452,9 @@ export class Location {
         const episodeNumberInput = addLocationForm.querySelector('input[name="episode-number"]');
         const seasonNumberInput = addLocationForm.querySelector('input[name="season-number"]');
         const locationInput = addLocationForm.querySelector('input[name="location"]');
+        const addressInput = addLocationForm.querySelector('input[name="address"]');
+        const cityInput = addLocationForm.querySelector('input[name="city"]');
+        const countrySelect = addLocationForm.querySelector('select[name="country"]');
         const descriptionTextarea = addLocationForm.querySelector('textarea[name="description"]');
         const latitudeInput = addLocationForm.querySelector('input[name="latitude"]');
         const longitudeInput = addLocationForm.querySelector('input[name="longitude"]');
@@ -494,29 +507,66 @@ export class Location {
                 sourceUrlInput.value = location.source_url;
                 deleteButton.classList.remove('d-none');
             }
+            if (self.type === 'poi') {
+                // field list:
+                // ['crud-type', 'crud-id', 'name', 'address', 'city', 'country', 'description', 'latitude', 'longitude', 'created_at']
+                // [▼
+                //   0 => array:15 [▼
+                //  *  "id" => 1
+                //  *  "name" => "King Power MahaNakhon"
+                //  *  "address" => "114 Naradhiwas Rajanagarindra Rd, Si Lom, Bang Rak, Bangkok 10500, Thaïlande"
+                //  *  "city" => "Bangkok"
+                //     "origin_country" => "TH"
+                //  *  "latitude" => 13.723454090038
+                //  *  "longitude" => 100.52820079349
+                //     "created_at" => "6 juin 2025 à 20:25"
+                //     "updated_at" => "6 juin 2025 à 20:25"
+                //     "still_path" => "/th-king-power-mahanakhon-1.webp"
+                //     "added_by_user" => "iboy"
+                //     "added_by_user_id" => 1
+                //     "added_by_user_avatar" => "iboy-2025-02-26-12-47-12.webp"
+                //     "images" => array:2 [▼
+                //       0 => array:5 [▼
+                //         "id" => 1
+                //         "path" => "/th-king-power-mahanakhon-1.webp"
+                //         "caption" => "Gratte-ciel de 77 étages à la façade réfléchissante avec chambres d'hôtel, magasins et terrasse panoramique à 314 mètres d'altitude."
+                //         "created_at" => "2025-06-06 20:26:40"
+                //         "point_of_interest_id" => 1
+                //       ]
+                //       1 => array:5 [▶]
+                //     ]
+                //     "categories" => array:1 [▼
+                //       0 => array:4 [▼
+                //         "point_of_interest_id" => 1
+                //         "category_id" => 1
+                //         "category_name" => "Buildings"
+                //         "category_icon" => "mdi:office-building"
+                //       ]
+                //     ]
+                //   ]
+                crudIdInput.value = location.id;
+                addressInput.value = location.address;
+                cityInput.value = location.city;
+                countrySelect.value = location.origin_country;
+                descriptionTextarea.value = location.description;
+                latitudeInput.value = location.latitude;
+                longitudeInput.value = location.longitude;
+
+            }
             locationImages.style.display = 'flex';
-            /*const stillDiv = locationImages.querySelector('.still');
-            const imageDiv = stillDiv.querySelector('.image');
-            imageDiv.innerHTML = '';
-            const img = document.createElement('img');
-            img.src = this.imagePath + location.still_path;
-            img.alt = "Location image"
-            imageDiv.appendChild(img);
-            this.imageCount = 1;*/
 
             addLocationDialog.classList.add('open');
             const wrapper = locationImages.querySelector('ol.wrapper');
             wrapper.innerHTML = '';
-            /*const additionalImagesArray = location.filmingLocationImages.filter(fl => fl.id !== location.still_id);
-            for (let image of additionalImagesArray) {*/
-            location.filmingLocationImages.forEach(image => {
-                /*const img = document.createElement('img');
-                const imageDiv = document.createElement('div');
-                imageDiv.classList.add('image');
-                img.src = this.imagePath + image.path;
-                img.alt = 'Image #' + (this.imageCount + 1);
-                imageDiv.appendChild(img);
-                wrapper.appendChild(imageDiv);*/
+
+            let imageList = null;
+            if (this.type === 'loc') {
+                imageList = location.filmingLocationImages;
+            }
+            if (this.type === 'poi') {
+                imageList = location.images;
+            }
+            imageList?.forEach(image => {
                 const listItem = document.createElement("li");
                 const radio = document.createElement("input");
                 radio.id = "thumbnail-" + this.imageCount;
@@ -644,7 +694,7 @@ export class Location {
             wrapper.firstChild.remove();
         }
         const additionalImagesArray = location.filmingLocationImages;
-        for(const image of additionalImagesArray) {
+        for (const image of additionalImagesArray) {
             const img = document.createElement('img');
             const imageDiv = document.createElement('div');
             imageDiv.classList.add('image');

@@ -1325,10 +1325,10 @@ class AdminController extends AbstractController
             $bounds = [[$maxLng + .1, $maxLat + .1], [$minLng - .1, $minLat - .1]];
         }
         foreach ($pois as &$poi) {
-            $poi['created_at'] = $this->dateService->formatDateRelativeMedium($poi['created_at'], 'UTC') . " " . $this->translator->trans('at') . " " . substr($poi['created_at'], 11, 5);
-            if (!is_numeric($poi['created_at'][0])) $poi['created_at'] = ucfirst($poi['created_at']);
-            $poi['updated_at'] = $this->dateService->formatDateRelativeMedium($poi['updated_at'], 'UTC') . " " . $this->translator->trans('at') . " " . substr($poi['updated_at'], 11, 5);
-            if (!is_numeric($poi['updated_at'][0])) $poi['updated_at'] = ucfirst($poi['updated_at']);
+            $poi['created_at_string'] = $this->dateService->formatDateRelativeMedium($poi['created_at'], 'UTC') . " " . $this->translator->trans('at') . " " . substr($poi['created_at'], 11, 5);
+            if (!is_numeric($poi['created_at_string'][0])) $poi['created_at_string'] = ucfirst($poi['created_at_string']);
+            $poi['updated_at_string'] = $this->dateService->formatDateRelativeMedium($poi['updated_at'], 'UTC') . " " . $this->translator->trans('at') . " " . substr($poi['updated_at'], 11, 5);
+            if (!is_numeric($poi['updated_at_string'][0])) $poi['updated_at_string'] = ucfirst($poi['updated_at_string']);
             $poi['images'] = $poiImages[$poi['id']] ?? [];
             $poi['categories'] = $poiCategories[$poi['id']] ?? [];
         }
@@ -1454,7 +1454,7 @@ class AdminController extends AbstractController
         $crudType = $inputBag['crud-type'];
         $new = $crudType === 'create';
         $crudId = $inputBag['crud-id'];
-        $now = $this->dateService->getNowImmutable("Europe/Paris", true);
+        $now = $this->dateService->getNowImmutable("Europe/Paris");
 
         if (!$new)
             $poi = $this->pointOfInterestRepository->findOneBy(['id' => $crudId]);

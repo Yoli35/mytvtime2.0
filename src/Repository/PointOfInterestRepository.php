@@ -49,11 +49,26 @@ class PointOfInterestRepository extends ServiceEntityRepository
         $p = ['offset' => ($page - 1) * $limit, 'sort' => $sort, 'limit' => $limit];
         $t = ['offset'=> ParameterType::INTEGER, 'sort'=> ParameterType::STRING, 'limit'=> ParameterType::INTEGER];
         $sql = <<<SQL
-            SELECT p.id, p.name, p.address, p.city, p.origin_country, p.latitude, p.longitude, p.created_at, p.updated_at, i.path AS still_path
-            FROM point_of_interest p
-                LEFT JOIN point_of_interest_image i ON i.id = p.still_id
-            ORDER BY :sort $order LIMIT :limit OFFSET :offset
-        SQL;
+                SELECT
+                    p.id,
+                    p.name,
+                    p.address,
+                    p.city,
+                    p.origin_country, 
+                    p.description,
+                    p.latitude,
+                    p.longitude,
+                    p.created_at,
+                    p.updated_at, 
+                    i.path AS still_path,
+                    u.username as added_by_user,
+                    u.id as added_by_user_id, 
+                    u.avatar as added_by_user_avatar
+                FROM point_of_interest p
+                    LEFT JOIN point_of_interest_image i ON i.id = p.still_id
+                    LEFT JOIN user u ON p.added_by_user_id = u.id
+                ORDER BY :sort $order LIMIT :limit OFFSET :offset
+            SQL;
 
         return $this->getAll($sql, $p, $t);
     }
