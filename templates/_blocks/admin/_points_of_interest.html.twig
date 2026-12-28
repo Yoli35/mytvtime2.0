@@ -70,6 +70,33 @@
 <section class="admin__points_of_interest">
     {{ pagination|raw }}
 
+    <div class="list__filters glass">
+        <div class="filter_by_name">
+            <label for="filter_by_name"><span>{{ 'Filter by name'|trans }}</span>
+                <input type="search" id="filter_by_name" name="filter_by_name" placeholder="{{ 'Start typing…'|trans }}">
+            </label>
+        </div>
+        <div class="filter_by_category">
+            <label for="filter_by_category"><span>{{ 'Filter by category'|trans }}</span>
+                <select id="filter_by_category" name="filter_by_category">
+                    <option value="">{{ 'All categories'|trans }}</option>
+                    {% for category in categories %}
+                        <option value="{{ category.id }}">{{ ux_icon(category.icon) }}{{ category.name }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+        </div>
+        <div class="filter_by_country">
+            <label for="filter_by_country"><span>{{ 'Filter by country'|trans }}</span>
+                <select id="filter_by_country" name="filter_by_country">
+                    <option value="">{{ 'All countries'|trans }}</option>
+                    {% for country in countries %}
+                        <option value="{{ country.code }}">{{ country.name }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+        </div>
+    </div>
     <div class="list__header">
         <div class="points_of_interest__still"></div>
         <div class="list__item__header">
@@ -189,7 +216,7 @@
     </div>
     <div class="list__content">
         {% for p in pois.list %}
-            <div class="list__item">
+            <div class="list__item" data-name="{{ p.name }}" data-country="{{ p.origin_country }}" data-category="{{ p.categories|map(c => c.category_id)|join(',') }}">
                 <a href="{{ path('admin_point_of_interest_edit', {id: p.id}) }}?p={{ page }}&s={{ sort }}&o={{ order }}&l={{ limit }}">
                     <div class="point_of_interest__still" data-title="{{ p.name }} - {{ p.city }} - {{ 'See the point of interest description'|trans }}">
                         {% if p.still_path %}

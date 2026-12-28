@@ -1224,6 +1224,16 @@ Update_: Update
 'point of interest': 'point of interest'
 'points of interest': 'points of interest'
 videos: videos
+# Pois categories
+Buildings: Buildings
+Towers: Towers
+Monuments: Monuments
+Attractions: Attractions
+Shopping areas: Shopping areas
+Bridges: Bridges
+Islands: Islands
+Parks: Parks
+Temple: Temple
 
 # Albums
 'Add a new album cover': 'Add a new album cover'

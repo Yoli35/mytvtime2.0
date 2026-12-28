@@ -1224,6 +1224,16 @@ new messages: nouveaux messages
 point of interest: point d'intérêt
 points of interest: points d'intérêt
 videos: vidéos
+# Pois categories
+Buildings: Bâtiments
+Towers: Tours
+Monuments: Monuments
+Attractions: Attractions
+Shopping areas: Zones commerciales
+Bridges: Ponts
+Islands: Îles
+Parks: Parcs
+Temple: Temples
 
 # Albums
 Add a new album cover: Ajouter une nouvelle couverture d'album

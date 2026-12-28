@@ -141,6 +141,32 @@ export class Location {
             });
         }
 
+        /*********************************************
+         * Filtres sur la liste des pois             *
+         * *******************************************/
+        const filterByNameInput = document.getElementById('filter_by_name');
+        const filterByCategorySelect = document.getElementById('filter_by_category');
+        const filterByCountrySelect = document.getElementById('filter_by_country');
+
+        filterByNameInput.addEventListener('input', function () {
+            const needle = filterByNameInput.value.toLowerCase();
+            self.filterPoisListByName(needle, 'name');
+            filterByCategorySelect.value = '';
+            filterByCountrySelect.value = '';
+        });
+        [filterByCategorySelect, filterByCountrySelect].forEach(select => {
+            select.addEventListener('change', function () {
+                const key = select.id.replace('filter_by_', '');
+                const value = select.value.toLowerCase();
+                self.filterPoisListByName(value, key);
+                filterByNameInput.value = '';
+                if (select === filterByCountrySelect)
+                    filterByCategorySelect.value = '';
+                else
+                    filterByCountrySelect.value = '';
+            });
+        });
+
         addLocationButton.addEventListener('click', function () {
             self.openLocationPanel('create', self.emptyLocation, self.translations['Add']);
         });
@@ -394,6 +420,21 @@ export class Location {
                 reader.readAsDataURL(file);
             }
         }
+    }
+
+    filterPoisListByName(needle, key) {
+        const poiListDiv = document.querySelector('.admin__points_of_interest .list__content');
+        const poiDivs = poiListDiv.querySelectorAll('.list__item');
+        if (needle.trim() === '') {
+            poiDivs.forEach(poiDiv => {
+                poiDiv.style.display = 'flex';
+            });
+            return;
+        }
+        poiDivs.forEach(poiDiv => {
+            const straw = poiDiv.dataset[key].toLowerCase();
+            poiDiv.style.display = straw.includes(needle) ? 'flex' : 'none';
+        });
     }
 
     getFormData(form, list) {

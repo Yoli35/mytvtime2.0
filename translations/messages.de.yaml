@@ -1224,6 +1224,16 @@ new messages: 'neue Nachrichten'
 point of interest: Sehenswürdigkeit
 points of interest: Sehenswürdigkeiten
 videos: Videos
+# Pois categories
+Buildings: Gebäude
+Towers: Turm
+Monuments: Denkmal
+Attractions: Attraktion
+Shopping areas: Einkaufsfläche
+Bridges: Brücke
+Islands: Insel
+Parks: Park
+Temple: Tempel
 
 # Albums
 Add a new album cover: 'Neues Albumcover hinzufügen'

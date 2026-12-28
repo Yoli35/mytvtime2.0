@@ -1297,7 +1297,6 @@ class AdminController extends AbstractController
         // Implement the logic to fetch filming locations from the database or an API.
         // For now, we will return an empty array as a placeholder.
         $pois = $this->pointOfInterestRepository->adminPointsOfInterest($page, $sort, $order, $limit);
-
         $poiCount = $this->pointOfInterestRepository->count();
         $pageCount = ceil($poiCount / $limit);
 
@@ -1377,6 +1376,8 @@ class AdminController extends AbstractController
             'addLocationForm' => $addLocationForm,
             'editLocationImagesForm' => $editLocationImagesForm,
             'emptyPoi' => $emptyPoi,
+            'categories' => $this->getPoiCategories(),
+            'countries' => $this->getPoiCountries($pois),
             'pagination' => $pagination,
             'page' => $page,
             'limit' => $limit,
@@ -1620,6 +1621,33 @@ class AdminController extends AbstractController
             'previousVideo' => null,
             'nextVideo' => null,
         ]);
+    }
+
+    private function getPoiCategories(): array
+    {
+        $categories = array_map(function ($category) {
+            $category['name'] = $this->translator->trans($category['name']);
+            return $category;
+        }, $this->pointOfInterestCategoryRepository->all());
+        usort($categories, function ($a, $b) {
+            return $a['name'] <=> $b['name'];
+        });
+        return $categories;
+    }
+
+    private function getPoiCountries(array $pois): array
+    {
+        $countries = [];
+        foreach (array_unique(array_column($pois, 'origin_country')) as $c) {
+            $countries[] = [
+                'code' => $c,
+                'name' => Countries::getName($c)
+            ];
+        }
+        usort($countries, function ($a, $b) {
+            return $a['name'] <=> $b['name'];
+        });
+        return $countries;
     }
 
     private function getParameters(Request $request): array

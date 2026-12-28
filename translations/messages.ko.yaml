@@ -1226,6 +1226,16 @@ Update_: 업데이트
 'point of interest': '관심 지점'
 'points of interest': '관심 지점'
 videos: 동영상
+# Pois categories
+Buildings: 건물
+Towers: 타워
+Monuments: 기념물
+Attractions: 관광 명소
+Shopping areas: 쇼핑가
+Bridges: 다리
+Islands: 섬
+Parks: 공원
+Temple: 사원
 
 # Albums
 'Add a new album cover': '새 앨범 표지 추가'

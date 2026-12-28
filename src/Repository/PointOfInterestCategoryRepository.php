@@ -22,6 +22,18 @@ class PointOfInterestCategoryRepository extends ServiceEntityRepository
     /**
      * @throws Exception
      */
+    public function all():array
+    {
+        $sql = <<<SQL
+            SELECT id, name, icon
+            FROM point_of_interest_category;
+        SQL;
+        return $this->getAll($sql);
+    }
+
+    /**
+     * @throws Exception
+     */
     public function poiCategories(array $ids): array
     {
         if (empty($ids)) {
@@ -45,7 +57,7 @@ class PointOfInterestCategoryRepository extends ServiceEntityRepository
     /**
      * @throws Exception
      */
-    public function getAll(string $sql, array $params, array $types): array
+    public function getAll(string $sql, array $params = [], array $types = []): array
     {
         return $this->em->getConnection()->fetchAllAssociative($sql, $params, $types);
     }

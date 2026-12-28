@@ -2982,6 +2982,29 @@
     .admin__points_of_interest {
         margin-inline: auto;
 
+        .list__filters {
+            align-items: center;
+            background-color: hsl(from var(--orange) h s l /.5);
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-block-end: 1rem;
+            padding: .5rem 1rem;
+
+            label {
+                align-items: center;
+                display: flex;
+                flex-direction: row;
+                gap: 0.5rem;
+
+                span {
+                    flex-shrink: 0;
+                    text-wrap: nowrap;
+                }
+            }
+        }
+
         .list__header {
             .points_of_interest__still {
                 flex-shrink: 0;

@@ -1224,6 +1224,16 @@ new messages: 'mensajes nuevos'
 point of interest: 'punto de interés'
 points of interest: 'puntos de interés'
 videos: vídeos
+# Pois categories
+Buildings: Edificios
+Towers: Torres
+Monuments: Monumentos
+Attractions: Lugares de interés
+'Shopping areas': 'Zonas comerciales'
+Bridges: Puentes
+Islands: Islas
+Parks: Parques
+Temple: Templo
 
 # Albums
 Add a new album cover: 'Añadir una nueva portada de álbum'
