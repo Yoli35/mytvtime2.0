@@ -8,13 +8,11 @@
 {% endblock %}
 
 {% block body %}
-    {% if background %}
-        <script>
-            const bd = '{{ background }}';
-            const body = document.querySelector("body");
-            body.style.backgroundImage = "url(" + bd + ")";
-        </script>
-    {% endif %}
+    <script>
+        const bd = '{{ bgImage }}';
+        const body = document.querySelector("body");
+        body.style.background = "linear-gradient(hsl(from black h s l /.5)), center / cover no-repeat fixed url(" + bd + ")";
+    </script>
     {% include('_blocks/_menu.html.twig') %}
     <div class="container-fluid">
         <div class="content">

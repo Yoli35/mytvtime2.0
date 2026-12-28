@@ -26,7 +26,7 @@ final class ToolsController extends AbstractController
     public function index(): Response
     {
         return $this->render('tools/index.html.twig', [
-            'background' => $this->backgroundService->getRandomBackgroundImage(),
+            'bgImage' => $this->backgroundService->getRandomBackgroundImage(),
         ]);
     }
 
@@ -34,7 +34,7 @@ final class ToolsController extends AbstractController
     public function cssMenu(): Response
     {
         return $this->render('tools/css_menu.html.twig', [
-            'background' => $this->backgroundService->getRandomBackgroundImage(),
+            'bgImage' => $this->backgroundService->getRandomBackgroundImage(),
         ]);
     }
 
@@ -42,7 +42,7 @@ final class ToolsController extends AbstractController
     public function cssRadiant(): Response
     {
         return $this->render('tools/css_radiant.html.twig', [
-            'background' => $this->backgroundService->getRandomBackgroundImage(),
+            'bgImage' => $this->backgroundService->getRandomBackgroundImage(),
         ]);
     }
 
@@ -65,7 +65,7 @@ final class ToolsController extends AbstractController
         );
 
         return $this->render('tools/css_mail.html.twig', $context + [
-                'background' => $this->backgroundService->getRandomBackgroundImage(),
+                'bgImage' => $this->backgroundService->getRandomBackgroundImage(),
                 'around' => $this->seriesService->getSeriesAround($id, $locale),
             ]);
     }
@@ -84,7 +84,7 @@ final class ToolsController extends AbstractController
 
         return $this->render('tools/carousel_3d.html.twig', [
             'arr' => $arr,
-            'background' => $this->backgroundService->getRandomBackgroundImage(),
+            'bgImage' => $this->backgroundService->getRandomBackgroundImage(),
         ]);
     }
 }

@@ -3,8 +3,13 @@
 {% block title %}my Tv Time → {{ 'Connect'|trans }}{% endblock %}
 
 {% block body %}
+    <script>
+        const bd = '{{ bgImage }}';
+        const body = document.querySelector("body");
+        body.style.background = "linear-gradient(hsl(from black h s l /.5)), center / cover no-repeat fixed url(" + bd + ")";
+    </script>
     {% include('_blocks/_menu.html.twig') %}
-    <div class="container-fluid" style="background-image: url('{{ bgImage }}'); background-size: cover; background-position: center;">
+    <div class="container-fluid">
         <div class="login">
             <form action="{{ path('app_login') }}" method="post">
                 {% if error %}
