@@ -180,13 +180,11 @@ body.screen-saver {
     --active-tab: 0;
 
     align-items: center;
-    background-color: hsl(from var(--orange-0) h s l / 0.5);
-    background-blend-mode: darken;
     border-radius: 1rem;
     display: flex;
     flex-direction: column;
-    margin-block: 3.5rem 2rem;
-    margin-inline: -0.5rem;
+    margin-block-start: 3.5rem;
+    min-height: calc(100dvh - 3rem);
     padding: 1rem;
 
     h1 {
