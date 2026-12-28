@@ -10,8 +10,13 @@
 {% endblock %}
 
 {% block body %}
+    <script>
+        const bd = '{{ bgImage }}';
+        const body = document.querySelector("body");
+        body.style.background = "linear-gradient(hsl(from black h s l /.5)), center / cover no-repeat fixed url(" + bd + ")";
+    </script>
     {{ include('_blocks/_menu.html.twig') }}
-    <div class="container-fluid videos-page personal-videos-page"{% if hasPending %} data-has-pending{% endif %} style="background-image: url('{{ bgImage }}'); background-size: cover; background-position: center;">
+    <div class="container-fluid videos-page personal-videos-page"{% if hasPending %} data-has-pending{% endif %}>
         <h1>{{ 'My videos'|trans }} ({{ videos|length }})</h1>
         <div class="video-tools">
             <form id="upload-form" action="{{ path('app_video_personal_upload') }}" method="post" enctype="multipart/form-data">
