@@ -37,7 +37,7 @@ class PointOfInterestCategoryRepository extends ServiceEntityRepository
             SELECT pc.point_of_interest_id as point_of_interest_id, poc.id AS category_id, poc.name as category_name, poc.icon as category_icon
                 FROM point_of_interest_point_of_interest_category pc
                     LEFT JOIN point_of_interest_category poc ON pc.point_of_interest_category_id = poc.id
-                WHERE pc.point_of_interest_id IN :ids
+                WHERE pc.point_of_interest_id IN (:ids)
             SQL;
         return $this->getAll($sql, $p, $t);
     }
