@@ -15,8 +15,8 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Index(name: 'personal_video_status_idx', columns: ['status'])]
 class PersonalVideo
 {
-    public const string STATUS_PENDING = 'pending';       // en attente de réencodage (commande app:videos:process)
-    public const string STATUS_PROCESSING = 'processing'; // réencodage en cours
+    public const string STATUS_PENDING = 'pending';       // en attente de ré-encodage (commande app:videos:process)
+    public const string STATUS_PROCESSING = 'processing'; // ré-encodage en cours
     public const string STATUS_READY = 'ready';
     public const string STATUS_FAILED = 'failed';
 

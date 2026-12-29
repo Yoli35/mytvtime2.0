@@ -1140,11 +1140,57 @@
         border-radius: 2rem;
         color: var(--orange-90);
         display: flex;
-        flex-wrap: wrap;
-        gap: 1rem 2rem;
+        flex-direction: column;
+        gap: 1rem;
         margin-inline: auto;
         padding: 1rem 2rem;
         width: min(64rem, 95%);
+
+        > div, > div > div {
+            align-items: center;
+            display: flex;
+            gap: .25rem;
+        }
+
+        > div:has(.recorded-at) {
+            align-items: flex-start;
+            flex-direction: column;
+
+            form {
+                align-items: center;
+                background-color: var(--orange-30);
+                border-radius: 2rem;
+                display: flex;
+                height: 3rem;
+
+                label {
+                    display: flex;
+                    gap: 1rem;
+                    padding-inline: 1rem;
+                }
+
+                button {
+                    background-color: var(--orange-40);
+                    border-left: none;
+                    border-radius: 0 2rem 2rem 0;
+                    color: var(--orange-90);
+                    cursor: pointer;
+                    font-size: 1rem;
+                    font-weight: 300;
+                    height: 100%;
+                    padding: .5rem 1rem;
+
+                    &:hover {
+                        background-color: var(--orange-30);
+                    }
+
+                    &[disabled] {
+                        background-color: var(--orange-30);
+                        color: var(--orange-60);
+                    }
+                }
+            }
+        }
     }
 
     .description {

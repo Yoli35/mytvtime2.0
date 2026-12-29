@@ -1,0 +1,1 @@
+{{ 'Recorded at'|trans }}{{ ux_icon('mdi:arrow-right') }}{% if recordedAt %}{{ recordedAt|format_datetime('long', 'short', timezone: false) }}{% endif %}

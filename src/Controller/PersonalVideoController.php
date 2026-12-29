@@ -8,6 +8,8 @@ use App\Repository\PersonalVideoRepository;
 use App\Service\DateService;
 use App\Service\ImageService;
 use App\Service\PersonalVideoService;
+use DateTimeImmutable;
+use DateTimeZone;
 use Doctrine\DBAL\Exception;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -246,6 +248,27 @@ final class PersonalVideoController extends AbstractController
         $this->addFlash('success', $this->translator->trans('Video deleted'));
 
         return $this->redirectToRoute('app_video_personal_index');
+    }
+
+    #[Route('/recorded-at', name: 'recorded_at', methods: ['POST'])]
+    public function touch(Request $request): JsonResponse
+    {
+        $data = $request->getPayload();
+        $id = $data->getInt('id');
+        $timestamp = $data->getInt('timestamp');
+        $recordedAt = new DateTimeImmutable()->setTimestamp(intval($timestamp / 1000))->setTimezone(new DateTimeZone('Europe/Paris'));
+
+        $video = $this->personalVideoRepository->find($id);
+        $video->setRecordedAt($recordedAt);
+        $this->personalVideoRepository->save($video, true);
+
+        $block = $this->renderView('_blocks/personal_video/reacorded_at.html.twig', ['recordedAt' => $video->getRecordedAt()]);
+
+        return new JsonResponse([
+            'timestamp' => $timestamp,
+            'recordedAt' => $recordedAt->format('Y-m-d H:i:s'),
+            'block' => $block
+        ]);
     }
 
     private function checkOwner(PersonalVideo $video): void

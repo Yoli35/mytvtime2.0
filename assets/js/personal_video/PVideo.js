@@ -67,6 +67,34 @@ export class PVideo {
         });
 
         self.editForm.addEventListener('submit', self.submit);
+
+        const recordedAtForm = document.getElementById('recorded-at-form');
+        const recordedAtInput = recordedAtForm.querySelector('#recorded-at-input');
+        const recordedAtButton = recordedAtForm.querySelector('button[type="submit"]');
+        if (recordedAtButton) {
+            recordedAtButton.addEventListener('click', function (e) {
+                e.preventDefault();
+                recordedAtButton.disabled = true;
+                console.log(recordedAtInput.value);
+                const date = new Date(recordedAtInput.value);
+                console.log(date.getTime());
+                fetch('/' + document.documentElement.lang + '/video/personal/recorded-at', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({timestamp: date.getTime(), id: recordedAtForm.dataset.id}),
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        console.log(data);
+                        const recordedAtDiv = document.querySelector('.recorded-at-block');
+                        recordedAtDiv.innerHTML = data.block;
+
+                        recordedAtButton.disabled = false;
+                    });
+            });
+        }
     }
 
     unfold() {

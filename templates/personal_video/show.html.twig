@@ -68,14 +68,28 @@
         </div>
         <div class="details glass">
             {% if video.duration %}
-                <div>{{ 'Duration'|trans }} : {{ pv.duration(video.duration) }}</div>{% endif %}
+                <div>{{ 'Duration'|trans }}{{ ux_icon('mdi:arrow-right') }}{{ pv.duration(video.duration) }}</div>
+            {% endif %}
             {% if video.width %}
-                <div>{{ video.width }}×{{ video.height }}</div>{% endif %}
+                <div>{{ 'Dimensions'|trans }}{{ ux_icon('mdi:arrow-right') }}{{ video.width }}{{ ux_icon('mdi:times') }}{{ video.height }}</div>
+            {% endif %}
             {% if video.size %}
-                <div>{{ (video.size / 1048576)|round(1) }} Mo</div>{% endif %}
-            {% if video.recordedAt %}
-                <div>{{ 'Recorded at'|trans }} : {{ video.recordedAt|format_datetime('long', 'short') }}</div>{% endif %}
-            <div>{{ 'Added at'|trans }} : {{ video.createdAt|format_datetime('long', 'short') }}</div>
+                <div>{{ 'Size'|trans }}{{ ux_icon('mdi:arrow-right') }}{{ (video.size / 1048576)|round(1) }} Mo</div>
+            {% endif %}
+            <div>
+                <div class="recorded-at-block">
+                    {{ include('_blocks/personal_video/reacorded_at.html.twig', {'recordedAt': video.recordedAt}) }}
+                </div>
+                <div class="recorded-at">
+                    <form id="recorded-at-form" data-id="{{ video.id }}" class="glass">
+                        <label for="recorded-at-input">{{ 'Adjust the date'|trans }}
+                            <input type="datetime-local" id="recorded-at-input" value="{{ video.recordedAt|date('Y-m-d H:i', false) }}">
+                        </label>
+                        <button type="submit" class="">{{ 'Save'|trans }}</button>
+                    </form>
+                </div>
+            </div>
+            <div>{{ 'Added at'|trans }}{{ ux_icon('mdi:arrow-right') }}{{ video.createdAt|format_datetime('long', 'short') }}</div>
         </div>
         {% if video.description %}
             <div class="description glass">{{ video.description|nl2br }}</div>
@@ -96,8 +110,8 @@
                 <div class="form-group">
                     <div class="thumbnail-toggler" data-title="{{ 'Modify thumbnails'|trans }}">{{ ux_icon('mdi:settings') }}</div>
                     <div class="foldable folded">
-                        <label for="thumbnail"><span>{{ 'Drop your images files here'|trans }} {{ 'or paste them (Ctrl/Cmd + V)'|trans }}</span>
-                            <input type="file" id="thumbnail" name="thumbnail" accept="image/jpeg,image/png,image/webp" multiple>
+                        <label for="thumbnail"><span>{{ 'Upload an image for the thumbnail here or paste it (Ctrl/Cmd + V)'|trans }}</span>
+                            <input type="file" id="thumbnail" name="thumbnail" accept="image/jpeg,image/png,image/webp">
                         </label>
                         <div class="preview-thumbnail"></div>
                     </div>
