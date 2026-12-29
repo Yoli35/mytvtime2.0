@@ -1082,7 +1082,7 @@ class UserSeriesRepository extends ServiceEntityRepository
                     LEFT JOIN `user_season_series_broadcast_schedule` usa_sbs ON usa_sbs.`user_season_id`=usa.`id`
                     LEFT JOIN `series_broadcast_schedule` sbs ON sbs.id=usa_sbs.`series_broadcast_schedule_id`
                     LEFT JOIN `series` s ON s.`id`=us.`series_id`
-                    LEFT JOIN `season` sea ON sea.`series_id`=s.`id` AND sea.`season_number`=ue.`season_number`
+                    LEFT JOIN `season` sea ON sea.`series_id`=s.`id` AND sea.`season_number`=ue.`season_number` AND sea.iso_639_1=:locale
                     LEFT JOIN `episode` e ON e.`tmdb_id`=ue.`episode_id`
                     LEFT JOIN `series_broadcast_date` sbd ON sbd.`episode_id`=ue.`episode_id`
                     LEFT JOIN `series_localized_name` sln ON sln.`series_id`=s.`id` AND sln.`locale`=:locale
@@ -1508,7 +1508,7 @@ class UserSeriesRepository extends ServiceEntityRepository
                     LEFT JOIN `user_series` us ON us.`id` = ue.`user_series_id`
                     LEFT JOIN `user_season` usa ON usa.`id` = ue.`user_season_id`
                     LEFT JOIN `series` s ON s.`id` = us.`series_id`
-                    LEFT JOIN `season` sea ON sea.`series_id` = s.`id` AND sea.`season_number` = ue.`season_number`
+                    LEFT JOIN `season` sea ON sea.`series_id` = s.`id` AND sea.`season_number` = ue.`season_number` AND sea.iso_639_1=:locale
                     LEFT JOIN `episode` e ON e.`tmdb_id`=ue.`episode_id`
                     LEFT JOIN `series_localized_name` sln ON sln.`series_id`=s.`id` AND sln.`locale`=:locale
                     LEFT JOIN `episode_substitute_name` esn ON esn.`episode_id`=ue.`episode_id`

@@ -186,10 +186,8 @@ readonly class SeriesUpdateService
             } else {
                 $dbSeason->setIso_639_1('en');
                 $dbSeason->setIso_3166_1('US');
-                $dbSeason->setLocale('en'); // Will be removed
             }
             $dbSeason->setAirDate($season['air_date'] ? new DateTimeImmutable($seasonUS['air_date']) : null);
-            $dbSeason->setLocale('en'); // Will be removed
             $dbSeason->setName($seasonUS['name'] ?? null);
             $dbSeason->setOverview($seasonUS['overview'] ?? null);
             $dbSeason->setPosterPath($seasonUS['poster_path'] ?? null);
