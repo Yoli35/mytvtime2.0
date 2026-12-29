@@ -148,24 +148,26 @@ export class Location {
         const filterByCategorySelect = document.getElementById('filter_by_category');
         const filterByCountrySelect = document.getElementById('filter_by_country');
 
-        filterByNameInput.addEventListener('input', function () {
-            const needle = filterByNameInput.value.toLowerCase();
-            self.filterPoisListByName(needle, 'name');
-            filterByCategorySelect.value = '';
-            filterByCountrySelect.value = '';
-        });
-        [filterByCategorySelect, filterByCountrySelect].forEach(select => {
-            select.addEventListener('change', function () {
-                const key = select.id.replace('filter_by_', '');
-                const value = select.value.toLowerCase();
-                self.filterPoisListByName(value, key);
-                filterByNameInput.value = '';
-                if (select === filterByCountrySelect)
-                    filterByCategorySelect.value = '';
-                else
-                    filterByCountrySelect.value = '';
+        if (filterByNameInput && filterByCategorySelect && filterByCountrySelect) {
+            filterByNameInput.addEventListener('input', function () {
+                const needle = filterByNameInput.value.toLowerCase();
+                self.filterPoisListByName(needle, 'name');
+                filterByCategorySelect.value = '';
+                filterByCountrySelect.value = '';
             });
-        });
+            [filterByCategorySelect, filterByCountrySelect].forEach(select => {
+                select.addEventListener('change', function () {
+                    const key = select.id.replace('filter_by_', '');
+                    const value = select.value.toLowerCase();
+                    self.filterPoisListByName(value, key);
+                    filterByNameInput.value = '';
+                    if (select === filterByCountrySelect)
+                        filterByCategorySelect.value = '';
+                    else
+                        filterByCountrySelect.value = '';
+                });
+            });
+        }
 
         addLocationButton.addEventListener('click', function () {
             self.openLocationPanel('create', self.emptyLocation, self.translations['Add']);
