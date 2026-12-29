@@ -18,21 +18,23 @@
     {{ include('_blocks/_menu.html.twig') }}
     <div class="container-fluid videos-page personal-videos-page"{% if hasPending %} data-has-pending{% endif %}>
         <h1>{{ 'My videos'|trans }} ({{ videos|length }})</h1>
-        <div class="video-tools">
+        <div class="video-tools glass">
             <form id="upload-form" action="{{ path('app_video_personal_upload') }}" method="post" enctype="multipart/form-data">
                 <input type="hidden" name="_token" value="{{ csrf_token('personal_video_upload') }}">
                 <div class="form-group">
-                    <label for="videos"><span>{{ 'Add videos'|trans }}</span>
+                    <label for="videos" class="glass"><span>{{ 'Add videos'|trans }}</span>
                         <input type="file" id="videos" name="videos[]" accept="video/*,.mov" multiple required>
                     </label>
                     <span class="max-size">{{ 'Max. size'|trans }} : {{ (maxFileSize / 1073741824)|round }} Go</span>
-                    <button type="submit" id="upload-videos">{{ 'Add'|trans }}</button>
+                    <button type="submit" id="upload-videos" class="glass">{{ 'Add'|trans }}</button>
                 </div>
             </form>
             <ol class="upload-progress"></ol>
         </div>
         <div class="video-wrapper">
             {% for video in videos %}
+                {% set author = video.title|pvAuthor %}
+                {% set title = video.title|pvTitle %}
                 <div class="video{% if not video.ready %} {{ video.status }}{% endif %}">
                     <div class="thumbnail">
                         <a href="{{ path('app_video_personal_show', {'id': video.id}) }}">
@@ -45,13 +47,16 @@
                                 </div>
                             {% endif %}
                         </a>
+                        {% if author %}
+                            <div class="author glass">{{ author }}</div>
+                        {% endif %}
                         {% if video.duration %}
                             <div class="duration">{{ pv.duration(video.duration) }}</div>
                         {% endif %}
                     </div>
                     <div class="infos">
                         <div class="content">
-                            <div class="title">{{ video.title }}</div>
+                            <div class="title">{% if author %}{{ title }}{% else %}{{ video.title }}{% endif %}</div>
                             <div class="at">
                                 {% if video.recordedAt %}
                                     <div class="published-at" data-title="{{ 'Recorded at'|trans }}">{{ ux_icon('mdi:video-outline') }} {{ video.recordedAt|format_datetime('relative_short', 'short') }}</div>

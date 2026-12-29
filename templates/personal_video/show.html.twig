@@ -13,13 +13,22 @@
     {{ include('_blocks/_menu.html.twig') }}
     {% set dir = '/videos/personal/' ~ video.user.id %}
     <div class="container-fluid video-page personal-video-page" style="background-image: url('{{ bgImage }}'); background-size: cover; background-position: center;">
-        <div class="back">
+        <div class="back glass">
             <a href="{{ path('app_video_personal_index') }}">{{ ux_icon('mdi:arrow-left') }} {{ 'My videos'|trans }}</a>
         </div>
-        <h1>{{ video.title }}</h1>
+        {% set author = video.title|pvAuthor %}
+        {% set title = video.title|pvTitle %}
+        <h1>
+            {% if author %}
+                <span class="author-part glass">{{ author|raw }}</span>
+                <span class="title-part glass">{{ title|raw }}</span>
+            {% else %}
+                {{ video.title }}
+            {% endif %}
+        </h1>
         <div class="videos">
             {% if previousVideo %}
-                <div class="previous" data-title="{{ previousVideo.title }}" data-title-width="40ch">
+                <div class="previous glass" data-title="{{ previousVideo.title }}" data-title-width="40ch">
                     <a href="{{ path('app_video_personal_show', { 'id': previousVideo.id }) }}">
                         <div class="poster">
                             <img src="{{ dir }}/thumbnails/{{ previousVideo.thumbnail }}" alt="{{ previousVideo.title }}">
@@ -29,7 +38,7 @@
             {% endif %}
 
             {% if video.ready %}
-                <div class="player{% if video.portrait %} portrait{% endif %}" style="aspect-ratio: {{ video.width + 40 }} / {{ video.height + 40 }}; height: {{ video.height + 40 }}px; width: {{ video.width + 40 }}px;">
+                <div class="player glass{% if video.portrait %} portrait{% endif %}" style="aspect-ratio: {{ video.width + 40 }} / {{ video.height + 40 }}; height: {{ video.height + 40 }}px; width: {{ video.width + 40 }}px;">
                     <video controls playsinline preload="metadata"
                            {% if video.thumbnail %}poster="{{ dir }}/thumbnails/{{ video.thumbnail }}"{% endif %}
                             {% if video.width and video.height %}style="aspect-ratio: {{ video.width }}/{{ video.height }}"{% endif %}>
@@ -48,7 +57,7 @@
             {% endif %}
 
             {% if nextVideo %}
-                <div class="next" data-title="{{ nextVideo.title }}" data-title-width="40ch">
+                <div class="next glass" data-title="{{ nextVideo.title }}" data-title-width="40ch">
                     <a href="{{ path('app_video_personal_show', { 'id': nextVideo.id }) }}">
                         <div class="poster">
                             <img src="{{ dir }}/thumbnails/{{ nextVideo.thumbnail }}" alt="{{ nextVideo.title }}">
@@ -57,7 +66,7 @@
                 </div>
             {% endif %}
         </div>
-        <div class="details">
+        <div class="details glass">
             {% if video.duration %}
                 <div>{{ 'Duration'|trans }} : {{ pv.duration(video.duration) }}</div>{% endif %}
             {% if video.width %}
@@ -69,9 +78,9 @@
             <div>{{ 'Added at'|trans }} : {{ video.createdAt|format_datetime('long', 'short') }}</div>
         </div>
         {% if video.description %}
-            <div class="description">{{ video.description|nl2br }}</div>
+            <div class="description glass">{{ video.description|nl2br }}</div>
         {% endif %}
-        <div class="video-tools">
+        <div class="video-tools glass">
             <form id="edit-form" action="{{ path('app_video_personal_edit', {'id': video.id}) }}" method="post" class="edit" enctype="multipart/form-data">
                 <input type="hidden" name="_token" value="{{ csrf_token('personal_video_edit_' ~ video.id) }}">
                 <div class="form-group">

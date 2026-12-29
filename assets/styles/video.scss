@@ -872,7 +872,12 @@
 /* Vidéos personnelles (importées depuis des fichiers) */
 .personal-videos-page {
     .video-tools {
+        background-color: hsl(from var(--orange-10) h s l / .5);
+        border-radius: 5rem;
         flex-wrap: wrap;
+        margin-inline: auto;
+        padding: 1rem 2rem;
+        width: fit-content;
 
         /* Envoi par morceaux (PVideoUpload.js) */
         .upload-progress {
@@ -922,17 +927,18 @@
             }
         }
 
-        background-color: hsl(from var(--orange-10) h s l / .5);
-        border-radius: 2rem;
-        border: 4px solid hsl(from var(--green-10) h s l / .35);
-        padding: 1rem 2rem;
-
         form {
             .form-group {
                 align-items: center;
 
+                label {
+                    border-radius: 5rem;
+                    gap: 1rem;
+                    padding: 0 0 0 1rem;
+                }
+
                 input[type="file"] {
-                    border-radius: .5rem;
+                    border-radius: 0 5rem 5rem 0;
                     width: 100%;
                 }
 
@@ -948,6 +954,18 @@
     .video-wrapper {
         .video {
             .thumbnail {
+                .author {
+                    background-color: var(--orange-40);
+                    border-radius: 5rem;
+                    bottom: 1rem;
+                    color: var(--orange-90);
+                    font-family: monospace;
+                    font-size: 1.25rem;
+                    left: 1rem;
+                    padding: .5rem 1rem;
+                    position: absolute;
+                }
+
                 .placeholder {
                     align-items: center;
                     aspect-ratio: 16/9;
@@ -967,10 +985,17 @@
             }
 
             .infos {
-                height: 6.5rem;
+                height: 9rem;
 
                 .content {
                     height: 100%;
+
+                    .title {
+                        flex-direction: column;
+                        gap: .5rem;
+                        height: 9rem;
+                        text-wrap: balance;
+                    }
                 }
             }
 
@@ -986,32 +1011,58 @@
     flex-direction: column;
     gap: 1rem;
 
-    .back a {
-        align-items: center;
+    .back {
         background-color: var(--green);
         border-radius: 5rem;
-        border: 4px solid hsl(from var(--green-10) h s l / .75);
-        color: var(--orange-90);
-        display: inline-flex;
-        padding-block: .5rem;
-        padding-inline: 1.5rem;
-        text-decoration: none;
+        width: fit-content;
+
+        a {
+            align-items: center;
+            border-radius: 5rem;
+            color: var(--orange-90);
+            display: inline-flex;
+            padding-block: .5rem;
+            padding-inline: 1.5rem;
+            text-decoration: none;
+        }
     }
 
-    h1 {
+    h1:not(:has(.author-part)) {
         background-color: hsl(from var(--orange-10) h s l / .5);
         border-radius: 2rem;
         border: 4px solid hsl(from var(--green-10) h s l / .35);
         padding: 1rem 2rem;
     }
 
+    h1{
+        align-items: center;
+        display: flex;
+        font-size: 1.5rem;
+        gap: 1rem;
+        justify-content: center;
+        text-wrap: auto;
+
+        .author-part {
+            background-color: hsl(from var(--orange-40) h s l / .5);
+            border-radius: 2rem;
+            padding: 1rem 2rem;
+        }
+
+        .title-part {
+            background-color: hsl(from var(--orange-40) h s l / .25);
+            border-radius: 2rem;
+            padding: 1rem 2rem;
+        }
+    }
+
     .videos {
+        margin-inline: auto;
         position: relative;
+        width: min(64rem, 95%);
 
         .player {
             background-color: hsl(from var(--orange-10) h s l / .5);
             border-radius: 2rem;
-            border: 4px solid hsl(from var(--green-10) h s l / .35);
             display: flex;
             justify-content: center;
             margin-inline: auto;
@@ -1056,15 +1107,19 @@
         }
 
         .previous {
+            border-radius: 50%;
             position: absolute;
             top: 0;
             left: 0;
+            z-index: 1;
         }
 
         .next {
+            border-radius: 50%;
             position: absolute;
             top: 0;
             right: 0;
+            z-index: 1;
         }
 
         .previous .poster, .next .poster {
@@ -1072,7 +1127,6 @@
             width: 4rem;
 
             img {
-                border: 2px solid var(--orange-90);
                 border-radius: 50%;
                 height: 100%;
                 object-fit: cover;
@@ -1084,33 +1138,36 @@
     .details {
         background-color: hsl(from var(--orange-10) h s l / .5);
         border-radius: 2rem;
-        border: 4px solid hsl(from var(--green-10) h s l / .35);
         color: var(--orange-90);
         display: flex;
         flex-wrap: wrap;
         gap: 1rem 2rem;
+        margin-inline: auto;
         padding: 1rem 2rem;
+        width: min(64rem, 95%);
     }
 
     .description {
         background-color: hsl(from var(--orange-10) h s l / .5);
         border-radius: 2rem;
-        border: 4px solid hsl(from var(--green-10) h s l / .35);
         color: var(--orange-90);
         line-height: 1.5;
+        margin-inline: auto;
         padding: 1rem 2rem;
+        width: min(64rem, 95%);
     }
 
     .video-tools {
         align-items: flex-end;
         background-color: hsl(from var(--orange-10) h s l / .5);
         border-radius: 2rem;
-        border: 4px solid hsl(from var(--green-10) h s l / .35);
         display: flex;
         flex-wrap: wrap;
         gap: 1rem;
         justify-content: space-between;
+        margin-inline: auto;
         padding: 1rem 2rem;
+        width: min(64rem, 95%);
 
         form {
             &.edit {
