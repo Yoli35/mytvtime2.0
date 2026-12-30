@@ -2,7 +2,7 @@ let self = null
 
 /**
  * Envoi des vidéos personnelles par morceaux (PersonalVideoController : upload/start → upload/chunk × n → upload/finish).
- * Chaque requête ne contient qu'un morceau (8 Mo) : la taille des vidéos ne dépend plus de upload_max_filesize / post_max_size.
+ * Chaque requête ne contient qu'un morceau (8 Mo) : la taille des vidéos ne dépend plus d'upload_max_filesize / post_max_size.
  */
 export class PVideoUpload {
     constructor() {
@@ -36,7 +36,7 @@ export class PVideoUpload {
             if (self.uploading) e.preventDefault();
         });
 
-        // Des vidéos sont en cours de conversion (commande app:videos:process) : on rafraîchit la page, sauf pendant un envoi
+        // Des vidéos sont en cours de conversion (commande app:videos:process) : on rafraîchit la page, sauf pendant un envoi.
         if (document.querySelector('.personal-videos-page[data-has-pending]')) {
             setInterval(() => {
                 if (!self.uploading) window.location.reload();

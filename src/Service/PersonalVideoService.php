@@ -8,6 +8,7 @@ use App\Repository\PersonalVideoRepository;
 use DateTimeImmutable;
 use DateTimeZone;
 use Psr\Log\LoggerInterface;
+use Random\RandomException;
 use RuntimeException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -25,7 +26,7 @@ use Throwable;
  */
 class PersonalVideoService
 {
-    // Envoi par morceaux : chaque requête reste bien en dessous de upload_max_filesize / post_max_size
+    // Envoi par morceaux : chaque requête reste bien en dessous d'upload_max_filesize / post_max_size
     public const int CHUNK_SIZE = 8 * 1024 * 1024;
     public const int MAX_UPLOAD_SIZE = 4 * 1024 * 1024 * 1024;
 
@@ -53,6 +54,7 @@ class PersonalVideoService
     /**
      * Enregistre le fichier téléversé, puis le convertit immédiatement s'il suffit de changer de conteneur
      * (H.264 / AAC → MP4, moins d'une seconde). Sinon, la vidéo reste en attente pour la commande app:videos:process.
+     * @throws RandomException
      */
     public function import(UploadedFile $file, User $user): PersonalVideo
     {
@@ -71,6 +73,7 @@ class PersonalVideoService
      * Le fichier est reconstitué dans /var/videos/temp/uploads/{uploadId}.part, ses informations sont dans {uploadId}.json.
      *
      * @return string identifiant de l'envoi
+     * @throws RandomException
      */
     public function startChunkedUpload(User $user, string $name, int $size): string
     {
@@ -128,6 +131,7 @@ class PersonalVideoService
 
     /**
      * Le fichier est complet : il devient la source d'une nouvelle vidéo, traitée comme un fichier téléversé.
+     * @throws RandomException
      */
     public function finishChunkedUpload(User $user, string $uploadId): PersonalVideo
     {
@@ -246,14 +250,13 @@ class PersonalVideoService
         }
         $this->logger->info(sprintf('Personal video %d %s in %.1f s', $video->getId(), $remux ? 'remuxed' : 'transcoded', microtime(true) - $t0));
 
-        // Les dimensions et la durée du fichier final peuvent différer (rotation, mise à l'échelle)
+        // Les dimensions et la durée du fichier final peuvent différer (rotation, mise à l'échelle).
         $output = $this->probe($userDir . $filename);
         if ($output) {
             $this->setMetadata($video, $output);
         }
 
         // Une vignette choisie par l'utilisateur pendant l'attente de la conversion est conservée
-        $thumbnailError = null;
         if (!$video->getThumbnail()) {
             $thumbnailError = $this->thumbnail($userDir . $filename, $thumbnailDir . $thumbnail, $video->getDuration() ?? 0);
             if ($thumbnailError) {
@@ -285,7 +288,9 @@ class PersonalVideoService
         if (!in_array($file->getMimeType(), ['image/jpeg', 'image/png', 'image/webp'], true)) {
             return 'Not a valid file type';
         }
-        $image = @imagecreatefromstring(file_get_contents($file->getPathname()));
+        $image = @$file->getPathname()
+                |> file_get_contents(...)
+                |> imagecreatefromstring(...);
         if (!$image) {
             return 'Unreadable image';
         }
@@ -296,7 +301,7 @@ class PersonalVideoService
         $thumbnailDir = $this->videoDir . $video->getUser()->getId() . '/thumbnails/';
         $this->checkForPaths([$thumbnailDir]);
         // Nouveau nom à chaque changement : l'ancienne vignette ne reste pas dans le cache du navigateur
-        $thumbnail = $video->getId() . '-' . strtolower((new AsciiSlugger())->slug($video->getTitle())->slice(0, 80)) . '-' . time() . '.webp';
+        $thumbnail = $video->getId() . '-' . strtolower(new AsciiSlugger()->slug($video->getTitle())->slice(0, 80)) . '-' . time() . '.webp';
         if (!imagewebp($image, $thumbnailDir . $thumbnail, 85)) {
             return 'Thumbnail conversion to WebP failed';
         }
@@ -392,7 +397,7 @@ class PersonalVideoService
     }
 
     /**
-     * Réencodage H.264 / AAC, limité à 1080p (côté le plus court), sur un seul thread.
+     * Ré-encodage H.264 / AAC, limité à 1080p (côté le plus court), sur un seul thread.
      */
     private function transcode(string $source, string $destination): ?string
     {
@@ -456,12 +461,7 @@ class PersonalVideoService
 
     private function videoStream(?array $probe): ?array
     {
-        foreach ($probe['streams'] ?? [] as $stream) {
-            if (($stream['codec_type'] ?? '') === 'video' && !($stream['disposition']['attached_pic'] ?? 0)) {
-                return $stream;
-            }
-        }
-        return null;
+        return array_find($probe['streams'] ?? [], fn($stream) => ($stream['codec_type'] ?? '') === 'video' && !($stream['disposition']['attached_pic'] ?? 0));
     }
 
     private function setMetadata(PersonalVideo $video, array $probe): void
@@ -490,7 +490,7 @@ class PersonalVideoService
             $date = $tags['com.apple.quicktime.creationdate'] ?? $tags['creation_time'] ?? $stream['tags']['creation_time'] ?? null;
             if ($date) {
                 try {
-                    $video->setRecordedAt((new DateTimeImmutable($date))->setTimezone(new DateTimeZone('UTC')));
+                    $video->setRecordedAt(new DateTimeImmutable($date)->setTimezone(new DateTimeZone('UTC')));
                 } catch (Throwable) {
                 }
             }

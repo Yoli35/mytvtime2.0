@@ -46,8 +46,8 @@
                     </video>
                 </div>
             {% else %}
-                <div class="player status {{ video.status }}">
-                    <div class="placeholder">
+                <div class="player status {{ video.status }}" style="width: fit-content;">
+                    <div class="placeholder" style="aspect-ratio: {{ video.width }} / {{ video.height }}; width: {{ video.width }}px;">
                         {{ ux_icon(video.status == 'failed' ? 'mdi:alert-circle-outline' : 'mdi:progress-clock') }}
                         <span>{{ pv.status(video) }}</span>
                         {% if video.error %}
