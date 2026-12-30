@@ -1367,7 +1367,7 @@ class UserSeriesRepository extends ServiceEntityRepository
                     e.`runtime`                          AS episodeRuntime
                 FROM user_episode ue
                     INNER JOIN `user_series` us ON us.`last_user_episode_id` = ue.`id` AND us.`next_user_episode_id` IS NOT NULL
-                    INNER JOIN series s ON s.id=us.series_id AND (SELECT COUNT(*) FROM episode e2 WHERE e2.series_id=s.id AND e2.air_date>SUBDATE(CURDATE(), INTERVAL 3 WEEK))=0 -- Diffusion terminée
+                    INNER JOIN series s ON s.id=us.series_id AND (SELECT COUNT(*) FROM episode e2 LEFT JOIN `series_broadcast_date` sbd ON sbd.`episode_id`=e2.`tmdb_id` WHERE e2.series_id=s.id AND IFNULL(sbd.date, e2.air_date)>SUBDATE(CURDATE(), INTERVAL 3 WEEK))=0 -- Diffusion terminée
                     LEFT JOIN user_episode nue ON nue.id=us.next_user_episode_id
                     LEFT JOIN episode e ON e.tmdb_id=ue.episode_id
                     LEFT JOIN `series_localized_name` sln ON sln.`series_id` = s.`id` AND sln.`locale` = :locale
@@ -1378,7 +1378,7 @@ class UserSeriesRepository extends ServiceEntityRepository
                   AND ue.watched_at >= SUBDATE(CURDATE(), INTERVAL 3 WEEK)
                   AND nue.season_number>0 -- L'épisode suivant ne doit pas être un épisode spécial
                   AND ue.season_number>0 -- Les épisodes spéciaux disponibles sont déjà répertoriés ailleurs
-                ORDER BY us.last_watched_at DESC;
+               ;
             SQL;
         match ($sort) {
             1 => $sql .= " ORDER BY us.`last_watched_at` DESC",

@@ -547,11 +547,12 @@ body.screen-saver {
                     margin-inline: auto;
                     overflow: hidden;
                     padding: 1rem;
-                    transition: height .5s ease-in-out;
+                    transition: height .5s ease-in-out, padding-block .5s ease-in-out;
                     width: round(down, 100%, 18.75rem);
 
                     &.folded {
                         height: 0 !important;
+                        padding-block: 0;
                     }
 
                     .tv-card {
@@ -1091,7 +1092,7 @@ body.screen-saver {
                 width: 100%;
 
                 .wrapper {
-                    padding-block-end: 0;
+                    padding-block: 0;
                     padding-inline: 0;
                 }
             }
