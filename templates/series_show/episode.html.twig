@@ -53,7 +53,7 @@
                         <button class="name-edit"{% if not is_granted('ROLE_ADMIN') %} style="display: none"{% endif %} popovertarget="episode-name-edit" popovertargetaction="show" data-name="{{ 'Edit episode name'|trans }}">
                             {{ ux_icon('mdi:pencil', {height: '24px', width: '24px'}) }}
                         </button>
-                        <dialog class="episode-name-dialog" id="episode-name-edit" popover="auto">
+                        <dialog class="episode-name-dialog glass" id="episode-name-edit" popover="auto">
                             <form class="episode-name-form">
                                 <div class="form-row">
                                     <label for="name-input">{{ 'Episode name'|trans }}
@@ -61,15 +61,15 @@
                                     </label>
                                 </div>
                                 <div class="form-row">
-                                    <button type="button" name="cancel">{{ 'Cancel'|trans }}</button>
-                                    <button type="submit" name="save">{{ 'Save'|trans }}</button>
+                                    <button type="button" class="glass" name="cancel">{{ 'Cancel'|trans }}</button>
+                                    <button type="submit" class="glass" name="save">{{ 'Save'|trans }}</button>
                                 </div>
                             </form>
                         </dialog>
                     </div>
                     {% if airDateStrings|length %}
                         {% for airDateString in airDateStrings %}
-                            <div class="air-date-string">
+                            <div class="air-date-string glass">
                                 {{ airDateString.string|raw }}
                                 {% if airDateString.providerLogo %}
                                     <img src="{{ airDateString.providerLogo }}" alt="{{ airDateString.providerName }}" class="provider-logo">
@@ -85,7 +85,7 @@
                         <button class="overview-edit"{% if not is_granted('ROLE_ADMIN') %} style="display: none"{% endif %} popovertarget="episode-overview-edit" popovertargetaction="show" data-title="{{ 'Edit episode overview'|trans }}">
                             {{ ux_icon('mdi:pencil', {height: '24px', width: '24px'}) }}
                         </button>
-                        <dialog class="episode-overview-dialog" id="episode-overview-edit" popover="auto">
+                        <dialog class="episode-overview-dialog glass" id="episode-overview-edit" popover="auto">
                             <form class="episode-overview-form">
                                 <div class="form-row">
                                     <label for="overview-textarea">{{ 'Episode overview'|trans }}
@@ -105,8 +105,8 @@
                                     </label>
                                 </div>
                                 <div class="form-row">
-                                    <button type="button" name="cancel">{{ 'Cancel'|trans }}</button>
-                                    <button type="submit" name="save">{{ 'Save'|trans }}</button>
+                                    <button type="button" class="glass" name="cancel">{{ 'Cancel'|trans }}</button>
+                                    <button type="submit" class="glass" name="save">{{ 'Save'|trans }}</button>
                                 </div>
                             </form>
                         </dialog>
@@ -114,15 +114,15 @@
                 </div>
                 <div class="navigation">
                     {% if locations|length %}
-                        <div class="go-to-map" data-target="#map" data-title="{{ 'Filming locations map'|trans }}">{{ ux_icon('mdi:map-outline') }}</div>
+                        <div class="go-to-map glass" data-target="#map" data-title="{{ 'Filming locations map'|trans }}">{{ ux_icon('mdi:map-outline') }}</div>
                     {% endif %}
                     {% if episode.episode_number > 1 %}
                         <a href="{{ path("app_tv_episode", {id: series.id, slug: slug, seasonNumber: season.season_number, episodeNumber: episode.episode_number - 1}) }}">
-                            <div class="previous-episode" data-title="{{ 'Previous episode'|trans }}">{{ ux_icon('mdi:arrow-left') }}</div>
+                            <div class="previous-episode glass" data-title="{{ 'Previous episode'|trans }}">{{ ux_icon('mdi:arrow-left') }}</div>
                         </a>
                     {% endif %}
                     <a id="back-to-season" href="{{ path('app_tv_season', {id: series.id, slug: season.series_localized_name.slug ?? series.slug, seasonNumber: season.season_number}) }}">
-                        <div class="back" data-title="{{ 'Back to season'|trans }}">
+                        <div class="back glass" data-title="{{ 'Back to season'|trans }}">
                             {% if season.season_number %}
                                 {{ 'Season'|trans }} {{ season.season_number }}
                             {% else %}
@@ -132,11 +132,11 @@
                     </a>
                     {% if episode.next_episode_is_available %}
                         <a href="{{ path("app_tv_episode", {id: series.id, slug: slug, seasonNumber: season.season_number, episodeNumber: episode.episode_number + 1}) }}">
-                            <div class="next-episode" data-title="{{ 'Next episode'|trans }}">{{ ux_icon('mdi:arrow-right') }}</div>
+                            <div class="next-episode glass" data-title="{{ 'Next episode'|trans }}">{{ ux_icon('mdi:arrow-right') }}</div>
                         </a>
                     {% else %}
                         {% set addWatchNextDiv = true %}
-                        <div class="what-s-next" data-id="{{ series.tmdbId }}" data-language="{{ language }}" data-title="{{ 'What else to watch?'|trans }}">{{ ux_icon('mdi:chevron-right-last') }}</div>
+                        <div class="what-s-next glass" data-id="{{ series.tmdbId }}" data-language="{{ language }}" data-title="{{ 'What else to watch?'|trans }}">{{ ux_icon('mdi:chevron-right-last') }}</div>
                     {% endif %}
                 </div>
                 {{ include('_blocks/series/_watch_links.html.twig', {watchLinks: series.seriesWatchLinks, seasonNumber: season.season_number, hidden: 0 * (episode.user_episode.watched_at != null)}) }}

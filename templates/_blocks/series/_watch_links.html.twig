@@ -3,7 +3,7 @@
 {% if links|length %}
     <div class="user-actions{% if hidden %} d-none{% endif %}">
         <div class="wrapper">
-            <div class="watch-links">
+            <div class="watch-links glass">
                 <div class="label">{{ 'Watch'|trans }}</div>
                 <div class="label-small" data-title="{{ 'Watch'|trans }}">{{ ux_icon('mdi:link-variant') }}</div>
                 {% for link in links %}
@@ -25,7 +25,7 @@
             {% for link in links %}
                 {% set linkSeasonNumber = link.seasonNumber ?? -1 %}
                 {% if linkSeasonNumber == seasonNumber or linkSeasonNumber == -1 %}
-                    <div class="watch-links copy" data-url="{{ link.url }}" data-title="{{ 'Copy watch link'|trans }}">
+                    <div class="watch-links copy glass" data-url="{{ link.url }}" data-title="{{ 'Copy watch link'|trans }}">
                         <div class="label">{{ 'Copy'|trans }}</div>
                         <div class="label-small">{{ ux_icon('mdi:link-variant') }}</div>
                         <div class="watch-link">

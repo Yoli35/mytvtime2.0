@@ -1,6 +1,6 @@
 {% if episode.air_date %}
     <div class="episode-air-date-component">
-        <div class="airing">
+        <div class="airing glass">
             {{ ux_icon('mdi:broadcast') }}
             {% if ue.custom_date %}
                 {{ ue.custom_date|format_datetime('relative_full', 'short', timezone: "Europe/Paris")|capitalize }}
