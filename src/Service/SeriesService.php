@@ -923,7 +923,7 @@ readonly class SeriesService
     public function getUserSeriesAround(int $userId, int $userSeriesId, string $locale): array
     {
         $seriesAround = $this->userSeriesRepository->getUserSeriesAround($userId, $userSeriesId, $locale);
-        dump($seriesAround);
+
         $previousSeries = null;
         $nextSeries = null;
         if (count($seriesAround) == 2) {
