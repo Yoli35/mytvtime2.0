@@ -12,11 +12,7 @@
     <script>
         const bd = '/series/posters_blurred{{ series.blurredPosterPath }}';
         const body = document.querySelector("body");
-        body.style.backgroundSize = "cover";
-        body.style.backgroundPosition = "center";
-        body.style.backgroundRepeat = "no-repeat";
-        body.style.backgroundAttachment = "fixed";
-        body.style.backgroundImage = "url(" + bd + ")";
+        body.style.background = "linear-gradient(hsl(from black h s l /.5)), center / cover no-repeat fixed url(" + bd + ")";
     </script>
     {% include '_blocks/_menu.html.twig' %}
     <div class="container-fluid backgroundImageOverlay">
