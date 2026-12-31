@@ -683,6 +683,8 @@ export class Show {
                             addAllLogos[index]['selected'] = false;
                             const logoElement = document.createElement('div');
                             logoElement.classList.add('logo-item');
+                            logoElement.dataset.index = index.toString();
+                            logoElement.dataset.selected = '';
                             const imgElement = document.createElement('img');
                             imgElement.src = logoUrl + logo['file_path'];
                             imgElement.alt = `Logo #${index + 1} - ${addBackdropSeriesName}`;
@@ -708,6 +710,8 @@ export class Show {
                             addAllBackdrops[index]['selected'] = false;
                             const backdropElement = document.createElement('div');
                             backdropElement.classList.add('backdrop-item');
+                            backdropElement.dataset.index = index.toString();
+                            backdropElement.dataset.selected = '';
                             const imgElement = document.createElement('img');
                             imgElement.src = backdropUrl + backdrop['file_path'];
                             imgElement.alt = `Backdrop #${index + 1} - ${addBackdropSeriesName}`;
@@ -764,7 +768,9 @@ export class Show {
                             const selected = backdropCountDiv.dataset.selected;
                             const items = addAllImagesDialog.querySelector('.all-images.backdrop').querySelectorAll('.backdrop-item');
                             items.forEach(item => {
+                                const index = item.dataset.index;
                                 item.dataset.selected = selected;
+                                addAllBackdrops[index]['selected'] = item.dataset.selected === 'selected';
                             });
                             backdropSelCountDiv.textContent = addAllBackdrops.filter(poster => poster.selected).length + ' / ';
                         });
@@ -773,7 +779,9 @@ export class Show {
                             const selected = logoCountDiv.dataset.selected;
                             const items = addAllImagesDialog.querySelector('.all-images.logo').querySelectorAll('.logo-item');
                             items.forEach(item => {
+                                const index = item.dataset.index;
                                 item.dataset.selected = selected;
+                                addAllLogos[index]['selected'] = item.dataset.selected === 'selected';
                             });
                             logoSelCountDiv.textContent = addAllLogos.filter(poster => poster.selected).length + ' / ';
                         });
