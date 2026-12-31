@@ -1,4 +1,5 @@
 import {AddCast} from 'AddCast';
+import {AnimatedHeader} from 'AnimatedHeader';
 import {Diaporama} from 'Diaporama';
 import {EpisodeActions} from "EpisodeActions";
 import {EpisodeList} from "EpisodeList";
@@ -66,6 +67,7 @@ export class Show {
      * @property {Array} providers
      * @property {Array} devices
      * @property {Array} translations
+     * @property {Array} images
      * @property {Api} api
      */
 
@@ -112,6 +114,9 @@ export class Show {
         this.preferredName = preferredName;
         this.initialDay = new Date().getDate();
 
+        this.globs = JSON.parse(document.querySelector('div#globs').textContent);
+        new AnimatedHeader(this.globs.images);
+
         this.svgRightArrow = document.querySelector('div#svgs div#arrow-right');
         this.svgRightArrow = this.svgRightArrow.cloneNode(true);
         this.svgRightArrow.removeAttribute('id');
@@ -123,8 +128,7 @@ export class Show {
     init(menu) {
         this.menu = menu;
         /** @var {Globs} */
-        const jsonGlobsObject = JSON.parse(document.querySelector('div#globs').textContent);
-        // const svgs = document.querySelector('div#svgs');
+        const jsonGlobsObject = this.globs;
         const messages = jsonGlobsObject.messages;
         const providers = jsonGlobsObject.providers;
         const seriesId = jsonGlobsObject.seriesId;

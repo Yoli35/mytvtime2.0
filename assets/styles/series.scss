@@ -775,7 +775,7 @@ h2 {
             }
         }
 
-        .backdrop {
+        .backdrop, .animated-header {
             height: calc(100% + 10rem);
             inset: -5rem;
             mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
@@ -783,7 +783,11 @@ h2 {
             mask-size: cover;
             position: absolute;
             width: calc(100% + 10rem);
-            z-index: -1;
+        }
+
+        .backdrop {
+            transition: opacity 1s ease-in-out;
+            z-index: -2;
 
             picture {
                 mask-image: inherit;
@@ -795,6 +799,30 @@ h2 {
                 height: 100%;
                 object-fit: cover;
                 width: 100%;
+            }
+        }
+
+        .animated-header {
+            z-index: -1;
+
+            .slides {
+                height: 100%;
+                position: relative;
+                width: 100%;
+
+                .slide {
+                    inset: 0;
+                    position: absolute;
+                    height: 100%;
+                    width: 100%;
+
+                    img {
+                        height: 100%;
+                        object-fit: cover;
+                        transition: opacity 1s ease-in-out;
+                        width: 100%;
+                    }
+                }
             }
         }
 

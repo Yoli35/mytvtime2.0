@@ -35,6 +35,7 @@ return [
     'AdminEpisodesCheck' => ['path' => './assets/js/admin/AdminEpisodesCheck.js'],
     'AdminPeopleCredits' => ['path' => './assets/js/admin/AdminPeopleCredits.js'],
     'AdminTools' => ['path' => './assets/js/admin/AdminTools.js'],
+    'AnimatedHeader' => ['path' => './assets/js/images/AnimatedHeader.js'],
     'AlbumShow' => ['path' => './assets/js/album/AlbumShow.js'],
     'Application' => ['path' => './assets/js/Application.js'],
     'AverageColor' => ['path' => './assets/js/images/AverageColor.js'],
