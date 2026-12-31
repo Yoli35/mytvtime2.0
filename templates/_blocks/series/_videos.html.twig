@@ -2,7 +2,7 @@
     {% set videoCount = series.videos|length %}
     <div class="video-tools">
         <h2>{{ 'Videos'|trans }}{% if videoCount %} ({{ videoCount }}){% endif %}</h2>
-        <div class="video-tool add-video" data-title="{{ 'Add a video'|trans }}">
+        <div class="video-tool add-video glass" data-title="{{ 'Add a video'|trans }}">
             {{ ux_icon('mdi:plus') }}
         </div>
         {% if videoCount %}
@@ -66,8 +66,8 @@
         {{ form_widget(form.title) }}
         {{ form_widget(form.link) }}
         <div class="form-row">
-            <button type="button" name="cancel">{{ 'Cancel'|trans }}</button>
-            <button type="submit" name="add">{{ 'Add'|trans }}</button>
+            <button type="button" class="glass" name="cancel">{{ 'Cancel'|trans }}</button>
+            <button type="submit" class="glass" name="add">{{ 'Add'|trans }}</button>
         </div>
         {{ form_end(form) }}
     </dialog>

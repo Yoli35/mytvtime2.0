@@ -535,10 +535,10 @@
 
             <div class="block-images">
                 <div class="block-images-tools">
-                    <div class="add-backdrop" data-title="{{ 'Add a backdrop'|trans }}">
+                    <div class="add-backdrop glass" data-title="{{ 'Add a backdrop'|trans }}">
                         {{ ux_icon('mdi:plus', {height: '36px', width:'36px'}) }}
                     </div>
-                    <div class="add-all-backdrops"
+                    <div class="add-all-backdrops glass"
                          data-series-id="{{ series.tmdbId }}"
                          data-series-name="{{ tv.localized_name.name ?? series.name }}"
                          data-title="{{ 'Add all available backdrops from TMDB'|trans }}">
@@ -577,7 +577,7 @@
                         </div>
                     </div>
                 </div>
-                <dialog class="add-all-images-dialog">
+                <dialog class="add-all-images-dialog glass">
                     <div class="dialog-content">
                         <div class="dialog-header">
                             <h2>{{ 'Add all available images'|trans }}</h2>
@@ -598,17 +598,17 @@
                             <div class="all-images logo"></div>
                         </div>
                         <div class="dialog-footer">
-                            <button name="cancel">{{ 'Cancel'|trans }}</button>
-                            <button name="add">{{ 'Add'|trans }}</button>
+                            <button name="cancel" class="glass">{{ 'Cancel'|trans }}</button>
+                            <button name="add" class="glass">{{ 'Add'|trans }}</button>
                         </div>
                     </div>
                 </dialog>
-                <dialog class="add-backdrop-dialog">
+                <dialog class="add-backdrop-dialog glass">
                     {{ form_start(forms.backdropForm) }}
                     {{ form_widget(forms.backdropForm.file) }}
                     <div class="form-row">
-                        <button type="button" name="cancel">{{ 'Cancel'|trans }}</button>
-                        <button type="submit">{{ 'Upload it!'|trans }}</button>
+                        <button type="button" class="glass" name="cancel">{{ 'Cancel'|trans }}</button>
+                        <button type="submit" class="glass">{{ 'Upload it!'|trans }}</button>
                     </div>
                     {{ form_end(forms.backdropForm) }}
                 </dialog>
