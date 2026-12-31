@@ -636,25 +636,51 @@ export class Show {
                 .then(response => response.json())
                 .then(data => {
                     if (data.success) {
+                        console.log(data)
                         wrappers.forEach(wrapper => {
                             wrapper.innerHTML = '';
                         });
+                        const posterCount = data['posters'].length;
+                        const backdropCount = data['backdrops'].length;
+                        const logoCount = data['logos'].length;
+                        const posterCountDiv = addAllImagesDialog.querySelector('.poster-count span.total');
+                        const backdropCountDiv = addAllImagesDialog.querySelector('.backdrop-count span.total');
+                        const logoCountDiv = addAllImagesDialog.querySelector('.logo-count span.total');
+                        const posterSelCountDiv = addAllImagesDialog.querySelector('.poster-count span.selected');
+                        const backdropSelCountDiv = addAllImagesDialog.querySelector('.backdrop-count span.selected');
+                        const logoSelCountDiv = addAllImagesDialog.querySelector('.logo-count span.selected');
+
                         addAllPosters = data['posters'];
                         const posterUrl = data['posterUrl'];
                         addAllPosters.forEach((poster, index) => {
+                            addAllPosters[index]['selected'] = false;
                             const posterElement = document.createElement('div');
                             posterElement.classList.add('poster-item');
+                            posterElement.dataset.index = index.toString();
+                            posterElement.dataset.selected = '';
                             const imgElement = document.createElement('img');
                             imgElement.src = posterUrl + poster['file_path'];
                             imgElement.alt = `Poster #${index + 1} - ${addBackdropSeriesName}`;
                             posterElement.setAttribute('title', `Poster #${index + 1} - ${addBackdropSeriesName}`);
                             posterElement.appendChild(imgElement);
+                            if (poster['iso_3166_1']) {
+                                const countryElement = document.createElement('div');
+                                countryElement.classList.add('country');
+                                countryElement.textContent = poster['iso_3166_1'];
+                                posterElement.appendChild(countryElement);
+                            }
+                            posterElement.addEventListener('click', () => {
+                                posterElement.dataset.selected = posterElement.dataset.selected ? '' : 'selected';
+                                addAllPosters[index]['selected'] = posterElement.dataset.selected === 'selected';
+                                posterSelCountDiv.textContent = addAllPosters.filter(poster => poster.selected).length + ' / ';
+                            });
                             wrapperPoster.appendChild(posterElement);
                         });
 
                         addAllLogos = data['logos'];
                         const logoUrl = data['logoUrl'];
                         addAllLogos.forEach((logo, index) => {
+                            addAllLogos[index]['selected'] = false;
                             const logoElement = document.createElement('div');
                             logoElement.classList.add('logo-item');
                             const imgElement = document.createElement('img');
@@ -662,12 +688,24 @@ export class Show {
                             imgElement.alt = `Logo #${index + 1} - ${addBackdropSeriesName}`;
                             logoElement.setAttribute('title', `Logo #${index + 1} - ${addBackdropSeriesName}`);
                             logoElement.appendChild(imgElement);
+                            if (logo['iso_3166_1']) {
+                                const countryElement = document.createElement('div');
+                                countryElement.classList.add('country');
+                                countryElement.textContent = logo['iso_3166_1'];
+                                logoElement.appendChild(countryElement);
+                            }
+                            logoElement.addEventListener('click', () => {
+                                logoElement.dataset.selected = logoElement.dataset.selected ? '' : 'selected';
+                                addAllLogos[index]['selected'] = logoElement.dataset.selected === 'selected';
+                                logoSelCountDiv.textContent = addAllLogos.filter(poster => poster.selected).length + ' / ';
+                            });
                             wrapperLogo.appendChild(logoElement);
                         })
 
                         addAllBackdrops = data['backdrops'];
                         const backdropUrl = data['backdropUrl'];
                         addAllBackdrops.forEach((backdrop, index) => {
+                            addAllBackdrops[index]['selected'] = false;
                             const backdropElement = document.createElement('div');
                             backdropElement.classList.add('backdrop-item');
                             const imgElement = document.createElement('img');
@@ -675,32 +713,70 @@ export class Show {
                             imgElement.alt = `Backdrop #${index + 1} - ${addBackdropSeriesName}`;
                             backdropElement.setAttribute('data-title', `Poster #${index + 1} - ${addBackdropSeriesName}`);
                             backdropElement.appendChild(imgElement);
+                            if (backdrop['iso_3166_1']) {
+                                const countryElement = document.createElement('div');
+                                countryElement.classList.add('country');
+                                countryElement.textContent = backdrop['iso_3166_1'];
+                                backdropElement.appendChild(countryElement);
+                            }
+                            backdropElement.addEventListener('click', () => {
+                                backdropElement.dataset.selected = backdropElement.dataset.selected ? '' : 'selected';
+                                addAllBackdrops[index]['selected'] = backdropElement.dataset.selected === 'selected';
+                                backdropSelCountDiv.textContent = addAllBackdrops.filter(poster => poster.selected).length + ' / ';
+                            });
                             wrapperBackdrop.appendChild(backdropElement);
                         });
-                        const posterCount = data['posters'].length;
-                        const backdropCount = data['backdrops'].length;
-                        const logoCount = data['logos'].length;
+
                         if (posterCount === 1) {
-                            addAllImagesDialog.querySelector('.poster-count').innerText = translations['One poster'];
+                            posterCountDiv.innerText = translations['One poster'];
                         } else if (posterCount > 1) {
-                            addAllImagesDialog.querySelector('.poster-count').innerText = posterCount + ' ' + translations['posters'];
+                            posterCountDiv.innerText = posterCount + ' ' + translations['posters'];
                         } else {
-                            addAllImagesDialog.querySelector('.poster-count').innerText = translations['No poster'];
+                            posterCountDiv.innerText = translations['No poster'];
                         }
                         if (backdropCount === 1) {
-                            addAllImagesDialog.querySelector('.backdrop-count').innerText = translations['One backdrop'];
+                            backdropCountDiv.innerText = translations['One backdrop'];
                         } else if (backdropCount > 1) {
-                            addAllImagesDialog.querySelector('.backdrop-count').innerText = backdropCount + ' ' + translations['backdrops'];
+                            backdropCountDiv.innerText = backdropCount + ' ' + translations['backdrops'];
                         } else {
-                            addAllImagesDialog.querySelector('.backdrop-count').innerText = translations['No backdrop'];
+                            backdropCountDiv.innerText = translations['No backdrop'];
                         }
                         if (logoCount === 1) {
-                            addAllImagesDialog.querySelector('.logo-count').innerText = translations['One logo'];
+                            logoCountDiv.innerText = translations['One logo'];
                         } else if (logoCount > 1) {
-                            addAllImagesDialog.querySelector('.logo-count').innerText = logoCount + ' ' + translations['logos'];
+                            logoCountDiv.innerText = logoCount + ' ' + translations['logos'];
                         } else {
-                            addAllImagesDialog.querySelector('.logo-count').innerText = translations['No logo'];
+                            logoCountDiv.innerText = translations['No logo'];
                         }
+                        posterCountDiv.addEventListener('click', () => {
+                            posterCountDiv.dataset.selected = posterCountDiv.dataset.selected ? '' : 'selected';
+                            const selected = posterCountDiv.dataset.selected;
+                            const items = addAllImagesDialog.querySelector('.all-images.poster').querySelectorAll('.poster-item');
+                            items.forEach(item => {
+                                const index = item.dataset.index;
+                                item.dataset.selected = selected;
+                                addAllPosters[index]['selected'] = item.dataset.selected === 'selected';
+                            });
+                            posterSelCountDiv.textContent = addAllPosters.filter(poster => poster.selected).length + ' / ';
+                        });
+                        backdropCountDiv.addEventListener('click', () => {
+                            backdropCountDiv.dataset.selected = backdropCountDiv.dataset.selected ? '' : 'selected';
+                            const selected = backdropCountDiv.dataset.selected;
+                            const items = addAllImagesDialog.querySelector('.all-images.backdrop').querySelectorAll('.backdrop-item');
+                            items.forEach(item => {
+                                item.dataset.selected = selected;
+                            });
+                            backdropSelCountDiv.textContent = addAllBackdrops.filter(poster => poster.selected).length + ' / ';
+                        });
+                        logoCountDiv.addEventListener('click', () => {
+                            logoCountDiv.dataset.selected = logoCountDiv.dataset.selected ? '' : 'selected';
+                            const selected = logoCountDiv.dataset.selected;
+                            const items = addAllImagesDialog.querySelector('.all-images.logo').querySelectorAll('.logo-item');
+                            items.forEach(item => {
+                                item.dataset.selected = selected;
+                            });
+                            logoSelCountDiv.textContent = addAllLogos.filter(poster => poster.selected).length + ' / ';
+                        });
                         addAllImagesDialog.showModal();
                     }
                 });
@@ -810,7 +886,7 @@ export class Show {
     }
 
     fetchSeriesImages(dialog, tmdbId, backdrops, logos, posters) {
-        if (backdrops.length + posters.length < 20) {
+        /*if (backdrops.length + posters.length < 20) {
             const data = {
                 seriesId: tmdbId,
                 method: 'all',
@@ -833,7 +909,7 @@ export class Show {
                         window.location.reload();
                     }
                 });
-        } else {
+        } else {*/
             const progressBarDiv = dialog.querySelector('.progress-bar');
             const progressDiv = document.createElement('div');
             const progressSpan = document.createElement('span');
@@ -842,18 +918,18 @@ export class Show {
             progressDiv.appendChild(progressSpan);
             const images = [];
             backdrops.forEach(backdrop => {
-                images.push({type: 'backdrop', image: backdrop});
+                if (backdrop.selected) images.push({type: 'backdrop', image: backdrop});
             });
             logos.forEach(logo => {
-                images.push({type: 'logo', image: logo});
+                if (logo.selected) images.push({type: 'logo', image: logo});
             });
             posters.forEach(poster => {
-                images.push({type: 'poster', image: poster});
+                if (poster.selected) images.push({type: 'poster', image: poster});
             });
             self.totalFetches = images.length;
             self.fetchSeriesImage(tmdbId, dialog, images, progressDiv, progressSpan);
 
-        }
+        /*}*/
     }
 
     fetchSeriesImage(tmdbId, dialog, images, progressDiv, progressSpan) {

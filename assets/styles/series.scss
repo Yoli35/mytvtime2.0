@@ -3203,7 +3203,6 @@ h2 {
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     background-color: hsl(from var(--orange-30) h s l / .5);
-    border: 4px solid hsl(from var(--orange-90) h s l / .25);
     border-radius: 1rem;
     gap: 1rem;
     padding: 2rem;
@@ -3234,7 +3233,12 @@ h2 {
             .poster-count, .backdrop-count, .logo-count {
                 background-color: hsl(from var(--orange-80) h s l /0.25);
                 border-radius: 5rem;
-                padding: 0.25rem 1rem;
+                cursor: pointer;
+                padding: 0.5rem 1.5rem;
+
+                &[data-selected="selected"] {
+                    outline: 2px solid var(--orange-50);
+                }
             }
         }
 
@@ -3296,6 +3300,11 @@ h2 {
                     aspect-ratio: 16 / 9;
                     border-radius: .25rem;
                     height: 9rem;
+                    position: relative;
+
+                    &[data-selected="selected"] {
+                        outline: 2px solid var(--orange-50);
+                    }
                 }
 
                 &:not(:has(.backdrop-item)) {
@@ -3308,6 +3317,11 @@ h2 {
                     background-color: var(--orange-40);
                     border-radius: .25rem;
                     padding: .5rem;
+                    position: relative;
+
+                    &[data-selected="selected"] {
+                        outline: 2px solid var(--orange-50);
+                    }
                 }
 
                 &:not(:has(.logo-item)) {
@@ -3320,6 +3334,11 @@ h2 {
                     aspect-ratio: 2 / 3;
                     border-radius: .25rem;
                     height: 12rem;
+                    position: relative;
+
+                    &[data-selected="selected"] {
+                        outline: 2px solid var(--orange-50);
+                    }
                 }
 
                 &:not(:has(.poster-item)) {
@@ -3332,6 +3351,21 @@ h2 {
                 height: 100%;
                 object-fit: cover;
                 width: 100%;
+            }
+
+            .country {
+                align-items: center;
+                background-color: var(--orange);
+                border-radius: 50%;
+                color: var(--orange-90);
+                display: flex;
+                font-weight: 300;
+                height: 2rem;
+                justify-content: center;
+                position: absolute;
+                right:.5rem;
+                top: .5rem;
+                width: 2rem;
             }
         }
 
@@ -3350,8 +3384,7 @@ h2 {
 
         button {
             background-color: var(--orange-50);
-            border: 2px solid var(--orange-80);
-            border-radius: .25rem;
+            border-radius: 5rem;
             color: var(--ardoise-10);
             cursor: pointer;
             font-weight: 300;
@@ -3412,6 +3445,8 @@ h2 {
 }
 
 .add-backdrop-dialog {
+    width: min(64rem, 95vw);
+
     .dropzone-container {
         border: 2px dashed var(--orange-50);
         border-radius: .5rem;
@@ -3468,6 +3503,7 @@ h2 {
 }
 
 .add-video-dialog {
+    width: min(64rem, 95vw);
 
     .form-row {
         justify-content: flex-end;
