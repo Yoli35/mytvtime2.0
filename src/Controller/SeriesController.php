@@ -1150,7 +1150,7 @@ class SeriesController extends AbstractController
 
             foreach ($backdrops as $backdrop) {
                 if (!$this->seriesService->inImages($backdrop['file_path'], $images)) {
-                    $seriesImage = new SeriesImage($series, "backdrop", $backdrop['file_path']);
+                    $seriesImage = new SeriesImage($series, "backdrop", $backdrop['file_path'], $backdrop['iso_639_1'], $backdrop['iso_3166_1']);
                     $this->seriesImageRepository->save($seriesImage);
                     $this->imageService->saveImage("backdrops", $backdrop['file_path'], $backdropUrl);
                     $addedBackdropCount++;
@@ -1159,7 +1159,7 @@ class SeriesController extends AbstractController
 
             foreach ($logos as $logo) {
                 if (!$this->seriesService->inImages($logo['file_path'], $images)) {
-                    $seriesImage = new SeriesImage($series, "logo", $logo['file_path']);
+                    $seriesImage = new SeriesImage($series, "logo", $logo['file_path'], $logo['iso_639_1'], $logo['iso_3166_1']);
                     $this->seriesImageRepository->save($seriesImage);
                     $this->imageService->saveImage("logos", $logo['file_path'], $logoUrl);
                     $addedLogoCount++;
@@ -1168,7 +1168,7 @@ class SeriesController extends AbstractController
 
             foreach ($posters as $poster) {
                 if (!$this->seriesService->inImages($poster['file_path'], $images)) {
-                    $seriesImage = new SeriesImage($series, "poster", $poster['file_path']);
+                    $seriesImage = new SeriesImage($series, "poster", $poster['file_path'], $poster['iso_639_1'], $poster['iso_3166_1']);
                     $this->seriesImageRepository->save($seriesImage);
                     $this->imageService->saveImage("posters", $poster['file_path'], $posterUrl);
                     $addedPosterCount++;
@@ -1183,7 +1183,7 @@ class SeriesController extends AbstractController
             $type = $data['type']; // "backdrop", "logo" or "poster"
             $imagePath = $image['file_path'];
             if (!$this->seriesService->inImages($imagePath, $images)) {
-                $seriesImage = new SeriesImage($series, $type, $imagePath);
+                $seriesImage = new SeriesImage($series, $type, $imagePath, $image['iso_639_1'], $image['iso_3166_1']);
                 $this->seriesImageRepository->save($seriesImage, true);
                 if ($type === 'backdrop') {
                     $this->imageService->saveImage("backdrops", $imagePath, $this->imageConfiguration->getUrl('backdrop_sizes', 3));

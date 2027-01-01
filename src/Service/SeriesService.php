@@ -181,13 +181,13 @@ readonly class SeriesService
         return $tv;
     }
 
-    public function handleSerieBackdropForm(Request $request, Series $series): FormView
+    public function handleSerieBackdropForm(User $user, Request $request, Series $series): FormView
     {
         $addBackdropForm = ($this->createForm)(AddBackdropType::class);
         $addBackdropForm->handleRequest($request);
         if ($addBackdropForm->isSubmitted() && $addBackdropForm->isValid()) {
             $data = $addBackdropForm->getData();
-            $this->addBackdrop($series, $data['file']);
+            $this->addBackdrop($user, $series, $data['file']);
         }
         return $addBackdropForm->createView();
     }
@@ -203,13 +203,15 @@ readonly class SeriesService
         return $addVideoForm->createView();
     }
 
-    private function addBackdrop(Series $series, UploadedFile $backdropFile): void
+    private function addBackdrop(User $user, Series $series, UploadedFile $backdropFile): void
     {
         $source = $backdropFile->getPathname();
         $serverPath = '/public/series/backdrops/';
+        $iso_639_1 = $user->getPreferredLanguage() ?? null;
+        $iso_3166_1 = $user->getCountry() ?? null;
         $destination = ($this->getParameter)('kernel.project_dir') . $serverPath . $backdropFile->getClientOriginalName();
         if (copy($source, $destination)) {
-            $seriesImage = new SeriesImage($series, "backdrop", '/' . $backdropFile->getClientOriginalName());
+            $seriesImage = new SeriesImage($series, "backdrop", '/' . $backdropFile->getClientOriginalName(), $iso_639_1, $iso_3166_1);
             $this->seriesImageRepository->save($seriesImage, true);
             ($this->addFlash)('success', 'The backdrop has been added.');
         }

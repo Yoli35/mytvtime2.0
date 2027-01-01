@@ -365,7 +365,7 @@ General: 일반
 'Add a re-edited version to this season': '이번 시즌에 재편집 버전 추가'
 'Add a video': '비디오 추가'
 'Add a watch link': '시청 링크 추가'
-'Add all available backdrops from TMDB': 'TMDB에서 사용 가능한 모든 배경 추가'
+'Add all available images from TMDB': 'TMDB에서 사용 가능한 모든 이미지 추가'
 'Add all available images': '사용 가능한 모든 이미지 추가'
 'Add an additional overview': '추가 개요 추가'
 'Add answer': '답변 추가하기'
@@ -556,8 +556,10 @@ Provider: 제공자
 Purchase: 구매
 'Quick day watch badge unlocked': '빠른 일일 시청 배지 잠금 해제'
 'Quick week watch badge unlocked': '빠른 주간 시청 배지 잠금 해제'
+'Remove backdrops / posters / logos': '배경 / 포스터 / 로고 제거'
 'Remove from a list': '목록에 추가 또는 목록에서 제거'
 'Remove from favorites': '즐겨찾기에서 제거'
+'Remove images': '이미지 제거'
 'Remove this series from your watchlist': '이 시리즈를 시청 목록에서 제거'
 'Remove this series': '이 시리즈 제거'
 Remove: 제거

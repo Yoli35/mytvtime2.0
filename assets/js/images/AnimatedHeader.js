@@ -4,9 +4,11 @@ export class AnimatedHeader {
         this.orientation = null;
 
         this.posters = images['posters'];
+        this.posterUrl = images['posterUrl'];
         this.posterIndex = 0;
         this.posterCount = this.posters.length;
         this.backdrops = images['backdrops'];
+        this.backdropUrl = images['backdropUrl'];
         this.backdropIndex = 0;
         this.backdropCount = this.backdrops.length;
 
@@ -62,7 +64,7 @@ export class AnimatedHeader {
             const slide1Div = document.createElement('div');
             slide1Div.classList.add('slide');
             const img1 = document.createElement('img');
-            img1.src = this.orientation === 'portrait' ? this.posters[0] : this.backdrops[0];
+            img1.src = this.orientation === 'portrait' ? this.posterUrl + this.posters[0]['file_path'] : this.backdropUrl + this.backdrops[0]['file_path'];
             slide1Div.appendChild(img1);
             this.slides.appendChild(slide1Div);
             const slide2Div = document.createElement('div');
@@ -70,7 +72,7 @@ export class AnimatedHeader {
             const img2 = document.createElement('img');
             img2.style.opacity = "0";
             setTimeout(() => {
-                img2.src = this.orientation === 'portrait' ? this.posters[1] : this.backdrops[1];
+                img2.src = this.orientation === 'portrait' ? this.posterUrl + this.posters[1]['file_path'] : this.backdropUrl + this.backdrops[1]['file_path'];
                 slide2Div.appendChild(img2);
                 this.slides.appendChild(slide2Div);
                 this.slideDivs = [img1, img2];
@@ -100,12 +102,12 @@ export class AnimatedHeader {
 
         if (this.orientation === 'portrait') {
             this.posterIndex = (this.posterIndex + 1) % this.posterCount;
-            setTimeout(()=>this.slideDivs[i1].src = this.posters[this.posterIndex], 1000);
-            this.slideDivs[i2].src = this.posters[(this.posterIndex + 1) % this.posterCount];
+            setTimeout(() => this.slideDivs[i1].src = this.posterUrl + this.posters[this.posterIndex]['file_path'], 1000);
+            this.slideDivs[i2].src = this.posterUrl + this.posters[(this.posterIndex + 1) % this.posterCount]['file_path'];
         } else {
             this.backdropIndex = (this.backdropIndex + 1) % this.backdropCount;
-            setTimeout(()=>this.slideDivs[i1].src = this.backdrops[this.backdropIndex], 1000);
-            this.slideDivs[i2].src = this.backdrops[(this.backdropIndex + 1) % this.backdropCount];
+            setTimeout(() => this.slideDivs[i1].src = this.backdropUrl + this.backdrops[this.backdropIndex]['file_path'], 1000);
+            this.slideDivs[i2].src = this.backdropUrl + this.backdrops[(this.backdropIndex + 1) % this.backdropCount]['file_path'];
         }
 
         this.slideDivs[i1].style.opacity = "0";

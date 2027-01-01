@@ -1379,7 +1379,7 @@ h2 {
             top: 0;
         }
 
-        .add-backdrop, .add-all-backdrops {
+        .add-image, .add-all-images, .remove-images {
             align-items: center;
             background-color: var(--orange-50);
             border-radius: 50%;
@@ -3199,18 +3199,19 @@ h2 {
 
 .add-backdrop-dialog,
 .add-all-images-dialog,
-.add-video-dialog {
+.add-video-dialog,
+.remove-images-dialog {
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     background-color: hsl(from var(--orange-30) h s l / .5);
     border-radius: 1rem;
     gap: 1rem;
     padding: 2rem;
-    width: 80%;
+    width: min(64rem, 80%);
     z-index: 500;
 }
 
-.add-all-images-dialog, .old-series-added-panel {
+.add-all-images-dialog, .old-series-added-panel, .remove-images-dialog {
     .dialog-header {
         display: flex;
         gap: 1rem;

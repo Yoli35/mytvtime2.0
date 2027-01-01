@@ -135,6 +135,7 @@ export class Show {
         const seriesName = document.querySelector('span.localization-span, span.name-span').textContent;//jsonGlobsObject.seriesName;
         const userSeriesId = jsonGlobsObject.userSeriesId;
         const translations = jsonGlobsObject.translations;
+        const existingImages = jsonGlobsObject.images;
         const api = jsonGlobsObject.api;
 
         /** var{GlobsMap} */
@@ -608,19 +609,26 @@ export class Show {
         /******************************************************************************
          + Add all backdrops and posters from TMDB to the series                      *
          ******************************************************************************/
-        const addAllImagesButton = document.querySelector('.add-all-backdrops');
+        const addAllImagesButton = document.querySelector('.add-all-images');
         const addAllImagesDialog = document.querySelector('.add-all-images-dialog');
         const addAllImagesCancelButton = addAllImagesDialog.querySelector('button[name="cancel"]');
         const addAllImagesAddButton = addAllImagesDialog.querySelector('button[name="add"]');
+        const removeImagesButton = document.querySelector('.remove-images');
+        const removeImagesDialog = document.querySelector('.remove-images-dialog');
+        const removeImagesCancelButton = removeImagesDialog.querySelector('button[name="cancel"]');
+        /*const removeImagesHideButton = removeImagesDialog.querySelector('button[name="hide"]');
+        const removeImagesShowButton = removeImagesDialog.querySelector('button[name="show"]');
+        const removeImagesDeleteButton = removeImagesDialog.querySelector('button[name="delete"]');*/
+        const removeImagesCloseButton = removeImagesDialog.querySelector('button[name="close"]');
         const tmdbId = addAllImagesButton.dataset.seriesId;
         const addBackdropSeriesName = addAllImagesButton.dataset.seriesName;
         const addBackdropDialog = document.querySelector('.add-backdrop-dialog');
-        const addBackdropButton = document.querySelector('.add-backdrop');
+        const addBackdropButton = document.querySelector('.add-image');
         const addBackdropCancelButton = addBackdropDialog.querySelector('button[name="cancel"]');
         const wrappers = addAllImagesDialog.querySelectorAll('.all-images');
-        const wrapperBackdrop = addAllImagesDialog.querySelector('.all-images.backdrop');
+        /*const wrapperBackdrop = addAllImagesDialog.querySelector('.all-images.backdrop');
         const wrapperPoster = addAllImagesDialog.querySelector('.all-images.poster');
-        const wrapperLogo = addAllImagesDialog.querySelector('.all-images.logo');
+        const wrapperLogo = addAllImagesDialog.querySelector('.all-images.logo');*/
         let addAllBackdrops = [];
         let addAllLogos = [];
         let addAllPosters = [];
@@ -637,7 +645,11 @@ export class Show {
                 .then(data => {
                     if (data.success) {
                         console.log(data)
-                        wrappers.forEach(wrapper => {
+                        const results = this.fillImagesDialog(addAllImagesDialog, data, addBackdropSeriesName, translations);
+                        addAllBackdrops = results['backdrops'];
+                        addAllLogos = results['logos'];
+                        addAllPosters = results['posters'];
+                        /*wrappers.forEach(wrapper => {
                             wrapper.innerHTML = '';
                         });
                         const posterCount = data['posters'].length;
@@ -785,7 +797,7 @@ export class Show {
                             });
                             logoSelCountDiv.textContent = addAllLogos.filter(poster => poster.selected).length + ' / ';
                         });
-                        addAllImagesDialog.showModal();
+                        addAllImagesDialog.showModal();*/
                     }
                 });
         });
@@ -800,6 +812,20 @@ export class Show {
         });
         addAllImagesAddButton.addEventListener('click', () => {
             self.fetchSeriesImages(addAllImagesDialog, tmdbId, addAllBackdrops, addAllLogos, addAllPosters);
+        });
+
+        removeImagesButton?.addEventListener('click', () => {
+            console.log(this.globs.images);
+            const results = this.fillImagesDialog(removeImagesDialog, existingImages, addBackdropSeriesName, translations);
+            addAllBackdrops = results['backdrops'];
+            addAllLogos = results['logos'];
+            addAllPosters = results['posters'];
+            removeImagesDialog.showModal();
+        });
+        [removeImagesCancelButton, removeImagesCloseButton].forEach(button => {
+            button.addEventListener('click', () => {
+                removeImagesDialog.close();
+            });
         });
 
         addBackdropButton.addEventListener('click', () => {
@@ -893,6 +919,169 @@ export class Show {
             })
     }
 
+    fillImagesDialog(dialog, data, seriesName, translations) {
+        const wrappers = dialog.querySelectorAll('.all-images');
+        const wrapperBackdrop = dialog.querySelector('.all-images.backdrop');
+        const wrapperPoster = dialog.querySelector('.all-images.poster');
+        const wrapperLogo = dialog.querySelector('.all-images.logo');
+        let addAllBackdrops = [];
+        let addAllLogos = [];
+        let addAllPosters = [];
+
+        console.log(data)
+        wrappers.forEach(wrapper => {
+            wrapper.innerHTML = '';
+        });
+        const posterCount = data['posters'].length;
+        const backdropCount = data['backdrops'].length;
+        const logoCount = data['logos'].length;
+        const posterCountDiv = dialog.querySelector('.poster-count span.total');
+        const backdropCountDiv = dialog.querySelector('.backdrop-count span.total');
+        const logoCountDiv = dialog.querySelector('.logo-count span.total');
+        const posterSelCountDiv = dialog.querySelector('.poster-count span.selected');
+        const backdropSelCountDiv = dialog.querySelector('.backdrop-count span.selected');
+        const logoSelCountDiv = dialog.querySelector('.logo-count span.selected');
+
+        addAllPosters = data['posters'].slice();
+        const posterUrl = data['posterUrl'];
+        addAllPosters.forEach((poster, index) => {
+            addAllPosters[index]['selected'] = false;
+            const posterElement = document.createElement('div');
+            posterElement.classList.add('poster-item');
+            posterElement.dataset.index = index.toString();
+            posterElement.dataset.selected = '';
+            const imgElement = document.createElement('img');
+            imgElement.src = posterUrl + poster['file_path'];
+            imgElement.alt = `Poster #${index + 1} - ${seriesName}`;
+            posterElement.setAttribute('title', `Poster #${index + 1} - ${seriesName}`);
+            posterElement.appendChild(imgElement);
+            if (poster['iso_3166_1']) {
+                const countryElement = document.createElement('div');
+                countryElement.classList.add('country');
+                countryElement.textContent = poster['iso_3166_1'];
+                posterElement.appendChild(countryElement);
+            }
+            posterElement.addEventListener('click', () => {
+                posterElement.dataset.selected = posterElement.dataset.selected ? '' : 'selected';
+                addAllPosters[index]['selected'] = posterElement.dataset.selected === 'selected';
+                posterSelCountDiv.textContent = addAllPosters.filter(poster => poster.selected).length + ' / ';
+            });
+            wrapperPoster.appendChild(posterElement);
+        });
+
+        addAllLogos = data['logos'].slice();
+        const logoUrl = data['logoUrl'];
+        addAllLogos.forEach((logo, index) => {
+            addAllLogos[index]['selected'] = false;
+            const logoElement = document.createElement('div');
+            logoElement.classList.add('logo-item');
+            logoElement.dataset.index = index.toString();
+            logoElement.dataset.selected = '';
+            const imgElement = document.createElement('img');
+            imgElement.src = logoUrl + logo['file_path'];
+            imgElement.alt = `Logo #${index + 1} - ${seriesName}`;
+            logoElement.setAttribute('title', `Logo #${index + 1} - ${seriesName}`);
+            logoElement.appendChild(imgElement);
+            if (logo['iso_3166_1']) {
+                const countryElement = document.createElement('div');
+                countryElement.classList.add('country');
+                countryElement.textContent = logo['iso_3166_1'];
+                logoElement.appendChild(countryElement);
+            }
+            logoElement.addEventListener('click', () => {
+                logoElement.dataset.selected = logoElement.dataset.selected ? '' : 'selected';
+                addAllLogos[index]['selected'] = logoElement.dataset.selected === 'selected';
+                logoSelCountDiv.textContent = addAllLogos.filter(poster => poster.selected).length + ' / ';
+            });
+            wrapperLogo.appendChild(logoElement);
+        })
+
+        addAllBackdrops = data['backdrops'].slice();
+        const backdropUrl = data['backdropUrl'];
+        addAllBackdrops.forEach((backdrop, index) => {
+            addAllBackdrops[index]['selected'] = false;
+            const backdropElement = document.createElement('div');
+            backdropElement.classList.add('backdrop-item');
+            backdropElement.dataset.index = index.toString();
+            backdropElement.dataset.selected = '';
+            const imgElement = document.createElement('img');
+            imgElement.src = backdropUrl + backdrop['file_path'];
+            imgElement.alt = `Backdrop #${index + 1} - ${seriesName}`;
+            backdropElement.setAttribute('data-title', `Poster #${index + 1} - ${seriesName}`);
+            backdropElement.appendChild(imgElement);
+            if (backdrop['iso_3166_1']) {
+                const countryElement = document.createElement('div');
+                countryElement.classList.add('country');
+                countryElement.textContent = backdrop['iso_3166_1'];
+                backdropElement.appendChild(countryElement);
+            }
+            backdropElement.addEventListener('click', () => {
+                backdropElement.dataset.selected = backdropElement.dataset.selected ? '' : 'selected';
+                addAllBackdrops[index]['selected'] = backdropElement.dataset.selected === 'selected';
+                backdropSelCountDiv.textContent = addAllBackdrops.filter(poster => poster.selected).length + ' / ';
+            });
+            wrapperBackdrop.appendChild(backdropElement);
+        });
+
+        if (posterCount === 1) {
+            posterCountDiv.innerText = translations['One poster'];
+        } else if (posterCount > 1) {
+            posterCountDiv.innerText = posterCount + ' ' + translations['posters'];
+        } else {
+            posterCountDiv.innerText = translations['No poster'];
+        }
+        if (backdropCount === 1) {
+            backdropCountDiv.innerText = translations['One backdrop'];
+        } else if (backdropCount > 1) {
+            backdropCountDiv.innerText = backdropCount + ' ' + translations['backdrops'];
+        } else {
+            backdropCountDiv.innerText = translations['No backdrop'];
+        }
+        if (logoCount === 1) {
+            logoCountDiv.innerText = translations['One logo'];
+        } else if (logoCount > 1) {
+            logoCountDiv.innerText = logoCount + ' ' + translations['logos'];
+        } else {
+            logoCountDiv.innerText = translations['No logo'];
+        }
+        posterCountDiv.addEventListener('click', () => {
+            posterCountDiv.dataset.selected = posterCountDiv.dataset.selected ? '' : 'selected';
+            const selected = posterCountDiv.dataset.selected;
+            const items = dialog.querySelector('.all-images.poster').querySelectorAll('.poster-item');
+            items.forEach(item => {
+                const index = item.dataset.index;
+                item.dataset.selected = selected;
+                addAllPosters[index]['selected'] = item.dataset.selected === 'selected';
+            });
+            posterSelCountDiv.textContent = addAllPosters.filter(poster => poster.selected).length + ' / ';
+        });
+        backdropCountDiv.addEventListener('click', () => {
+            backdropCountDiv.dataset.selected = backdropCountDiv.dataset.selected ? '' : 'selected';
+            const selected = backdropCountDiv.dataset.selected;
+            const items = dialog.querySelector('.all-images.backdrop').querySelectorAll('.backdrop-item');
+            items.forEach(item => {
+                const index = item.dataset.index;
+                item.dataset.selected = selected;
+                addAllBackdrops[index]['selected'] = item.dataset.selected === 'selected';
+            });
+            backdropSelCountDiv.textContent = addAllBackdrops.filter(poster => poster.selected).length + ' / ';
+        });
+        logoCountDiv.addEventListener('click', () => {
+            logoCountDiv.dataset.selected = logoCountDiv.dataset.selected ? '' : 'selected';
+            const selected = logoCountDiv.dataset.selected;
+            const items = dialog.querySelector('.all-images.logo').querySelectorAll('.logo-item');
+            items.forEach(item => {
+                const index = item.dataset.index;
+                item.dataset.selected = selected;
+                addAllLogos[index]['selected'] = item.dataset.selected === 'selected';
+            });
+            logoSelCountDiv.textContent = addAllLogos.filter(poster => poster.selected).length + ' / ';
+        });
+        dialog.showModal();
+
+        return {'backdrops': addAllBackdrops, 'logos': addAllLogos, 'posters': addAllPosters};
+    }
+
     fetchSeriesImages(dialog, tmdbId, backdrops, logos, posters) {
         /*if (backdrops.length + posters.length < 20) {
             const data = {
@@ -918,24 +1107,24 @@ export class Show {
                     }
                 });
         } else {*/
-            const progressBarDiv = dialog.querySelector('.progress-bar');
-            const progressDiv = document.createElement('div');
-            const progressSpan = document.createElement('span');
-            progressDiv.classList.add('progress');
-            progressBarDiv.appendChild(progressDiv);
-            progressDiv.appendChild(progressSpan);
-            const images = [];
-            backdrops.forEach(backdrop => {
-                if (backdrop.selected) images.push({type: 'backdrop', image: backdrop});
-            });
-            logos.forEach(logo => {
-                if (logo.selected) images.push({type: 'logo', image: logo});
-            });
-            posters.forEach(poster => {
-                if (poster.selected) images.push({type: 'poster', image: poster});
-            });
-            self.totalFetches = images.length;
-            self.fetchSeriesImage(tmdbId, dialog, images, progressDiv, progressSpan);
+        const progressBarDiv = dialog.querySelector('.progress-bar');
+        const progressDiv = document.createElement('div');
+        const progressSpan = document.createElement('span');
+        progressDiv.classList.add('progress');
+        progressBarDiv.appendChild(progressDiv);
+        progressDiv.appendChild(progressSpan);
+        const images = [];
+        backdrops.forEach(backdrop => {
+            if (backdrop.selected) images.push({type: 'backdrop', image: backdrop});
+        });
+        logos.forEach(logo => {
+            if (logo.selected) images.push({type: 'logo', image: logo});
+        });
+        posters.forEach(poster => {
+            if (poster.selected) images.push({type: 'poster', image: poster});
+        });
+        self.totalFetches = images.length;
+        self.fetchSeriesImage(tmdbId, dialog, images, progressDiv, progressSpan);
 
         /*}*/
     }

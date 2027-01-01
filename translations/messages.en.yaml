@@ -363,7 +363,7 @@ General: General
 'Add a re-edited version to this season': 'Add a re-edited version to this season'
 'Add a video': 'Add a video'
 'Add a watch link': 'Add a watch link'
-'Add all available backdrops from TMDB': 'Add all available backdrops from TMDB'
+'Add all available images from TMDB': 'Add all available images from TMDB'
 'Add all available images': 'Add all available images'
 'Add an additional overview': 'Add an additional overview'
 'Add answer': 'Add answer'
@@ -554,8 +554,10 @@ Provider: Provider
 Purchase: Purchase
 'Quick day watch badge unlocked': 'Quick day watch badge unlocked'
 'Quick week watch badge unlocked': 'Quick week watch badge unlocked'
+'Remove backdrops / posters / logos': 'Remove backdrops / posters / logos'
 'Remove from a list': 'Add to or remove from a list'
 'Remove from favorites': 'Remove from favorites'
+'Remove images': 'Remove images'
 'Remove this series from your watchlist': 'Remove this series from your watchlist'
 'Remove this series': 'Remove this series'
 Remove: Remove

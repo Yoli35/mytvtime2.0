@@ -535,44 +535,56 @@
 
             <div class="block-images">
                 <div class="block-images-tools">
-                    <div class="add-backdrop glass" data-title="{{ 'Add a backdrop'|trans }}">
+                    <div class="add-image glass" data-title="{{ 'Add a backdrop'|trans }}">
                         {{ ux_icon('mdi:plus', {height: '36px', width:'36px'}) }}
                     </div>
-                    <div class="add-all-backdrops glass"
+                    <div class="add-all-images glass"
                          data-series-id="{{ series.tmdbId }}"
                          data-series-name="{{ tv.localized_name.name ?? series.name }}"
-                         data-title="{{ 'Add all available backdrops from TMDB'|trans }}">
+                         data-title="{{ 'Add all available images from TMDB'|trans }}">
                         {{ ux_icon('mdi:arrow-down', {height: '36px', width:'36px'}) }}
                     </div>
+                    {% if series.images.posters|length or series.images.backdrops|length or series.images.logos|length %}
+                        <div class="remove-images glass"
+                             data-series-id="{{ series.tmdbId }}"
+                             data-series-name="{{ tv.localized_name.name ?? series.name }}"
+                             data-title="{{ 'Remove backdrops / posters / logos'|trans }}">
+                            {{ ux_icon('mdi:minus', {height: '36px', width:'36px'}) }}
+                        </div>
+                    {% endif %}
                 </div>
                 <h2 class="glass">{{ 'Images'|trans }}</h2>
                 <div class="images">
                     <div class="posters">
                         <div class="wrapper">
                             {% for poster in series.images.posters %}
-                                <div class="other-poster">
-                                    <img src="{{ poster }}" alt="{{ 'Poster #' ~ loop.index ~ ' ' ~ series.name }}">
-                                </div>
+                                {% if poster.hide_this == 0 %}
+                                    <div class="other-poster">
+                                        <img src="{{ series.images.posterUrl ~ poster.file_path }}" alt="{{ 'Poster #' ~ loop.index ~ ' ' ~ series.name }}">
+                                    </div>
+                                {% endif %}
                             {% endfor %}
                         </div>
                     </div>
                     <div class="backdrops">
                         <div class="wrapper">
                             {% for backdrop in series.images.backdrops %}
-                                <div class="other-backdrop">
-                                    <img src="{{ backdrop }}" alt="{{ 'Backdrop #' ~ loop.index ~ ' ' ~ series.name }}">
-                                </div>
-                            {% else %}
-                                {{ 'No backdrop'|trans }}
+                                {% if backdrop.hide_this == 0 %}
+                                    <div class="other-backdrop">
+                                        <img src="{{ series.images.backdropUrl ~ backdrop.file_path }}" alt="{{ 'Backdrop #' ~ loop.index ~ ' ' ~ series.name }}">
+                                    </div>
+                                {% endif %}
                             {% endfor %}
                         </div>
                     </div>
                     <div class="logos">
                         <div class="wrapper">
                             {% for logo in series.images.logos %}
-                                <div class="other-logo">
-                                    <img src="{{ logo }}" alt="{{ 'Logo #' ~ loop.index ~ ' ' ~ series.name }}">
-                                </div>
+                                {% if logo.hide_this == 0 %}
+                                    <div class="other-logo">
+                                        <img src="{{ series.images.logoUrl ~ logo.file_path }}" alt="{{ 'Logo #' ~ loop.index ~ ' ' ~ series.name }}">
+                                    </div>
+                                {% endif %}
                             {% endfor %}
                         </div>
                     </div>
@@ -600,6 +612,35 @@
                         <div class="dialog-footer">
                             <button name="cancel" class="glass">{{ 'Cancel'|trans }}</button>
                             <button name="add" class="glass">{{ 'Add'|trans }}</button>
+                        </div>
+                    </div>
+                </dialog>
+                <dialog class="remove-images-dialog glass">
+                    <div class="dialog-content">
+                        <div class="dialog-header">
+                            <h2>{{ 'Remove images'|trans }}</h2>
+                        </div>
+                        <div class="dialog-header">
+                            <div class="counts">
+                                <div class="poster-count"><span class="selected"></span><span class="total"></span></div>
+                                <div class="backdrop-count"><span class="selected"></span><span class="total"></span></div>
+                                <div class="logo-count"><span class="selected"></span><span class="total"></span></div>
+                            </div>
+                        </div>
+                        <div class="dialog-header">
+                            <div class="progress-bar"></div>
+                        </div>
+                        <div class="dialog-body">
+                            <div class="all-images poster"></div>
+                            <div class="all-images backdrop"></div>
+                            <div class="all-images logo"></div>
+                        </div>
+                        <div class="dialog-footer">
+                            <button name="cancel" class="glass">{{ 'Cancel'|trans }}</button>
+                            <button name="hide" class="glass">{{ 'Hide'|trans }}</button>
+                            <button name="show" class="glass">{{ 'Show'|trans }}</button>
+                            <button name="delete" class="glass">{{ 'Delete'|trans }}</button>
+                            <button name="close" class="glass">{{ 'Close'|trans }}</button>
                         </div>
                     </div>
                 </dialog>

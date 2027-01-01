@@ -177,7 +177,7 @@ final class SeriesShowController extends AbstractController
         $country = $user->getCountry() ?? 'FR';
 
         $forms = [
-            'backdropForm' => $this->seriesService->handleSerieBackdropForm($request, $series),
+            'backdropForm' => $this->seriesService->handleSerieBackdropForm($user, $request, $series),
             'videoForm' => $this->seriesService->handleSerieVideoForm($request, $series)
         ];
 
@@ -1308,14 +1308,24 @@ final class SeriesShowController extends AbstractController
         $seriesLogos = array_filter($seriesImages, fn($image) => $image->getType() == "logo");
         $seriesPosters = array_filter($seriesImages, fn($image) => $image->getType() == "poster");
 
-        $seriesBackdrops = array_values(array_map(fn($image) => "/series/backdrops" . $image->getImagePath(), $seriesBackdrops));
-        $seriesLogos = array_values(array_map(fn($image) => "/series/logos" . $image->getImagePath(), $seriesLogos));
-        $seriesPosters = array_values(array_map(fn($image) => "/series/posters" . $image->getImagePath(), $seriesPosters));
+        $backdrops = $posters = $logos = [];
+        foreach ($seriesBackdrops as $backdrop) {
+            $backdrops[] = ['file_path' => $backdrop->getImagePath(), 'hide_this' => $backdrop->isHideThis(), 'iso_639_1' => $backdrop->getIso_639_1(), 'iso_3166_1' => $backdrop->getIso_3166_1()];
+        }
+        foreach ($seriesLogos as $logo) {
+            $logos[] = ['file_path' => $logo->getImagePath(), 'hide_this' => $logo->isHideThis(), 'iso_639_1' => $logo->getIso_639_1(), 'iso_3166_1' => $logo->getIso_3166_1()];
+        }
+        foreach ($seriesPosters as $poster) {
+            $posters[] = ['file_path' => $poster->getImagePath(), 'hide_this' => $poster->isHideThis(), 'iso_639_1' => $poster->getIso_639_1(), 'iso_3166_1' => $poster->getIso_3166_1()];
+        }
 
         return [
-            'backdrops' => $seriesBackdrops,
-            'logos' => $seriesLogos,
-            'posters' => $seriesPosters
+            'backdrops' => $backdrops,
+            'backdropUrl' => "/series/backdrops",
+            'logos' => $logos,
+            'logoUrl' => "/series/logos",
+            'posters' => $posters,
+            'posterUrl' => "/series/posters"
         ];
     }
 
