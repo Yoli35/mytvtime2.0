@@ -413,7 +413,7 @@ class MovieService
             if ($tmdbValue !== $dbValue) {
                 if ($isCommand) $this->messages[] = '[' . $title . '] ' . 'Updating ' . $field;
                 if ($field == 'release_date') {
-                    $tmdbValue = $this->dateService->newDateFromUTC($tmdbValue, true);
+                    $tmdbValue = $this->dateService->newDateImmutable($tmdbValue, 'UTC', true);
                 }
                 $movie->$setter($tmdbValue);
                 $updated = true;

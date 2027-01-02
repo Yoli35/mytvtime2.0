@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Repository\MovieRepository;
 use DateTime;
+use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -112,7 +113,7 @@ class Movie
         $this->setOriginalTitle($movie['original_title']);
         $this->setOverview($movie['overview']);
         $this->setPosterPath($movie['poster_path']);
-        $this->setReleaseDate($movie['release_date'] ? new DateTime($movie['release_date']) : null);
+        $this->setReleaseDate($movie['release_date'] ? new DateTimeImmutable($movie['release_date']) : null);
         $this->setRuntime($movie['runtime']);
         $this->setStatus($movie['status']);
         $this->setTagline($movie['tagline']);
