@@ -1846,14 +1846,18 @@ label:has(input[type="text"]) {
 }
 
 .glass {
-    backdrop-filter: blur(4rem);
+    backdrop-filter: blur(4rem) saturate(150%);
     background: linear-gradient(to bottom, hsla(from var(--ardoise-90) h s l / .25) 0%, hsla(from var(--ardoise-90) h s l / .5) 100%);
     border-bottom: 2px solid hsl(from var(--ardoise-10) h s 100% /.25);
     border-left: 0 solid transparent;
     border-radius: 1rem;
     border-right: 0 solid transparent;
     border-top: 2px solid hsl(from var(--ardoise-10) h s 100% /.25);
-    box-shadow: 0 0 1rem hsl(from var(--ardoise-90) h s l /.5);
+    box-shadow:
+            0 0 1rem hsl(from var(--ardoise-90) h s l /.5)
+            inset 0 1.5px 0 hsl(0 0 100% / .65)
+            inset 0 -1px 0 hsl(0 0 100% /.2)
+            inset 0 0 221px hsl(0 0 100% /.18);
     /*overflow: clip;*/
 }
 

@@ -188,8 +188,21 @@ body.screen-saver {
     padding: 1rem;
 
     h1 {
+        all: unset;
+        left: 2rem;
+        position: fixed;
+        top: 7rem;
+        z-index: 100;
+
         span {
+            backdrop-filter: blur(1rem);
+            background-color: hsl(from var(--orange) h s l /.75);
+            border-radius: 5rem;
             display: none;
+            font-size: 1.5rem;
+            font-weight: 300;
+            padding-block: 1rem;
+            padding-inline: 2rem;
 
             &.active {
                 display: inline;
@@ -266,6 +279,7 @@ body.screen-saver {
             .movies-tab-name,
             .coming-tab-name {
                 align-items: center;
+                border-radius: 5rem;
                 cursor: pointer;
                 display: flex;
                 flex: 1;

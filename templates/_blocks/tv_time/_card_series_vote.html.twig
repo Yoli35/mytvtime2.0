@@ -16,7 +16,7 @@
                                 <img src="{{ series.provider_logo_path }}" alt="{{ series.provider_name }}"/>
                             </div>
                         {% endif %}
-                        <div class="your-vote">--</div>
+                        <div class="your-vote glass">--</div>
                     </div>
                 </div>
                 <div class="infos">
@@ -45,16 +45,16 @@
                         {% endfor %}
                     </div>
                     <div class="submit-vote">
-                        <button type="button" class="button-cast btn" data-id="{{ series.tmdb_id }}" data-season="{{ series.episode_season }}" data-episode="{{ series.episode_number }}" data-title="{{ 'tv-time.show-cast'|trans }}">{{ ux_icon('mdi:people-outline') }}</button>
-                        <a class="btn"
+                        <button type="button" class="button-cast glass" data-id="{{ series.tmdb_id }}" data-season="{{ series.episode_season }}" data-episode="{{ series.episode_number }}" data-title="{{ 'tv-time.show-cast'|trans }}">{{ ux_icon('mdi:people-outline') }}</button>
+                        <a class="glass"
                            href="{{ path('app_tv_episode', {'id': series.id, slug: series.name|slug, seasonNumber: series.episode_season, episodeNumber: series.episode_number}) }}"
                            target="_blank"
                         >
                             {{ 'Go to episode'|trans }}
                         </a>
-                        <button type="button" class="button-vote btn" data-id="{{ series.episode_id }}" data-is-last-episode="{{ series.isLastEpisode }}">{{ 'Vote'|trans }}</button>
+                        <button type="button" class="button-vote glass" data-id="{{ series.episode_id }}" data-is-last-episode="{{ series.isLastEpisode }}">{{ 'Vote'|trans }}</button>
                     </div>
-                    {% if series.episode_overview %}<div class="episode-overview" data-title="{{ series.episode_overview }}" data-title-width="40ch">{{ ux_icon('mdi:text-box') }}</div>{% endif %}
+                    {% if series.episode_overview %}<div class="episode-overview glass" data-title="{{ series.episode_overview }}" data-title-width="40ch">{{ ux_icon('mdi:text-box') }}</div>{% endif %}
                 </div>
             </div>
         </div>

@@ -20,9 +20,9 @@
     <div class="container-fluid">
         <div class="series-tv-time">
             <h1>
-                <span class="series-tab-name{% if tab == 0 %} active{% endif %}">{{ 'tv-time.series'|trans }}</span>
-                <span class="movies-tab-name{% if tab == 1 %} active{% endif %}">{{ 'tv-time.movies'|trans }}</span>
-                <span class="coming-tab-name{% if tab == 2 %} active{% endif %}">{{ 'tv-time.coming'|trans }}</span>
+                <span class="series-tab-name{% if tab == 0 %} active{% endif %} glass">{{ 'tv-time.series'|trans }}</span>
+                <span class="movies-tab-name{% if tab == 1 %} active{% endif %} glass">{{ 'tv-time.movies'|trans }}</span>
+                <span class="coming-tab-name{% if tab == 2 %} active{% endif %} glass">{{ 'tv-time.coming'|trans }}</span>
             </h1>
             <div class="search-block{% if tab == 0 %} active{% endif %}" data-tab="0">
                 {{ include('_blocks/series/_search.html.twig') }}
@@ -36,15 +36,15 @@
             <header>
                 <div class="tab-names">
                     <div class="active-tab-name"></div>
-                    <div class="series-tab-name{% if tab == 0 %} active{% endif %}" data-tab-index="0">{{ 'tv-time.series'|trans }}</div>
-                    <div class="movies-tab-name{% if tab == 1 %} active{% endif %}" data-tab-index="1">{{ 'tv-time.movies'|trans }}</div>
-                    <div class="coming-tab-name{% if tab == 2 %} active{% endif %}" data-tab-index="2">{{ 'tv-time.coming'|trans }}</div>
+                    <div class="series-tab-name{% if tab == 0 %} active{% endif %} glass" data-tab-index="0">{{ 'tv-time.series'|trans }}</div>
+                    <div class="movies-tab-name{% if tab == 1 %} active{% endif %} glass" data-tab-index="1">{{ 'tv-time.movies'|trans }}</div>
+                    <div class="coming-tab-name{% if tab == 2 %} active{% endif %} glass" data-tab-index="2">{{ 'tv-time.coming'|trans }}</div>
                 </div>
                 <div class="tab-headers">
                     <!-- Series tab header-->
                     <div class="tab-header series-tab-header{% if tab == 0 %} active{% endif %}" data-tab-index="0">
                         <div class="tab-name">{{ 'tv-time.my-list'|trans }}</div>
-                        <div class="remaining-time" data-title="{{ 'tv-time.remaining-time'|trans }}"></div>
+                        <div class="remaining-time glass" data-title="{{ 'tv-time.remaining-time'|trans }}"></div>
                         <div class="tab-filter">
                             <label for="filter-series-input">
                                 {{ 'Filter'|trans }}
