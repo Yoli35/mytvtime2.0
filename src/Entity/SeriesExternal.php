@@ -49,6 +49,9 @@ class SeriesExternal
     #[ORM\Column(nullable: true)]
     private ?array $networks = null;
 
+    #[ORM\Column(length: 32, nullable: true)]
+    private ?string $backgroundColor = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -156,6 +159,18 @@ class SeriesExternal
     public function setNetworks(?array $networks): static
     {
         $this->networks = $networks;
+
+        return $this;
+    }
+
+    public function getBackgroundColor(): ?string
+    {
+        return $this->backgroundColor;
+    }
+
+    public function setBackgroundColor(?string $backgroundColor): static
+    {
+        $this->backgroundColor = $backgroundColor;
 
         return $this;
     }
